@@ -34,6 +34,31 @@
 
 # 2026
 
+- title: 'Stochastic Port-Hamiltonian Gaussian Processes for Learning from Noisy Dynamics on Lie Groups'
+  authors: Thribhuvan Rapolu, Luke McLennan, Chandrajit Bajaj
+  venue: arXiv
+  type: arXiv
+  year: 2026
+  month: 11
+  pdf: https://arxiv.org/abs/2611.10864
+
+
+- title: 'Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction'
+  authors: Harsh Milind Tirhekar, Priyanshi Yadav, Chandrajit Bajaj
+  venue: medRxiv
+  type: arXiv
+  year: 2026
+  month: 9
+  pdf: https://www.medrxiv.org/content/10.64898/2026.09.23.26363849v1.full.pdf+html
+
+- title: 'Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality in Parkinson’s Disease'
+  authors: Harsh Milind Tirhekar, Priyanshi Yadav, Chandrajit Bajaj
+  venue: bioRxiv
+  type: arXiv
+  year: 2026
+  month: 9
+  pdf: https://www.biorxiv.org/content/10.64898/2026.09.23.753983v1.full.pdf+html
+
 - title: A Novel Tri-Modal Viral–Ultrasound Gene-Delivery Therapy Protocol for Lysosomal Neurodegeneration via Stochastic Model Optimization with Uncertainty Quantification and Generalizability
   authors: Kartheek Nekkanti, Chandrajit Bajaj
   venue: arXiv
