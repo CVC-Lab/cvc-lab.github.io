@@ -15,6 +15,36 @@ const skiJumperDigitalTwinTitle = 'Ski Jumper Digital Twin'
 
 module.exports = [
   {
+    name: 'Motion Code',
+    description:
+      'Sparse stochastic-process learning for classifying and forecasting noisy time series, with interpretable informative timestamps.',
+    img_name: 'publications/PUB_Motion_Code',
+    link: '/projects/motion-code/',
+    tags: ['Scientific ML', 'Time Series'],
+    themes: ['AI for Science'],
+    date: '2024-11-25',
+  },
+  {
+    name: 'Gait Twin',
+    description:
+      'A wearable port-Hamiltonian digital twin of gait, with explicit measurement requirements for recovering walking mechanics.',
+    img_name: 'project_tiles/gait_twin',
+    link: '/projects/gait-twin/',
+    tags: ['Human Motion', 'Wearable Sensing'],
+    themes: ['World Models', 'Healthcare AI'],
+    date: '2026-11-03',
+  },
+  {
+    name: 'LieSPHGP: Stochastic Port-Hamiltonian Gaussian Processes',
+    description:
+      'Learning noisy dynamics on Lie groups with structured Gaussian processes, with prediction, control, and interactive results.',
+    img_name: 'publications/PUB_LieSPHGP',
+    link: 'https://thribhuvanrapolu.github.io/liesphgp/',
+    tags: ['Scientific ML', 'Structured Dynamics', 'Control'],
+    themes: ['World Models', 'AI for Science'],
+    date: '2026-11-07',
+  },
+  {
     name: 'PD Research Companion',
     description:
       'Two 2026 manuscripts on Parkinson disease: longitudinal validity gates and signed dopaminergic asymmetry, with outcome-blind patient dossiers.',

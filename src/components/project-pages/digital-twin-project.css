@@ -126,6 +126,13 @@
   overflow-wrap: anywhere;
 }
 
+.dt-access {
+  margin: 1rem 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
 .dt-hero__figure {
   margin: 0;
 }

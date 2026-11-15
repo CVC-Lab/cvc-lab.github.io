@@ -11,6 +11,11 @@ import skiModelContractFull from '../../images/projects/ski_jumper_digital_twin/
 
 const skiProject = {
   title: 'Ski Jumper Digital Twin',
+  demo: {
+    url: 'https://ski-jump-vr.secure.cvc-lab.org/',
+    label: 'Open Ski Jump VR demo',
+    accessNote: 'Access required. Sign in through the CVC secure site to open the demo.',
+  },
   description:
     'A physics-aware world model that moves from ski-jump motion capture to phase-dependent trajectory optimization.',
   eyebrow: 'World Models / Sports dynamics / Trajectory optimization',

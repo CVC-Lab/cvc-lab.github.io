@@ -11,7 +11,7 @@ date: '2026-05-07'
 <sup>1</sup>Department of Computer Science, The University of Texas at Austin<br />
 <sup>2</sup>Oden Institute, The University of Texas at Austin
 
-[Paper](https://arxiv.org/pdf/2605.07038.pdf) &nbsp; | &nbsp; [arXiv:2605.07038](https://arxiv.org/abs/2605.07038)
+[Paper](https://arxiv.org/pdf/2605.07038.pdf) &nbsp; | &nbsp; [arXiv:2605.07038](https://arxiv.org/abs/2605.07038) &nbsp; | &nbsp; [Comparison animations](#comparison-animations) &nbsp; | &nbsp; [Code](https://github.com/SetasAditya/material-aware-grl-snam)
 
 ---
 
@@ -69,7 +69,9 @@ C1–C3 follow from the gradient structure of $H_\text{ctx}$ and the affordance 
 
 ---
 
-### Results
+### Results reported in arXiv v1
+
+The quantitative results in this section are those reported in [arXiv v1, submitted May 7, 2026](https://arxiv.org/html/2605.07038v1#S4.SS2). The comparison animations below are selected qualitative rollouts from the authors' later visualization repository.
 
 **Primary head-to-head: delayed required escape.** The lateral maneuver is blocked early, necessary later, and must be timed without global replanning. All methods receive the same updated BEV patch at every step; only the decision mechanism differs.
 
@@ -100,7 +102,65 @@ _**Qualitative temporal selectivity in one delayed-required escape episode.** Ye
 
 ---
 
-### Abstract
+### Comparison animations
+
+Play each silent comparison using the controls; use full screen to inspect the panel labels. Each caption describes the scene and the outcome shown.
+
+#### 1. An available escape
+
+<figure>
+  <video controls playsinline preload="none" width="2400" height="570" poster="/projects/material-aware-hamiltonian-risk-fields/authored_slow_leader.jpg" aria-label="Slow-leader comparison: geometry baseline and risk-shaped policy" aria-describedby="material-slow-leader-caption">
+    <source src="/projects/material-aware-hamiltonian-risk-fields/authored_slow_leader.mp4" type="video/mp4" />
+    <a href="/projects/material-aware-hamiltonian-risk-fields/authored_slow_leader.mp4">Open the slow-leader comparison video.</a>
+  </video>
+  <figcaption id="material-slow-leader-caption">The geometry baseline collides with a slower vehicle. The risk-shaped policy activates lateral motion and passes. Arrows identify the forces contributing to each vehicle's motion.</figcaption>
+</figure>
+
+#### 2. A blocked escape
+
+<figure>
+  <video controls playsinline preload="none" width="2400" height="570" poster="/projects/material-aware-hamiltonian-risk-fields/authored_slow_leader_boxed.jpg" aria-label="Boxed slow-leader comparison with occupied neighboring lanes" aria-describedby="material-boxed-caption">
+    <source src="/projects/material-aware-hamiltonian-risk-fields/authored_slow_leader_boxed.mp4" type="video/mp4" />
+    <a href="/projects/material-aware-hamiltonian-risk-fields/authored_slow_leader_boxed.mp4">Open the blocked-escape comparison video.</a>
+  </video>
+  <figcaption id="material-boxed-caption">Neighboring vehicles now block both escape lanes. The risk-shaped policy suppresses lateral motion and slows, accepting reduced speed rather than steering into occupied space.</figcaption>
+</figure>
+
+#### 3. Delayed escape on RELLIS-3D
+
+<figure>
+  <video controls playsinline preload="none" width="1134" height="850" poster="/projects/material-aware-hamiltonian-risk-fields/rellis_delayed_escape_example_1.jpg" aria-label="First RELLIS-3D delayed-escape episode comparing four methods" aria-describedby="material-rellis-one-caption">
+    <source src="/projects/material-aware-hamiltonian-risk-fields/rellis_delayed_escape_example_1.mp4" type="video/mp4" />
+    <a href="/projects/material-aware-hamiltonian-risk-fields/rellis_delayed_escape_example_1.mp4">Open the first RELLIS-3D comparison video.</a>
+  </video>
+  <figcaption id="material-rellis-one-caption">Four methods receive the same changing local map. Darker regions have lower soft risk; white boundaries mark hard hazards; stars mark goals. Geometry, DWA, and material-aware policies succeed; CBF-QP stalls.</figcaption>
+</figure>
+
+#### 4. A second delayed-escape episode
+
+<figure>
+  <video controls playsinline preload="none" width="1134" height="850" poster="/projects/material-aware-hamiltonian-risk-fields/rellis_delayed_escape_example_2.jpg" aria-label="Second RELLIS-3D delayed-escape episode comparing four methods" aria-describedby="material-rellis-two-caption">
+    <source src="/projects/material-aware-hamiltonian-risk-fields/rellis_delayed_escape_example_2.mp4" type="video/mp4" />
+    <a href="/projects/material-aware-hamiltonian-risk-fields/rellis_delayed_escape_example_2.mp4">Open the second RELLIS-3D comparison video.</a>
+  </video>
+  <figcaption id="material-rellis-two-caption">Watch when the escape becomes feasible. Here geometry and material-aware policies succeed, while DWA and CBF-QP stall. Panel headings identify each outcome and the current phase.</figcaption>
+</figure>
+
+#### 5. A moving obstacle changes the detour
+
+<figure>
+  <video controls playsinline preload="none" width="1156" height="840" poster="/projects/material-aware-hamiltonian-risk-fields/planner_comparison.jpg" aria-label="Moving-obstacle comparison: DWA, MPPI, MPC, and material-aware navigation" aria-describedby="material-planners-caption">
+    <source src="/projects/material-aware-hamiltonian-risk-fields/planner_comparison.mp4" type="video/mp4" />
+    <a href="/projects/material-aware-hamiltonian-risk-fields/planner_comparison.mp4">Open the moving-obstacle comparison video.</a>
+  </video>
+  <figcaption id="material-planners-caption">DWA and the material-aware field reach the goal; MPPI and budgeted MPC stall. MPC makes 17 explicit replans; the material-aware field makes none. This selected episode does not establish universal superiority over planners.</figcaption>
+</figure>
+
+Animations by Aditya Sai Ellendula, Yi Wang, and Chandrajit Bajaj. See the [authors' original demonstration page](https://setasaditya.github.io/material-aware-grl-snam/) and [source repository](https://github.com/SetasAditya/material-aware-grl-snam/tree/10b4506ea24363c9046918865f34fc08bd862b7d/site) for the animations and their experimental context.
+
+---
+
+### Abstract (arXiv v1)
 
 Risk-aware navigation should be selective: a policy should expose evasive degrees of freedom only when the local scene admits a lower-risk feasible maneuver, and suppress them when no safer alternative exists. We show that adding one context-energy term to a port-Hamiltonian navigation policy produces a learned force channel with exactly this falsifiable signature. When the local risk field contains a feasible lower-risk direction, the induced context force activates toward it; when the apparent escape is blocked or not yet available, a route-aware gate suppresses lateral force rather than hallucinating an unsafe maneuver.
 

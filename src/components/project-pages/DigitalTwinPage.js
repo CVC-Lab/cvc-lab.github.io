@@ -3,6 +3,7 @@ import PropTypes from 'prop-types'
 import { Link } from 'gatsby'
 import { FaArrowDown, FaArrowLeft, FaArrowRight } from 'react-icons/fa'
 import Layout from '../layout'
+import SmartLink from '../ui/SmartLink'
 import './digital-twin-project.css'
 
 // fit: 'cover' (default, photographs) crops to the frame; 'contain' shows a diagram whole.
@@ -18,13 +19,19 @@ const DigitalTwinPage = ({ project }) => (
             <h1>{project.title}</h1>
             <p className="dt-hero__subtitle">{project.subtitle}</p>
             <div className="dt-actions">
-              <a className="dt-button dt-button--primary" href="#overview">
+              {project.demo && (
+                <SmartLink className="dt-button dt-button--primary" to={project.demo.url}>
+                  {project.demo.label} <FaArrowRight aria-hidden="true" />
+                </SmartLink>
+              )}
+              <a className="dt-button" href="#overview">
                 Explore the twin <FaArrowDown aria-hidden="true" />
               </a>
               <Link className="dt-button" to="/projects/?theme=world-models">
                 <FaArrowLeft aria-hidden="true" /> World Models
               </Link>
             </div>
+            {project.demo?.accessNote && <p className="dt-access">{project.demo.accessNote}</p>}
             <p className="dt-source">{project.sourceNote}</p>
           </div>
           <figure className={withFit('dt-hero__figure', project.heroFit)}>
@@ -166,6 +173,11 @@ DigitalTwinPage.propTypes = {
     description: PropTypes.string.isRequired,
     eyebrow: PropTypes.string.isRequired,
     subtitle: PropTypes.string.isRequired,
+    demo: PropTypes.shape({
+      url: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      accessNote: PropTypes.string,
+    }),
     heroImage: PropTypes.string.isRequired,
     heroWidth: PropTypes.number.isRequired,
     heroHeight: PropTypes.number.isRequired,

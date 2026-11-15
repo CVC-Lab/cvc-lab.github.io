@@ -41,7 +41,10 @@
   year: 2026
   month: 11
   pdf: https://arxiv.org/abs/2611.10864
-
+  project: https://thribhuvanrapolu.github.io/liesphgp/
+  arxiv: '2611.10864'
+  thumbnail: publications/PUB_LieSPHGP
+  thumbnail_alt: LieSPHGP teaser showing noisy dynamics prediction and control on Lie groups
 
 - title: 'Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction'
   authors: Harsh Milind Tirhekar, Priyanshi Yadav, Chandrajit Bajaj
@@ -50,6 +53,10 @@
   year: 2026
   month: 9
   pdf: https://www.medrxiv.org/content/10.64898/2026.09.23.26363849v1.full.pdf+html
+  project: /projects/pd-research-companion/pd-validity-gates/
+  doi: 10.64898/2026.09.23.26363849
+  thumbnail: publications/PUB_Validity_Gates
+  thumbnail_alt: Conceptual illustration of multimodal observations and longitudinal follow-up
 
 - title: 'Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality in Parkinson’s Disease'
   authors: Harsh Milind Tirhekar, Priyanshi Yadav, Chandrajit Bajaj
@@ -58,6 +65,10 @@
   year: 2026
   month: 9
   pdf: https://www.biorxiv.org/content/10.64898/2026.09.23.753983v1.full.pdf+html
+  project: /projects/pd-research-companion/pd-signed-laterality/
+  doi: 10.64898/2026.09.23.753983
+  thumbnail: publications/PUB_Signed_Laterality
+  thumbnail_alt: Conceptual illustration of the relationship between dopaminergic and motor laterality
 
 - title: A Novel Tri-Modal Viral–Ultrasound Gene-Delivery Therapy Protocol for Lysosomal Neurodegeneration via Stochastic Model Optimization with Uncertainty Quantification and Generalizability
   authors: Kartheek Nekkanti, Chandrajit Bajaj
@@ -152,10 +163,22 @@
   thumbnail: publications/PUB_GRL‑SNAM
   thumbnail_alt: GRL-SNAM publication thumbnail
 
+- title: Posterior-Aware Motor Phenotyping with Multimodal Imaging Validation in Parkinson’s Disease
+  authors: Harsh Tirhekar, Priyanshi Yadav, Chandrajit Bajaj
+  venue: 'MICCAI 2026, LNCS 16895, pp. 584–594 (Springer citation year 2027; first online September 25, 2026)'
+  type: Conference Presentations & Publications
+  year: 2026
+  month: 9
+  pdf: https://link.springer.com/chapter/10.1007/978-3-032-38470-6_55
+  project: /projects/posterior-aware-pd-phenotyping-miccai/
+  doi: 10.1007/978-3-032-38470-6_55
+  thumbnail: projects/posterior_aware_pd_phenotyping/miccai_2026_posterior_aware_thumbnail
+  thumbnail_alt: Posterior-aware motor phenotyping MICCAI paper project teaser
+
 - title: Posterior-calibrated multimodal motor states reveal longitudinal and imaging-associated heterogeneity in Parkinson’s disease
   authors: H. M. Tirhekar, P. Yadav, C. Bajaj
-  venue: bioRxiv:2026.06.12.732003v1<br/>MICCAI 2026
-  type: Conference Presentations & Publications
+  venue: bioRxiv:2026.06.12.732003 (extended preprint)
+  type: arXiv
   year: 2026
   month: 6
   pdf: https://doi.org/10.64898/2026.06.12.732003
@@ -175,23 +198,6 @@
   arxiv: '2607.21995'
   thumbnail: publications/PUB_QC-PHAST_Search
   thumbnail_alt: QC-PHAST Search publication thumbnail
-
-- title: Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction
-  authors: H. M. Tirhekar, P. Yadav, C. Bajaj
-  venue: Preprint, 2026 (arXiv submission in preparation)
-  type: arXiv
-  year: 2026
-  month: 8
-  project: /projects/pd-research-companion/pd-validity-gates/
-
-- title: Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality in Parkinson’s Disease
-  authors: H. M. Tirhekar, P. Yadav, C. Bajaj
-  venue: Preprint, 2026 (arXiv submission in preparation)
-  type: arXiv
-  year: 2026
-  month: 8
-  pdf: /papers/signed-dopaminergic-asymmetry-sep2026.pdf
-  project: /projects/pd-research-companion/pd-signed-laterality/
 
 - title: A Prior-Robust Sensitivity and Factorial-Necessity Analysis of Tri-Modal Viral-Ultrasound Gene Delivery for Lysosomal Neurodegeneration
   authors: Kartheek Nekkanti, Chandrajit Bajaj
@@ -337,14 +343,17 @@
   year: 2024
   month: 5
 
-- title: Robust Learning of Noisy Time Series Collections Using Stochastic Process Models with Motion Codes
-  authors: C. Bajaj, M. Nguyen
-  venue: ArXiv
+- title: 'Motion Code: Robust Time Series Classification and Forecasting via Sparse Variational Multi-Stochastic Processes Learning'
+  authors: Chandrajit Bajaj, Minh Nguyen
+  venue: arXiv:2402.14081 (version 3)
   type: arXiv
   year: 2024
-  month: 2
-  pdf: https://arxiv.org/abs/2402.14081
+  month: 11
+  pdf: https://arxiv.org/pdf/2402.14081v3
+  project: /projects/motion-code/
   arxiv: '2402.14081'
+  thumbnail: publications/PUB_Motion_Code
+  thumbnail_alt: Noisy pronunciation recordings with Motion Code informative timestamps from Figure 1b
 
 - title: 'GenCorres: Consistent Shape Matching via Coupled Implicit-Explicit Generative Models'
   authors: H. Yang, X. Huang, B. Sun, C. Bajaj, Q. Huang

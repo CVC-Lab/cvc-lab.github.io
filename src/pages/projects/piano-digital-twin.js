@@ -12,6 +12,10 @@ import pianoThreeTwinsFull from '../../images/projects/piano_digital_twin/piano_
 
 const pianoProject = {
   title: 'Piano Digital Twin',
+  demo: {
+    url: 'https://neuropiano-m1-public.netlify.app/',
+    label: 'Open NeuroPiano demo',
+  },
   description:
     'A performer-instrument world model for seeing, hearing, and safely improving expert piano skill.',
   eyebrow: 'World Models / Human motion / Structured dynamics',

@@ -30,11 +30,20 @@ const DbgProjectHome = () => {
             <div className="dbg-home-hero__actions">
               <SmartLink
                 className="dbg-button dbg-button--primary"
+                to="https://dbg.secure.cvc-lab.org/"
+              >
+                Open DBG demo
+              </SmartLink>
+              <SmartLink
+                className="dbg-button dbg-button--secondary"
                 to="/projects/dynamic-belief-games/overview/"
               >
                 Read the project overview
               </SmartLink>
             </div>
+            <p className="dbg-home-access">
+              Access required. Sign in through the CVC secure site to open the demo.
+            </p>
           </div>
 
           <div className="dbg-home-visual">

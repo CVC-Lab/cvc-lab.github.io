@@ -14,9 +14,11 @@ Department of Biomedical Engineering, National Institute of Technology Raipur
 
 Oden Institute for Computational Engineering and Sciences, The University of Texas at Austin
 
-**bioRxiv 2026** &nbsp; | &nbsp; [Paper](https://doi.org/10.64898/2026.06.12.732003)
+**MICCAI 2026 conference paper** &nbsp; | &nbsp; [Official Springer proceedings](https://link.springer.com/chapter/10.1007/978-3-032-38470-6_55) &nbsp; | &nbsp; [Author manuscript PDF](/papers/posterior-aware-phenotyping-miccai-2026.pdf) &nbsp; | &nbsp; [Interactive paper page](/projects/posterior-aware-pd-phenotyping-miccai/)
 
-**MICCAI 2026 accepted paper** &nbsp; | &nbsp; [Interactive paper page](/projects/posterior-aware-pd-phenotyping-miccai/)
+**Extended bioRxiv preprint (2026)** &nbsp; | &nbsp; [Posterior-calibrated multimodal motor states reveal longitudinal and imaging-associated heterogeneity in Parkinson’s disease](https://doi.org/10.64898/2026.06.12.732003)
+
+The conference paper was published online on 25 September 2026; Springer uses 2027 as the proceedings citation year. The extended preprint has its own title and DOI and should be cited separately.
 
 ---
 
@@ -109,7 +111,24 @@ The model should be read as a visit-level motor-state representation, not as pro
 
 ---
 
-### Citation
+### Conference paper citation
+
+```bibtex
+@inproceedings{tirhekar2027posterioraware,
+  title     = {Posterior-Aware Motor Phenotyping with Multimodal Imaging Validation in Parkinson's Disease},
+  author    = {Tirhekar, Harsh and Yadav, Priyanshi and Bajaj, Chandrajit},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {16895},
+  pages     = {584--594},
+  publisher = {Springer, Cham},
+  year      = {2027},
+  doi       = {10.1007/978-3-032-38470-6_55},
+  url       = {https://doi.org/10.1007/978-3-032-38470-6_55}
+}
+```
+
+### Extended preprint citation
 
 ```bibtex
 @article{tirhekar2026posteriorcalibrated,
