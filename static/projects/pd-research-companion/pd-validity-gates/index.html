@@ -22,6 +22,7 @@
     <script defer src="../assets/patient-evidence-data.js"></script>
     <script defer src="../assets/patient-evidence.js"></script>
     <script defer src="../assets/companion-visuals.js"></script>
+    <script defer src="../assets/companion-3d.js"></script>
   </head>
   <body class="patient-first">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -54,6 +55,7 @@
           <div class="hero-actions">
             <a class="button" href="#patient-evidence">Patient evidence</a>
             <a class="button button--quiet" href="#gate-summary">Seven validity gates</a>
+            <a class="button button--quiet" href="#algorithms">Algorithms</a>
             <a class="button button--quiet" href="https://doi.org/10.64898/2026.09.23.26363849">medRxiv Preprint</a>
             <a class="button button--quiet" href="../pd-signed-laterality/">See the biological coordinate</a>
           </div>
@@ -71,6 +73,64 @@
           <div data-patient-explorer="paper1">
             <p class="evidence-fallback">The two complete measured histories are also available in the
               <a href="../assets/images/patient_evidence_histories.png">patient comparison figure</a>.</p>
+          </div>
+          <div class="showcase-pair">
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>The two patients on a neutral body model</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper1_patient_anatomy.png"
+                    data-figure-title="The two patients on a neutral body model"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper1_patient_anatomy.png"
+                    alt="Patients P1-A and P1-B on a neutral human model, with body tint on the side of greater motor burden, putamen binding for P1-A, and no DaT-SPECT value for P1-B"
+                    width="1170"
+                    height="1062"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Body tint marks the side with greater motor burden, and the brain panel shows putamen binding when a DaT-SPECT value exists. P1-B has none, so we draw no imaging inference for that patient.
+              </figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>Reference circuits and the evidence each patient has</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper1_region_pathway_evidence.png"
+                    data-figure-title="Reference circuits and the evidence each patient has"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper1_region_pathway_evidence.png"
+                    alt="Reference brain circuits on named atlas structures above a timeline of which sources each patient has and how old they are"
+                    width="2925"
+                    height="2925"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                The top panel places motor, associative and nigrostriatal reference routes on named atlas structures. The lower panel shows which sources P1-A and P1-B actually have, and how old each one is.
+              </figcaption>
+            </figure>
           </div>
           <details class="evidence-methods">
             <summary>How we chose the pair, what the scores mean, and how we handle uncertainty</summary>
@@ -176,6 +236,78 @@
               own question.
             </figcaption>
           </figure>
+          <div class="showcase-pair">
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>A visit, as the model sees it</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/concept_time_valid_patient.png"
+                    data-figure-title="A visit, as the model sees it"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/concept_time_valid_patient.png"
+                    alt="A clinician reviewing examination, wearable, imaging and fluid evidence for one patient, with a dashed line marking the prediction cutoff"
+                    width="1672"
+                    height="941"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Movement, scans, scores and samples that exist at the visit form the starting state. The dashed line is the cutoff, and nothing after it may enter the forecast.
+              </figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>Separate tests, separate claims</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper1_validity_gates_visual.png"
+                    data-figure-title="Separate tests, separate claims"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper1_validity_gates_visual.png"
+                    alt="Panels showing the future-only timeline, the internal gain, participant coverage, error ranking and external transport results"
+                    width="1512"
+                    height="1093"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                The timeline, the internal gain, the coverage, the error ranking and the external transport result each answer a different question, so a pass in one panel cannot stand in for another.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="algorithms" aria-labelledby="p1-algo-title">
+        <div class="shell">
+          <p class="eyebrow">Algorithms and techniques</p>
+          <h2 id="p1-algo-title">The methods behind the benchmark, one step at a time</h2>
+          <p class="section-intro">
+            We combine rank-based evidence coordinates, participant-disjoint ridge regression,
+            learned sequence controls, split conformal prediction with boosted residual scales, and
+            an external cohort check. Each tab opens one method, and the first one lets you slide a
+            measurement through time to watch its weight fade.
+          </p>
+          <div class="vis-shell" data-p1-algorithms></div>
         </div>
       </section>
 
@@ -240,6 +372,12 @@
         <div class="shell">
           <p class="eyebrow">The internal result</p>
           <h2 id="internal-title">A real signal, with an improvement too small to change practice</h2>
+          <p class="section-intro">
+            The cascade below replays our validation in order: participants, sites, the period
+            after 2020, and an external cohort. Watching each interval against zero and against our
+            0.020 promotion line shows where the added value fades.
+          </p>
+          <div class="vis-shell" data-p1-results-animator></div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">

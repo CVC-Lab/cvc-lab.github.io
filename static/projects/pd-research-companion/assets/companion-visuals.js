@@ -688,193 +688,6 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 5. Paper 2: Interactive Contralateral Nigrostriatal Pathway Explorer
-   * ------------------------------------------------------------------------*/
-  function initPathwayExplorer() {
-    const mount = document.querySelector('[data-pathway-explorer]')
-    if (!mount) return
-
-    const cases = {
-      A: {
-        label: 'Case A · Right-body',
-        lPut: 0.62, rPut: 1.07, putSigned: '+0.266',
-        lCau: 1.82, rCau: 2.19, cauSigned: '+0.092',
-        lMot: 9, rMot: 11, motSigned: '+0.100',
-        status: 'CONCORDANT', cls: 'pass',
-        affectedBrain: 'left', affectedBody: 'right',
-        ridgeSigned: '+0.249', ridgeClin: '+0.106', cqrMed: '+0.170 [-1.000, +0.549]', observed: '0.000',
-        summary: 'The left putamen binds less tracer (0.62 versus 1.07), and through the crossed motor pathways that matches heavier signs on the right side of the body (11 versus 9). Twelve months later the balance between the two sides had returned to 0.000.'
-      },
-      B: {
-        label: 'Case B · Left-body',
-        lPut: 1.26, rPut: 0.56, putSigned: '-0.385',
-        lCau: 2.43, rCau: 2.19, cauSigned: '-0.052',
-        lMot: 6, rMot: 2, motSigned: '-0.500',
-        status: 'MIRROR CONCORDANT', cls: 'pass',
-        affectedBrain: 'right', affectedBody: 'left',
-        ridgeSigned: '-0.472', ridgeClin: '-0.322', cqrMed: '-0.443 [-1.000, -0.089]', observed: '-0.500',
-        summary: 'The right putamen binds less tracer (0.56 versus 1.26), matching heavier signs on the left side of the body (6 versus 2). Signed imaging moved our 12-month forecast to -0.472, close to the -0.500 we observed.'
-      },
-      C: {
-        label: 'Case C · Balanced scan',
-        lPut: 0.58, rPut: 0.57, putSigned: '-0.009',
-        lCau: 1.19, rCau: 1.73, cauSigned: '+0.185',
-        lMot: 1, rMot: 11, motSigned: '+0.833',
-        status: 'NEAR-SYMMETRIC PUTAMEN', cls: 'warn',
-        affectedBrain: 'none', affectedBody: 'right',
-        ridgeSigned: '+0.538', ridgeClin: '+0.647', cqrMed: '+0.603 [-1.000, +1.000]', observed: '0.000',
-        summary: 'Putamen binding is almost even (0.58 versus 0.57), yet the right side of the body carries far more motor burden (11 versus 1). The scan gives little direction here. Caudate asymmetry (+0.185) appears only as extra regional context.'
-      },
-      D: {
-        label: 'Case D · Scan-exam conflict',
-        lPut: 0.15, rPut: 0.76, putSigned: '+0.670',
-        lCau: 2.12, rCau: 2.28, cauSigned: '+0.036',
-        lMot: 12, rMot: 9, motSigned: '-0.143',
-        status: 'DIRECTIONAL CONFLICT', cls: 'stop',
-        affectedBrain: 'left', affectedBody: 'left',
-        ridgeSigned: '+0.333', ridgeClin: '-0.073', cqrMed: '-0.031 [-1.000, +0.333]', observed: '+0.143',
-        summary: 'The left putamen is severely depleted (0.15 versus 0.76), yet the left side of the body carries slightly more burden (12 versus 9). Scan and examination disagree about direction, and by follow-up the balance had turned to +0.143.'
-      }
-    }
-
-    let currentCase = 'A'
-    let showCaudate = false
-    const caseKeys = Object.keys(cases)
-
-    const caseTabs = caseKeys.map((k, idx) =>
-      h('button', {
-        className: 'vis-tab',
-        type: 'button',
-        role: 'tab',
-        'aria-selected': String(idx === 0),
-        tabindex: idx === 0 ? '0' : '-1',
-        'data-path-case': k,
-        textContent: cases[k].label
-      })
-    )
-    const caudateBtn = h('button', {
-      className: 'vis-btn',
-      type: 'button',
-      'aria-pressed': 'false',
-      textContent: 'Show Caudate SBR Context'
-    })
-
-    const layoutGrid = h('div', { className: 'vis-split-layout' })
-    const svgFrame = h('div', { className: 'vis-svg-frame' })
-    const sideCard = h('div', { className: 'vis-side-panel' })
-    layoutGrid.append(svgFrame, sideCard)
-    mount.replaceChildren(h('div', { className: 'vis-toolbar-row' }, h('div', { className: 'vis-toolbar', role: 'tablist', 'aria-label': 'Select contralateral pathway case' }, caseTabs), caudateBtn), layoutGrid)
-
-    function render() {
-      const c = cases[currentCase]
-      caseTabs.forEach(btn => {
-        const sel = btn.dataset.pathCase === currentCase
-        btn.setAttribute('aria-selected', String(sel))
-        btn.tabIndex = sel ? 0 : -1
-      })
-      caudateBtn.setAttribute('aria-pressed', String(showCaudate))
-
-      const svg = svgEl('svg', { viewBox: '0 0 600 350', class: 'vis-svg', role: 'img', 'aria-label': 'Contralateral pathway schematic for ' + c.label })
-
-      // Brain outline boxes (Left and Right hemispheres)
-      svg.append(
-        svgEl('text', { x: 300, y: 20, 'text-anchor': 'middle', class: 'svg-kicker svg-kicker--teal' }, 'STRIATAL DOPAMINE (BRAIN)  ->  CROSSING MOTOR TRACT  ->  BODY SYMPTOMS'),
-        svgEl('rect', { x: 40, y: 34, width: 220, height: 112, rx: 14, class: 'svg-panel ' + (c.affectedBrain === 'left' ? 'svg-hemi-affected' : 'svg-hemi-normal') }),
-        svgEl('rect', { x: 340, y: 34, width: 220, height: 112, rx: 14, class: 'svg-panel ' + (c.affectedBrain === 'right' ? 'svg-hemi-affected' : 'svg-hemi-normal') }),
-        svgEl('text', { x: 150, y: 54, 'text-anchor': 'middle', class: 'svg-node-title' }, 'Left Hemisphere (Putamen)'),
-        svgEl('text', { x: 450, y: 54, 'text-anchor': 'middle', class: 'svg-node-title' }, 'Right Hemisphere (Putamen)'),
-        svgEl('ellipse', { cx: 150, cy: 84, rx: 52, ry: 18, class: c.affectedBrain === 'left' ? 'svg-putamen-low' : 'svg-putamen-ok' }),
-        svgEl('ellipse', { cx: 450, cy: 84, rx: 52, ry: 18, class: c.affectedBrain === 'right' ? 'svg-putamen-low' : 'svg-putamen-ok' }),
-        svgEl('text', { x: 150, y: 89, 'text-anchor': 'middle', class: 'svg-sbr-val' }, 'SBR ' + c.lPut.toFixed(2)),
-        svgEl('text', { x: 450, y: 89, 'text-anchor': 'middle', class: 'svg-sbr-val' }, 'SBR ' + c.rPut.toFixed(2))
-      )
-
-      if (showCaudate) {
-        svg.append(
-          svgEl('text', { x: 150, y: 120, 'text-anchor': 'middle', class: 'svg-node-sub' }, 'Caudate SBR: ' + c.lCau.toFixed(2)),
-          svgEl('text', { x: 450, y: 120, 'text-anchor': 'middle', class: 'svg-node-sub' }, 'Caudate SBR: ' + c.rCau.toFixed(2)),
-          svgEl('text', { x: 300, y: 122, 'text-anchor': 'middle', class: 'svg-node-sub' }, 'Caudate ratio: ' + c.cauSigned)
-        )
-      } else {
-        svg.append(
-          svgEl('text', { x: 150, y: 122, 'text-anchor': 'middle', class: 'svg-node-sub' }, c.affectedBrain === 'left' ? 'Lower binding side' : c.affectedBrain === 'none' ? 'Near-symmetric' : 'Higher binding side'),
-          svgEl('text', { x: 450, y: 122, 'text-anchor': 'middle', class: 'svg-node-sub' }, c.affectedBrain === 'right' ? 'Lower binding side' : c.affectedBrain === 'none' ? 'Near-symmetric' : 'Higher binding side')
-        )
-      }
-
-      svg.append(
-        svgEl('rect', { x: 224, y: 132, width: 152, height: 24, rx: 4, class: 'svg-ratio-pill' }),
-        svgEl('text', { x: 300, y: 148, 'text-anchor': 'middle', class: 'svg-badge-text' }, 'Putamen Signed: ' + c.putSigned)
-      )
-
-      // Crossing contralateral tracts: L Brain -> R Body (right side) & R Brain -> L Body (left side)
-      const leftToRightPath = 'M 150 156 C 150 205, 450 185, 450 236'
-      const rightToLeftPath = 'M 450 156 C 450 205, 150 185, 150 236'
-      const lClass = c.affectedBrain === 'left' ? (c.status === 'DIRECTIONAL CONFLICT' ? 'svg-tract-conflict' : 'svg-tract-active') : 'svg-tract-quiet'
-      const rClass = c.affectedBrain === 'right' ? 'svg-tract-active' : 'svg-tract-quiet'
-
-      svg.append(
-        svgEl('path', { d: leftToRightPath, class: lClass }),
-        svgEl('path', { d: rightToLeftPath, class: rClass })
-      )
-      if (!isReducedMotion()) {
-        if (c.affectedBrain === 'left' || c.affectedBrain === 'none') {
-          svg.append(svgEl('path', { d: leftToRightPath, class: c.status === 'DIRECTIONAL CONFLICT' ? 'svg-flow-pulse svg-flow-pulse--brick' : 'svg-flow-pulse svg-flow-pulse--teal' }))
-        }
-        if (c.affectedBrain === 'right' || c.affectedBrain === 'none') {
-          svg.append(svgEl('path', { d: rightToLeftPath, class: 'svg-flow-pulse svg-flow-pulse--teal' }))
-        }
-      }
-
-      svg.append(
-        svgEl('rect', { x: 228, y: 184, width: 144, height: 24, rx: 4, class: 'svg-panel svg-panel--soft' }),
-        svgEl('text', { x: 300, y: 200, 'text-anchor': 'middle', class: 'svg-node-sub' }, c.status === 'DIRECTIONAL CONFLICT' ? 'Same side (conflict)' : 'Pathway crosses sides')
-      )
-
-      // Bottom Body Boxes: Left Body (left box) and Right Body (right box)
-      svg.append(
-        svgEl('rect', { x: 40, y: 236, width: 220, height: 84, rx: 10, class: 'svg-panel ' + (c.affectedBody === 'left' ? 'svg-body-affected' : 'svg-hemi-normal') }),
-        svgEl('rect', { x: 340, y: 236, width: 220, height: 84, rx: 10, class: 'svg-panel ' + (c.affectedBody === 'right' ? 'svg-body-affected' : 'svg-hemi-normal') }),
-        svgEl('text', { x: 150, y: 258, 'text-anchor': 'middle', class: 'svg-node-title' }, 'Left Body Motor Sum'),
-        svgEl('text', { x: 450, y: 258, 'text-anchor': 'middle', class: 'svg-node-title' }, 'Right Body Motor Sum'),
-        svgEl('text', { x: 150, y: 286, 'text-anchor': 'middle', class: 'svg-motor-val' }, String(c.lMot) + ' pts'),
-        svgEl('text', { x: 450, y: 286, 'text-anchor': 'middle', class: 'svg-motor-val' }, String(c.rMot) + ' pts'),
-        svgEl('text', { x: 150, y: 308, 'text-anchor': 'middle', class: 'svg-node-sub' }, c.affectedBody === 'left' ? 'Greater motor burden' : 'Lower motor burden'),
-        svgEl('text', { x: 450, y: 308, 'text-anchor': 'middle', class: 'svg-node-sub' }, c.affectedBody === 'right' ? 'Greater motor burden' : 'Lower motor burden'),
-        svgEl('text', { x: 300, y: 340, 'text-anchor': 'middle', class: 'svg-badge-text' }, 'Motor laterality (R-L)/(R+L): ' + c.motSigned + '  ·  ' + c.status)
-      )
-
-      svgFrame.replaceChildren(svg)
-
-      sideCard.replaceChildren(
-        h('span', { className: 'vis-pill vis-pill--' + c.cls, textContent: c.status }),
-        h('h3', { textContent: c.label }),
-        h('p', { className: 'vis-panel-text', textContent: c.summary }),
-        h(
-          'dl',
-          { className: 'vis-kv-list' },
-          h('div', null, h('dt', { textContent: 'Baseline picture' }), h('dd', { textContent: 'Scan ' + c.putSigned + ' · Exam ' + c.motSigned })),
-          h('div', null, h('dt', { textContent: 'Clinical-only forecast at 12 months' }), h('dd', { textContent: c.ridgeClin })),
-          h('div', null, h('dt', { textContent: 'Forecast with signed DaT at 12 months' }), h('dd', { textContent: c.ridgeSigned })),
-          h('div', null, h('dt', { textContent: 'Separate interval model (median, 90%)' }), h('dd', { textContent: c.cqrMed })),
-          h('div', null, h('dt', { textContent: 'What we observed at 12 months' }), h('dd', { textContent: c.observed }))
-        )
-      )
-    }
-
-    wireTablist(caseTabs, idx => {
-      currentCase = caseKeys[idx]
-      render()
-    })
-    caudateBtn.addEventListener('click', () => {
-      showCaudate = !showCaudate
-      render()
-    })
-
-    render()
-  }
-
-  /* --------------------------------------------------------------------------
    * 6. Paper 2: Sign-Collapse Morphing Scatter & Matched-Pairs Visualizer
    * ------------------------------------------------------------------------*/
   function initSignCollapse() {
@@ -985,13 +798,43 @@
       })
     )
 
+    let cycleTimer = null
+    const cycleBtn = h('button', { className: 'vis-btn', type: 'button', 'aria-pressed': 'false', textContent: 'Animate 3-Mode Cycle' })
+    function stopCycle() {
+      if (cycleTimer !== null) {
+        clearInterval(cycleTimer)
+        cycleTimer = null
+      }
+      cycleBtn.setAttribute('aria-pressed', 'false')
+      cycleBtn.textContent = 'Animate 3-Mode Cycle'
+    }
+    function cycleStep() {
+      const next = (modes.findIndex(m => m.id === currentMode) + 1) % modes.length
+      currentMode = modes[next].id
+      updatePanel()
+      morphToMode()
+    }
+    cycleBtn.addEventListener('click', () => {
+      if (cycleTimer !== null) {
+        stopCycle()
+        return
+      }
+      cycleStep()
+      if (isReducedMotion()) return
+      cycleBtn.setAttribute('aria-pressed', 'true')
+      cycleBtn.textContent = 'Stop cycle'
+      cycleTimer = setInterval(cycleStep, 2400)
+    })
+    document.addEventListener('pd-motion-change', stopCycle)
+    window.addEventListener('pagehide', stopCycle)
+
     const splitGrid = h('div', { className: 'vis-split-layout' })
     const svgBox = h('div', { className: 'vis-svg-frame' })
     const statPanel = h('div', { className: 'vis-side-panel' })
     splitGrid.append(svgBox, statPanel)
 
     mount.replaceChildren(
-      h('div', { className: 'vis-toolbar-row' }, h('div', { className: 'vis-toolbar', role: 'tablist', 'aria-label': 'Select cohort dataset' }, dsTabs), h('div', { className: 'vis-mode-group', role: 'tablist', 'aria-label': 'Select imaging summary representation' }, modeTabs)),
+      h('div', { className: 'vis-toolbar-row' }, h('div', { className: 'vis-toolbar', role: 'tablist', 'aria-label': 'Select cohort dataset' }, dsTabs), h('div', { className: 'vis-mode-group', role: 'tablist', 'aria-label': 'Select imaging summary representation' }, modeTabs, cycleBtn)),
       splitGrid,
       h('p', {
         className: 'evidence-footnote',
@@ -1130,6 +973,7 @@
       updatePanel()
     })
     wireTablist(modeTabs, idx => {
+      stopCycle()
       currentMode = modes[idx].id
       updatePanel()
       morphToMode()
@@ -1309,7 +1153,6 @@
   initProgramArchitecture()
   initGateSimulator()
   initEraUqExplorer()
-  initPathwayExplorer()
   initSignCollapse()
   initDiscordanceExplorer()
 })()

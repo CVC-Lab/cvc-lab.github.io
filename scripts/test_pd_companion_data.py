@@ -218,5 +218,37 @@ class CompanionTests(unittest.TestCase):
             self.assertLessEqual(negatives, 6, f"{path} leans on negations ({negatives} uses of 'not')")
 
 
+    def test_3d_renders_figures_and_algorithm_mounts(self):
+        images = SITE / "assets" / "images"
+        renders = [
+            "body_L.png", "body_R.png", "body_neutral.png",
+            "brain_L.png", "brain_R.png", "brain_neutral.png",
+            "pathway.png", "reference_pathways.png",
+        ]
+        figures = [
+            "paper1_patient_anatomy.png", "paper1_region_pathway_evidence.png",
+            "paper1_validity_gates_visual.png", "paper2_patient_to_pathway_annotated.png",
+            "paper2_regional_source_comparison.png", "paper2_verified_examination_profiles.png",
+            "concept_contralateral_anatomy.png", "concept_time_valid_patient.png",
+        ]
+        for name in renders:
+            path = images / "renders" / name
+            self.assertTrue(path.is_file() and path.stat().st_size > 10000, f"missing render {name}")
+        for name in figures:
+            path = images / name
+            self.assertTrue(path.is_file() and path.stat().st_size > 10000, f"missing figure {name}")
+        script = (SITE / "assets" / "companion-3d.js").read_text(encoding="utf-8")
+        for name in set(re.findall(r"['\"]((?:body|brain)_[A-Za-z]+\.png|reference_pathways\.png)['\"]", script)):
+            self.assertTrue((images / "renders" / name).is_file(), f"companion-3d.js references missing {name}")
+        for rel, markers in {
+            "index.html": ["data-multiscale-theater", "companion-3d.js"],
+            "pd-validity-gates/index.html": ["data-p1-algorithms", "data-p1-results-animator", "companion-3d.js", 'id="algorithms"'],
+            "pd-signed-laterality/index.html": ["data-pathway-explorer", "data-p2-algorithms", "companion-3d.js", 'id="algorithms"'],
+        }.items():
+            text = (SITE / rel).read_text(encoding="utf-8")
+            for marker in markers:
+                self.assertIn(marker, text, f"{rel} missing {marker}")
+
+
 if __name__ == "__main__":
     unittest.main()

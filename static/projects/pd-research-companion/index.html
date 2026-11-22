@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="assets/companion-visuals.css" />
     <script defer src="assets/site.js"></script>
     <script defer src="assets/companion-visuals.js"></script>
+    <script defer src="assets/companion-3d.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to evidence</a>
@@ -79,6 +80,21 @@
         </div>
       </header>
 
+      <section class="section section--theater" aria-labelledby="theater-title">
+        <div class="shell">
+          <p class="eyebrow">See the unseen</p>
+          <h2 id="theater-title">One patient, five scales: from a hand tremor to the methods behind our claims</h2>
+          <p class="section-intro">
+            We start from what a clinician sees and follow the evidence inward: movement, dopamine
+            imaging in the striatum, the brain circuits that connect to the body, fluid and
+            treatment context, and finally the computational methods and validity checks we use.
+            The body and brain below are licensed reference models, and the highlights show where
+            each measurement lives.
+          </p>
+          <div class="vis-shell" data-multiscale-theater data-asset-prefix="assets/images"></div>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="logic-title">
         <div class="shell">
           <p class="eyebrow">How our two studies connect</p>
@@ -124,6 +140,64 @@
             whether a claim stays valid over time, and whether one biological coordinate keeps its
             anatomical meaning.
           </p>
+          <div class="showcase-pair">
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>Brain and body, side by side</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="assets/images/concept_contralateral_anatomy.png"
+                    data-figure-title="Brain and body, side by side"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="assets/images/concept_contralateral_anatomy.png"
+                    alt="Two coronal brain slices with a highlighted striatum, each linked to the opposite arm and leg of a standing human figure"
+                    width="1672"
+                    height="941"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Each hemisphere steers the opposite side of the body. In this conceptual illustration, a lower-binding striatum on one side goes with heavier signs on the other.
+              </figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>What the record holds at the visit</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="assets/images/concept_time_valid_patient.png"
+                    data-figure-title="What the record holds at the visit"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="assets/images/concept_time_valid_patient.png"
+                    alt="A clinician reviewing clinical examination, wearable gait, DaT-SPECT and fluid results for one patient, with a dashed line marking the prediction cutoff"
+                    width="1672"
+                    height="941"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Only what already exists at the visit can describe the patient, and the future examination stays hidden until we evaluate the forecast.
+              </figcaption>
+            </figure>
+          </div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">

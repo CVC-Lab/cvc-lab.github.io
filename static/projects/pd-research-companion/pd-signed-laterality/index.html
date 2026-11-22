@@ -22,6 +22,7 @@
     <script defer src="../assets/patient-evidence-data.js"></script>
     <script defer src="../assets/patient-evidence.js"></script>
     <script defer src="../assets/companion-visuals.js"></script>
+    <script defer src="../assets/companion-3d.js"></script>
   </head>
   <body class="patient-first">
     <a class="skip-link" href="#main-content">Skip to evidence</a>
@@ -53,6 +54,7 @@
           <div class="hero-actions">
             <a class="button" href="#patient-evidence">Patient evidence</a>
             <a class="button button--quiet" href="#replication">Biological replication</a>
+            <a class="button button--quiet" href="#algorithms">Algorithms</a>
             <a class="button button--quiet" href="#patient-selection">Case selection</a>
             <a class="button button--quiet" href="https://doi.org/10.64898/2026.09.23.753983">bioRxiv Preprint</a>
           </div>
@@ -109,7 +111,35 @@
             The schematic below follows the crossed motor pathway for each of our four cases, from
             striatal binding in the brain to motor burden in the body.
           </p>
-          <div class="vis-shell" data-pathway-explorer></div>
+          <div class="vis-shell" data-pathway-explorer data-asset-prefix="../assets/images"></div>
+          <figure class="figure">
+            <div class="figure-shell">
+              <div class="figure-toolbar">
+                <strong>Each hemisphere, the opposite side of the body</strong>
+                <button
+                  class="figure-action"
+                  type="button"
+                  data-figure-open="../assets/images/concept_contralateral_anatomy.png"
+                  data-figure-title="Each hemisphere, the opposite side of the body"
+                >
+                  Inspect full figure
+                </button>
+              </div>
+              <div class="figure-viewport">
+                <img
+                  src="../assets/images/concept_contralateral_anatomy.png"
+                  alt="Two coronal brain slices with a highlighted striatum, each linked to the opposite arm and leg of a standing human figure"
+                  width="1672"
+                  height="941"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <figcaption>
+              In this conceptual illustration, a striatum with lower binding on one side goes with heavier motor signs on the other side of the body.
+            </figcaption>
+          </figure>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
@@ -198,6 +228,94 @@
             forecasts. We picked the records to show different starting points, so the forecasts
             include favorable and unfavorable ones alike.
           </p>
+          <div class="showcase-pair">
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>Cases A and B on a neutral body and an atlas brain</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper2_patient_to_pathway_annotated.png"
+                    data-figure-title="Cases A and B on a neutral body and an atlas brain"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper2_patient_to_pathway_annotated.png"
+                    alt="Cases A and B on a neutral human model with an atlas brain, putamen binding values, motor sums, laterality over time and forecasts"
+                    width="1170"
+                    height="1197"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Body tint shows the side with more motor burden, and rust marks the putamen with lower binding. Below, we plot the motor laterality over time and the held-out forecasts against what happened.
+              </figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>The eleven paired items behind each side sum</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper2_verified_examination_profiles.png"
+                    data-figure-title="The eleven paired items behind each side sum"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper2_verified_examination_profiles.png"
+                    alt="Butterfly plots of eleven paired MDS-UPDRS Part III items with left scores to the left and right scores to the right for Cases A to D"
+                    width="2925"
+                    height="2182"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Left scores extend to the left and right scores to the right for Cases A to D. The side sums come straight from these items.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="showcase-pair">
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>Putamen and caudate side by side</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper2_regional_source_comparison.png"
+                    data-figure-title="Putamen and caudate side by side"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper2_regional_source_comparison.png"
+                    alt="Left and right putamen and caudate specific-binding ratios for Cases A to D with the signed asymmetry of each region"
+                    width="1170"
+                    height="827"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Left binding is a filled circle and right binding an open square, with the signed asymmetry of each region on the right. The putamen stays our primary region, and the caudate adds regional context.
+              </figcaption>
+            </figure>
+          </div>
 
           <figure class="figure">
             <div class="figure-shell">
@@ -593,6 +711,19 @@
               molecular and cognitive context comparisons passed false-discovery control.
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="algorithms" aria-labelledby="p2-algo-title">
+        <div class="shell">
+          <p class="eyebrow">Algorithms and techniques</p>
+          <h2 id="p2-algo-title">The methods behind signed laterality, one step at a time</h2>
+          <p class="section-intro">
+            We compute a signed coordinate, compare four matched ridge models, draw separate
+            quantile intervals, and audit what an unsigned summary would hide. The first tab is a
+            small lab where you can change the left and right values and swap the hemispheres.
+          </p>
+          <div class="vis-shell" data-p2-algorithms></div>
         </div>
       </section>
 

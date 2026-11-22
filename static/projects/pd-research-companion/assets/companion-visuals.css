@@ -821,3 +821,320 @@ html[data-motion='reduced'] * {
   scroll-behavior: auto !important;
   transition: none !important;
 }
+
+/* ==========================================================================
+ * 3D brain, body and circuit stages, algorithm explorers, result animations
+ * ========================================================================== */
+
+@keyframes pd-ring-pulse {
+  0% {
+    opacity: 0.9;
+    stroke-width: 2.4;
+  }
+  100% {
+    opacity: 0.05;
+    stroke-width: 0.8;
+  }
+}
+
+@keyframes pd-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.vis-split-layout--stage {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.vis-svg--stage {
+  min-width: 480px;
+}
+
+.vis-svg--small {
+  min-width: 340px;
+}
+
+.vis-svg-frame--plain {
+  padding: 6px;
+  background: #ffffff;
+  margin: 8px 0 12px;
+}
+
+.vis-subhead {
+  margin: 14px 0 4px;
+  font-size: 13.5px;
+  color: #14222b;
+}
+
+.svg-stage-img {
+  transition: opacity 0.35s ease;
+}
+
+.svg-dim {
+  opacity: 0.22;
+}
+
+.svg-lm-dot {
+  fill: #245b5c;
+  stroke: #ffffff;
+  stroke-width: 1.6;
+}
+
+.svg-lm-dot.is-brick {
+  fill: #b44332;
+}
+
+.svg-lm-dot.is-teal {
+  fill: #245b5c;
+}
+
+.svg-lm-dot.is-plum {
+  fill: #7b5a86;
+}
+
+.svg-lm-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: #14222b;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+}
+
+.svg-ratio-pill {
+  fill: #e6f0ef;
+  stroke: #6d9c9a;
+  stroke-width: 1.2;
+}
+
+.svg-ratio-pill.is-brick {
+  fill: #fbe9e6;
+  stroke: #c96859;
+}
+
+.svg-node-sub--teal {
+  fill: #1f5d5e;
+  font-weight: 600;
+}
+
+.svg-card.is-soft {
+  fill: #f4f9f8;
+  stroke: #b4d1cf;
+}
+
+.svg-tremor-ring {
+  fill: none;
+  stroke: #245b5c;
+  stroke-width: 2;
+  animation: pd-ring-pulse 1.8s ease-out infinite;
+}
+
+.svg-tremor-ring.is-brick {
+  stroke: #b44332;
+}
+
+.svg-tremor-ring.is-quiet {
+  stroke: #9db4b6;
+  animation-duration: 3s;
+}
+
+.svg-tremor-ring--d1 {
+  animation-delay: 0.3s;
+}
+
+.svg-tremor-ring--d2 {
+  animation-delay: 0.6s;
+}
+
+.svg-flow-wire--plum {
+  stroke: #cdb7d3;
+}
+
+.svg-flow-pulse--plum {
+  stroke: #7b5a86;
+}
+
+.svg-flow-wire.is-dashed {
+  stroke-dasharray: 5 4;
+}
+
+.svg-curve-moca {
+  stroke: #245b5c;
+  stroke-width: 2.4;
+  stroke-dasharray: 2 4;
+}
+
+.svg-dot-moca {
+  fill: #245b5c;
+}
+
+.svg-role-seg {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: pd-bar-grow 0.7s ease-out both;
+}
+
+.svg-role-seg--d1 {
+  animation-delay: 0.15s;
+}
+
+.svg-role-seg--d2 {
+  animation-delay: 0.3s;
+}
+
+.svg-role-seg--d3 {
+  animation-delay: 0.45s;
+}
+
+.svg-butterfly-left {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: pd-bar-grow 0.6s ease-out both;
+}
+
+.svg-butterfly-right {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: pd-bar-grow 0.6s ease-out both;
+}
+
+.svg-ci-grow {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: pd-bar-grow 0.7s ease-out both;
+}
+
+.svg-cascade-row.is-hidden {
+  opacity: 0;
+}
+
+.svg-info-card .svg-node-title {
+  font-size: 12.5px;
+}
+
+.vis-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.vis-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd6d8;
+  background: #f7fafa;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e2d37;
+}
+
+.vis-chip--observed {
+  border-color: #a9cfcc;
+  background: #e8f3f2;
+  color: #174747;
+}
+
+.vis-chip--inferred {
+  border-color: #c3b4d1;
+  background: #f1ecf6;
+  color: #4d3a5c;
+}
+
+.vis-chip--open {
+  border-color: #e1c07b;
+  background: #fbf3df;
+  color: #7c520d;
+}
+
+.vis-algo-body {
+  margin-top: 14px;
+}
+
+.vis-slider-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 22px;
+  margin-bottom: 12px;
+}
+
+.vis-range-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1.6fr) 52px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e2d37;
+}
+
+.vis-range-row input[type='range'] {
+  width: 100%;
+  accent-color: #245b5c;
+}
+
+.vis-range-row output {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: #14222b;
+}
+
+.vis-algo-body .vis-toolbar {
+  margin-bottom: 12px;
+}
+
+.vis-algo-body .vis-kv-list,
+.vis-algo-body .vis-panel-text {
+  margin-top: 12px;
+}
+
+.showcase-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.showcase-pair .figure {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .vis-slider-grid,
+  .showcase-pair,
+  .vis-split-layout--stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vis-range-row {
+    grid-template-columns: minmax(100px, 1fr) minmax(0, 1.4fr) 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-tremor-ring,
+  .svg-role-seg,
+  .svg-butterfly-left,
+  .svg-butterfly-right,
+  .svg-ci-grow {
+    animation: none !important;
+  }
+}
+
+html[data-motion='reduced'] .svg-tremor-ring,
+html[data-motion='reduced'] .svg-role-seg,
+html[data-motion='reduced'] .svg-butterfly-left,
+html[data-motion='reduced'] .svg-butterfly-right,
+html[data-motion='reduced'] .svg-ci-grow {
+  animation: none !important;
+}
+
+html[data-motion='reduced'] .svg-tremor-ring {
+  opacity: 0.6;
+}
