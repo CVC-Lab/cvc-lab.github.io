@@ -11,7 +11,7 @@
     const isReduced = document.documentElement.dataset.motion === 'reduced'
     motionButtons.forEach(btn => {
       btn.setAttribute('aria-pressed', String(isReduced))
-      btn.textContent = isReduced ? 'Motion: Reduced' : 'Motion: Animated'
+      btn.textContent = isReduced ? 'Animations: Paused' : 'Animations: On'
     })
   }
   syncMotionButtons()

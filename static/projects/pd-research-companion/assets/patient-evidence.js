@@ -43,32 +43,32 @@
   const age = value =>
     value === null ? '' : value === 0 ? 'Same month' : value + (value === 1 ? ' month old' : ' months old')
 
-  const labels = ['Measured state', 'Frozen forecasts', 'Observed follow-up']
-  const caseLabels = ['A / Right-body', 'B / Left-body', 'C / Near-symmetric', 'D / Disagreement']
+  const labels = ['1. Baseline visit', '2. Held-out forecasts', '3. Actual follow-up']
+  const caseLabels = ['Case A · Right-body', 'Case B · Left-body', 'Case C · Balanced scan', 'Case D · Scan-exam conflict']
 
   const caseNotes = {
-    A: 'Lower left putamen binding accompanies greater right-body motor burden. Imaging and examination resolve the same contralateral orientation.',
-    B: 'Lower right putamen binding accompanies greater left-body motor burden, forming the mirror configuration opposite Case A across differing baseline severities.',
-    C: 'Putamen binding is nearly balanced (0.58 versus 0.57), while paired motor sums reach 1 versus 11; caudate asymmetry (1.19 versus 1.73) is kept separate as secondary context.',
-    D: 'Lower left putamen binding (0.15 versus 0.76) conflicts with greater left-body motor burden (12 versus 9); the disagreement stays explicit without forcing a single subtype label.'
+    A: 'Binding in the left putamen is lower and the motor burden is heavier on the right side of the body. Scan and examination point the same way, just as we would expect from the crossed motor pathways.',
+    B: 'This is the mirror image of Case A: lower binding in the right putamen goes with heavier motor burden on the left side of the body. The two cases start at different severities, so we show them as two directions.',
+    C: 'Putamen binding is almost balanced (0.58 on the left, 0.57 on the right), yet the examination shows a clear right-sided burden (11 versus 1 on the paired motor sum). Caudate binding (1.19 versus 1.73) is listed as extra regional context.',
+    D: 'The left putamen shows much lower binding (0.15 versus 0.76), which would usually go with heavier signs on the right side of the body, yet the examination shows slightly more burden on the left (12 versus 9). We keep that disagreement visible instead of forcing the record into one label.'
   }
 
   const futureNotes = {
-    A: 'Follow-up paired burden balanced to 0.000. Retaining imaging sign shifted the forecast (+0.249) farther from the observed zero, showing that concordant baseline anatomy does not guarantee better single-case prediction.',
-    B: 'Observed side balance remained -0.500. Retaining signed imaging predicted -0.472, closer than the clinical baseline (-0.322), illustrating one favorable case without establishing clinical utility.',
-    C: 'Observed side balance reached 0.000. Signed imaging reduced the clinical forecast (+0.647 to +0.538), yet every ridge forecast favored right-body burden while the separate 90% conformal interval spanned [-1.000, +1.000].',
-    D: 'Observed laterality reversed to +0.143 (closer to imaging sign). Signed imaging anticipated that positive direction (+0.333), whereas magnitude-only imaging yielded a smaller continuous error (+0.006).'
+    A: 'Twelve months later the paired burden had balanced out to 0.000. Adding the imaging sign moved the forecast to +0.249, further from that outcome, which reminds us that a clean baseline picture does not guarantee a better forecast for one person.',
+    B: 'The observed side balance stayed at -0.500. With signed imaging our forecast was -0.472, closer than the clinical baseline of -0.322. It is one favorable case, and we show it next to the less favorable ones.',
+    C: 'The observed side balance came out at 0.000. Signed imaging pulled the clinical forecast down from +0.647 to +0.538, yet every ridge forecast still leaned toward right-sided burden, and the separate 90% interval spanned the full range from -1.000 to +1.000.',
+    D: 'Follow-up laterality turned around to +0.143, closer to the sign the scan had suggested. Signed imaging anticipated that positive direction (+0.333), although the magnitude-only forecast ended up with the smaller error (+0.006).'
   }
 
   const p1Provenance = {
     'P1-A': [
-      { label: 'Paired motor (L / R)', value: '4 / 0 (norm. -1.00)' },
-      { label: 'Putamen SBR (L / R)', value: '0.96 / 0.71 (ratio -0.150)' },
-      { label: 'Exam state at cutoff', value: 'Unknown (1 exam)' }
+      { label: 'Paired motor (left / right)', value: '4 / 0 (normalized -1.00)' },
+      { label: 'Putamen SBR (left / right)', value: '0.96 / 0.71 (ratio -0.150)' },
+      { label: 'Exam state at baseline', value: 'Unknown (1 exam)' }
     ],
     'P1-B': [
-      { label: 'Paired motor (L / R)', value: 'OFF 0 / 8; ON 1 / 7' },
-      { label: 'Putamen SBR (L / R)', value: 'Not observed in spine' },
+      { label: 'Paired motor (left / right)', value: 'OFF 0 / 8; ON 1 / 7' },
+      { label: 'Putamen SBR (left / right)', value: 'Not available at this visit' },
       { label: 'Monthly aggregation', value: 'Median across OFF + ON' }
     ]
   }
@@ -153,19 +153,19 @@
     return h(
       'div',
       { className: 'evidence-axes' },
-      h('h3', { textContent: 'Evidence score and reliability' }),
+      h('h3', { textContent: 'How strong is the evidence on each axis?' }),
       h(
         'div',
         { className: 'evidence-axis-head' },
         h('span', { textContent: 'Evidence family' }),
-        h('span', { textContent: 'Score (-1 to 1)' }),
-        h('span', { textContent: 'Weight' })
+        h('span', { textContent: 'Relative score (-1 to 1)' }),
+        h('span', { textContent: 'Reliability' })
       ),
       axisRows,
       h('p', {
         className: 'evidence-footnote',
         textContent:
-          'Relative training-fold evidence coordinates with 24-month observation-age half-life; reliability tracks freshness and availability rather than calibrated diagnostic probability.'
+          'Each score places this patient relative to the training folds. Reliability tells us how recent and complete the supporting measurements are, using a 24-month half-life, so an older scan keeps its score and counts for less.'
       })
     )
   }
@@ -199,13 +199,13 @@
       },
       h('div', {
         className: 'evidence-chart-title',
-        textContent: paper === 'paper1' ? 'Measured motor history' : 'Measured side-balance history'
+        textContent: paper === 'paper1' ? 'Motor score history' : 'Side-balance history'
       }),
       h('div', { className: 'evidence-plot' }),
       h('figcaption', {
         textContent:
-          'Month 0 marks the cutoff boundary; markers show recorded examinations joined linearly.' +
-          (stage < 2 ? ' Follow-up stays masked until evaluation.' : ' Observed follow-up is plotted at its actual month.')
+          'Month 0 is the baseline visit. Each marker is a recorded examination, joined by straight lines.' +
+          (stage < 2 ? ' The follow-up visit stays hidden until we evaluate the forecasts.' : ' The follow-up visit now appears at the month it took place.')
       })
     )
   }
@@ -245,14 +245,14 @@
         'table',
         { className: 'evidence-forecast' },
         h('caption', {
-          textContent: 'Held-out forecasts / ' + (paper === 'paper1' ? 'motor change, points/year' : 'future signed motor laterality')
+          textContent: 'Held-out forecasts for ' + (paper === 'paper1' ? 'yearly change in motor score (points per year)' : 'signed motor laterality at follow-up')
         }),
         h('tbody', null, rows)
       ),
       paper === 'paper1'
         ? h('p', {
             className: 'evidence-footnote',
-            textContent: '*Separate representation comparison outside the sequential primary model hierarchy.'
+            textContent: '*This forecast comes from a separate comparison that sits outside our main step-by-step model sequence.'
           })
         : null,
       h(
@@ -263,7 +263,7 @@
         '90% interval [' + signed(record.uq.low, digits) + ', ' + signed(record.uq.high, digits) + ']',
         h('p', {
           className: 'evidence-footnote',
-          textContent: 'Separate uncertainty-model interval (separate model output rather than a bound on the point forecasts above).'
+          textContent: 'This interval comes from a separately fitted uncertainty model, so it describes that model and gives no bounds for the forecasts above.'
         })
       ),
       futureBox
@@ -318,14 +318,14 @@
         ? h(
             'div',
             { className: 'evidence-caudate-context' },
-            h('strong', { textContent: 'Secondary caudate SBR context: ' }),
-            h('span', { textContent: region.caudate + ' (putamen remains the prespecified primary predictor).' })
+            h('strong', { textContent: 'Caudate context: ' }),
+            h('span', { textContent: region.caudate + ' (the putamen stays our prespecified primary predictor).' })
           )
         : null,
       h('p', {
         className: 'evidence-footnote',
         textContent:
-          'Reference geometry orientates left and right regions alongside analyzed SBR tables and 11-domain paired motor sums.'
+          'The reference outline marks left and right so we can follow the measured binding ratios and the paired motor sums side by side.'
       })
     ]
   }
@@ -333,10 +333,10 @@
   function p1Nodes(records, stage) {
     const explanation =
       stage === 0
-        ? 'Comparable baseline motor totals conceal distinct biological evidence: P1-A carries contemporaneous DaT-SPECT (right putamen 0.71 vs left 0.96) and lower MoCA (19), whereas P1-B lacks DaT-SPECT and relies on concurrent NfL alongside a 14-month-old GCase assay and documented active LEDD (1,300 mg/day).'
+        ? 'Two patients can arrive with nearly the same motor score and very different evidence behind it. P1-A has a same-month DaT-SPECT scan (right putamen 0.71, left 0.96) and a lower MoCA of 19. P1-B has no usable DaT-SPECT, but has a concurrent NfL result, a GCase assay that is 14 months old, and a documented active LEDD of 1,300 mg/day.'
         : stage === 1
-          ? 'Adding full dated source history shifts point predictions from 4.4 to 7.3 pts/yr for P1-A and from 1.8 to 2.5 pts/yr for P1-B, while evidence coordinates improve domain readability without adding incremental accuracy beyond raw dated records.'
-          : 'Observed follow-up reached +16.0 pts/yr (total 22 at +9 months) for P1-A and +8.0 pts/yr (total 19 at +12 months) for P1-B. Every linear point model underestimated progression while the cohort-level multimodal increment remained modest (delta R^2 = +0.015) and stopped at calendar and transport gates.'
+          ? 'Adding the full dated source history moves our point forecasts from 4.4 to 7.3 points per year for P1-A and from 1.8 to 2.5 for P1-B. The evidence coordinates make each domain easier to read, and they add no accuracy beyond the raw dated records.'
+          : 'At follow-up, P1-A rose by 16.0 points per year (total 22 at +9 months) and P1-B by 8.0 (total 19 at +12 months). Every linear point model underestimated how fast they progressed. Across the full cohort the multimodal gain stays modest (delta R^2 = +0.015), and it stops at the calendar and transport checks.'
 
     return [
       h(
@@ -357,19 +357,19 @@
       h(
         'aside',
         { className: 'evidence-verdict', 'aria-label': 'Research validity of these forecasts' },
-        h('h3', { textContent: 'Measured support remains bounded by cohort-level validity verdicts' }),
+        h('h3', { textContent: 'What the cohort-level checks tell us about these forecasts' }),
         h(
           'dl',
           null,
           h('div', null, h('dt', { textContent: 'Selective uncertainty' }), h('dd', { textContent: 'ABSTAIN' })),
-          h('div', null, h('dt', { textContent: 'Later-calendar added value' }), h('dd', { textContent: 'Not established' })),
-          h('div', null, h('dt', { textContent: 'External transport' }), h('dd', { textContent: 'Failed promotion' }))
+          h('div', null, h('dt', { textContent: 'Added value after 2020' }), h('dd', { textContent: 'Not established' })),
+          h('div', null, h('dt', { textContent: 'External transport' }), h('dd', { textContent: 'Did not carry over to PDBP' }))
         ),
         h(
           'p',
           null,
-          'These are cohort-level tests of the forecasting method; they are not diagnoses or individualized pass/fail clinical verdicts for P1-A and P1-B. ',
-          h('a', { href: '#gate-summary', textContent: 'All seven validity gates' }),
+          'These verdicts describe the forecasting method across the whole cohort. They are a statement about the method and carry no diagnosis, and they do not mean that P1-A or P1-B individually passed or failed anything. ',
+          h('a', { href: '#gate-summary', textContent: 'See all seven validity gates' }),
           '.'
         )
       )
@@ -388,7 +388,7 @@
               sourceTable(record),
               h('p', {
                 className: 'evidence-footnote',
-                textContent: 'SAA, MoCA and CSF annotate biological context; they are not inputs to these focused forecasts.'
+                textContent: 'SAA, MoCA and CSF values give biological context; they were not inputs to these focused forecasts.'
               })
             )
           ]
@@ -399,7 +399,7 @@
               trace(record, 'paper2', stage),
               h('p', {
                 className: 'evidence-footnote',
-                textContent: 'Target endpoint is bounded continuous signed motor laterality [-1, +1] rather than total MDS-UPDRS III change.'
+                textContent: 'Here the forecast target is signed motor laterality on a scale from -1 to +1. It tells us which side carries more burden, and it says little about how the total MDS-UPDRS III score changes.'
               })
             ),
             h('div', null, forecasts(record, 'paper2', stage))
@@ -409,8 +409,8 @@
       stage === 2
         ? futureNotes[record.id]
         : stage === 1
-          ? 'All forecasts come from participant-held-out folds. Retaining signed putamen asymmetry refines continuous side-balance expectations over clinical history without predicting global worsening.'
-          : 'Keeping imaging sign separates mirror-image orientations, weak directional scans and genuine imaging-clinical disagreement without forcing discordant cases into one subtype.'
+          ? 'Every forecast here was made for a participant the model had never seen. Keeping the sign of the putamen asymmetry sharpens our expectation of side balance a little beyond clinical history, and it says nothing about overall worsening.'
+          : 'Keeping the imaging sign lets us tell mirror-image patterns, weakly directional scans and true disagreement between scan and examination apart, with no need to squeeze the disagreeing cases into one label.'
 
     return h(
       'article',
@@ -620,9 +620,9 @@
       if (paper === 'paper2') recordWrap.setAttribute('aria-labelledby', 'record-' + records[selected].id)
 
       statusLine.textContent = [
-        'At the cutoff: only measurements already available. No future examination is shown.',
-        'Predictions made without this participant in training. Follow-up remains hidden.',
-        'Retrospective evaluation: the later examination is now visible. It was not a model input.'
+        'This is the baseline visit: only measurements that already existed are shown, and the future examination stays hidden.',
+        'These forecasts were made without this participant in the training data. The follow-up visit is still hidden.',
+        'Now we reveal the later examination. It was never an input to any model.'
       ][stage]
 
       if (paper === 'paper1') stagePanel.replaceChildren(...p1Nodes(records, stage))

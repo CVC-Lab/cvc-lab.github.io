@@ -177,5 +177,46 @@ class CompanionTests(unittest.TestCase):
                 self.assertIn(marker, text, f"{html_path} missing interactive marker: {marker}")
 
 
+    def test_human_first_person_prose_and_no_instructional_slop(self):
+        banned = (
+            "How to read the program",
+            "Read each record as",
+            "not one headline score",
+            "A large archive is not",
+            "The scientific output is",
+            "Run pulse #",
+            "Coverage !=",
+            "What this work does not claim",
+            "These are not 365 misdiagnoses",
+            "File presence alone is not",
+            "DECUSATTING",
+            "Select. UQ",
+            "t <= t0",
+        )
+        sources = {
+            path: path.read_text(encoding="utf-8")
+            for path in [
+                SITE / "index.html",
+                SITE / "pd-validity-gates" / "index.html",
+                SITE / "pd-signed-laterality" / "index.html",
+                SITE / "assets" / "companion-visuals.js",
+                SITE / "assets" / "patient-evidence.js",
+            ]
+        }
+        for path, text in sources.items():
+            for phrase in banned:
+                self.assertNotIn(phrase, text, f"{path.name} still contains robotic phrase: {phrase}")
+        for path, text in sources.items():
+            if path.suffix != ".html":
+                continue
+            visible = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.S)
+            visible = re.sub(r"<!--.*?-->", " ", visible, flags=re.S)
+            visible = re.sub(r"<[^>]+>", " ", visible)
+            self.assertRegex(visible, r"\b[Ww]e\b", f"{path} should speak in first person plural")
+            self.assertRegex(visible, r"\b[Oo]ur\b", f"{path} should speak in first person plural")
+            negatives = len(re.findall(r"\bnot\b", visible, flags=re.I))
+            self.assertLessEqual(negatives, 6, f"{path} leans on negations ({negatives} uses of 'not')")
+
+
 if __name__ == "__main__":
     unittest.main()

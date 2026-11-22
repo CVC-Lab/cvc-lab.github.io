@@ -117,30 +117,30 @@
 
     const layerInfo = {
       all: {
-        title: 'All epistemic layers active: observed inputs feed separate spatial and temporal audits',
-        body: 'Raw dated observations stay intact on the left, feed two independent evaluations on the right (directionality vs. longitudinal validity), and keep causal mechanism claims marked as open hypotheses.'
+        title: 'The full picture: what we observe feeds two separate tests',
+        body: 'Dated observations on the left feed two independent evaluations on the right, one about direction (Study 2) and one about validity over time (Study 1). Open questions about mechanism and treatment stay clearly marked as open.'
       },
       observed: {
-        title: 'Observed inputs (t <= t0): dated measurements, missingness and medication state',
-        body: 'MDS-UPDRS Part III side sums, bilateral putamen SBR, MoCA, CSF/SAA assays and active LEDD are timestamped at or before the cutoff without leaking follow-up outcomes or imputing unmeasured assays as normal.'
+        title: 'What we observe: dated measurements, gaps and medication state',
+        body: 'Paired MDS-UPDRS Part III side sums, bilateral putamen SBR, MoCA, CSF and SAA assays, and active LEDD are timestamped at or before the baseline visit. We leave out follow-up outcomes, and we treat an unmeasured assay as missing, never as normal.'
       },
       inferred: {
-        title: 'Model inferences: participant-disjoint predictions, concordance estimates and gate verdicts',
-        body: 'Paper 2 demonstrates reproducible contralateral correspondence in PPMI (r = 0.676) and S4 (r = 0.551) plus OR = 0.491 side persistence under conflict. Paper 1 clears participant and site splits but fails calendar and PDBP transport gates.'
+        title: 'What we test: predictions for unseen participants, concordance and validity verdicts',
+        body: 'Study 2 finds a reproducible crossed correspondence in PPMI (r = 0.676) and S4 (r = 0.551), plus lower side stability under conflict (OR = 0.491). Study 1 clears the participant and site checks and stops at the calendar and PDBP transport checks.'
       },
       hypothesized: {
-        title: 'Open biological hypotheses: causal mechanisms and treatment utility remain untested',
-        body: 'Neither study establishes individualized treatment selection, molecular disease causation or clinical deployment readiness; future longitudinal and interventional cohorts are required to bridge state coordinates into therapy.'
+        title: 'Open questions: mechanism and treatment use',
+        body: 'Our studies leave individualized treatment selection, molecular causation and clinical readiness for future work. Longitudinal and interventional cohorts will have to carry state coordinates toward therapy.'
       }
     }
 
     let activeLayer = 'all'
 
     const layers = [
-      { id: 'all', label: 'All layers' },
-      { id: 'observed', label: 'Observed measurements' },
-      { id: 'inferred', label: 'Model inferences' },
-      { id: 'hypothesized', label: 'Open hypotheses' }
+      { id: 'all', label: 'Full picture' },
+      { id: 'observed', label: 'What we observe' },
+      { id: 'inferred', label: 'What we test' },
+      { id: 'hypothesized', label: 'Open questions' }
     ]
 
     const tabButtons = layers.map((layer, idx) =>
@@ -194,9 +194,9 @@
 
       // Column headers
       svg.append(
-        svgEl('text', { x: 24, y: 24, class: 'svg-kicker' }, '1. DATED RECORD (t <= t0)'),
-        svgEl('text', { x: 350, y: 24, class: 'svg-kicker svg-kicker--brick' }, '2A. SPATIAL DIRECTION RAIL (PAPER 2)'),
-        svgEl('text', { x: 350, y: 214, class: 'svg-kicker svg-kicker--teal' }, '2B. VALIDITY-GATE RAIL (PAPER 1)')
+        svgEl('text', { x: 24, y: 24, class: 'svg-kicker' }, 'OBSERVED AT THE VISIT'),
+        svgEl('text', { x: 350, y: 24, class: 'svg-kicker svg-kicker--brick' }, 'STUDY 2 · LEFT-RIGHT BRAIN AND BODY'),
+        svgEl('text', { x: 350, y: 214, class: 'svg-kicker svg-kicker--teal' }, 'STUDY 1 · TESTING FORECASTS OVER TIME')
       )
 
       // Flowing connection paths
@@ -220,11 +220,11 @@
       const leftGroup = svgEl('g', { class: nodeClass('observed', 'epistemic-node') })
       leftGroup.append(svgEl('rect', { x: 24, y: 38, width: 226, height: 326, rx: 8, class: 'svg-panel svg-panel--soft' }))
       const sources = [
-        { y: 54, name: 'Clinical motor (MDS-UPDRS III)', meta: '11 paired L/R items + total' },
+        { y: 54, name: 'Clinical motor (MDS-UPDRS III)', meta: '11 left/right item pairs + total' },
         { y: 112, name: 'DaT-SPECT Putamen SBR', meta: 'Left & right binding ratios' },
-        { y: 170, name: 'Cognition (MoCA)', meta: 'Dated score + slope + age' },
-        { y: 228, name: 'CSF, NfL, GCase & SAA', meta: 'Assay context + recency' },
-        { y: 286, name: 'LEDD & Exam State', meta: 'Missingness kept explicit' }
+        { y: 170, name: 'Cognition (MoCA)', meta: 'Score, slope and age' },
+        { y: 228, name: 'CSF, NfL, GCase & SAA', meta: 'Assays and how recent they are' },
+        { y: 286, name: 'LEDD & Exam State', meta: 'Gaps shown as gaps' }
       ]
       sources.forEach(s => {
         leftGroup.append(
@@ -234,19 +234,19 @@
           svgEl('text', { x: 64, y: s.y + 37, class: 'svg-node-sub' }, s.meta)
         )
       })
-      leftGroup.append(svgEl('text', { x: 137, y: 350, 'text-anchor': 'middle', class: 'svg-badge-text' }, 'OBSERVED INPUTS ONLY'))
+      leftGroup.append(svgEl('text', { x: 137, y: 350, 'text-anchor': 'middle', class: 'svg-badge-text' }, 'WHAT WE MEASURE'))
       svg.append(leftGroup)
 
       // Rail A: Paper 2 (Inferred + Hypothesized box)
       const railAInfer = svgEl('g', { class: nodeClass('inferred', 'epistemic-node') })
       railAInfer.append(
         svgEl('rect', { x: 348, y: 38, width: 374, height: 140, rx: 8, class: 'svg-panel svg-panel--brick' }),
-        svgEl('text', { x: 366, y: 63, class: 'svg-node-title' }, 'Signed (R-L)/(R+L) Preserves Contralateral Anatomy'),
-        svgEl('text', { x: 366, y: 84, class: 'svg-node-sub' }, 'PPMI (n = 1,367): r = 0.676  |  S4 OFF-state (n = 56): r = 0.551'),
-        svgEl('text', { x: 366, y: 104, class: 'svg-node-sub' }, 'Unsigned magnitude collapses signal (r = 0.206 PPMI; 0.058 S4)'),
-        svgEl('text', { x: 366, y: 124, class: 'svg-node-sub' }, 'Separates 365 opposite-sign pairs; 12m delta R^2 = +0.018'),
-        svgEl('text', { x: 366, y: 144, class: 'svg-node-sub' }, 'Conflict lowers 12m side persistence: OR = 0.491 (95% CI 0.297-0.711)'),
-        svgEl('text', { x: 366, y: 165, class: 'svg-badge-text svg-badge-text--teal' }, 'INFERRED ANATOMICAL & LONGITUDINAL EVIDENCE')
+        svgEl('text', { x: 366, y: 63, class: 'svg-node-title' }, 'Keeping the sign preserves the crossed anatomy'),
+        svgEl('text', { x: 366, y: 84, class: 'svg-node-sub' }, 'PPMI (n = 1,367) r = 0.676 · S4 (n = 56) r = 0.551'),
+        svgEl('text', { x: 366, y: 104, class: 'svg-node-sub' }, 'Dropping the sign weakens it: r = 0.206 and 0.058'),
+        svgEl('text', { x: 366, y: 124, class: 'svg-node-sub' }, 'Tells 365 mirror-image pairs apart; delta R^2 = +0.018'),
+        svgEl('text', { x: 366, y: 144, class: 'svg-node-sub' }, 'Scan-exam conflict: 12-month stability OR = 0.491'),
+        svgEl('text', { x: 366, y: 165, class: 'svg-badge-text svg-badge-text--teal' }, 'WHAT OUR MODELS SHOW')
       )
       svg.append(railAInfer)
 
@@ -254,33 +254,33 @@
       const hypGroup = svgEl('g', { class: nodeClass('hypothesized', 'epistemic-node') })
       hypGroup.append(
         svgEl('rect', { x: 736, y: 38, width: 160, height: 326, rx: 8, class: 'svg-panel svg-panel--hyp' }),
-        svgEl('text', { x: 752, y: 66, class: 'svg-node-title' }, 'Open Boundaries'),
-        svgEl('text', { x: 752, y: 94, class: 'svg-node-sub' }, 'Causal alpha-synuclein'),
-        svgEl('text', { x: 752, y: 112, class: 'svg-node-sub' }, 'propagation path'),
+        svgEl('text', { x: 752, y: 66, class: 'svg-node-title' }, 'Open questions'),
+        svgEl('text', { x: 752, y: 94, class: 'svg-node-sub' }, 'What drives'),
+        svgEl('text', { x: 752, y: 112, class: 'svg-node-sub' }, 'alpha-synuclein spread'),
         svgEl('line', { x1: 752, y1: 128, x2: 880, y2: 128, class: 'svg-grid-line' }),
-        svgEl('text', { x: 752, y: 152, class: 'svg-node-sub' }, 'Patient-level treatment'),
-        svgEl('text', { x: 752, y: 170, class: 'svg-node-sub' }, 'selection & benefit'),
+        svgEl('text', { x: 752, y: 152, class: 'svg-node-sub' }, 'Which treatment helps'),
+        svgEl('text', { x: 752, y: 170, class: 'svg-node-sub' }, 'which patient'),
         svgEl('line', { x1: 752, y1: 186, x2: 880, y2: 186, class: 'svg-grid-line' }),
-        svgEl('text', { x: 752, y: 210, class: 'svg-node-sub' }, 'Independent prospective'),
-        svgEl('text', { x: 752, y: 228, class: 'svg-node-sub' }, 'external multimodal test'),
+        svgEl('text', { x: 752, y: 210, class: 'svg-node-sub' }, 'Prospective testing in'),
+        svgEl('text', { x: 752, y: 228, class: 'svg-node-sub' }, 'an independent cohort'),
         svgEl('line', { x1: 752, y1: 244, x2: 880, y2: 244, class: 'svg-grid-line' }),
-        svgEl('text', { x: 752, y: 270, class: 'svg-node-sub' }, 'Validated clinical'),
-        svgEl('text', { x: 752, y: 288, class: 'svg-node-sub' }, 'digital-twin policy'),
-        svgEl('text', { x: 816, y: 348, 'text-anchor': 'middle', class: 'svg-badge-text svg-badge-text--gold' }, 'HYPOTHESIZED / OPEN')
+        svgEl('text', { x: 752, y: 270, class: 'svg-node-sub' }, 'A clinically validated'),
+        svgEl('text', { x: 752, y: 288, class: 'svg-node-sub' }, 'patient simulation'),
+        svgEl('text', { x: 816, y: 348, 'text-anchor': 'middle', class: 'svg-badge-text svg-badge-text--gold' }, 'STILL OPEN')
       )
       svg.append(hypGroup)
 
       // Rail B: Paper 1 Sequential 7 Gates (Inferred)
       const railBInfer = svgEl('g', { class: nodeClass('inferred', 'epistemic-node') })
       railBInfer.append(svgEl('rect', { x: 348, y: 224, width: 374, height: 140, rx: 8, class: 'svg-panel svg-panel--teal' }))
-      railBInfer.append(svgEl('text', { x: 366, y: 248, class: 'svg-node-title' }, 'Sequential Claim-Specific Validity Gates (5,404 cutoffs / 1,058 people)'))
+      railBInfer.append(svgEl('text', { x: 366, y: 248, class: 'svg-node-title' }, 'Seven validity checks (5,404 cutoffs, 1,058 people)'))
       const pills = [
         { label: '1. Time', status: 'PASS', cls: 'pass' },
         { label: '2. People', status: 'PASS', cls: 'pass' },
         { label: '3. Sites', status: 'PASS', cls: 'pass' },
-        { label: '4. Size', status: 'INFO', cls: 'warn' },
+        { label: '4. Size', status: 'SMALL', cls: 'warn' },
         { label: '5. 2020+', status: 'FAIL', cls: 'stop' },
-        { label: '6. UQ', status: 'ABST', cls: 'warn' },
+        { label: '6. UQ', status: 'HOLD', cls: 'warn' },
         { label: '7. PDBP', status: 'FAIL', cls: 'stop' }
       ]
       pills.forEach((p, idx) => {
@@ -292,8 +292,8 @@
         )
       })
       railBInfer.append(
-        svgEl('text', { x: 366, y: 334, class: 'svg-node-sub' }, '8,000 synthetic replicates confirm leakage catch (100%) & calendar block (94.75%)'),
-        svgEl('text', { x: 366, y: 353, class: 'svg-badge-text svg-badge-text--teal' }, 'INFERRED VALIDITY BOUNDARIES')
+        svgEl('text', { x: 366, y: 334, class: 'svg-node-sub' }, '8,000 simulated runs: leakage caught 100%, era reversals 94.75%'),
+        svgEl('text', { x: 366, y: 353, class: 'svg-badge-text svg-badge-text--teal' }, 'WHERE THE EVIDENCE HOLDS')
       )
       svg.append(railBInfer)
 
@@ -316,78 +316,78 @@
 
     const scenarios = {
       ppmi: {
-        label: 'PPMI Benchmark (1,058 / 5,404)',
-        summary: 'Real longitudinal cohort: clears internal splits (delta R^2 = +0.015), stays below the 0.020 threshold, fails post-2020 calendar & PDBP transport.',
+        label: 'PPMI Cohort (1,058 people)',
+        summary: 'In the real PPMI cohort, dated DaT-SPECT and MoCA history add a small internal gain (delta R^2 = +0.015). That gain stays under our 0.020 promotion line, fades in people enrolled after 2020, and does not carry over to PDBP.',
         naiveRate: null,
         gateRate: null,
         gates: [
-          { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Did every predictor strictly precede follow-up?', metric: 'Future-only spine; 9-15m window', rule: 'Required precondition', verdict: 'Pass: zero post-cutoff leakage.' },
-          { short: 'Participant', status: 'PASS', cls: 'pass', q: 'Does internal increment survive participant-held-out folds?', metric: 'delta R^2 = +0.015 (0.006 to 0.025); delta MAE = -0.060', rule: '95% cluster CI > 0', verdict: 'Pass internally (1,058 participants).' },
-          { short: 'Site', status: 'PASS', cls: 'pass', q: 'Does signal hold across 52 unseen acquisition sites?', metric: 'n = 951; delta R^2 = +0.015 (0.006 to 0.024)', rule: '52-site held-out check', verdict: 'Pass: not driven by one imaging center.' },
-          { short: 'Magnitude', status: 'INFO', cls: 'warn', q: 'Is effect large enough for clinical promotion?', metric: 'delta R^2 = 0.015 < 0.020 gate; 0.060 vs 3-6 pt MCID', rule: 'delta R^2 >= 0.020 & MCID', verdict: 'Information only: below promotion threshold.' },
-          { short: 'Calendar', status: 'FAIL', cls: 'stop', q: 'Does frozen biological signal survive 2020-onward enrollees?', metric: 'Pre-2020 -> 442 later: delta R^2 = +0.005 (-0.023 to 0.033)', rule: 'Positive post-2020 CI', verdict: 'Fail: biological increment disappears after 2020.' },
-          { short: 'Select. UQ', status: 'ABST', cls: 'warn', q: 'Does source-aware uncertainty rank lower-error cases?', metric: 'Coverage 90.6% (width 47.82); delta AURC = -0.027 -> +0.054', rule: 'Coverage >= 87% + AURC rank', verdict: 'Abstain: valid coverage, unstable error selection.' },
-          { short: 'PDBP Ext.', status: 'FAIL', cls: 'stop', q: 'Does model transport externally (n = 77 recal / 156 test)?', metric: 'Clinical MAE 5.882 vs 5.860 ref; 0/139 DaTSCAN overlap', rule: 'Beat mean ref & overlap', verdict: 'Fail: no clinical gain and no imaging cohort overlap.' }
+          { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Does every predictor come before the follow-up visit?', metric: 'Every model input pre-dates its endpoint, and follow-up falls 9 to 15 months later', rule: 'Required first step', verdict: 'We found no information leaking in from the future.' },
+          { short: 'Participant', status: 'PASS', cls: 'pass', q: 'Does the gain hold when each person stays in a single fold?', metric: 'delta R^2 = +0.015 (0.006 to 0.025); delta MAE = -0.060 points', rule: 'The 95% participant-cluster interval stays above zero', verdict: 'Yes, across 1,058 people.' },
+          { short: 'Site', status: 'PASS', cls: 'pass', q: 'Does the gain hold at acquisition sites the model never saw?', metric: '951 people across 52 sites; delta R^2 = +0.015 (0.006 to 0.024)', rule: 'Hold out whole sites', verdict: 'Yes, so no single imaging center explains it.' },
+          { short: 'Magnitude', status: 'SMALL', cls: 'warn', q: 'Is the gain big enough to matter clinically?', metric: 'delta R^2 = 0.015, below our 0.020 line; the 0.060-point MAE gain sits far under a 3 to 6 point clinical difference', rule: 'delta R^2 of at least 0.020 and a clinically meaningful change', verdict: 'The gain is real, and it is too small to promote.' },
+          { short: 'Calendar', status: 'FAIL', cls: 'stop', q: 'Does the frozen model still add value for people enrolled in 2020 or later?', metric: 'Trained before 2020, tested on 442 later participants: delta R^2 = +0.005 (-0.023 to +0.033)', rule: 'The later-era interval has to stay above zero', verdict: 'The added value is no longer visible after 2020.' },
+          { short: 'Uncertainty', status: 'ABSTAIN', cls: 'warn', q: 'When the model says it is more certain, is it really less wrong?', metric: '90.6% of participants fully covered at a 47.82-point width; delta AURC moved from -0.027 internally to +0.054 after 2020', rule: 'Coverage of at least 87% plus a reliable error ranking', verdict: 'Coverage is good and the error ranking is unstable, so we abstain.' },
+          { short: 'PDBP Cohort', status: 'FAIL', cls: 'stop', q: 'Does a frozen clinical model carry over to an independent cohort (77 calibration and 156 test people)?', metric: 'MAE 5.882 versus 5.860 for the mean reference; 0 of 139 idiopathic PD scans overlap', rule: 'Beat the mean reference and share eligible imaging', verdict: 'No clinical gain and no shared imaging, so this check fails.' }
         ]
       },
       nullEffect: {
-        label: 'Sim: Null Effect (2,000)',
-        summary: 'Zero true source signal across 2,000 synthetic cohorts: strict gates halve false promotion from 0.80% (naive) down to 0.35%.',
+        label: 'Pure Noise Test (2,000 runs)',
+        summary: 'We simulated 2,000 cohorts in which the source data carry no real signal. A naive internal rule would still promote 0.80% of them, and our complete gate promotes 0.35%.',
         naiveRate: 0.80,
         gateRate: 0.35,
         gates: [
-          { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Time-valid synthetic splits?', metric: '2,000 independent synthetic series', rule: 'Strict causal cutoff', verdict: 'Pass: synthetic generation is future-blind.' },
-          { short: 'Participant', status: '0.8%', cls: 'pass', q: 'Naive internal false positive rate?', metric: '0.80% naive spurious promotions', rule: '95% internal CI > 0', verdict: 'Filtered further by full downstream gates.' },
-          { short: 'Site', status: 'CHECK', cls: 'pass', q: 'Cross-split consistency enforced?', metric: 'No spurious center confounding', rule: 'Disjoint cohort roles', verdict: 'Check enforced.' },
-          { short: 'Magnitude', status: 'NULL', cls: 'warn', q: 'True source-risk effect in DGP?', metric: 'beta = 0.00 across 200-800 participants', rule: 'True null condition', verdict: 'Null regime: any promotion is false discovery.' },
-          { short: 'Calendar', status: 'GUARD', cls: 'pass', q: 'Temporal check blocks one-off noise?', metric: 'Reduces naive false promotion by >50%', rule: 'Calendar sign agreement', verdict: 'Additional filter active.' },
-          { short: 'Select. UQ', status: '0.35%', cls: 'pass', q: 'Final complete-gate promotion rate?', metric: '0.35% (95% Wilson CI) vs 0.80% naive', rule: 'Nominal <= 0.05 control', verdict: 'Controlled: 99.65% of null cohorts rejected.' },
-          { short: 'Outcome', status: 'PASS', cls: 'pass', q: 'Net gate behavior under null?', metric: '7 of 2,000 promoted cleanly bounded', rule: 'False-promotion guardrail', verdict: 'Pass: preserves tight Type-I error control.' }
+          { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Are the simulated timelines future-blind?', metric: '2,000 independent synthetic series', rule: 'Strict cutoff before follow-up', verdict: 'Yes, the simulator never peeks ahead.' },
+          { short: 'Participant', status: '0.8%', cls: 'pass', q: 'How often would a naive internal rule promote noise?', metric: '0.80% of runs promoted by the naive rule', rule: 'Internal 95% interval above zero', verdict: 'The later checks trim this further.' },
+          { short: 'Site', status: 'SPLIT', cls: 'pass', q: 'Are fitting, calibration and test roles kept apart?', metric: 'No center confounding is built in', rule: 'Disjoint roles', verdict: 'Roles stay separate in every run.' },
+          { short: 'Magnitude', status: 'NULL', cls: 'warn', q: 'What is the true effect in this simulation?', metric: 'beta = 0.00 with 200, 400 or 800 participants per run', rule: 'True null by construction', verdict: 'Any promotion here is a false discovery.' },
+          { short: 'Calendar', status: 'GUARD', cls: 'pass', q: 'Does the calendar check catch one-off noise?', metric: 'It cuts naive false promotion by more than half', rule: 'Same sign in the later era', verdict: 'A second filter that helps.' },
+          { short: 'Uncertainty', status: '0.35%', cls: 'pass', q: 'How often does the complete gate promote noise?', metric: '0.35% versus 0.80% for the naive rule', rule: 'Stay at or below the nominal 0.05 level', verdict: 'Controlled: 99.65% of null cohorts are rejected.' },
+          { short: 'Outcome', status: 'PASS', cls: 'pass', q: 'What is the net behavior under pure noise?', metric: 'About 7 of 2,000 runs promoted', rule: 'False-promotion guardrail', verdict: 'Error control stays tight.' }
         ]
       },
       stable: {
-        label: 'Sim: Stable Effect (2,000)',
-        summary: 'Genuine stable source-risk signal (slopes 0.30, 0.55, 0.80): full complete gate retains 68.6% discovery power without leaking false positives.',
-        naiveRate: 71.0,
-        gateRate: 68.6,
+        label: 'True Signal Test (2,000 runs)',
+        summary: 'When a real, stable source signal is present, the complete gate still promotes 68.6% of cohorts, so it stays sensitive to real effects. Source-risk slopes were 0.30, 0.55 or 0.80.',
+        naiveRate: null,
+        gateRate: null,
         gates: [
-          { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Pre-cutoff synthetic timing preserved?', metric: '2,000 cohorts with 2-4 visits', rule: 'Strict chronology', verdict: 'Pass.' },
-          { short: 'Participant', status: 'PASS', cls: 'pass', q: 'Disjoint residual, calibration & test splits?', metric: 'Separated participant IDs across all roles', rule: 'Zero ID overlap', verdict: 'Pass.' },
-          { short: 'Site', status: 'PASS', cls: 'pass', q: 'Signal invariant across cohorts?', metric: 'Stable generating slope (0.30 / 0.55 / 0.80)', rule: 'Consistent structure', verdict: 'Pass.' },
-          { short: 'Magnitude', status: 'SIGNAL', cls: 'pass', q: 'AURC improves over reference?', metric: 'Upper 95% CI favors source-aware UQ', rule: 'AUROC/AURC directional bound', verdict: 'Signal cleared when sample size & SNR permit.' },
-          { short: 'Calendar', status: 'PASS', cls: 'pass', q: 'Does effect hold in shifted calendar cohort?', metric: 'Positive effect preserved in temporal test', rule: 'No reversal allowed', verdict: 'Pass.' },
-          { short: 'Select. UQ', status: '68.6%', cls: 'pass', q: 'Power retained after all gates?', metric: '68.6% of stable-effect cohorts promoted', rule: 'All 4 criteria met', verdict: 'Promoted cleanly (vs ~31% missed due to finite noise).' },
-          { short: 'Outcome', status: 'PROMO', cls: 'pass', q: 'Net benchmark verdict?', metric: 'High power preserved when biology holds', rule: 'Complete gate agreement', verdict: 'Pass: demonstrates sensitivity to real signal.' }
+          { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Is the pre-cutoff timing preserved?', metric: '2,000 cohorts with 2 to 4 visits each', rule: 'Strict chronology', verdict: 'Yes.' },
+          { short: 'Participant', status: 'PASS', cls: 'pass', q: 'Are residual, calibration and test participants disjoint?', metric: 'Participant IDs never overlap across roles', rule: 'Zero ID overlap', verdict: 'Yes.' },
+          { short: 'Site', status: 'PASS', cls: 'pass', q: 'Is the signal consistent across cohorts?', metric: 'Generating slopes of 0.30, 0.55 and 0.80', rule: 'Consistent structure', verdict: 'Yes.' },
+          { short: 'Magnitude', status: 'SIGNAL', cls: 'pass', q: 'Does the uncertainty ranking improve on the reference?', metric: 'The upper 95% bound favors source-aware uncertainty', rule: 'Directional AURC bound', verdict: 'The signal clears when sample size and noise level allow it.' },
+          { short: 'Calendar', status: 'PASS', cls: 'pass', q: 'Does the effect hold in the shifted-era cohort?', metric: 'The effect keeps its sign in the temporal test', rule: 'No reversal allowed', verdict: 'Yes.' },
+          { short: 'Uncertainty', status: '68.6%', cls: 'pass', q: 'How much power remains after every gate?', metric: '68.6% of stable-effect cohorts promoted', rule: 'All four criteria met', verdict: 'Promoted cleanly, with the remaining cohorts missed because of finite-sample noise.' },
+          { short: 'Outcome', status: 'PASS', cls: 'pass', q: 'What is the overall verdict?', metric: 'Power stays high when the biology holds', rule: 'Complete gate agreement', verdict: 'The gate responds to real signal.' }
         ]
       },
       leakage: {
-        label: 'Sim: Leakage (2,000)',
-        summary: 'Deliberate participant-ID reuse across roles inflates naive promotion to 94.7%; explicit ID intersection detection blocks 100% at Gate 2.',
+        label: 'ID Leakage Test (2,000 runs)',
+        summary: 'We deliberately reused participant IDs across roles. A naive rule then promotes 94.7% of cohorts, and our explicit ID-overlap check at Step 2 blocks every one of them.',
         naiveRate: 94.7,
         gateRate: 0.0,
         gates: [
-          { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Cutoffs still look pre-outcome on paper?', metric: '2,000 cohorts (>=6 visits under leakage)', rule: 'Timestamp ordering', verdict: 'Timestamps alone miss shared participant IDs.' },
-          { short: 'Participant', status: 'BLOCK', cls: 'stop', q: 'Does any participant appear across fit, cal & test?', metric: 'Naive rule promotes 94.7% -> Overlap gate catches 100%', rule: 'Intersection == 0 required', verdict: 'Blocked 100%: zero leaked cohorts pass Participant Gate.' },
-          { short: 'Site', status: 'STOP', cls: 'stop', q: 'Downstream gates reached?', metric: 'Halted prior to downstream claim promotion', rule: 'Sequential gating', verdict: 'Stopped cleanly.' },
-          { short: 'Magnitude', status: 'STOP', cls: 'stop', q: 'Memorized participant residual ignored', metric: 'Apparent AURC gain is pure participant fingerprint', rule: 'Gate aborted', verdict: 'Rejected as overfitting.' },
-          { short: 'Calendar', status: 'STOP', cls: 'stop', q: 'Downstream check halted', metric: 'Pipeline halts at Participant check', rule: 'Sequential gating', verdict: 'Blocked.' },
-          { short: 'Select. UQ', status: '0.0%', cls: 'stop', q: 'Final full-gate promotion rate?', metric: '0.0% promoted (vs 94.7% naive internal rule)', rule: 'Overlap prohibition', verdict: '100% leakage suppression verified.' },
-          { short: 'Outcome', status: 'SAFE', cls: 'pass', q: 'Why this test matters?', metric: 'Repeated clinical visits leak unless grouped', rule: 'Participant-cluster discipline', verdict: 'Safeguard verified across 2,000 replicates.' }
+          { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Do the cutoffs still look clean on paper?', metric: '2,000 cohorts with at least 6 visits under leakage', rule: 'Timestamp ordering', verdict: 'Timestamps alone cannot see shared participant IDs.' },
+          { short: 'Participant', status: 'BLOCK', cls: 'stop', q: 'Does any participant appear in fitting, calibration and testing?', metric: 'The naive rule promotes 94.7%; the overlap check catches 100%', rule: 'Overlap must be zero', verdict: 'Blocked: no leaked cohort gets through.' },
+          { short: 'Site', status: 'STOP', cls: 'stop', q: 'Do the later checks run?', metric: 'The pipeline halts before any downstream claim', rule: 'Checks run in sequence', verdict: 'Stopped cleanly.' },
+          { short: 'Magnitude', status: 'STOP', cls: 'stop', q: 'What happens to the apparent gain?', metric: 'The apparent AURC gain is a participant fingerprint', rule: 'Gate aborted', verdict: 'Rejected as overfitting.' },
+          { short: 'Calendar', status: 'STOP', cls: 'stop', q: 'Does the calendar check run?', metric: 'The pipeline already halted at the participant check', rule: 'Checks run in sequence', verdict: 'Blocked.' },
+          { short: 'Uncertainty', status: '0.0%', cls: 'stop', q: 'What fraction does the complete gate promote?', metric: '0.0% promoted versus 94.7% for the naive rule', rule: 'No overlap allowed', verdict: 'Leakage suppression is 100% in these runs.' },
+          { short: 'Outcome', status: 'SAFE', cls: 'pass', q: 'Why does this test matter?', metric: 'Repeated clinical visits leak unless they are grouped by person', rule: 'Participant-cluster discipline', verdict: 'The safeguard held across 2,000 runs.' }
         ]
       },
       reversal: {
-        label: 'Sim: Calendar Reversal (2,000)',
-        summary: 'Post-cutoff reversal (-1x, -0.5x, 0x effect): naive internal rule promotes 71.1%; calendar check rejects 94.75% (5.25% pass rate remaining).',
+        label: 'Era Reversal Test (2,000 runs)',
+        summary: 'When the effect flips after the cutoff (-1x, -0.5x or 0x), the naive internal rule promotes 71.1% of cohorts. Our calendar check rejects 94.75% of them and leaves a 5.25% pass rate.',
         naiveRate: 71.1,
         gateRate: 5.25,
         gates: [
-          { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Baseline timestamps precede follow-up?', metric: 'Yes in both earlier and later cohorts', rule: 'Pre-cutoff timestamps', verdict: 'Pass.' },
-          { short: 'Participant', status: 'PASS', cls: 'pass', q: 'No shared participants across folds?', metric: 'Participants separated cleanly across roles', rule: 'Disjoint participant sets', verdict: 'Naive internal rule promotes 71.1% here.' },
-          { short: 'Site', status: 'PASS', cls: 'pass', q: 'Internal cross-split check passed?', metric: 'Internal AURC looks favorable before calendar test', rule: 'Internal criterion', verdict: 'Internal performance misleads when regime shifts.' },
-          { short: 'Magnitude', status: 'PASS', cls: 'pass', q: 'Internal effect size looks promising', metric: 'Strong internal signal before 2020 boundary', rule: 'Pre-shift estimate', verdict: 'Passes internal threshold.' },
-          { short: 'Calendar', status: '94.8%X', cls: 'stop', q: 'Does frozen effect survive regime reversal (-1x/-0.5x/0)?', metric: '94.75% rejected (only 5.25% pass from finite noise)', rule: 'Same sign in temporal test', verdict: 'Caught 94.75% of reversals; empirical safeguard, not infallible.' },
-          { short: 'Select. UQ', status: '5.25%', cls: 'stop', q: 'Remaining false promotion rate?', metric: 'Reduced from 71.1% (naive) to 5.25% (95% CI 4.36-6.32%)', rule: 'Temporal direction match', verdict: 'Major reduction in shifted-regime false promotion.' },
-          { short: 'Outcome', status: 'GUARD', cls: 'warn', q: 'Key methodological lesson?', metric: '5.25% finite-sample residual pass risk stays nonzero', rule: 'Honest reporting boundary', verdict: 'Safeguard works well, requires external check too.' }
+          { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Do baseline timestamps precede follow-up?', metric: 'Yes in the earlier and the later cohorts', rule: 'Pre-cutoff timestamps', verdict: 'Pass.' },
+          { short: 'Participant', status: 'PASS', cls: 'pass', q: 'Are participants kept apart across folds?', metric: 'Participants separate cleanly across roles', rule: 'Disjoint participant sets', verdict: 'The naive rule promotes 71.1% here.' },
+          { short: 'Site', status: 'PASS', cls: 'pass', q: 'Does the internal cross-split check pass?', metric: 'Internal AURC looks favorable before the calendar test', rule: 'Internal criterion', verdict: 'Internal results mislead when the regime shifts.' },
+          { short: 'Magnitude', status: 'PASS', cls: 'pass', q: 'Does the internal effect look promising?', metric: 'A strong signal before the era boundary', rule: 'Pre-shift estimate', verdict: 'It passes the internal threshold.' },
+          { short: 'Calendar', status: '95% CUT', cls: 'stop', q: 'Does the frozen effect survive a reversal?', metric: '94.75% of runs rejected; only 5.25% slip through on finite-sample noise', rule: 'Same sign in the temporal test', verdict: 'We caught 94.75% of reversals. It is an empirical safeguard, and it can still miss some.' },
+          { short: 'Uncertainty', status: '5.25%', cls: 'stop', q: 'What false-promotion rate remains?', metric: 'Down from 71.1% for the naive rule to 5.25%', rule: 'Temporal direction match', verdict: 'A large cut in false promotion under shift.' },
+          { short: 'Outcome', status: 'GUARD', cls: 'warn', q: 'What is the lesson?', metric: 'The 5.25% residual risk is a finite-sample effect and stays above zero', rule: 'Honest reporting', verdict: 'The safeguard works well, and external checks still matter.' }
         ]
       }
     }
@@ -410,7 +410,7 @@
       })
     )
 
-    const replayBtn = h('button', { className: 'vis-btn', type: 'button', textContent: 'Replay gate pulse' })
+    const replayBtn = h('button', { className: 'vis-btn', type: 'button', textContent: 'Replay flow animation' })
     const introP = h('p', { className: 'vis-summary-line' })
     const svgBox = h('div', { className: 'vis-svg-frame' })
     const detailCard = h('div', { className: 'vis-detail-card vis-detail-grid' })
@@ -433,9 +433,9 @@
 
       const gData = sc.gates[selectedGate]
       detailCard.replaceChildren(
-        h('div', null, h('strong', { textContent: 'Gate ' + (selectedGate + 1) + ': ' + gData.short + ' [' + gData.status + ']' }), h('p', { textContent: gData.q })),
-        h('div', null, h('strong', { textContent: 'Empirical Evidence' }), h('p', { textContent: gData.metric })),
-        h('div', null, h('strong', { textContent: 'Decision Rule & Verdict' }), h('p', { textContent: gData.rule + ' — ' + gData.verdict }))
+        h('div', null, h('strong', { textContent: 'Step ' + (selectedGate + 1) + ': ' + gData.short + ' (' + gData.status + ')' }), h('p', { textContent: gData.q })),
+        h('div', null, h('strong', { textContent: 'What we observed' }), h('p', { textContent: gData.metric })),
+        h('div', null, h('strong', { textContent: 'What we concluded' }), h('p', { textContent: 'Our rule: ' + gData.rule + '. ' + gData.verdict }))
       )
 
       const height = sc.naiveRate !== null ? 295 : 210
@@ -443,7 +443,8 @@
         viewBox: '0 0 920 ' + height,
         class: 'vis-svg',
         role: 'img',
-        'aria-label': 'Seven-step validity gate flow for ' + sc.label
+        'aria-label': 'Seven-step validity gate flow for ' + sc.label,
+        'data-pulse-run': String(pulseTick)
       })
 
       // Connector wires across the 7 horizontal cards
@@ -512,19 +513,19 @@
         svg.append(gEl)
       })
 
-      svg.append(svgEl('text', { x: 18, y: 168, class: 'svg-hint-text' }, 'Click any gate node to inspect its empirical evidence, CI, and boundary. (Run pulse #' + pulseTick + ')'))
+      svg.append(svgEl('text', { x: 18, y: 168, class: 'svg-hint-text' }, 'Select any step to see what we tested, the numbers we observed, and what happened next.'))
 
       // Simulation Naive vs Full Gate Promotion Comparison Bar
       if (sc.naiveRate !== null) {
         const barW = 540
         svg.append(
           svgEl('rect', { x: 18, y: 186, width: 884, height: 92, rx: 8, class: 'svg-panel svg-panel--soft' }),
-          svgEl('text', { x: 34, y: 210, class: 'svg-node-title' }, 'Simulation Promotion Comparison (2,000 Replicates)'),
+          svgEl('text', { x: 34, y: 210, class: 'svg-node-title' }, 'How often each rule promotes a cohort (2,000 runs)'),
           svgEl('text', { x: 34, y: 236, class: 'svg-node-sub' }, 'Naive internal rule'),
           svgEl('rect', { x: 196, y: 223, width: barW, height: 16, rx: 4, class: 'svg-bar-track' }),
           svgEl('rect', { x: 196, y: 223, width: Math.max(3, (sc.naiveRate / 100) * barW).toFixed(1), height: 16, rx: 4, class: 'svg-bar-naive' }),
           svgEl('text', { x: 748, y: 236, class: 'svg-node-title' }, sc.naiveRate.toFixed(sc.naiveRate < 5 ? 2 : 1) + '%'),
-          svgEl('text', { x: 34, y: 264, class: 'svg-node-sub' }, 'Full complete gate'),
+          svgEl('text', { x: 34, y: 264, class: 'svg-node-sub' }, 'Our complete gate'),
           svgEl('rect', { x: 196, y: 251, width: barW, height: 16, rx: 4, class: 'svg-bar-track' }),
           svgEl('rect', { x: 196, y: 251, width: Math.max(3, (sc.gateRate / 100) * barW).toFixed(1), height: 16, rx: 4, class: 'svg-bar-gate' }),
           svgEl('text', { x: 748, y: 264, class: 'svg-node-title' }, sc.gateRate.toFixed(sc.gateRate < 10 ? 2 : 1) + '%')
@@ -557,8 +558,8 @@
 
     let view = 'era'
     const viewButtons = [
-      { id: 'era', label: 'Enrollment-Era Shift (2019 vs. 2020+)' },
-      { id: 'uq', label: 'Coverage vs. Selective Risk (AURC)' }
+      { id: 'era', label: 'Post-2020 Protocol Shift' },
+      { id: 'uq', label: 'Interval Width vs. Error Ranking' }
     ].map((item, idx) =>
       h('button', {
         className: 'vis-tab',
@@ -586,7 +587,7 @@
 
       if (view === 'era') {
         svg.append(
-          svgEl('text', { x: 24, y: 26, class: 'svg-kicker svg-kicker--teal' }, 'OPERATIONAL ERA SHIFT: THROUGH 2019 (N = 616) VS. 2020 ONWARD (N = 442)'),
+          svgEl('text', { x: 24, y: 26, class: 'svg-kicker svg-kicker--teal' }, 'ENROLLED THROUGH 2019 (N = 616) VS. 2020 ONWARD (N = 442)'),
           svgEl('rect', { x: 560, y: 12, width: 12, height: 12, rx: 2, class: 'svg-bar-era-old' }),
           svgEl('text', { x: 578, y: 22, class: 'svg-node-sub' }, 'Through 2019'),
           svgEl('rect', { x: 700, y: 12, width: 12, height: 12, rx: 2, class: 'svg-bar-era-new' }),
@@ -594,10 +595,10 @@
         )
 
         const rows = [
-          { name: 'MoCA slope recorded', oldVal: 75.3, newVal: 42.0, oldLbl: '75.3%', newLbl: '42.0% (-33.3 pts)' },
-          { name: 'Active LEDD recorded', oldVal: 93.3, newVal: 76.5, oldLbl: '93.3%', newLbl: '76.5% (-16.8 pts)' },
-          { name: 'DaT-SPECT recorded', oldVal: 97.0, newVal: 98.1, oldLbl: '97.0%', newLbl: '98.1% (+1.1 pts)' },
-          { name: 'Prior visits (norm. /6)', oldVal: 81.3, newVal: 52.8, oldLbl: '4.88 visits', newLbl: '3.17 visits (SMD -1.91)' }
+          { name: 'MoCA slope on record', oldVal: 75.3, newVal: 42.0, oldLbl: '75.3%', newLbl: '42.0% (-33.3 pts)' },
+          { name: 'Active LEDD on record', oldVal: 93.3, newVal: 76.5, oldLbl: '93.3%', newLbl: '76.5% (-16.8 pts)' },
+          { name: 'DaT-SPECT on record', oldVal: 97.0, newVal: 98.1, oldLbl: '97.0%', newLbl: '98.1% (+1.1 pts)' },
+          { name: 'Prior visits (out of 6)', oldVal: 81.3, newVal: 52.8, oldLbl: '4.88 visits', newLbl: '3.17 visits (SMD -1.91)' }
         ]
         rows.forEach((row, idx) => {
           const y0 = 56 + idx * 58
@@ -614,14 +615,14 @@
         })
 
         noteBox.replaceChildren(
-          h('strong', { textContent: 'Era classifier AUC = 0.978 (95% CI 0.969-0.987): protocol shifts mimic signal' }),
+          h('strong', { textContent: 'A simple classifier tells the two eras apart with AUC = 0.978 (95% CI 0.969-0.987)' }),
           h('p', {
             textContent:
-              'After freezing weights before 1 January 2020, biological values lost statistical support (delta R^2 = +0.005, CI -0.023 to +0.033) while observation-process features alone retained delta R^2 = +0.009 due to post-2020 capture changes.'
+              'We froze the model before 1 January 2020. Afterwards the biological values lost their statistical support (delta R^2 = +0.005, CI -0.023 to +0.033), while the features that only describe how records were collected kept delta R^2 = +0.009. That shows how much the way data were captured changed after 2020.'
           })
         )
       } else {
-        svg.append(svgEl('text', { x: 24, y: 26, class: 'svg-kicker svg-kicker--brick' }, 'SELECTIVE RISK CURVES ACROSS RETAINED COHORT FRACTION (50% TO 100%)'))
+        svg.append(svgEl('text', { x: 24, y: 26, class: 'svg-kicker svg-kicker--brick' }, 'ERROR WHEN WE KEEP ONLY THE MOST CONFIDENT PREDICTIONS (100% TO 50% KEPT)'))
         const left = 80
         const right = 540
         const top = 48
@@ -642,7 +643,7 @@
           svg.append(svgEl('text', { x: px(r), y: bottom + 22, 'text-anchor': 'middle', class: 'svg-axis-label' }, r + '%'))
         )
         svg.append(
-          svgEl('text', { x: (left + right) / 2, y: bottom + 44, 'text-anchor': 'middle', class: 'svg-axis-label' }, 'Retained predictions (ordered lowest to highest uncertainty)'),
+          svgEl('text', { x: (left + right) / 2, y: bottom + 44, 'text-anchor': 'middle', class: 'svg-axis-label' }, 'Share of predictions kept (most confident first)'),
           svgEl('polyline', { points: rets.map((r, i) => px(r).toFixed(1) + ',' + py(clin[i]).toFixed(1)).join(' '), fill: 'none', class: 'svg-curve-clin' }),
           svgEl('polyline', { points: rets.map((r, i) => px(r).toFixed(1) + ',' + py(src[i]).toFixed(1)).join(' '), fill: 'none', class: 'svg-curve-src' })
         )
@@ -656,22 +657,22 @@
         // Right summary box
         svg.append(
           svgEl('rect', { x: 576, y: 48, width: 280, height: 214, rx: 8, class: 'svg-panel svg-panel--soft' }),
-          svgEl('text', { x: 594, y: 74, class: 'svg-node-title' }, 'Coverage != Selective Ranking'),
+          svgEl('text', { x: 594, y: 74, class: 'svg-node-title' }, 'Wide Coverage vs. Error Ranking'),
           svgEl('text', { x: 594, y: 102, class: 'svg-node-sub' }, 'Clinical AURC: 6.465'),
           svgEl('text', { x: 594, y: 122, class: 'svg-node-sub' }, 'Source-aware AURC: 6.437'),
           svgEl('text', { x: 594, y: 144, class: 'svg-node-sub svg-node-sub--brick' }, 'Internal delta AURC: -0.027 [-0.092, +0.036]'),
-          svgEl('text', { x: 594, y: 164, class: 'svg-node-sub svg-node-sub--brick' }, 'Post-2020 calendar: +0.054 (reversed)'),
+          svgEl('text', { x: 594, y: 164, class: 'svg-node-sub svg-node-sub--brick' }, 'After 2020: +0.054 (direction reverses)'),
           svgEl('line', { x1: 594, y1: 180, x2: 836, y2: 180, class: 'svg-grid-line' }),
-          svgEl('text', { x: 594, y: 204, class: 'svg-node-sub' }, '90% participant coverage: 90.6% (row 97.7%)'),
-          svgEl('text', { x: 594, y: 224, class: 'svg-node-sub' }, 'Mean interval width: 47.82 pts (5.1x SD)'),
+          svgEl('text', { x: 594, y: 204, class: 'svg-node-sub' }, 'Participants fully covered: 90.6% (rows 97.7%)'),
+          svgEl('text', { x: 594, y: 224, class: 'svg-node-sub' }, 'Average interval width: 47.82 points (5.1x SD)'),
           svgEl('text', { x: 594, y: 246, class: 'svg-badge-text svg-badge-text--gold' }, 'VERDICT: ABSTAIN')
         )
 
         noteBox.replaceChildren(
-          h('strong', { textContent: 'Participant-grouped conformal intervals calibrate width without isolating a low-error group' }),
+          h('strong', { textContent: 'Our intervals reach their coverage target but do not single out a low-error group' }),
           h('p', {
             textContent:
-              'Intervals cover all cutoffs for 90.6% of participants because they widen to 47.82 MDS-UPDRS III points, while residual uncertainty scores overlap with the clinical baseline internally and reverse sign after 2020.'
+              'For 90.6% of participants the interval covers every cutoff, because it stretches to 47.82 MDS-UPDRS III points. Inside the cohort the uncertainty score ranks errors about as well as the clinical baseline does, and after 2020 the ranking points the other way.'
           })
         )
       }
@@ -695,44 +696,44 @@
 
     const cases = {
       A: {
-        label: 'Case A: Concordant (+/+)',
+        label: 'Case A · Right-body',
         lPut: 0.62, rPut: 1.07, putSigned: '+0.266',
         lCau: 1.82, rCau: 2.19, cauSigned: '+0.092',
         lMot: 9, rMot: 11, motSigned: '+0.100',
         status: 'CONCORDANT', cls: 'pass',
         affectedBrain: 'left', affectedBody: 'right',
         ridgeSigned: '+0.249', ridgeClin: '+0.106', cqrMed: '+0.170 [-1.000, +0.549]', observed: '0.000',
-        summary: 'Lower left putamen binding (0.62 vs 1.07) maps contralaterally across the descending tract to greater right-body motor burden (11 vs 9). At 12 months, clinical balance returned to 0.000.'
+        summary: 'The left putamen binds less tracer (0.62 versus 1.07), and through the crossed motor pathways that matches heavier signs on the right side of the body (11 versus 9). Twelve months later the balance between the two sides had returned to 0.000.'
       },
       B: {
-        label: 'Case B: Mirror (-/-)',
+        label: 'Case B · Left-body',
         lPut: 1.26, rPut: 0.56, putSigned: '-0.385',
         lCau: 2.43, rCau: 2.19, cauSigned: '-0.052',
         lMot: 6, rMot: 2, motSigned: '-0.500',
         status: 'MIRROR CONCORDANT', cls: 'pass',
         affectedBrain: 'right', affectedBody: 'left',
         ridgeSigned: '-0.472', ridgeClin: '-0.322', cqrMed: '-0.443 [-1.000, -0.089]', observed: '-0.500',
-        summary: 'Lower right putamen binding (0.56 vs 1.26) maps contralaterally to left-body motor burden (6 vs 2). Signed imaging shifted the 12-month forecast to -0.472 near the -0.500 outcome.'
+        summary: 'The right putamen binds less tracer (0.56 versus 1.26), matching heavier signs on the left side of the body (6 versus 2). Signed imaging moved our 12-month forecast to -0.472, close to the -0.500 we observed.'
       },
       C: {
-        label: 'Case C: Near-Symmetric (Weak DaT)',
+        label: 'Case C · Balanced scan',
         lPut: 0.58, rPut: 0.57, putSigned: '-0.009',
         lCau: 1.19, rCau: 1.73, cauSigned: '+0.185',
         lMot: 1, rMot: 11, motSigned: '+0.833',
         status: 'NEAR-SYMMETRIC PUTAMEN', cls: 'warn',
         affectedBrain: 'none', affectedBody: 'right',
         ridgeSigned: '+0.538', ridgeClin: '+0.647', cqrMed: '+0.603 [-1.000, +1.000]', observed: '0.000',
-        summary: 'Putamen binding is nearly balanced (0.58 vs 0.57; |-0.009| <= 0.03) despite marked right-body motor signs (11 vs 1). Positive caudate asymmetry (+0.185) is shown as regional context only.'
+        summary: 'Putamen binding is almost even (0.58 versus 0.57), yet the right side of the body carries far more motor burden (11 versus 1). The scan gives little direction here. Caudate asymmetry (+0.185) appears only as extra regional context.'
       },
       D: {
-        label: 'Case D: Conflict (+/-)',
+        label: 'Case D · Scan-exam conflict',
         lPut: 0.15, rPut: 0.76, putSigned: '+0.670',
         lCau: 2.12, rCau: 2.28, cauSigned: '+0.036',
         lMot: 12, rMot: 9, motSigned: '-0.143',
         status: 'DIRECTIONAL CONFLICT', cls: 'stop',
         affectedBrain: 'left', affectedBody: 'left',
         ridgeSigned: '+0.333', ridgeClin: '-0.073', cqrMed: '-0.031 [-1.000, +0.333]', observed: '+0.143',
-        summary: 'Severe left putamen loss (0.15 vs 0.76; ratio +0.670) coexists with ipsilateral left-body motor predominance (12 vs 9; -0.143), exposing baseline conflict before follow-up reversed to +0.143.'
+        summary: 'The left putamen is severely depleted (0.15 versus 0.76), yet the left side of the body carries slightly more burden (12 versus 9). Scan and examination disagree about direction, and by follow-up the balance had turned to +0.143.'
       }
     }
 
@@ -755,7 +756,7 @@
       className: 'vis-btn',
       type: 'button',
       'aria-pressed': 'false',
-      textContent: 'Include Caudate Context'
+      textContent: 'Show Caudate SBR Context'
     })
 
     const layoutGrid = h('div', { className: 'vis-split-layout' })
@@ -777,7 +778,7 @@
 
       // Brain outline boxes (Left and Right hemispheres)
       svg.append(
-        svgEl('text', { x: 300, y: 20, 'text-anchor': 'middle', class: 'svg-kicker svg-kicker--teal' }, 'BRAIN STRIATUM -> DECUSSATING TRACT -> BODY MOTOR SIGN'),
+        svgEl('text', { x: 300, y: 20, 'text-anchor': 'middle', class: 'svg-kicker svg-kicker--teal' }, 'STRIATAL DOPAMINE (BRAIN)  ->  CROSSING MOTOR TRACT  ->  BODY SYMPTOMS'),
         svgEl('rect', { x: 40, y: 34, width: 220, height: 112, rx: 14, class: 'svg-panel ' + (c.affectedBrain === 'left' ? 'svg-hemi-affected' : 'svg-hemi-normal') }),
         svgEl('rect', { x: 340, y: 34, width: 220, height: 112, rx: 14, class: 'svg-panel ' + (c.affectedBrain === 'right' ? 'svg-hemi-affected' : 'svg-hemi-normal') }),
         svgEl('text', { x: 150, y: 54, 'text-anchor': 'middle', class: 'svg-node-title' }, 'Left Hemisphere (Putamen)'),
@@ -827,7 +828,7 @@
 
       svg.append(
         svgEl('rect', { x: 228, y: 184, width: 144, height: 24, rx: 4, class: 'svg-panel svg-panel--soft' }),
-        svgEl('text', { x: 300, y: 200, 'text-anchor': 'middle', class: 'svg-node-sub' }, c.status === 'DIRECTIONAL CONFLICT' ? 'Ipsilateral / Conflicting' : 'Contralateral Crossing')
+        svgEl('text', { x: 300, y: 200, 'text-anchor': 'middle', class: 'svg-node-sub' }, c.status === 'DIRECTIONAL CONFLICT' ? 'Same side (conflict)' : 'Pathway crosses sides')
       )
 
       // Bottom Body Boxes: Left Body (left box) and Right Body (right box)
@@ -840,7 +841,7 @@
         svgEl('text', { x: 450, y: 286, 'text-anchor': 'middle', class: 'svg-motor-val' }, String(c.rMot) + ' pts'),
         svgEl('text', { x: 150, y: 308, 'text-anchor': 'middle', class: 'svg-node-sub' }, c.affectedBody === 'left' ? 'Greater motor burden' : 'Lower motor burden'),
         svgEl('text', { x: 450, y: 308, 'text-anchor': 'middle', class: 'svg-node-sub' }, c.affectedBody === 'right' ? 'Greater motor burden' : 'Lower motor burden'),
-        svgEl('text', { x: 300, y: 340, 'text-anchor': 'middle', class: 'svg-badge-text' }, 'Clinical Laterality (R-L)/(R+L): ' + c.motSigned + '   |   Status: ' + c.status)
+        svgEl('text', { x: 300, y: 340, 'text-anchor': 'middle', class: 'svg-badge-text' }, 'Motor laterality (R-L)/(R+L): ' + c.motSigned + '  ·  ' + c.status)
       )
 
       svgFrame.replaceChildren(svg)
@@ -852,11 +853,11 @@
         h(
           'dl',
           { className: 'vis-kv-list' },
-          h('div', null, h('dt', { textContent: 'Observed baseline' }), h('dd', { textContent: 'DaT ' + c.putSigned + ' | Motor ' + c.motSigned })),
-          h('div', null, h('dt', { textContent: 'Clinical ridge 12m forecast' }), h('dd', { textContent: c.ridgeClin })),
-          h('div', null, h('dt', { textContent: 'Signed-DaT ridge 12m forecast' }), h('dd', { textContent: c.ridgeSigned })),
-          h('div', null, h('dt', { textContent: 'Separate CQR median [90%]' }), h('dd', { textContent: c.cqrMed })),
-          h('div', null, h('dt', { textContent: 'Observed 12m laterality' }), h('dd', { textContent: c.observed }))
+          h('div', null, h('dt', { textContent: 'Baseline picture' }), h('dd', { textContent: 'Scan ' + c.putSigned + ' · Exam ' + c.motSigned })),
+          h('div', null, h('dt', { textContent: 'Clinical-only forecast at 12 months' }), h('dd', { textContent: c.ridgeClin })),
+          h('div', null, h('dt', { textContent: 'Forecast with signed DaT at 12 months' }), h('dd', { textContent: c.ridgeSigned })),
+          h('div', null, h('dt', { textContent: 'Separate interval model (median, 90%)' }), h('dd', { textContent: c.cqrMed })),
+          h('div', null, h('dt', { textContent: 'What we observed at 12 months' }), h('dd', { textContent: c.observed }))
         )
       )
     }
@@ -922,30 +923,30 @@
 
     const datasets = {
       ppmi: {
-        label: 'PPMI Discovery (n = 1,367)',
+        label: 'PPMI Cohort (n = 1,367)',
         pts: ppmiPts,
         stats: {
-          signed: { r: 'r = 0.676 (P = 1.56e-183)', conc: '82.1% contralateral (1,092 / 1,330)', desc: 'Quadrants I & III separate left-dominant and right-dominant patients cleanly.' },
-          unsigned: { r: 'r = 0.206 (attenuated sharply)', conc: 'Mirror pairs fold onto identical points', desc: 'Dropping sign folds negative imaging & motor values across zero, merging Case A and Case B mirror orientations.' },
-          mean: { r: 'Delta R^2 = 0.000 over clinical', conc: 'Hemispheric side erased completely', desc: 'Averaging (L + R)/2 retains overall dopaminergic loss but collapses all lateral asymmetry.' }
+          signed: { r: 'r = 0.676 (P = 1.56e-183)', conc: '82.1% contralateral (1,092 of 1,330)', desc: 'Positive and negative asymmetries fall in opposite corners, so left-dominant and right-dominant patients separate cleanly.' },
+          unsigned: { r: 'r = 0.206 (weakened sharply)', conc: 'Mirror-image patients land on the same spot', desc: 'Once we drop the sign, negative values fold across zero and Case A and Case B look identical.' },
+          mean: { r: 'Delta R^2 = 0.000 over the clinical baseline', conc: 'The side information is gone', desc: 'Averaging left and right still tells us how much dopamine binding is lost overall, and it can no longer say on which side.' }
         }
       },
       s4: {
-        label: 'Independent S4 OFF-State (n = 56)',
+        label: 'S4 Replication (n = 56)',
         pts: s4Pts,
         stats: {
-          signed: { r: 'r = 0.551 (95% CI 0.363-0.701)', conc: '75.9% contralateral (41 / 54 non-tied)', desc: 'Exact same sign rule replicates in independent S4 OFF-state cohorts without cohort-specific flipping.' },
-          unsigned: { r: 'r = 0.058 (P = 0.672, null)', conc: 'Signal vanishes without direction', desc: 'Once sign is stripped, unsigned asymmetry loses correlation with motor laterality in S4.' },
-          mean: { r: 'Undirected scalar only', conc: 'Cannot orient body side', desc: 'Mean bilateral putamen binding indexes severity magnitude without lateral direction.' }
+          signed: { r: 'r = 0.551 (95% CI 0.363-0.701)', conc: '75.9% contralateral (41 of 54 non-tied)', desc: 'The same sign rule replicates in the independent S4 OFF-state cohort with no flipping or retuning.' },
+          unsigned: { r: 'r = 0.058 (P = 0.672)', conc: 'The signal disappears without direction', desc: 'Without the sign, asymmetry size no longer tracks motor laterality in S4.' },
+          mean: { r: 'A single severity-style number', conc: 'It cannot orient the body side', desc: 'Mean bilateral putamen binding reflects how severe the loss is and carries no left-right direction.' }
         }
       },
       pairs: {
-        label: '365 Opposite-Sign Matched Pairs',
+        label: '365 Mirror-Image Pairs',
         pts: pairsPts,
         stats: {
-          signed: { r: 'Median forecast separation: 0.823', conc: '365 opposite-imaging pairs (281 opp. clinical)', desc: 'Within tight calipers on motor total, mean SBR and asymmetry magnitude, signed coordinates keep mirror pairs distinct.' },
-          unsigned: { r: 'Pairs collapse on top of each other', conc: 'Apparent magnitude indistinguishable', desc: 'Unsigned summaries treat +0.35 and -0.35 asymmetries as equal, hiding opposing hemisphere states behind identical scalars.' },
-          mean: { r: 'Mean-SBR difference <= 0.10 caliper', conc: 'Clinical prediction separation drops to 0.736', desc: 'Because baseline clinical state already includes laterality, clinical+mean-SBR omits the additional imaging separation.' }
+          signed: { r: 'Median forecast separation: 0.823', conc: '365 opposite-imaging pairs (281 also opposite clinically)', desc: 'These pairs match closely on motor total, mean SBR and asymmetry size, and the signed coordinate still keeps each mirror pair apart.' },
+          unsigned: { r: 'Pairs collapse onto each other', conc: 'Their asymmetry looks identical', desc: 'An unsigned summary treats +0.35 and -0.35 as the same value, hiding two opposite hemisphere states behind one number.' },
+          mean: { r: 'Mean-SBR difference within a 0.10 caliper', conc: 'Clinical-only separation is 0.736 versus 0.823 with signed imaging', desc: 'The clinical baseline already holds laterality, so a model with mean SBR leaves out the extra imaging separation.' }
         }
       }
     }
@@ -968,9 +969,9 @@
     )
 
     const modes = [
-      { id: 'signed', label: '1. Signed (R-L)/(R+L)' },
-      { id: 'unsigned', label: '2. Unsigned |R-L|/(R+L)' },
-      { id: 'mean', label: '3. Bilateral Mean (R+L)/2' }
+      { id: 'signed', label: 'Keep Sign (R-L)/(R+L)' },
+      { id: 'unsigned', label: 'Drop Sign |R-L|/(R+L)' },
+      { id: 'mean', label: 'Average Both Sides' }
     ]
     const modeTabs = modes.map((m, idx) =>
       h('button', {
@@ -994,7 +995,7 @@
       splitGrid,
       h('p', {
         className: 'evidence-footnote',
-        textContent: 'Schematic scatter illustrates published correlations, concordances, Cases A-D landmarks and matched-pair behavior without plotting row-level controlled participant files.'
+        textContent: 'This schematic redraws our published correlations, concordance rates, the four Case A-D landmarks and the matched-pair behavior. It is an illustration, and no row-level participant data are plotted.'
       })
     )
 
@@ -1023,14 +1024,14 @@
         svgEl('rect', { x: left, y: top, width: right - left, height: bottom - top, class: 'svg-panel svg-panel--soft' }),
         svgEl('line', { x1: left, x2: right, y1: toPxY(0), y2: toPxY(0), class: 'svg-zero-axis' }),
         svgEl('line', { x1: toPxX(0), x2: toPxX(0), y1: top, y2: bottom, class: 'svg-zero-axis' }),
-        svgEl('text', { x: (left + right) / 2, y: 316, 'text-anchor': 'middle', class: 'svg-axis-label' }, currentMode === 'signed' ? 'Putamen signed asymmetry (R-L)/(R+L)' : currentMode === 'unsigned' ? 'Unsigned asymmetry magnitude |R-L|/(R+L) [folded]' : 'Centered bilateral mean SBR (R+L)/2 [no direction]'),
-        svgEl('text', { x: 18, y: (top + bottom) / 2, transform: 'rotate(-90 18 ' + ((top + bottom) / 2) + ')', 'text-anchor': 'middle', class: 'svg-axis-label' }, currentMode === 'mean' ? 'Collapsed lateral axis' : 'Motor laterality')
+        svgEl('text', { x: (left + right) / 2, y: 316, 'text-anchor': 'middle', class: 'svg-axis-label' }, currentMode === 'signed' ? 'Putamen signed asymmetry (R-L)/(R+L)' : currentMode === 'unsigned' ? 'Asymmetry size |R-L|/(R+L) (sign dropped)' : 'Average binding (R+L)/2 (no direction)'),
+        svgEl('text', { x: 18, y: (top + bottom) / 2, transform: 'rotate(-90 18 ' + ((top + bottom) / 2) + ')', 'text-anchor': 'middle', class: 'svg-axis-label' }, currentMode === 'mean' ? 'Side information collapsed' : 'Motor laterality')
       )
 
       if (currentMode === 'signed') {
         svg.append(
-          svgEl('text', { x: right - 10, y: top + 18, 'text-anchor': 'end', class: 'svg-quad-label' }, 'Lower L DaT / R Motor (+)'),
-          svgEl('text', { x: left + 10, y: bottom - 10, class: 'svg-quad-label' }, 'Lower R DaT / L Motor (-)')
+          svgEl('text', { x: right - 10, y: top + 18, 'text-anchor': 'end', class: 'svg-quad-label' }, 'Lower left DaT, heavier right body (+)'),
+          svgEl('text', { x: left + 10, y: bottom - 10, class: 'svg-quad-label' }, 'Lower right DaT, heavier left body (-)')
         )
       }
 
@@ -1073,7 +1074,7 @@
       // Update axis titles right away without destroying circles so positions morph smoothly
       const xAxisText = svgBox.querySelectorAll('text.svg-axis-label')[0]
       if (xAxisText) {
-        xAxisText.textContent = currentMode === 'signed' ? 'Putamen signed asymmetry (R-L)/(R+L)' : currentMode === 'unsigned' ? 'Unsigned asymmetry magnitude |R-L|/(R+L) [folded]' : 'Centered bilateral mean SBR (R+L)/2 [no direction]'
+        xAxisText.textContent = currentMode === 'signed' ? 'Putamen signed asymmetry (R-L)/(R+L)' : currentMode === 'unsigned' ? 'Asymmetry size |R-L|/(R+L) (sign dropped)' : 'Average binding (R+L)/2 (no direction)'
       }
       const start = Date.now()
       const duration = 550
@@ -1116,7 +1117,7 @@
         b.setAttribute('aria-pressed', String(sel))
       })
       statPanel.replaceChildren(
-        h('span', { className: 'vis-pill vis-pill--' + (currentMode === 'signed' ? 'pass' : 'stop'), textContent: currentMode.toUpperCase() + ' SUMMARY' }),
+        h('span', { className: 'vis-pill vis-pill--' + (currentMode === 'signed' ? 'pass' : 'stop'), textContent: ({ signed: 'DIRECTION KEPT', unsigned: 'SIGN ERASED', mean: 'SIDES AVERAGED' })[currentMode] }),
         h('h3', { textContent: info.r }),
         h('p', { className: 'vis-panel-text', textContent: info.conc }),
         h('p', { className: 'vis-panel-text', textContent: info.desc })
@@ -1149,14 +1150,14 @@
     let cutoff = '0.03'
 
     const cutoffOr = {
-      '0.02': { or: 0.412, lo: 0.198, hi: 0.705, label: 'Threshold 0.02: OR = 0.412 (0.198-0.705)' },
-      '0.03': { or: 0.335, lo: 0.152, hi: 0.581, label: 'Threshold 0.03 (Primary): OR = 0.335 (0.152-0.581)' },
-      '0.05': { or: 0.242, lo: 0.092, hi: 0.428, label: 'Threshold 0.05: OR = 0.242 (0.092-0.428)' }
+      '0.02': { or: 0.412, lo: 0.198, hi: 0.705, label: 'Cutoff 0.02: OR = 0.412 (0.198-0.705)' },
+      '0.03': { or: 0.335, lo: 0.152, hi: 0.581, label: 'Cutoff 0.03 (primary): OR = 0.335 (0.152-0.581)' },
+      '0.05': { or: 0.242, lo: 0.092, hi: 0.428, label: 'Cutoff 0.05: OR = 0.242 (0.092-0.428)' }
     }
 
     const viewTabs = [
-      { id: 'persistence', label: '12m Dominant-Side Persistence (n = 1,204)' },
-      { id: 'biomarkers', label: '11 Pre-Landmark Assays (min q = 0.322)' }
+      { id: 'persistence', label: '12-Month Side Stability (n = 1,204)' },
+      { id: 'biomarkers', label: '11 Fluid & Cognitive Markers' }
     ].map((v, idx) =>
       h('button', {
         className: 'vis-tab',
@@ -1175,7 +1176,7 @@
         type: 'button',
         'aria-pressed': String(val === '0.03'),
         'data-cutoff': val,
-        textContent: 'Asymmetry > ' + val
+        textContent: 'Cutoff > ' + val + (val === '0.03' ? ' (primary)' : '')
       })
     )
 
@@ -1203,14 +1204,14 @@
       if (view === 'persistence') {
         const activeCut = cutoffOr[cutoff]
         svg.append(
-          svgEl('text', { x: 24, y: 26, class: 'svg-kicker svg-kicker--teal' }, 'OBSERVED 12-MONTH SIDE PERSISTENCE'),
-          svgEl('text', { x: 460, y: 26, class: 'svg-kicker svg-kicker--brick' }, 'ADJUSTED PERSISTENCE ODDS RATIOS (95% CI)')
+          svgEl('text', { x: 24, y: 26, class: 'svg-kicker svg-kicker--teal' }, 'DOMINANT SIDE STILL THE SAME AT 12 MONTHS'),
+          svgEl('text', { x: 460, y: 26, class: 'svg-kicker svg-kicker--brick' }, 'ODDS OF THE SIDE STAYING THE SAME (95% CI)')
         )
 
         const groups = [
-          { name: 'Concordant (n = 893)', pct: 93.8, cls: 'svg-bar-gate' },
-          { name: 'Near-symmetric (n = 126)', pct: 77.8, cls: 'svg-bar-warn' },
-          { name: 'Discordant (n = 163)', pct: 71.8, cls: 'svg-bar-naive' }
+          { name: 'Scan and exam agree (n = 893)', pct: 93.8, cls: 'svg-bar-gate' },
+          { name: 'Nearly balanced scan (n = 126)', pct: 77.8, cls: 'svg-bar-warn' },
+          { name: 'Scan and exam disagree (n = 163)', pct: 71.8, cls: 'svg-bar-naive' }
         ]
         groups.forEach((g, idx) => {
           const y0 = 56 + idx * 72
@@ -1231,11 +1232,11 @@
         )
 
         const forest = [
-          { lbl: 'Primary Continuous IQR', or: 0.491, lo: 0.297, hi: 0.711, hl: true },
+          { lbl: 'Primary (per IQR)', or: 0.491, lo: 0.297, hi: 0.711, hl: true },
           { lbl: activeCut.label.split(':')[0], or: activeCut.or, lo: activeCut.lo, hi: activeCut.hi, hl: true },
           { lbl: 'Future ties excluded', or: 0.462, lo: 0.257, hi: 0.703, hl: false },
           { lbl: 'Exact-month pairs', or: 0.425, lo: 0.191, hi: 0.689, hl: false },
-          { lbl: '12-36m pooled trajectories', or: 0.629, lo: 0.425, hi: 0.895, hl: false }
+          { lbl: 'Pooled 12 to 36 months', or: 0.629, lo: 0.425, hi: 0.895, hl: false }
         ]
         forest.forEach((f, idx) => {
           const y0 = 64 + idx * 44
@@ -1247,39 +1248,38 @@
         })
 
         detailBox.replaceChildren(
-          h('strong', { textContent: activeCut.label + ' | Primary IQR OR = 0.491 (95% CI 0.297-0.711)' }),
+          h('strong', { textContent: activeCut.label + ' · primary OR = 0.491 (95% CI 0.297-0.711)' }),
           h('p', {
             textContent:
-              'Opposing baseline imaging and clinical signs predict lower 12-month side stability (71.8% vs 93.8%) and slightly higher adjusted prediction error (+0.0212 units/IQR), serving as a longitudinal alignment flag.'
+              'When the scan and the examination point to opposite sides at baseline, the dominant side is less likely to stay the same a year later (71.8% versus 93.8%), and forecast error runs slightly higher (+0.0212 units per IQR). We read this as a useful flag that the two sources disagree.'
           })
         )
       } else {
         svg.append(
-          svgEl('text', { x: 24, y: 26, class: 'svg-kicker svg-kicker--teal' }, 'BENJAMINI-HOCHBERG Q-VALUES ACROSS 11 PRE-LANDMARK MARKERS (LOWER q = STRONGER)'),
+          svgEl('text', { x: 24, y: 26, class: 'svg-kicker svg-kicker--teal' }, 'FALSE-DISCOVERY-ADJUSTED q-VALUES FOR 11 PRE-LANDMARK MARKERS'),
           svgEl('line', { x1: 260 + 0.05 * 560, x2: 260 + 0.05 * 560, y1: 40, y2: 286, class: 'svg-cutoff-line' }),
-          svgEl('text', { x: 260 + 0.05 * 560 + 6, y: 46, class: 'svg-node-sub svg-node-sub--brick' }, 'FDR q = 0.05 cutoff (none reach significance)')
+          svgEl('text', { x: 260 + 0.05 * 560 + 6, y: 46, class: 'svg-node-sub svg-node-sub--brick' }, 'q = 0.05 line: no marker crosses it')
         )
 
         const assays = [
-          { name: 'SAA (positivity: 77.2% vs 88.8%)', q: 0.322, note: 'P = 0.029, q = 0.322' },
-          { name: 'MoCA, NfL, CSF a-syn, AB42 (8 tests)', q: 0.68, note: 'q = 0.44 to 0.88 (NS)' },
-          { name: 'p-tau, t-tau, p-tau217, GCase, GFAP', q: 0.94, note: 'q > 0.88 (NS)' }
+          { name: 'SAA positivity (77.2% vs 88.8%)', from: 0, to: 0.322, note: 'Lowest q = 0.322 (nominal P = 0.029)' },
+          { name: 'The other 10 markers', from: 0.322, to: 1, note: 'Each q sits between 0.322 and 1.0' }
         ]
         assays.forEach((a, idx) => {
-          const y0 = 84 + idx * 66
+          const y0 = 100 + idx * 78
           svg.append(
             svgEl('text', { x: 24, y: y0 + 16, class: 'svg-node-title' }, a.name),
             svgEl('rect', { x: 260, y: y0 + 2, width: 560, height: 18, rx: 4, class: 'svg-bar-track' }),
-            svgEl('rect', { x: 260, y: y0 + 2, width: (a.q * 500).toFixed(1), height: 18, rx: 4, class: 'svg-bar-era-old' }),
-            svgEl('text', { x: 268 + a.q * 500, y: y0 + 15, class: 'svg-node-sub' }, a.note)
+            svgEl('rect', { x: (260 + a.from * 560).toFixed(1), y: y0 + 2, width: ((a.to - a.from) * 560).toFixed(1), height: 18, rx: 4, class: 'svg-bar-era-old' }),
+            svgEl('text', { x: 268, y: y0 + 42, class: 'svg-node-sub' }, a.note)
           )
         })
 
         detailBox.replaceChildren(
-          h('strong', { textContent: 'No Benjamini-Hochberg significant molecular signature (lowest q = 0.322)' }),
+          h('strong', { textContent: 'None of the 11 markers survives multiplicity adjustment (lowest q = 0.322)' }),
           h('p', {
             textContent:
-              'Although nominal SAA positivity differed slightly (77.2% of 57 discordant vs 88.8% of 295 concordant; Fisher P = 0.029), all 11 pre-landmark fluid and cognitive markers remained non-significant after multiplicity adjustment.'
+              'SAA positivity differed a little on its own (77.2% of 57 disagreeing records versus 88.8% of 295 agreeing records; Fisher P = 0.029). After adjusting for multiple testing, all 11 pre-landmark fluid and cognitive markers fall short of significance, so we have no molecular explanation for the disagreement.'
           })
         )
       }
