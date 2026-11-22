@@ -1,0 +1,823 @@
+/* Interactive scientific visualizers and animation layer
+ * CSP-safe (no inline style attributes), reduced-motion aware.
+ */
+
+@keyframes pd-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pd-wire-pulse {
+  0% {
+    stroke-dashoffset: 24;
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+}
+
+@keyframes pd-soft-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes pd-draw-line {
+  from {
+    stroke-dashoffset: 480;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Topbar Motion Toggle */
+.motion-toggle {
+  appearance: none;
+  border: 1px solid var(--line, #cbd6d8);
+  background: #ffffff;
+  color: var(--ink, #14222b);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.motion-toggle:hover,
+.motion-toggle:focus-visible {
+  border-color: var(--teal, #245b5c);
+  background: #f2f7f7;
+  outline: none;
+}
+
+.motion-toggle[aria-pressed='true'] {
+  background: #eef4f4;
+  border-color: var(--teal, #245b5c);
+  color: var(--teal, #245b5c);
+}
+
+/* Preprint / Artifact Badges */
+.preprint-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #c7d6d7;
+  background: #f5f9f9;
+  color: #1f4f50;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.preprint-badge:hover,
+.preprint-badge:focus-visible {
+  background: #e7f0f0;
+  border-color: #245b5c;
+  color: #14222b;
+  outline: none;
+}
+
+/* Shared Interactive Visualizer Shell */
+.vis-shell {
+  margin-top: 22px;
+  border: 1px solid var(--line, #d4dddd);
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 20px 22px;
+}
+
+.vis-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.vis-toolbar,
+.vis-mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.vis-tab,
+.vis-btn {
+  appearance: none;
+  border: 1px solid #cbd6d8;
+  background: #f7fafa;
+  color: #14222b;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.vis-tab:hover,
+.vis-btn:hover {
+  border-color: #245b5c;
+  background: #ecf3f3;
+}
+
+.vis-tab:focus-visible,
+.vis-btn:focus-visible {
+  outline: 2px solid #245b5c;
+  outline-offset: 2px;
+}
+
+.vis-tab[aria-selected='true'],
+.vis-btn[aria-pressed='true'] {
+  background: #245b5c;
+  border-color: #245b5c;
+  color: #ffffff;
+}
+
+.vis-summary-line {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #2c3c46;
+}
+
+.vis-svg-frame {
+  border: 1px solid #e1e8e9;
+  border-radius: 8px;
+  background: #fbfcfc;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+.vis-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 520px;
+  font-family: inherit;
+}
+
+.vis-detail-card {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #dce5e6;
+  border-left: 3px solid #245b5c;
+  border-radius: 6px;
+  background: #f8fbfb;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #1e2d37;
+}
+
+.vis-detail-card strong {
+  display: block;
+  color: #14222b;
+  margin-bottom: 4px;
+}
+
+.vis-detail-card p {
+  margin: 0;
+}
+
+.vis-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.vis-split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.vis-side-panel {
+  border: 1px solid #dce5e6;
+  border-radius: 8px;
+  background: #f9fbfb;
+  padding: 16px 18px;
+}
+
+.vis-side-panel h3 {
+  margin: 10px 0 8px;
+  font-size: 18px;
+  color: #14222b;
+}
+
+.vis-panel-text {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #2f404a;
+}
+
+.vis-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.vis-pill--pass {
+  background: #e1f0ee;
+  color: #194d4d;
+  border: 1px solid #a9cfcc;
+}
+
+.vis-pill--warn {
+  background: #faf0da;
+  color: #7c520d;
+  border: 1px solid #e1c07b;
+}
+
+.vis-pill--stop {
+  background: #fae6e3;
+  color: #8f2d20;
+  border: 1px solid #e3aba3;
+}
+
+.vis-kv-list {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.vis-kv-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #e3eaeb;
+  font-size: 13.5px;
+}
+
+.vis-kv-list dt {
+  color: #55646d;
+  font-weight: 500;
+}
+
+.vis-kv-list dd {
+  margin: 0;
+  font-weight: 700;
+  color: #14222b;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* SVG Typography & Surfaces */
+.svg-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  fill: #4f5f68;
+}
+
+.svg-kicker--brick {
+  fill: #9b3728;
+}
+
+.svg-kicker--teal {
+  fill: #1f5556;
+}
+
+.svg-panel {
+  fill: #ffffff;
+  stroke: #cfdadd;
+  stroke-width: 1.25;
+}
+
+.svg-panel--soft {
+  fill: #f4f7f8;
+  stroke: #d7e0e2;
+}
+
+.svg-panel--brick {
+  fill: #fdf7f6;
+  stroke: #dfb6b0;
+}
+
+.svg-panel--teal {
+  fill: #f3f9f8;
+  stroke: #b4d1cf;
+}
+
+.svg-panel--hyp {
+  fill: #fcfaf4;
+  stroke: #d8c89e;
+  stroke-dasharray: 5 3;
+}
+
+.svg-card {
+  fill: #ffffff;
+  stroke: #dde5e6;
+  stroke-width: 1;
+}
+
+.svg-dot-observed {
+  fill: #245b5c;
+}
+
+.svg-node-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: #14222b;
+}
+
+.svg-node-sub {
+  font-size: 11px;
+  font-weight: 500;
+  fill: #51616a;
+}
+
+.svg-node-sub--brick {
+  fill: #963526;
+  font-weight: 600;
+}
+
+.svg-badge-text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #14222b;
+}
+
+.svg-badge-text--teal {
+  fill: #1c5354;
+}
+
+.svg-badge-text--gold {
+  fill: #8c5a0f;
+}
+
+.svg-hint-text {
+  font-size: 11.5px;
+  fill: #5a6a73;
+  font-style: italic;
+}
+
+/* Animated Connector Paths */
+.svg-flow-wire {
+  fill: none;
+  stroke-width: 2.2;
+}
+
+.svg-flow-wire--brick {
+  stroke: #dca8a0;
+}
+
+.svg-flow-wire--teal {
+  stroke: #9ec4c2;
+}
+
+.svg-flow-dashed {
+  fill: none;
+  stroke: #9fb0b5;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.svg-flow-pulse {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 8 28;
+  animation: pd-dash-flow 1.8s linear infinite;
+}
+
+.svg-flow-pulse--brick {
+  stroke: #b44332;
+}
+
+.svg-flow-pulse--teal {
+  stroke: #245b5c;
+}
+
+.epistemic-node {
+  transition: opacity 0.25s ease;
+}
+
+.epistemic-node.is-focused {
+  opacity: 1;
+}
+
+.epistemic-node.is-dimmed {
+  opacity: 0.28;
+}
+
+/* Hub & Gate Status Pills */
+.svg-gate-pill--pass,
+.svg-gate-box--pass {
+  fill: #f0f8f7;
+  stroke: #5f9d9b;
+  stroke-width: 1.3;
+}
+
+.svg-gate-pill--warn,
+.svg-gate-box--warn {
+  fill: #fcf7eb;
+  stroke: #cfa250;
+  stroke-width: 1.3;
+}
+
+.svg-gate-pill--stop,
+.svg-gate-box--stop {
+  fill: #fdf2f0;
+  stroke: #ca6859;
+  stroke-width: 1.3;
+}
+
+.svg-pill-title {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #14222b;
+}
+
+.svg-pill-status {
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.svg-pill-status--pass {
+  fill: #1d5758;
+}
+
+.svg-pill-status--warn {
+  fill: #8b5b10;
+}
+
+.svg-pill-status--stop {
+  fill: #9b3324;
+}
+
+.svg-gate-node {
+  cursor: pointer;
+}
+
+.svg-gate-node:focus-visible {
+  outline: none;
+}
+
+.svg-gate-node:focus-visible .svg-gate-box,
+.svg-gate-box.is-selected {
+  stroke-width: 2.6;
+  stroke: #14222b;
+}
+
+.svg-step-badge--pass,
+.svg-status-chip--pass {
+  fill: #245b5c;
+}
+
+.svg-step-badge--warn,
+.svg-status-chip--warn {
+  fill: #9b6714;
+}
+
+.svg-step-badge--stop,
+.svg-status-chip--stop {
+  fill: #a93b2b;
+}
+
+.svg-step-num,
+.svg-status-chip-text {
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #ffffff;
+}
+
+.svg-wire-ok {
+  stroke: #9cc0be;
+  stroke-width: 2.5;
+}
+
+.svg-wire-stop {
+  stroke: #d67a6c;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 3;
+}
+
+.svg-wire-pulse {
+  stroke: #1f5d5e;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 18;
+  animation: pd-wire-pulse 1.5s linear infinite;
+}
+
+.svg-wire-pulse--delay-0 {
+  animation-delay: 0s;
+}
+
+.svg-wire-pulse--delay-1 {
+  animation-delay: 0.25s;
+}
+
+.svg-wire-pulse--delay-2 {
+  animation-delay: 0.5s;
+}
+
+/* Bars & Curves */
+.svg-bar-track {
+  fill: #e6eded;
+}
+
+.svg-bar-naive,
+.svg-bar-era-new {
+  fill: #b44332;
+  transition: width 0.35s ease;
+}
+
+.svg-bar-gate,
+.svg-bar-era-old {
+  fill: #245b5c;
+  transition: width 0.35s ease;
+}
+
+.svg-bar-warn {
+  fill: #b8832b;
+  transition: width 0.35s ease;
+}
+
+.svg-curve-clin {
+  stroke: #667b85;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+
+.svg-curve-src {
+  stroke: #b44332;
+  stroke-width: 2.8;
+}
+
+.svg-dot-clin {
+  fill: #667b85;
+}
+
+.svg-dot-src {
+  fill: #b44332;
+}
+
+/* Contralateral Nigrostriatal Pathway & Scatter */
+.svg-hemi-affected {
+  fill: #fdf3f1;
+  stroke: #c96859;
+  stroke-width: 1.6;
+}
+
+.svg-hemi-normal {
+  fill: #f6f9f9;
+  stroke: #c6d4d6;
+  stroke-width: 1.2;
+}
+
+.svg-body-affected {
+  fill: #f2f8f8;
+  stroke: #468383;
+  stroke-width: 1.8;
+}
+
+.svg-putamen-low {
+  fill: #fae0dc;
+  stroke: #b44332;
+  stroke-width: 1.6;
+}
+
+.svg-putamen-ok {
+  fill: #dfeceb;
+  stroke: #245b5c;
+  stroke-width: 1.4;
+}
+
+.svg-sbr-val,
+.svg-motor-val {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #14222b;
+  font-variant-numeric: tabular-nums;
+}
+
+.svg-ratio-pill {
+  fill: #e6f0ef;
+  stroke: #6d9c9a;
+  stroke-width: 1.1;
+}
+
+.svg-tract-active {
+  fill: none;
+  stroke: #245b5c;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.svg-tract-conflict {
+  fill: none;
+  stroke: #b44332;
+  stroke-width: 3.2;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+}
+
+.svg-tract-quiet {
+  fill: none;
+  stroke: #cfdadd;
+  stroke-width: 1.8;
+}
+
+.svg-quad-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: #5c6d75;
+}
+
+.svg-scatter-conc {
+  fill: #245b5c;
+  fill-opacity: 0.58;
+}
+
+.svg-scatter-disc {
+  fill: #b44332;
+  fill-opacity: 0.72;
+}
+
+.svg-scatter-anchor {
+  fill: #b8832b;
+  stroke: #14222b;
+  stroke-width: 1.6;
+}
+
+.svg-anchor-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #14222b;
+}
+
+.svg-ci-accent {
+  stroke: #b44332;
+  stroke-width: 2.8;
+}
+
+.svg-ci-line {
+  stroke: #34696a;
+  stroke-width: 2.2;
+}
+
+/* Shared SVG Plot Primitives (Patient Explorer + Visualizers) */
+.svg-future-band {
+  fill: #edf4f4;
+  opacity: 0.75;
+}
+
+.svg-grid-line {
+  stroke: #e1e9ea;
+  stroke-width: 1;
+}
+
+.svg-zero-axis {
+  stroke: #9ab0b4;
+  stroke-width: 1.2;
+}
+
+.svg-axis-label {
+  font-size: 11px;
+  fill: #54646c;
+  font-variant-numeric: tabular-nums;
+}
+
+.svg-axis-title {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #245b5c;
+  letter-spacing: 0.04em;
+}
+
+.svg-cutoff-line {
+  stroke: #b44332;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.svg-history-line {
+  fill: none;
+  stroke: #245b5c;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 480;
+  stroke-dashoffset: 0;
+  animation: pd-draw-line 0.75s ease-out 1;
+}
+
+.svg-history-dot {
+  fill: #245b5c;
+}
+
+.svg-cutoff-dot {
+  fill: #b44332;
+}
+
+.svg-cutoff-pulse {
+  fill: #b44332;
+  animation: pd-soft-pulse 1.8s ease-in-out infinite;
+}
+
+.svg-future-connector {
+  fill: none;
+  stroke: #9eb5b6;
+  stroke-width: 1.8;
+  stroke-dasharray: 3 3;
+}
+
+.svg-observed-dot {
+  fill: #b44332;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.svg-observed-label,
+.svg-hidden-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #3c4c54;
+}
+
+@media (max-width: 860px) {
+  .vis-detail-grid,
+  .vis-split-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vis-shell {
+    padding: 15px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-flow-pulse,
+  .svg-wire-pulse,
+  .svg-cutoff-pulse,
+  .svg-history-line {
+    animation: none !important;
+  }
+
+  .svg-flow-pulse,
+  .svg-wire-pulse {
+    opacity: 0 !important;
+  }
+
+  .epistemic-node,
+  .svg-bar-naive,
+  .svg-bar-gate,
+  .svg-bar-warn,
+  .svg-bar-era-old,
+  .svg-bar-era-new,
+  .vis-tab,
+  .vis-btn,
+  .motion-toggle {
+    transition: none !important;
+  }
+}
+
+html[data-motion='reduced'] .svg-flow-pulse,
+html[data-motion='reduced'] .svg-wire-pulse,
+html[data-motion='reduced'] .svg-cutoff-pulse,
+html[data-motion='reduced'] .svg-history-line {
+  animation: none !important;
+}
+
+html[data-motion='reduced'] .svg-flow-pulse,
+html[data-motion='reduced'] .svg-wire-pulse {
+  opacity: 0 !important;
+}
+
+html[data-motion='reduced'] * {
+  scroll-behavior: auto !important;
+  transition: none !important;
+}

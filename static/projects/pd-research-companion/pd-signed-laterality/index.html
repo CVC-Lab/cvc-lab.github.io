@@ -8,12 +8,20 @@
       name="description"
       content="A sign-preserving DaT-SPECT coordinate linking striatal asymmetry to contralateral motor laterality and future side-balance in Parkinson disease."
     />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- TODO(security): Enforce HTTP headers X-Frame-Options: SAMEORIGIN, Content-Security-Policy: frame-ancestors 'self', and X-Content-Type-Options: nosniff on the static web host. -->
     <title>Signed Dopaminergic Asymmetry and Motor Laterality</title>
     <link rel="stylesheet" href="../assets/styles.css" />
     <link rel="stylesheet" href="../assets/patient-evidence.css" />
+    <link rel="stylesheet" href="../assets/companion-visuals.css" />
+    <script defer src="../assets/site.js"></script>
     <script defer src="../assets/patient-evidence-data.js"></script>
     <script defer src="../assets/patient-evidence.js"></script>
-    <script defer src="../assets/site.js"></script>
+    <script defer src="../assets/companion-visuals.js"></script>
   </head>
   <body class="patient-first">
     <a class="skip-link" href="#main-content">Skip to evidence</a>
@@ -25,6 +33,7 @@
           <a href="../pd-validity-gates/">Validity gates</a>
           <a href="./" aria-current="page">Signed laterality</a>
           <a href="https://cvc-lab.github.io/projects/ai4pd/">AI4PD program</a>
+          <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animations</button>
         </div>
       </nav>
     </header>
@@ -44,6 +53,7 @@
             <a class="button" href="#patient-evidence">Patient evidence</a>
             <a class="button button--quiet" href="#replication">Biological replication</a>
             <a class="button button--quiet" href="#patient-selection">Case selection</a>
+            <a class="button button--quiet" href="https://doi.org/10.64898/2026.09.23.753983">bioRxiv Preprint</a>
           </div>
         </div>
       </header>
@@ -107,6 +117,7 @@
             clinical values are fixed to greater right-body burden. The orientation is defined
             before analysis and is carried unchanged across PPMI, S4, and future outcomes.
           </p>
+          <div class="vis-shell" data-pathway-explorer></div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
@@ -450,6 +461,7 @@
         <div class="shell">
           <p class="eyebrow">Biological replication</p>
           <h2 id="replication-title">Signed anatomy reproduces across independent cohorts</h2>
+          <div class="vis-shell" data-sign-collapse></div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
@@ -550,6 +562,7 @@
             label. The analysis therefore separates records whose imaging and clinical signs agree,
             disagree, or contain weak directional evidence.
           </p>
+          <div class="vis-shell" data-discordance-explorer></div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
@@ -711,7 +724,7 @@
 
     <footer class="site-footer">
       <div class="shell">
-        <p><strong>Research companion updated 11 September 2026.</strong></p>
+        <p><strong>Research companion updated 22 November 2026.</strong></p>
         <p>
           Aggregate results and de-identified outcome-blind histories are shown. Participant
           identifiers, calendar dates, source records, and participant scans are not included.

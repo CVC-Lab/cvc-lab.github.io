@@ -1,4 +1,30 @@
 ;(() => {
+  'use strict'
+
+  const prefersReduced =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.documentElement.dataset.motion = prefersReduced ? 'reduced' : 'auto'
+
+  const motionButtons = Array.from(document.querySelectorAll('[data-motion-toggle]'))
+  function syncMotionButtons() {
+    const isReduced = document.documentElement.dataset.motion === 'reduced'
+    motionButtons.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(isReduced))
+      btn.textContent = isReduced ? 'Motion: Reduced' : 'Motion: Animated'
+    })
+  }
+  syncMotionButtons()
+
+  motionButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.motion === 'reduced' ? 'auto' : 'reduced'
+      document.documentElement.dataset.motion = next
+      syncMotionButtons()
+      document.dispatchEvent(new CustomEvent('pd-motion-change', { detail: { mode: next } }))
+    })
+  })
+
   const tabs = Array.from(document.querySelectorAll('[data-case-target]'))
   const panels = Array.from(document.querySelectorAll('[data-case-panel]'))
 
@@ -17,9 +43,7 @@
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => activateCase(tab))
     tab.addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
-        return
-      }
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
       event.preventDefault()
       let nextIndex = index
       if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length
@@ -32,33 +56,57 @@
   })
 
   const figureButtons = Array.from(document.querySelectorAll('[data-figure-open]'))
-  if (!figureButtons.length || typeof HTMLDialogElement === 'undefined') {
-    return
-  }
+  if (!figureButtons.length) return
 
   const dialog = document.createElement('dialog')
   dialog.className = 'figure-dialog'
   dialog.setAttribute('aria-label', 'Full-resolution scientific figure')
-  dialog.innerHTML = [
-    '<div class="dialog-toolbar">',
-    '  <span class="dialog-title"></span>',
-    '  <div class="dialog-tools">',
-    '    <button class="dialog-zoom" type="button" aria-pressed="false">Actual size</button>',
-    '    <button class="dialog-close" type="button" aria-label="Close full-resolution figure">&times;</button>',
-    '  </div>',
-    '</div>',
-    '<div class="dialog-canvas"><img alt="" /></div>',
-  ].join('')
+
+  const toolbar = document.createElement('div')
+  toolbar.className = 'dialog-toolbar'
+
+  const dialogTitle = document.createElement('span')
+  dialogTitle.className = 'dialog-title'
+
+  const tools = document.createElement('div')
+  tools.className = 'dialog-tools'
+
+  const zoomButton = document.createElement('button')
+  zoomButton.className = 'dialog-zoom'
+  zoomButton.type = 'button'
+  zoomButton.setAttribute('aria-pressed', 'false')
+  zoomButton.textContent = 'Actual size'
+
+  const closeButton = document.createElement('button')
+  closeButton.className = 'dialog-close'
+  closeButton.type = 'button'
+  closeButton.setAttribute('aria-label', 'Close full-resolution figure')
+  closeButton.textContent = '\u00d7'
+
+  tools.append(zoomButton, closeButton)
+  toolbar.append(dialogTitle, tools)
+
+  const dialogCanvas = document.createElement('div')
+  dialogCanvas.className = 'dialog-canvas'
+  const dialogImage = document.createElement('img')
+  dialogImage.alt = ''
+  dialogCanvas.append(dialogImage)
+
+  dialog.append(toolbar, dialogCanvas)
   document.body.append(dialog)
 
-  const dialogTitle = dialog.querySelector('.dialog-title')
-  const dialogImage = dialog.querySelector('img')
-  const dialogCanvas = dialog.querySelector('.dialog-canvas')
-  const zoomButton = dialog.querySelector('.dialog-zoom')
-  const closeButton = dialog.querySelector('.dialog-close')
+  function openDialog() {
+    if (typeof dialog.showModal === 'function') dialog.showModal()
+    else dialog.setAttribute('open', '')
+    document.body.classList.add('dialog-open')
+  }
 
   function closeDialog() {
-    dialog.close()
+    if (typeof dialog.close === 'function' && dialog.hasAttribute('open')) dialog.close()
+    else dialog.removeAttribute('open')
+    document.body.classList.remove('dialog-open')
+    dialog.classList.remove('figure-dialog--actual')
+    dialogImage.removeAttribute('src')
   }
 
   figureButtons.forEach(button => {
@@ -71,8 +119,7 @@
       dialog.classList.remove('figure-dialog--actual')
       zoomButton.setAttribute('aria-pressed', 'false')
       zoomButton.textContent = 'Actual size'
-      dialog.showModal()
-      document.body.classList.add('dialog-open')
+      openDialog()
       closeButton.focus()
     })
   })
@@ -81,7 +128,7 @@
     const actual = dialog.classList.toggle('figure-dialog--actual')
     zoomButton.setAttribute('aria-pressed', String(actual))
     zoomButton.textContent = actual ? 'Fit to screen' : 'Actual size'
-    dialogCanvas.scrollTo({ top: 0, left: 0 })
+    if (typeof dialogCanvas.scrollTo === 'function') dialogCanvas.scrollTo({ top: 0, left: 0 })
   })
 
   closeButton.addEventListener('click', closeDialog)

@@ -1223,3 +1223,34 @@ td {
     scroll-behavior: auto;
   }
 }
+
+html[data-motion='reduced'] {
+  scroll-behavior: auto;
+}
+
+.nav-links .motion-toggle {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.nav-links .motion-toggle:hover,
+.nav-links .motion-toggle:focus-visible {
+  border-color: var(--accent, #245b5c);
+  background: #f2f7f7;
+  outline: none;
+}
+
+.preprint-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}

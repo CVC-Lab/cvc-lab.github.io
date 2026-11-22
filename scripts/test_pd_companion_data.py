@@ -123,5 +123,59 @@ class CompanionTests(unittest.TestCase):
         self.assertIn("not inputs to these focused forecasts", laterality)
 
 
+    def test_security_csp_and_interactive_mounts(self):
+        disallowed_js_patterns = (
+            "innerHTML",
+            "outerHTML",
+            "insertAdjacentHTML",
+            "document.write",
+            "localStorage",
+            "sessionStorage",
+            "eval(",
+            "new Function",
+        )
+        for js_path in sorted((SITE / "assets").glob("*.js")):
+            src = js_path.read_text(encoding="utf-8")
+            for pat in disallowed_js_patterns:
+                self.assertNotIn(pat, src, f"{js_path.name} uses disallowed sink/API: {pat}")
+
+        html_specs = {
+            SITE / "index.html": [
+                "data-program-architecture",
+                "data-count-target",
+                "data-motion-toggle",
+                "companion-visuals.css",
+                "companion-visuals.js",
+            ],
+            SITE / "pd-validity-gates" / "index.html": [
+                "data-gate-simulator",
+                "data-era-uq-explorer",
+                "data-motion-toggle",
+                "companion-visuals.css",
+                "companion-visuals.js",
+                "10.64898/2026.09.23.26363849",
+            ],
+            SITE / "pd-signed-laterality" / "index.html": [
+                "data-pathway-explorer",
+                "data-sign-collapse",
+                "data-discordance-explorer",
+                "data-motion-toggle",
+                "companion-visuals.css",
+                "companion-visuals.js",
+                "10.64898/2026.09.23.753983",
+            ],
+        }
+        for html_path, required_markers in html_specs.items():
+            text = html_path.read_text(encoding="utf-8")
+            self.assertIn('http-equiv="Content-Security-Policy"', text, f"{html_path} missing CSP meta")
+            self.assertIn("object-src 'none'", text, f"{html_path} CSP missing object-src 'none'")
+            self.assertIn('name="referrer"', text, f"{html_path} missing referrer policy meta")
+            self.assertIn("TODO(security)", text, f"{html_path} missing server-header TODO comment")
+            self.assertNotRegex(text, r"\sstyle\s*=", f"{html_path} contains inline style= attribute")
+            self.assertNotRegex(text, r"\son[a-z]+\s*=", f"{html_path} contains inline on* handler attribute")
+            for marker in required_markers:
+                self.assertIn(marker, text, f"{html_path} missing interactive marker: {marker}")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -8,11 +8,20 @@
       name="description"
       content="A human-readable chronology, uncertainty, calendar, and transport audit for longitudinal multimodal Parkinson disease prediction."
     />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- TODO(security): Enforce HTTP headers X-Frame-Options: SAMEORIGIN, Content-Security-Policy: frame-ancestors 'self', and X-Content-Type-Options: nosniff on the static web host. -->
     <title>Validity Gates for Longitudinal Parkinson Disease Prediction</title>
     <link rel="stylesheet" href="../assets/styles.css" />
     <link rel="stylesheet" href="../assets/patient-evidence.css" />
+    <link rel="stylesheet" href="../assets/companion-visuals.css" />
+    <script defer src="../assets/site.js"></script>
     <script defer src="../assets/patient-evidence-data.js"></script>
     <script defer src="../assets/patient-evidence.js"></script>
+    <script defer src="../assets/companion-visuals.js"></script>
   </head>
   <body class="patient-first">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -25,6 +34,7 @@
           <a href="./" aria-current="page">Validity gates</a>
           <a href="../pd-signed-laterality/">Signed laterality</a>
           <a href="https://cvc-lab.github.io/projects/ai4pd/">AI4PD program</a>
+          <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animations</button>
         </div>
       </nav>
     </header>
@@ -43,6 +53,7 @@
           <div class="hero-actions">
             <a class="button" href="#patient-evidence">Patient evidence</a>
             <a class="button button--quiet" href="#gate-summary">Seven validity gates</a>
+            <a class="button button--quiet" href="https://doi.org/10.64898/2026.09.23.26363849">medRxiv Preprint</a>
             <a class="button button--quiet" href="../pd-signed-laterality/">See the biological coordinate</a>
           </div>
         </div>
@@ -109,6 +120,7 @@
             <div class="gate-item gate-caution"><strong>Selective UQ</strong><span>Abstain</span></div>
             <div class="gate-item gate-stop"><strong>PDBP transport</strong><span>Fail</span></div>
           </div>
+          <div class="vis-shell" data-gate-simulator></div>
           <div class="callout">
             <p>
               <strong>The scientific output is the decision boundary.</strong> Dated multimodal
@@ -270,6 +282,7 @@
             Coverage asks whether the future falls inside an interval. Selective prediction asks a
             harder question: when the model says it is more certain, is it actually less wrong?
           </p>
+          <div class="vis-shell" data-era-uq-explorer></div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
@@ -439,7 +452,7 @@
 
     <footer class="site-footer">
       <div class="shell">
-        <p><strong>Research companion updated 11 September 2026.</strong></p>
+        <p><strong>Research companion updated 22 November 2026.</strong></p>
         <p>
           Aggregate findings and six selected, de-identified illustrations across the two papers
           are shown. These pages disclose rounded measurements and relative times, not participant
@@ -447,6 +460,5 @@
         </p>
       </div>
     </footer>
-    <script src="../assets/site.js"></script>
   </body>
 </html>
