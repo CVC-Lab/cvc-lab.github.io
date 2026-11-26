@@ -15,6 +15,16 @@ const skiJumperDigitalTwinTitle = 'Ski Jumper Digital Twin'
 
 module.exports = [
   {
+    name: 'CAMPS',
+    description:
+      'Composable adapters that connect linear solvers across floating-point precisions, with checked corrections and timing and memory results on GPUs.',
+    img_name: 'publications/PUB_CAMPS',
+    link: '/projects/camps/',
+    tags: ['Scientific Computing', 'Numerical Linear Algebra'],
+    themes: ['AI for Science'],
+    date: '2026-11-26',
+  },
+  {
     name: 'Motion Code',
     description:
       'Sparse stochastic-process learning for classifying and forecasting noisy time series, with interpretable informative timestamps.',

@@ -34,6 +34,18 @@
 
 # 2026
 
+- title: 'CAMPS: Composable Adapters for Mixed-Precision Solvers'
+  authors: Kevin Li, Chandrajit Bajaj
+  venue: arXiv:2611.33703
+  type: arXiv
+  year: 2026
+  month: 11
+  pdf: https://arxiv.org/pdf/2611.33703
+  project: /projects/camps/
+  arxiv: '2611.33703'
+  thumbnail: publications/PUB_CAMPS
+  thumbnail_alt: Solver trees of the five CAMPS instances across FP64, FP32 and FP16
+
 - title: 'Stochastic Port-Hamiltonian Gaussian Processes for Learning from Noisy Dynamics on Lie Groups'
   authors: Thribhuvan Rapolu, Luke McLennan, Chandrajit Bajaj
   venue: arXiv
