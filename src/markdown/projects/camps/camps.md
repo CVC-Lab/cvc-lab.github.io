@@ -134,6 +134,14 @@ CG$_{64}$ is the fastest method on this class, and no CAMPS tree beats it. Every
 ![Residual against cumulative CG iterations for FP64 CG and for CAMPS-Direct](../../../images/projects/camps/sparse_spd_history.png)
 _Where CAMPS-Direct loses time at $64^3$. Its three corrections take 345 inner CG iterations against 236 for one CG$_{64}$ solve, and an FP32 iteration is not cheaper on this problem. CAMPS pays off when the FP64 work it replaces is expensive, and a CG iteration here is cheap._
 
+#### Time-Dependent Example: A Moving Heat Source
+
+<video autoplay muted loop playsinline controls width="800" poster="../../../images/projects/camps/heat_transient.jpg" src="../../../images/projects/camps/heat_transient.mp4" aria-label="Temperature on the mid-plane of the cube as a heat source moves on a circle, beside the relative residual of each time step"></video>
+
+_The heat equation $u_t=\Delta u+f$ on the $64^3$ grid, with a source that moves on a circle. Backward Euler turns each time step into one linear system $(I+\lambda A)\,u^{k+1}=u^{k}+\lambda f^{k+1}$, where $A$ is the Poisson matrix of this experiment and $\lambda=\Delta t/h^2=2$. CAMPS-Direct with an FP32 CG child solves every step. Left: the temperature on the mid-plane. Right: the relative residual of each step, recomputed in FP64._
+
+This example is not in the paper. Each frame is one time step, and all 120 steps converge in three corrections with a relative residual between $3.5\times10^{-13}$ and $7.7\times10^{-13}$. The timing agrees with the steady case above. The median step takes 57.9 ms with CAMPS-Direct and 21.4 ms with CG$_{64}$, and the peak memory is 20.0 MiB against 14.0 MiB.
+
 ---
 
 ### Experiment 4: Sparse Nonsymmetric Systems
@@ -161,6 +169,14 @@ _Where the work goes at $48^3$. The cascade performs most of its matrix-vector p
 
 ![Relative residual per outer iteration of three methods](../../../images/projects/camps/sparse_nsy_convergence.png)
 _Convergence at $48^3$, $w=20$. The cascade reaches the tolerance in one outer iteration._
+
+#### Time-Dependent Example: A Swinging Plume
+
+<video autoplay muted loop playsinline controls width="800" poster="../../../images/projects/camps/plume_transient.jpg" src="../../../images/projects/camps/plume_transient.mp4" aria-label="Temperature on the mid-plane of the cube as a heat source swings across the flow, beside the relative residual of each time step"></video>
+
+_Time-dependent convection-diffusion on the $48^3$ grid at $w=20$, with a source that swings across the flow. Each backward Euler step solves $(I+\lambda A_w)\,u^{k+1}=u^{k}+\lambda f^{k+1}$, where $A_w$ is the matrix of this experiment and $\lambda=0.05$, so the flow carries the heat one grid cell per step. CAMPS-Cascade solves every step with its innermost products in FP16._
+
+This example is not in the paper. All 48 steps converge in one outer iteration with a relative residual near $4\times10^{-12}$. The median step takes 107.9 ms with CAMPS-Cascade and 133.1 ms with GMRES$_{64}$(Jacobi$_{64}$), which makes the cascade $1.23\times$ faster. Its peak memory is 89.4 MiB against 55.7 MiB.
 
 ---
 
