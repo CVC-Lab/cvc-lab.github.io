@@ -10,7 +10,11 @@ const {
 // Plain-HTML microsites under static/projects/ (one index.html per directory). The same list
 // lives in STATIC_PREFIXES (src/components/ui/SmartLink.js); indexable ones are also in
 // STATIC_SITEMAP_PATHS (gatsby-config.js).
-const STATIC_MICROSITES = ['pd-research-companion', 'posterior-aware-pd-phenotyping-miccai']
+const STATIC_MICROSITES = [
+  'cphast',
+  'pd-research-companion',
+  'posterior-aware-pd-phenotyping-miccai',
+]
 
 exports.onPreInit = ({ reporter }) => {
   const [major, minor] = process.versions.node.split('.').map(Number)

@@ -1,6 +1,9 @@
 // Static microsites are not Gatsby pages, so the sitemap plugin cannot see them. List only the
 // ones that are meant to be indexed (the PD research companion pages are noindex).
-const STATIC_SITEMAP_PATHS = ['/projects/posterior-aware-pd-phenotyping-miccai/']
+const STATIC_SITEMAP_PATHS = [
+  '/projects/cphast/',
+  '/projects/posterior-aware-pd-phenotyping-miccai/',
+]
 
 module.exports = {
   siteMetadata: {

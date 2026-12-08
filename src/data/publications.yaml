@@ -34,6 +34,18 @@
 
 # 2026
 
+- title: 'C-PHAST: Compositional Port-Hamiltonian World Models for Structured Dynamics Transfer'
+  authors: Shubham Bhardwaj, Chandrajit Bajaj
+  venue: arXiv:2612.03677
+  type: arXiv
+  year: 2026
+  month: 12
+  pdf: https://arxiv.org/pdf/2612.03677
+  project: /projects/cphast/
+  arxiv: '2612.03677'
+  thumbnail: publications/PUB_CPHAST
+  thumbnail_alt: C-PHAST compositional port-Hamiltonian world model sharing one leg law across Boston Dynamics Spot for battery-cost selection and zero-refit causal physics checks
+
 - title: 'CAMPS: Composable Adapters for Mixed-Precision Solvers'
   authors: Kevin Li, Chandrajit Bajaj
   venue: arXiv:2611.33703

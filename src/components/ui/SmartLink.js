@@ -8,6 +8,7 @@ const SITE_ORIGIN = /^https?:\/\/cvc-lab\.github\.io(?=[/?#]|$)/i
 // A microsite listed here is also listed in gatsby-node.js (STATIC_MICROSITES) and,
 // when it should be indexed, in gatsby-config.js (STATIC_SITEMAP_PATHS).
 export const STATIC_PREFIXES = [
+  '/projects/cphast/',
   '/projects/pd-research-companion/',
   '/projects/posterior-aware-pd-phenotyping-miccai/',
   '/papers/',

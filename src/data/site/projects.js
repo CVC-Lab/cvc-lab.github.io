@@ -15,6 +15,16 @@ const skiJumperDigitalTwinTitle = 'Ski Jumper Digital Twin'
 
 module.exports = [
   {
+    name: 'C-PHAST',
+    description:
+      'Compositional port-Hamiltonian world models that share learned component energy laws through lossless ports for zero-shot quadruped transfer, power-grid reconfiguration, and real Boston Dynamics Spot causal physics.',
+    img_name: 'publications/PUB_CPHAST',
+    link: '/projects/cphast/',
+    tags: ['World Models', 'Port-Hamiltonian', 'Robotics', 'Scientific ML'],
+    themes: ['World Models', 'AI for Science'],
+    date: '2026-12-03',
+  },
+  {
     name: 'CAMPS',
     description:
       'Composable adapters that connect linear solvers across floating-point precisions, with checked corrections and timing and memory results on GPUs.',
