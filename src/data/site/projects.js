@@ -15,6 +15,16 @@ const skiJumperDigitalTwinTitle = 'Ski Jumper Digital Twin'
 
 module.exports = [
   {
+    name: 'QC PRISM Frontier',
+    description:
+      'Interactive discovery and co-oriented continuation of hidden transition manifolds linking parameter space to physical state space across nonlinear oscillators, chemical Turing patterns, 50-dimensional rotated domains, and 156-qubit superconducting quantum processors.',
+    img_name: 'publications/PUB_QC_PRISM_FRONTIER',
+    link: '/projects/qc-prism-frontier/',
+    tags: ['Dynamical Systems', 'Quantum Computing', 'Scientific ML', 'Continuation'],
+    themes: ['AI for Science'],
+    date: '2026-12-16',
+  },
+  {
     name: 'C-PHAST',
     description:
       'Compositional port-Hamiltonian world models that share learned component energy laws through lossless ports for zero-shot quadruped transfer, power-grid reconfiguration, and real Boston Dynamics Spot causal physics.',

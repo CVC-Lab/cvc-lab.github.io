@@ -34,6 +34,16 @@
 
 # 2026
 
+- title: 'QC PRISM Frontier: Quantum-Classical Discovery and Continuation of Transition Manifolds'
+  authors: Chandrajit Bajaj, Garvit Bansal, Harsh Milind Tirhekar
+  venue: Submitted to SIAM Journal on Applied Dynamical Systems (SIADS)
+  type: arXiv
+  year: 2026
+  month: 12
+  project: /projects/qc-prism-frontier/
+  thumbnail: publications/PUB_QC_PRISM_FRONTIER
+  thumbnail_alt: QC PRISM Frontier visual progression from rare seed search to adaptive atlas and co-oriented 3D transition manifolds with quantum geometry
+
 - title: 'C-PHAST: Compositional Port-Hamiltonian World Models for Structured Dynamics Transfer'
   authors: Shubham Bhardwaj, Chandrajit Bajaj
   venue: arXiv:2612.03677
