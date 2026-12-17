@@ -17,7 +17,7 @@ module.exports = [
   {
     name: 'QC PRISM Frontier',
     description:
-      'Quantum-classical discovery, localization, and co-oriented continuation of classical and quantum transition manifolds up to d=50, with Fubini-Study metric guidance, Berry plaquettes, and 156-qubit IBM Heron hardware validation.',
+      'Interactive discovery and co-oriented continuation of hidden transition manifolds linking parameter space to physical state space across nonlinear oscillators, chemical Turing patterns, 50-dimensional rotated domains, and 156-qubit superconducting quantum processors.',
     img_name: 'publications/PUB_QC_PRISM_FRONTIER',
     link: '/projects/qc-prism-frontier/',
     tags: ['Dynamical Systems', 'Quantum Computing', 'Scientific ML', 'Continuation'],
