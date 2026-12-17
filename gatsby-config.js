@@ -3,6 +3,7 @@
 const STATIC_SITEMAP_PATHS = [
   '/projects/cphast/',
   '/projects/posterior-aware-pd-phenotyping-miccai/',
+  '/projects/qc-prism-frontier/',
 ]
 
 module.exports = {

@@ -7,6 +7,7 @@ describe('link helpers (contract D10)', () => {
     expect(isStaticPath('/projects/cphast/')).toBe(true)
     expect(isStaticPath('/projects/pd-research-companion/')).toBe(true)
     expect(isStaticPath('/projects/posterior-aware-pd-phenotyping-miccai/')).toBe(true)
+    expect(isStaticPath('/projects/qc-prism-frontier/')).toBe(true)
     expect(isStaticPath('/papers/2607.21995v1.pdf')).toBe(true)
     expect(isStaticPath('/media/phast_monolithic_demo.mp4')).toBe(true)
   })

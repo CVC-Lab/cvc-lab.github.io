@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QC PRISM Frontier: Quantum-Classical Discovery and Continuation of Transition Manifolds</title>
+  <meta name="description" content="QC PRISM Frontier discovers, localizes, and continues classical and quantum transition manifolds from finite-time trajectories and 156-qubit superconducting measurements using co-oriented charts, active subspaces, and Fubini-Study metric guidance.">
+  <link rel="canonical" href="https://cvc-lab.github.io/projects/qc-prism-frontier/">
+  <link rel="icon" type="image/png" href="/favicon-32x32.png">
+  <meta property="og:site_name" content="Computational Visualization Center">
+  <meta property="og:title" content="QC PRISM Frontier: Quantum-Classical Discovery and Continuation of Transition Manifolds">
+  <meta property="og:description" content="Interactive dynamical-systems and quantum-geometry companion for QC PRISM Frontier: live Hopf-Bautin phase portraits, animated co-oriented continuation, 3D QWZ Chern surfaces, and 156-qubit IBM Heron hardware results.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cvc-lab.github.io/projects/qc-prism-frontier/">
+  <meta property="og:image" content="https://cvc-lab.github.io/projects/qc-prism-frontier/images/hero_trilogy.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script defer src="katex/katex.min.js"></script>
+  <script defer src="katex/auto-render.min.js"></script>
+  <script defer src="script.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap-wide topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">QF</span>
+        <span>QC PRISM Frontier</span>
+      </a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#interactive-lab">Interactive Labs</a>
+        <a href="#framework">Framework</a>
+        <a href="#differentiation">Comparison</a>
+        <a href="#hardware">156Q Hardware</a>
+        <a href="#code-archive">Code</a>
+        <a href="#citation">Cite</a>
+        <a class="nav-cta" href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="masthead">
+      <div class="wrap-wide">
+        <div class="masthead-head">
+          <p class="venue-line">SIAM Journal on Applied Dynamical Systems (Submitted) &middot; QC PRISM Stage 3</p>
+          <h1>QC PRISM Frontier: Quantum-Classical Discovery and Continuation of Transition Manifolds</h1>
+          <p class="subtitle">
+            Smooth changes in physical parameters often trigger sudden shifts&mdash;neural spiking onset, chemical pattern formation, or quantum topological transitions. Classical continuation needs explicit equations and starting seeds, while black-box level-set methods ignore sheet orientation and bridge across thin gaps. <strong>QC PRISM Frontier</strong> discovers disconnected components, traces co-oriented manifold charts, scales through active subspaces, and guides quantum continuation using the Fubini&ndash;Study metric and Berry plaquettes.
+          </p>
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-col">
+            <span class="meta-label">Resources</span>
+            <div class="resource-links">
+              <a class="res-btn res-primary" href="#interactive-lab">Interactive Labs</a>
+              <a class="res-btn" href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">Code &amp; Data (GitHub) &#8599;</a>
+              <a class="res-btn" href="https://arxiv.org/abs/2607.21995" target="_blank" rel="noopener noreferrer">Stage 1: Search &#8599;</a>
+              <a class="res-btn" href="/">CVC Lab Home</a>
+            </div>
+          </div>
+          <div class="meta-col">
+            <span class="meta-label">Authors</span>
+            <div class="author-list">
+              <div><a href="https://www.cs.utexas.edu/~bajaj/" target="_blank" rel="noopener noreferrer">Chandrajit Bajaj</a><sup>1,2</sup></div>
+              <div>Garvit Bansal<sup>2,3</sup></div>
+              <div>Harsh Milind Tirhekar<sup>1</sup></div>
+            </div>
+          </div>
+          <div class="meta-col">
+            <span class="meta-label">Affiliations (UT Austin)</span>
+            <div class="affil-list">
+              <div><sup>1</sup>Dept. of Computer Science, College of Natural Sciences (CNS)</div>
+              <div><sup>2</sup>Oden Institute for Computational Engineering &amp; Sciences</div>
+              <div><sup>3</sup>Dept. of Physics, College of Natural Sciences (CNS)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-strip" aria-label="Verified benchmark highlights">
+          <div class="kpi-card">
+            <div class="kpi-val accent" id="kpi-configs">15,189</div>
+            <div class="kpi-lbl">Parallel TACC simulation configurations across 15 classical &amp; quantum families</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val accent">0.00 bridges</div>
+            <div class="kpi-lbl">Incorrect cross-gap connections for Algorithm 1 at B=2048 (vs. 75&ndash;98 for baselines)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">150 circuits</div>
+            <div class="kpi-lbl">243,712 live shots on three 156-qubit IBM Heron QPUs (8/8 certified Berry plaquettes)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">d &le; 50</div>
+            <div class="kpi-lbl">Active-subspace continuation under arbitrary SO(d) rotations &amp; nuisance perturbations</div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE 5-TAB DYNAMICAL SYSTEMS & QUANTUM GEOMETRY WORKBENCH -->
+        <section class="theater" id="interactive-lab" aria-label="Interactive dynamical systems and quantum geometry labs">
+          <div class="theater-top">
+            <div>
+              <span class="section-tag">Interactive Dynamical &amp; Quantum Workbench &middot; Real Verified Traces</span>
+              <h2 class="theater-title">Explore how transition manifolds form, split, and get reconstructed in real time.</h2>
+            </div>
+            <div class="stress-tabs" role="tablist" aria-label="Select an interactive visualization lab">
+              <button type="button" class="stress-tab" role="tab" aria-selected="true" data-lab-tab="continuation">
+                <span class="tab-num">1</span> Co-Oriented Replay
+              </button>
+              <button type="button" class="stress-tab" role="tab" aria-selected="false" data-lab-tab="bautin">
+                <span class="tab-num">2</span> Hopf&ndash;Bautin Live
+              </button>
+              <button type="button" class="stress-tab" role="tab" aria-selected="false" data-lab-tab="fhn-gp">
+                <span class="tab-num">3</span> FHN &amp; Correlated GP
+              </button>
+              <button type="button" class="stress-tab" role="tab" aria-selected="false" data-lab-tab="quantum-geom">
+                <span class="tab-num">4</span> Metric &amp; Bloch Lab
+              </button>
+              <button type="button" class="stress-tab" role="tab" aria-selected="false" data-lab-tab="qwz3d">
+                <span class="tab-num">5</span> 3D QWZ Surfaces
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <!-- TAB 1: CO-ORIENTED CONTINUATION ANIMATED REPLAY -->
+            <div class="lab-panel" id="panel-continuation">
+              <div class="lab-canvas-grid">
+                <div class="canvas-box">
+                  <div class="canvas-head">
+                    <span>Algorithm 1: Co-Oriented Frontier Charts</span>
+                    <span class="canvas-sub" id="cont-step-label">Query 512 / 512</span>
+                  </div>
+                  <canvas id="cv-cont-frontier" width="520" height="340"></canvas>
+                </div>
+                <div class="canvas-box">
+                  <div class="canvas-head">
+                    <span>Unoriented Baseline (GP-Straddle)</span>
+                    <span class="canvas-sub" id="cont-base-label">Cross-gap bridging risk</span>
+                  </div>
+                  <canvas id="cv-cont-baseline" width="520" height="340"></canvas>
+                </div>
+              </div>
+              <div class="controls-bar">
+                <button type="button" class="ctrl-btn" id="btn-cont-play">Pause Replay</button>
+                <button type="button" class="ctrl-btn secondary" id="btn-cont-geom">Switch: Unequal Pair</button>
+                <div class="ctrl-group">
+                  <div class="ctrl-label">
+                    <span>Query Step (in exact execution order)</span>
+                    <span class="ctrl-val" id="val-cont-step">512</span>
+                  </div>
+                  <input type="range" id="rng-cont-step" min="24" max="512" step="4" value="512">
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: HOPF-BAUTIN PARAMETER SPACE & LIVE PHASE PORTRAIT -->
+            <div class="lab-panel" id="panel-bautin" hidden>
+              <div class="lab-canvas-grid">
+                <div class="canvas-box">
+                  <div class="canvas-head">
+                    <span>Parameter Plane \((\alpha, b)\) &mdash; Click or Drag</span>
+                    <span class="canvas-sub" id="bautin-regime-badge">Coexistence wedge</span>
+                  </div>
+                  <canvas id="cv-bautin-param" class="draggable" width="520" height="340"></canvas>
+                </div>
+                <div class="canvas-box">
+                  <div class="canvas-head">
+                    <span>Live State-Space Phase Portrait \(\dot r = r(\alpha + br^2 - r^4)\)</span>
+                    <span class="canvas-sub" id="bautin-basin-readout">&pi;_rest = 0.082</span>
+                  </div>
+                  <canvas id="cv-bautin-state" width="520" height="340"></canvas>
+                </div>
+              </div>
+              <div class="controls-bar">
+                <div class="ctrl-group">
+                  <div class="ctrl-label">
+                    <span>Parameter \(b\)</span>
+                    <span class="ctrl-val" id="val-bautin-b">1.00</span>
+                  </div>
+                  <input type="range" id="rng-bautin-b" min="-1.0" max="1.3" step="0.02" value="1.00">
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-label">
+                    <span>Parameter \(\alpha\)</span>
+                    <span class="ctrl-val" id="val-bautin-a">-0.15</span>
+                  </div>
+                  <input type="range" id="rng-bautin-a" min="-0.40" max="0.35" step="0.01" value="-0.15">
+                </div>
+                <button type="button" class="ctrl-btn secondary" id="btn-bautin-reset">Reset to Coexistence</button>
+              </div>
+            </div>
+
+            <!-- TAB 3: DRIVEN-FHN ARNOLD TONGUES & CORRELATED GP EDGE SCORE -->
+            <div class="lab-panel" id="panel-fhn-gp" hidden>
+              <div class="lab-canvas-grid">
+                <div class="canvas-box">
+                  <div class="canvas-head">
+                    <span>Driven-FHN 5-Regime Map + Real Frontier Overlay</span>
+                    <span class="canvas-sub">28&times;28 fine reference + 65 Alg. 1 crossings</span>
+                  </div>
+                  <canvas id="cv-fhn-map" width="520" height="340"></canvas>
+                </div>
+                <div class="canvas-box">
+                  <div class="canvas-head">
+                    <span>Correlated GP Edge Score: Independent vs. \(\arccos(\rho)/\pi\)</span>
+                    <span class="canvas-sub" id="gp-rho-badge">&rho; = 0.90 &rarr; 14.4% vs 50.0%</span>
+                  </div>
+                  <canvas id="cv-gp-corr" width="520" height="340"></canvas>
+                </div>
+              </div>
+              <div class="controls-bar">
+                <div class="ctrl-group">
+                  <div class="ctrl-label">
+                    <span>Endpoint GP Correlation \(\rho\)</span>
+                    <span class="ctrl-val" id="val-gp-rho">0.90</span>
+                  </div>
+                  <input type="range" id="rng-gp-rho" min="-0.98" max="0.99" step="0.01" value="0.90">
+                </div>
+                <button type="button" class="ctrl-btn secondary" id="btn-fhn-toggle">Overlay: Alg. 1 Frontier</button>
+              </div>
+            </div>
+
+            <!-- TAB 4: QUANTUM METRIC COUNTEREXAMPLE & INTERACTIVE BLOCH SPHERE -->
+            <div class="lab-panel" id="panel-quantum-geom" hidden>
+              <div class="lab-canvas-grid">
+                <div class="canvas-box">
+                  <div class="canvas-head">
+                    <span>Avoided Crossing \(H=\lambda\sigma_z+\Delta\sigma_x\) vs. Metric \(G_{\lambda\lambda}\)</span>
+                    <span class="canvas-sub" id="qm-peak-badge">Gap = 0.40 &middot; Peak G = 6.25</span>
+                  </div>
+                  <canvas id="cv-qm-avoided" width="520" height="340"></canvas>
+                </div>
+                <div class="canvas-box">
+                  <div class="canvas-head">
+                    <span>Interactive 3D Bloch Sphere: Basis Blindness vs. Adaptive Basis</span>
+                    <span class="canvas-sub" id="bloch-basis-badge">Measuring in X-basis (TV = 1.00)</span>
+                  </div>
+                  <canvas id="cv-bloch-3d" class="draggable" width="520" height="340"></canvas>
+                </div>
+              </div>
+              <div class="controls-bar">
+                <div class="ctrl-group">
+                  <div class="ctrl-label">
+                    <span>Avoided-Crossing Coupling \(\Delta\)</span>
+                    <span class="ctrl-val" id="val-qm-delta">0.20</span>
+                  </div>
+                  <input type="range" id="rng-qm-delta" min="0.00" max="0.60" step="0.02" value="0.20">
+                </div>
+                <button type="button" class="ctrl-btn" id="btn-bloch-basis">Switch Basis: Z (Blind) / X (Resolved)</button>
+              </div>
+            </div>
+
+            <!-- TAB 5: INTERACTIVE 3D QWZ TOPOLOGICAL TRANSITION SURFACES -->
+            <div class="lab-panel" id="panel-qwz3d" hidden>
+              <div class="lab-canvas-grid">
+                <div class="canvas-box">
+                  <div class="canvas-head">
+                    <span>3D QWZ Gap-Closing Planes \(m=\pm t_x\pm t_y\) &mdash; Drag to Rotate</span>
+                    <span class="canvas-sub">Real Alg. 1 3D crossings overlaid</span>
+                  </div>
+                  <canvas id="cv-qwz-3d" class="draggable" width="520" height="340"></canvas>
+                </div>
+                <div class="canvas-box">
+                  <div class="canvas-head">
+                    <span>2D Chern Phase Slice \((m, t_x)\) at Live \(t_y\)</span>
+                    <span class="canvas-sub" id="qwz-ty-badge">t_y = 1.00 &middot; C &in; {-1, 0, +1}</span>
+                  </div>
+                  <canvas id="cv-qwz-slice" width="520" height="340"></canvas>
+                </div>
+              </div>
+              <div class="controls-bar">
+                <div class="ctrl-group">
+                  <div class="ctrl-label">
+                    <span>Hopping Parameter \(t_y\) (Slice Plane)</span>
+                    <span class="ctrl-val" id="val-qwz-ty">1.00</span>
+                  </div>
+                  <input type="range" id="rng-qwz-ty" min="0.35" max="1.35" step="0.05" value="1.00">
+                </div>
+                <button type="button" class="ctrl-btn secondary" id="btn-qwz-spin">Toggle Auto-Rotate</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="theater-foot">
+            <div class="theater-copy">
+              <div class="theater-verdict" id="lab-verdict">
+                Co-oriented charts eliminate false bridges across thin parallel gaps (0.00 IC vs. 98.1 for GP-Straddle).
+              </div>
+              <p id="lab-story">
+                On the thin annulus, inner and outer boundaries sit just 0.05 apart with opposite normal vectors. Standard nearest-neighbor graphs connect points across the gap, corrupting topology. Algorithm 1 restricts local PCA and chart stitching strictly to co-oriented crossing chords (\(u_i \cdot u_j &gt; 0.15\)), closing both concentric rings cleanly while periodic global exploration discovers disconnected secondary islands.
+              </p>
+            </div>
+            <div class="theater-bars">
+              <div class="bars-label" id="lab-bars-label">Verified Benchmark Readout</div>
+              <div class="mini-bars" id="lab-bars"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ABSTRACT -->
+    <section class="sec sec-abstract" id="abstract">
+      <div class="wrap-prose">
+        <p class="section-tag">Abstract</p>
+        <p class="abstract-text">
+          Across nonlinear dynamics, partial differential equations, and quantum many-body physics, smooth parameter shifts often trigger abrupt changes such as neural spiking onset, reaction-diffusion pattern formation, or changes in a topological invariant. In multiparameter domains, the critical thresholds separating regimes form lower-dimensional transition manifolds. Classical numerical continuation traces such manifolds accurately when defining equations and starting seeds are known, whereas black-box active level-set methods estimate boundaries from sampled observations but treat them as unoriented clouds, merge nearby sheets across narrow gaps, and lose efficiency in high dimensions. We introduce <strong>QC PRISM Frontier</strong>, a quantum-classical framework for discovering, localizing, and continuing transition manifolds directly from finite-time trajectories and quantum measurements. Classical Frontier uses signed crossing chords in co-oriented predictor-corrector continuation together with gradient-covariance active subspaces for dimension reduction. Quantum Frontier incorporates adaptive measurement selection, coherent edge discovery and localization, Fubini&ndash;Study metric-regulated stepping, and discrete Berry-plaquette certification, coordinated by a cost-aware multifidelity controller whose dimensionless features transfer across unseen physical families without retraining.
+        </p>
+      </div>
+    </section>
+
+    <!-- 01. FRAMEWORK & PROGRESSION -->
+    <section class="sec" id="framework">
+      <div class="wrap-prose">
+        <p class="section-tag">01 &middot; From Rare Seeds to Connected Transition Geometry</p>
+        <h2>Three stages of budgeted scientific discovery: Search, Atlas, and Frontier.</h2>
+        <p class="lead">
+          Generalizing output-sensitive isocontour traversal from precomputed meshes to expensive, noisy, actively queried physical systems requires separating first-hit discovery, regional witness mapping, and explicit manifold continuation.
+        </p>
+      </div>
+
+      <div class="wrap-wide">
+        <figure class="media-card" style="margin-top:1.6rem;">
+          <img src="images/hero_trilogy.png" alt="Visual progression from QC PRISM Search (rare seed discovery), to QC PRISM Atlas (adaptive cells and transition witnesses), to QC PRISM Frontier (3D intersecting transition manifolds, co-oriented double-ring charts, Bloch geometry, and quantum lattice plaquettes).">
+          <figcaption>
+            <strong>The QC PRISM Program:</strong> Stage 1 (<em>Search</em>) locates a single verified target parameter \(\theta^\star\); Stage 2 (<em>Atlas</em>) builds an adaptive regional map with persistent crossing witnesses; Stage 3 (<em>Frontier</em>) reconstructs explicit connected transition curves and surfaces, certifies topology, and leaves unverified collars as open fronts \(\mathcal U\).
+          </figcaption>
+        </figure>
+
+        <div class="eq-banner">
+          <div class="eq-banner-top">
+            <span class="eq-banner-eyebrow">Formal Scientific Output Progression</span>
+            <div class="eq-port-chips">
+              <span class="eq-port-chip"><strong>Immutable Evidence</strong> \(\mathcal E\)</span>
+              <span class="eq-port-chip"><strong>Co-Oriented Charts</strong> \(\mathcal C, \mathcal G\)</span>
+              <span class="eq-port-chip"><strong>Explicit Open Fronts</strong> \(\mathcal U\)</span>
+            </div>
+          </div>
+          <div class="eq-core">
+            \[\underbrace{\theta^\star \in A_\tau}_{\text{Stage 1: Search}} \quad\longrightarrow\quad \underbrace{(\mathcal A, \mathcal W, \mathcal E)}_{\text{Stage 2: Atlas}} \quad\longrightarrow\quad \underbrace{\mathfrak F = (\widehat\Gamma, \mathcal C, \mathcal G, \mathcal W, \mathcal E, \mathcal U)}_{\text{Stage 3: Frontier}}\]
+          </div>
+          <div class="eq-banner-foot">
+            <span>Every historical endpoint record stays preserved in \(\mathcal E\), while active charts \(\mathcal C\) and open fronts \(\mathcal U\) update cleanly as integration horizons or measurement fidelities increase.</span>
+          </div>
+        </div>
+
+        <div class="three-grid">
+          <article class="card">
+            <span class="step-num">1</span>
+            <h3>Classical Frontier (Algorithm 1)</h3>
+            <p>Interleaves global edge discovery with midpoint/secant contraction, co-oriented local PCA tangent fitting (\(u_i \cdot u_j &gt; 0.15\)), predictor&ndash;corrector chart stitching, and gradient-covariance active subspaces up to \(d=50\).</p>
+          </article>
+          <article class="card">
+            <span class="step-num">2</span>
+            <h3>Quantum Frontier (Algorithms 2 &amp; 3)</h3>
+            <p>Combines mutual-information and Fisher basis selection, BBHT coherent edge discovery with explicit noise/oracle break-even curves, \(O(\epsilon^{-1})\) IQAE/QPE localization, Fubini&ndash;Study step regulation, and gauge-invariant Berry plaquettes.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">3</span>
+            <h3>Adaptive Multifidelity Controller (Algorithm 4)</h3>
+            <p>Scores exploration, localization, continuation, and fidelity refinement by expected reduction in two-sided Chamfer geometric loss per unit resource cost using 12 dimensionless features that transfer zero-shot across physical families.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. DIFFERENTIATION VS PRIOR WORK -->
+    <section class="sec" id="differentiation">
+      <div class="wrap-prose">
+        <p class="section-tag">02 &middot; How Frontier Differs from Prior Methods</p>
+        <h2>Bridging equation-based continuation, computational geometry, and quantum metrology.</h2>
+        <p class="lead">
+          Each neighboring line of research excels under a stricter assumption&mdash;known Jacobians, a precomputed point cloud, unoriented scalar level sets, or passive quantum cuts. Frontier combines their strengths under one budgeted, uncertainty-aware loop.
+        </p>
+      </div>
+      <div class="wrap-wide">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Method Family</th>
+                <th>No Explicit Equations</th>
+                <th>Active Global Seeding</th>
+                <th>Co-Oriented Sheets</th>
+                <th>High-d Subspaces</th>
+                <th>Multifidelity &amp; Open Fronts</th>
+                <th>Quantum Geometry &amp; QPU</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Equation Continuation (AUTO / MATCONT / COCO)</td>
+                <td>No (needs Jacobian)</td>
+                <td>No (needs seed)</td>
+                <td>Yes (analytic)</td>
+                <td>Low codim</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Contour-Tree Seeds &amp; Simplification (Bajaj et al. 1996&ndash;98)</td>
+                <td>Precomputed mesh</td>
+                <td>Mesh seeds</td>
+                <td>Yes (scalar field)</td>
+                <td>Low-d grids</td>
+                <td>Deterministic</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Point-Cloud Continuation (Henderson &amp; Nasim, SIADS 2025)</td>
+                <td>Yes (given cloud)</td>
+                <td>No (static cloud)</td>
+                <td>Unoriented PCA</td>
+                <td>Local dim \(k\)</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Pattern Continuation (Zhao, Maffa &amp; Sandstede, SIADS 2025)</td>
+                <td>Yes (trajectories)</td>
+                <td>Single branch</td>
+                <td>Local tangent</td>
+                <td>Low-d cuts</td>
+                <td>Single tier</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Active GP Level-Set / SUR / Straddle</td>
+                <td>Yes</td>
+                <td>Yes (uncert.)</td>
+                <td>No (bridges gaps)</td>
+                <td>Degrades \(d\ge 10\)</td>
+                <td>Partial</td>
+                <td>No</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>QC PRISM Frontier (Algorithms 1&ndash;4)</td>
+                <td>Yes (black-box)</td>
+                <td>Yes (+ BBHT)</td>
+                <td>Yes (0.00 bridges)</td>
+                <td>Yes (\(d\le 50\))</td>
+                <td>Yes (\(\mathcal E, \mathcal U\))</td>
+                <td>Yes (156Q Heron)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. LIVE 156-QUBIT IBM HERON HARDWARE DASHBOARD -->
+    <section class="sec" id="hardware">
+      <div class="wrap-prose">
+        <p class="section-tag">03 &middot; Superconducting Hardware Validation</p>
+        <h2>150 physical circuits and 243,712 shots across three 156-qubit IBM Heron processors.</h2>
+        <p class="lead">
+          Hardware runs separate shallow symmetry-aware measurements that thrive on today's processors from deeper coherent amplification whose advantage begins past the explicit noise and oracle break-even boundary.
+        </p>
+      </div>
+      <div class="wrap-wide">
+        <div class="table-wrap">
+          <table class="data-table" id="hardware-table">
+            <thead>
+              <tr>
+                <th>Experiment / Backend</th>
+                <th>IBM Runtime Job ID</th>
+                <th>Qubits</th>
+                <th>Circuits</th>
+                <th>Shots</th>
+                <th>Key Verified Hardware Outcome</th>
+              </tr>
+            </thead>
+            <tbody id="hardware-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. CODE & REPRODUCIBILITY -->
+    <section class="sec" id="code-archive">
+      <div class="wrap-prose">
+        <p class="section-tag">04 &middot; Open-Source Code &amp; Dynamical Systems Modules</p>
+        <h2>Every simulator, C kernel, Qiskit circuit, and SHA-256 artifact is open and reproducible.</h2>
+        <p class="lead">
+          All Python, C, and Qiskit implementations are hosted in the public <a href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">CVC-Lab/QC-Frontier</a> repository, pinned to deterministic seeds and verified by a 15-check core mathematical invariant suite.
+        </p>
+      </div>
+      <div class="wrap-wide">
+        <div class="three-grid">
+          <article class="card">
+            <span class="pill pill-teal">Classical &amp; C Kernels</span>
+            <h3 style="margin-top:0.55rem;">ODE, PDE &amp; High-d Engine</h3>
+            <p><code>ode_kernels.c</code> + <code>classical_systems.py</code>: Bautin normal form, Brusselator, Driven-FHN, Forced Duffing, Coupled Stuart&ndash;Landau, Lorenz-63, 2D Gray&ndash;Scott ETD-RK2, and Haar-rotated domains up to \(d=50\).</p>
+          </article>
+          <article class="card">
+            <span class="pill pill-amber">Algorithms 1 &amp; 4</span>
+            <h3 style="margin-top:0.55rem;">Co-Oriented Charts &amp; Controller</h3>
+            <p><code>geometry_engine.py</code> + <code>common.py</code>: Co-oriented local PCA, correlated GP orthant scoring, exact \(\mathbb F_2\) Vietoris&ndash;Rips persistence, active subspaces, and 12-feature LOSO ridge transfer.</p>
+          </article>
+          <article class="card">
+            <span class="pill pill-teal">Quantum &amp; IBM Heron</span>
+            <h3 style="margin-top:0.55rem;">Qiskit Circuits &amp; Many-Body ED</h3>
+            <p><code>quantum_systems.py</code> + <code>quantum_algorithms.py</code>: SSH, 3D QWZ FHS Chern verifier, TFIM, Cluster-Ising, XXZ, 4&times;4 \(J_1\)&ndash;\(J_2\) ED + RBM-NQS, Kerr Liouvillians, IQAE, QPE, DB-QITE, Hastings QeMCMC, and Heron Wave 1&ndash;2 circuits.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. LIMITATIONS & CITATION -->
+    <section class="sec" id="citation">
+      <div class="wrap-prose">
+        <p class="section-tag">05 &middot; Open Challenges &amp; Citation</p>
+        <h2>Honest scope boundaries&mdash;and where transition-manifold learning goes next.</h2>
+        <ul class="limits-list">
+          <li><strong>Fragmented fractal tongues &amp; singular junctions:</strong> On densely fragmented regions such as Driven-FHN Arnold tongues, local continuation preserves high precision (\(\mathrm{BP}=0.957\), zero false bridges) yet misses islands smaller than the global probe scale; reach-free topological recovery guarantees on singular strata remain an active mathematical frontier.</li>
+          <li><strong>Nonlinear active manifolds:</strong> Gradient-covariance active subspaces scale smoothly up to \(d=50\) when sensitivity concentrates near a low-dimensional linear subspace and degrade gracefully under weak nuisance perturbations, motivating nonlinear manifold-reduction extensions.</li>
+          <li><strong>Near-term vs. fault-tolerant quantum crossover:</strong> Shallow symmetry-aware stabilizers and cyclic-permutation Berry plaquettes already run accurately on 156-qubit Heron processors, whereas coherent BBHT edge discovery requires low gate error and high endpoint evaluation cost to cross break-even.</li>
+        </ul>
+
+        <h3 class="sub-h3">Citation</h3>
+        <div class="bibtex-box">
+          <button type="button" class="copy-btn" id="copy-bib">Copy BibTeX</button>
+          <pre><code id="bib-code">@article{bajaj2026qcprismfrontier,
+  title   = {QC PRISM Frontier: Quantum-Classical Discovery and Continuation of Transition Manifolds},
+  author  = {Bajaj, Chandrajit and Bansal, Garvit and Tirhekar, Harsh Milind},
+  journal = {Submitted to SIAM Journal on Applied Dynamical Systems (SIADS)},
+  year    = {2026},
+  url     = {https://cvc-lab.github.io/projects/qc-prism-frontier/}
+}</code></pre>
+        </div>
+
+        <p class="ack-note">
+          <strong>Acknowledgments:</strong> Supported by computational resources at the Texas Advanced Computing Center (TACC) and quantum processor access via IBM Quantum (<code>ibm_fez</code>, <code>ibm_kingston</code>, and <code>ibm_marrakesh</code>).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide footer-inner">
+      <span><strong>QC PRISM Frontier</strong> &middot; Chandrajit Bajaj, Garvit Bansal &amp; Harsh Milind Tirhekar &middot; UT Austin</span>
+      <span>
+        <a href="/">CVC Lab</a> &middot;
+        <a href="/projects/">Projects</a> &middot;
+        <a href="/publications/">Publications</a> &middot;
+        <a href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+        <a href="#top">Top &uarr;</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
