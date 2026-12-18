@@ -1,6 +1,6 @@
 /* ==========================================================================
    QC PRISM Frontier — Interactive 2D/3D Dynamical & Quantum Visual Engine
-   100% DOM-Safe (Zero innerHTML / outerHTML / eval / external CDNs)
+   DOM-safe: createElement and textContent only, no dynamic code, no external origins
    ========================================================================== */
 (function () {
   "use strict";
@@ -300,7 +300,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     LAB 1: THREE LIVE LINKED PHYSICAL WORLDS (FHN, BAUTIN, 2D GRAY-SCOTT PDE!)
+     LAB 1: THREE LIVE LINKED PHYSICAL WORLDS (FHN, BAUTIN, 2D GRAY-SCOTT PDE)
      ------------------------------------------------------------------------ */
   var lab1 = {
     world: "fhn",
@@ -449,17 +449,17 @@
     var items = [];
     if (lab1.world === "fhn") {
       items = [
-        { lbl: "1: Quiet Rest", fn: function () { lab1.fhnU0 = 0.16; lab1.fhnU1 = 0.55; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } },
-        { lbl: "2: 1:1 Spiking", fn: function () { lab1.fhnU0 = 0.73; lab1.fhnU1 = 0.13; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } },
-        { lbl: "3: Quasiperiodic Torus", fn: function () { lab1.fhnU0 = 0.52; lab1.fhnU1 = 0.73; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } },
-        { lbl: "4: Chaotic Burst", fn: function () { lab1.fhnU0 = 0.87; lab1.fhnU1 = 0.84; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } }
+        { lbl: "Subthreshold", fn: function () { lab1.fhnU0 = 0.16; lab1.fhnU1 = 0.55; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } },
+        { lbl: "1:1 spiking", fn: function () { lab1.fhnU0 = 0.73; lab1.fhnU1 = 0.13; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } },
+        { lbl: "Quasiperiodic", fn: function () { lab1.fhnU0 = 0.52; lab1.fhnU1 = 0.73; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } },
+        { lbl: "Chaotic", fn: function () { lab1.fhnU0 = 0.87; lab1.fhnU1 = 0.84; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } }
       ];
     } else if (lab1.world === "bautin") {
       items = [
         { lbl: "Pure Rest", fn: function () { lab1.bauB = -0.45; lab1.bauAlpha = -0.22; seedBautinParticles(); } },
         { lbl: "Bistable Wedge", fn: function () { lab1.bauB = 0.95; lab1.bauAlpha = -0.11; seedBautinParticles(); } },
         { lbl: "Bautin Point (0,0)", fn: function () { lab1.bauB = 0.02; lab1.bauAlpha = -0.01; seedBautinParticles(); } },
-        { lbl: "Global Limit Cycle", fn: function () { lab1.bauB = 0.65; lab1.bauAlpha = 0.20; seedBautinParticles(); } }
+        { lbl: "Global limit cycle", fn: function () { lab1.bauB = 0.65; lab1.bauAlpha = 0.20; seedBautinParticles(); } }
       ];
     } else {
       items = [
@@ -484,32 +484,32 @@
 
   function updateLab1Headers(DATA) {
     if (lab1.world === "fhn") {
-      setText("lab1-left-title", "Parameter Space \u0398: Driven-FHN Forcing Map (A, \u03a9)");
-      setText("lab1-right-title", "Physical State Space \ud835\udcab: Live Phase Orbit (v, w) & Voltage v(t)");
-      setText("lab1-state-hint", "Top: phase loop (v, w) + stroboscopic dots \u00b7 Bottom: live voltage v(t)");
+      setText("lab1-left-title", "Parameter space \u0398: drive amplitude c and frequency f");
+      setText("lab1-right-title", "State space: phase orbit (v, w) and voltage v(t)");
+      setText("lab1-state-hint", "Phase loop (v, w) with stroboscopic points above, voltage v(t) below");
       var g = DATA.driven_fhn.grid;
       var ix = clamp(Math.round(lab1.fhnU0 * 27), 0, 27);
       var iy = clamp(Math.round(lab1.fhnU1 * 27), 0, 27);
-      var names = ["Subthreshold Rest", "1:1 Phase-Locked Spiking", "Higher-Period Lock", "Quasiperiodic Torus", "Chaotic Burst"];
+      var names = ["Subthreshold response", "1:1 phase-locked spiking", "Higher-period locking", "Quasiperiodic torus", "Chaos"];
       setText("lab1-regime-badge", names[g[ix][iy]] || "Phase-Locked");
-      setText("lab1-param-coords", "Drive amplitude A = " + (0.05 * lab1.fhnU0).toFixed(3) + ", frequency f = " + (0.005 + 0.045 * lab1.fhnU1).toFixed(3));
-      setText("lab1-intuition", "What to notice (Excitable Neuron): Each pixel on the left is one choice of electrical drive (A, f); the right panel shows the actual membrane voltage trajectory at that knob setting. Frontier recovers smooth transition branches at 95.7% precision while leaving narrow unresolved Arnold-tongue tips honestly open in U.");
+      setText("lab1-param-coords", "Drive amplitude c = " + (0.05 * lab1.fhnU0).toFixed(3) + ", frequency f = " + (0.005 + 0.045 * lab1.fhnU1).toFixed(3));
+      setText("lab1-intuition", "In the driven neuron, each point on the left is one choice of drive amplitude and frequency, and the right panel shows the membrane voltage that choice produces. Large smooth regions share one rhythm, while narrow Arnold tongues pack several rhythms side by side. Frontier traces the smooth boundaries and leaves the thin tongue tips open in U instead of guessing.");
     } else if (lab1.world === "bautin") {
-      setText("lab1-left-title", "Parameter Space \u0398: Hopf-Bautin Bifurcation & Basin Plane (b, \u03b1)");
-      setText("lab1-right-title", "Physical State Space \ud835\udcab: 44 Live Particles & Basin Separatrix");
-      setText("lab1-state-hint", "Click anywhere in State Space (right) to drop extra test particles!");
+      setText("lab1-left-title", "Parameter space \u0398: nonlinearity b and growth rate \u03b1");
+      setText("lab1-right-title", "State space: 44 particles and the basin separatrix");
+      setText("lab1-state-hint", "Forty-four test particles relax toward rest or toward the outer cycle");
       var inW = lab1.bauB > 0 && lab1.bauAlpha < 0 && lab1.bauAlpha > -0.25 * lab1.bauB * lab1.bauB;
-      setText("lab1-regime-badge", inW ? "Bistable Coexistence (Rest + Cycle)" : (lab1.bauAlpha >= 0 ? "Global Limit Cycle" : "Stable Resting Point"));
+      setText("lab1-regime-badge", inW ? "Bistable coexistence (rest and cycle)" : (lab1.bauAlpha >= 0 ? "Global limit cycle" : "Stable rest state"));
       setText("lab1-param-coords", "Nonlinearity b = " + lab1.bauB.toFixed(2) + ", growth \u03b1 = " + lab1.bauAlpha.toFixed(2));
-      setText("lab1-intuition", "What to notice (Bistable Oscillator): Inside the orange coexistence wedge, the red dashed unstable cycle r\u2212 acts as a watershed in State Space: initial states inside r\u2212 decay to rest, while states outside r\u2212 lock onto the outer teal limit cycle r+. Frontier traces both the bifurcation curves and the basin-probability contours \u03c0_rest = p*.");
+      setText("lab1-intuition", "Inside the orange coexistence wedge the red dashed unstable cycle r\u2212 separates two fates: states inside r\u2212 decay to rest, and states outside it settle on the outer teal limit cycle r+. Frontier traces both the bifurcation curves and the basin-probability contours where the rest-state probability equals a chosen level.");
     } else {
-      setText("lab1-left-title", "Parameter Space \u0398: Gray-Scott Feed & Kill Plane (F, k)");
-      setText("lab1-right-title", "Physical State Space \ud835\udcab: Live 2D Turing Reaction-Diffusion Dish");
-      setText("lab1-state-hint", "Drag across the 2D chemical dish (right) to paint catalyst V live!");
+      setText("lab1-left-title", "Parameter space \u0398: feed rate F and kill rate k");
+      setText("lab1-right-title", "State space: reaction-diffusion field");
+      setText("lab1-state-hint", "Catalyst concentration V in a periodic 88 by 88 dish");
       var mode = lab1.gsF < 0.034 ? "Self-Dividing Turing Spots" : (lab1.gsF < 0.058 && lab1.gsK < 0.065 ? "Coral & Labyrinth Stripes" : "Homogeneous / Damped");
       setText("lab1-regime-badge", mode);
       setText("lab1-param-coords", "Feed rate F = " + lab1.gsF.toFixed(3) + ", kill rate k = " + lab1.gsK.toFixed(3));
-      setText("lab1-intuition", "What to notice (2D Chemical Morphogenesis): Every single query in Parameter Space (F, k) requires evolving an entire 2D spatial PDE field over thousands of steps. Algorithm 4 screens cheaply on coarse grids and escalates to fine grids only inside uncertain transition brackets, cutting Hausdorff error from 0.371 (Sobol) to 0.307.");
+      setText("lab1-intuition", "Every query at a feed and kill rate (F, k) evolves a whole two-dimensional reaction-diffusion field for thousands of steps, which makes each evaluation expensive. Algorithm 4 screens on coarse grids and moves to fine grids only inside uncertain brackets, which gave a lower median Hausdorff distance (0.307) than single-grid GP-SUR (0.378), Sobol (0.371), or single-grid Algorithm 1 (0.346) at equal cost.");
     }
   }
 
@@ -813,7 +813,7 @@
         sctx.fill();
       }
     } else {
-      // World C: Live 2D Gray-Scott Reaction-Diffusion Dish!
+      // World C: Live 2D Gray-Scott Reaction-Diffusion Dish
       // Left: (F, k) in [0.015, 0.075] x [0.048, 0.072]
       function mapGS(Fv, kv) {
         return {
@@ -867,7 +867,7 @@
       pctx.beginPath(); pctx.arc(pgs.x, pgs.y, 5, 0, Math.PI * 2);
       pctx.fillStyle = COL.amber; pctx.fill();
 
-      // Step 2D PDE 12 substeps per frame and render vivid Turing field!
+      // Step 2D PDE 12 substeps per frame and render vivid Turing field
       stepGrayScott(12);
       var N = lab1.gsN;
       if (!lab1.gsOff) {
@@ -981,7 +981,7 @@
         ctx.beginPath(); ctx.arc(pOut.x, pOut.y, 3.5, 0, Math.PI * 2); ctx.fillStyle = COL.orange; ctx.fill();
       });
     } else {
-      // Stage 3: Frontier overlapping co-oriented charts + discovered small island + open front U!
+      // Stage 3: Frontier overlapping co-oriented charts + discovered small island + open front U
       var c0 = mp(loops[0].cx, loops[0].cy);
       var chartCols = [COL.teal, COL.violet, COL.cyan];
       for (var ch = 0; ch < 3; ch++) {
@@ -1004,7 +1004,7 @@
         ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.moveTo(nx0, ny0); ctx.lineTo(nx1, ny1); ctx.stroke();
       }
-      // Discovered tiny island closed!
+      // Discovered tiny island closed
       var c2 = mp(loops[2].cx, loops[2].cy);
       ctx.strokeStyle = COL.emerald; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(c2.x, c2.y, loops[2].r * rScale, 0, Math.PI * 2); ctx.stroke();
@@ -1175,7 +1175,7 @@
       ctx.fill();
     }
 
-    // Optional overlay: GP-Straddle false cross-gap bridges!
+    // Optional overlay: GP-Straddle false cross-gap bridges
     if (lab3.view === "compare" && tr.gp_crossings) {
       var nGp = Math.max(2, Math.round(tr.gp_crossings.length * frac));
       var gpPts = tr.gp_crossings.slice(0, nGp);
@@ -1195,9 +1195,9 @@
           }
         }
       }
-      setText("lab3-ic-badge", "GP-Straddle False Bridges Shown: " + wrongCount + " (Frontier: 0)");
+      setText("lab3-ic-badge", "GP-Straddle incorrect links shown: " + wrongCount + " (Frontier: 0)");
     } else {
-      setText("lab3-ic-badge", "Frontier Wrong Bridges: 0");
+      setText("lab3-ic-badge", "Frontier incorrect links: 0");
     }
 
     // Update live stats from closest budget_curve entry
@@ -1269,7 +1269,7 @@
       // E2: Multi-regime a -> c -> b bisection & coverage bars
       mctx.fillStyle = COL.text;
       mctx.font = "600 12px " + getComputedStyle(document.body).fontFamily;
-      mctx.fillText("Multi-Regime Chord a \u2192 c \u2192 b: Preserve Both Subsegments!", 24, 24);
+      mctx.fillText("Multi-Regime Chord a \u2192 c \u2192 b: both subsegments are kept", 24, 24);
 
       var sx = 32, sy = 48, sw2 = mw - 64, shBar = 28;
       // True underlying 3-phase bar: Blue [0..0.38], Violet [0.38..0.66], Orange [0.66..1.0]
@@ -1416,7 +1416,7 @@
       lab4.yaw += (e.clientX - lab4.lastX) * 0.01;
       lab4.pitch = clamp(lab4.pitch + (e.clientY - lab4.lastY) * 0.01, -1.35, 1.35);
       lab4.lastX = e.clientX; lab4.lastY = e.clientY;
-      setText("lab4-angle-lbl", "Projection alignment: manual 3D angle (nuisance coordinates mixed)");
+      setText("lab4-angle-lbl", "Projection: manual angle, the ambient axes are mixed");
     });
 
     byId("lab4-align-btn").addEventListener("click", function () {
@@ -1430,7 +1430,7 @@
       lab4.targetYaw = (Math.random() - 0.5) * 2.6;
       lab4.targetPitch = (Math.random() - 0.5) * 1.6;
       lab4.snapping = true;
-      setText("lab4-angle-lbl", "Scrambled SO(d) rotation: transition manifold tilted across ambient axes");
+      setText("lab4-angle-lbl", "Random SO(d) rotation: the boundary is tilted across the ambient axes");
     });
 
     document.querySelectorAll("[data-lab4-dim]").forEach(function (btn) {
@@ -1568,7 +1568,7 @@
 
     nctx.fillStyle = COL.muted;
     nctx.font = "11px " + getComputedStyle(document.body).fontFamily;
-    nctx.fillText("Nuisance Perturbation \u03b5_nuis (0.00 \u2192 0.80)", px + pw * 0.24, py + ph + 24);
+    nctx.fillText("Orthogonal perturbation \u03b5 (0.00 \u2192 0.80)", px + pw * 0.24, py + ph + 24);
   }
 
   /* ------------------------------------------------------------------------
@@ -1688,15 +1688,15 @@
     ctx.beginPath(); ctx.arc(pVec.sx, pVec.sy, 6, 0, Math.PI * 2);
     ctx.fillStyle = COL.amber; ctx.fill();
 
-    // Bottom 26%: Live Born outcome probability bars under selected measurement basis!
+    // Bottom 26%: Live Born outcome probability bars under selected measurement basis
     var pUp = lab5.basis === "zblind" ? 0.5 * (1 + rz) : 0.5 * (1 + rx);
     var pDn = 1 - pUp;
     var by0 = h * 0.74, bwMax = w * 0.62;
     ctx.fillStyle = COL.text;
     ctx.font = "600 11.5px " + getComputedStyle(document.body).fontFamily;
     var bTitle = lab5.basis === "zblind"
-      ? "Fixed Pauli-Z Outcome Probabilities (50/50 Blind on Equator!):"
-      : "Adaptive Normal-Fisher / Pauli-X Outcome Probabilities (Resolved!):";
+      ? "Fixed Z-basis outcome probabilities (50/50 on the equator):"
+      : "Adaptive-basis (X) outcome probabilities:";
     ctx.fillText(bTitle, 24, by0);
 
     var lbl0 = lab5.basis === "zblind" ? "P(0 | Z)" : "P(+ | X)";
@@ -1762,7 +1762,7 @@
     }
     mctx.stroke();
 
-    // Adaptive Fubini-Study continuation step ticks along bottom!
+    // Adaptive Fubini-Study continuation step ticks along bottom
     var curL = -1.0;
     while (curL <= 1.001) {
       var tx = mx0 + ((curL + 1) / 2) * mwPlot;
@@ -1784,13 +1784,13 @@
 
     mctx.fillStyle = COL.text;
     mctx.font = "11px " + getComputedStyle(document.body).fontFamily;
-    mctx.fillText("Energy Bands E_\u00b1(\u03bb) (Min Gap 2\u0394 = " + (2 * lab5.delta).toFixed(2) + ")", mx0 + 8, ty0 + 16);
-    mctx.fillText("Fubini-Study Metric G_\u03bb\u03bb(\u03bb) + Adaptive Step Ticks", mx0 + 8, gy0 + 16);
+    mctx.fillText("Energy bands E\u00b1(\u03bb), minimum gap 2\u0394 = " + (2 * lab5.delta).toFixed(2), mx0 + 8, ty0 + 16);
+    mctx.fillText("Fubini-Study metric G\u03bb\u03bb(\u03bb) with step ticks", mx0 + 8, gy0 + 16);
 
     if (lab5.delta < 0.005) {
-      setText("lab5-trap-badge", "Exact Crossing (\u0394=0): G\u22610, Alg. 3 100% Recall!");
+      setText("lab5-trap-badge", "Exact crossing (\u0394 = 0): metric is 0 for \u03bb \u2260 0 and undefined at \u03bb = 0");
     } else {
-      setText("lab5-trap-badge", "Avoided Crossing: Gap Open (2\u0394=" + (2 * lab5.delta).toFixed(2) + "), 0% Alg. 3 FP");
+      setText("lab5-trap-badge", "Avoided crossing: gap open (2\u0394 = " + (2 * lab5.delta).toFixed(2) + "), no false alarm");
     }
   }
 
@@ -1805,7 +1805,8 @@
     lastY: 0,
     tySlice: 1.00,
     qpu: "ibm_kingston",
-    exp: "cluster"
+    exp: "cluster",
+    cloud: "alg1"
   };
 
   function initLab6(DATA) {
@@ -1827,6 +1828,15 @@
       lab6.tySlice = parseInt(tySl.value, 10) / 100;
       setText("lab6-ty-val", lab6.tySlice.toFixed(2));
       drawLab6(DATA);
+    });
+
+    document.querySelectorAll("[data-lab6-cloud]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("[data-lab6-cloud]").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        lab6.cloud = btn.getAttribute("data-lab6-cloud");
+        drawLab6(DATA);
+      });
     });
 
     document.querySelectorAll("[data-lab6-qpu]").forEach(function (btn) {
@@ -1901,8 +1911,18 @@
       ctx.stroke();
     });
 
-    // 431 real Algorithm 1 crossings in (m, tx, ty)
-    var pts3 = DATA.qwz_3d.points;
+    // Crossings in (m, tx, ty): Algorithm 1 or the static point-cloud baseline
+    var usePcc = lab6.cloud === "pcc" && DATA.qwz_3d_pcc && DATA.qwz_3d_pcc.points;
+    var pts3 = usePcc ? DATA.qwz_3d_pcc.points : DATA.qwz_3d.points;
+    if (usePcc) {
+      var pe = DATA.qwz_3d.metrics ? DATA.qwz_3d.metrics.pcc_plane_err : 0.0526;
+      setText("lab6-cloud-tag", "Static point cloud");
+      setText("lab6-cloud-foot", pts3.length + " static-cloud points, median plane error " + pe.toFixed(4));
+    } else {
+      var ae = DATA.qwz_3d.metrics ? DATA.qwz_3d.metrics.alg1_plane_err : 0.0195;
+      setText("lab6-cloud-tag", "Frontier crossings");
+      setText("lab6-cloud-foot", pts3.length + " Frontier crossings, median plane error " + ae.toFixed(4));
+    }
     for (var i = 0; i < pts3.length; i++) {
       var mVal = pts3[i][0], txVal = pts3[i][1], tyVal = pts3[i][2];
       var nearSlice = Math.abs(tyVal - lab6.tySlice) < 0.12;
@@ -1950,7 +1970,7 @@
     setText("lab6-job-tag", "Job: " + suite.job_id.slice(0, 12) + "...");
     setText("lab6-chain-lbl", "Zero-SWAP physical " + suite.backend + " chain: qubits [" + suite.layout6.join(" - ") + "]");
 
-    // Top 26%: Stylized 156-Qubit Heron heavy-hex chip strip highlighting active zero-SWAP chain!
+    // Top 26%: Stylized 156-Qubit Heron heavy-hex chip strip highlighting active zero-SWAP chain
     var chipY = 18, chipH = 74;
     hctx.fillStyle = "#0d182c";
     hctx.strokeStyle = "#23385c";
@@ -1981,7 +2001,7 @@
       hctx.fillText("q" + suite.layout6[q], qx - 10, qy + 4);
     }
 
-    // Bottom 68%: Plot actual verified hardware bars for the chosen experiment!
+    // Bottom 68%: Plot actual verified hardware bars for the chosen experiment
     var py0 = 122, phPlot = hh - 166, px0 = 48, pwPlot = hw - 76;
     hctx.strokeStyle = COL.grid;
     hctx.strokeRect(px0, py0, pwPlot, phPlot);
@@ -2003,7 +2023,7 @@
         hctx.fillText(r.phase.replace("Cluster-", ""), gx - 4, py0 + phPlot + 15);
       });
       hctx.fillStyle = "#5eead4"; hctx.fillText("\u25a0 Mitigated 3-Body Stabilizer m_K (100% phase ID)", px0 + 12, py0 + 18);
-      hctx.fillStyle = "#fda4af"; hctx.fillText("\u25a0 Local-Z Magnetization (\u2264 0.056, blind!)", px0 + 275, py0 + 18);
+      hctx.fillStyle = "#fda4af"; hctx.fillText("\u25a0 Local-Z Magnetization (\u2264 0.056, blind)", px0 + 275, py0 + 18);
     } else if (lab6.exp === "berry") {
       setText("lab6-hw-title", "156Q Heron: 5Q Cyclic-Permutation QWZ Berry Plaquettes (100% Certified)");
       var rowsB = suite.berry_5q;
@@ -2096,7 +2116,7 @@
     {
       tag: "Main Figure 7",
       title: "High-Dimensional Active-Subspace Scaling (SO(d))",
-      desc: "Gradient-covariance subspace projection achieves 20x lower error than Sobol at d=10 and unit boundary precision at d=32.",
+      desc: "At d = 10 the gradient-covariance projection reaches median projected d_H 0.0116 against 0.2369 for full-dimensional Sobol, and boundary precision stays at 1.0 at d = 32.",
       src: "./images/figures/fig_c4_3d_and_highd.png"
     },
     {
@@ -2106,28 +2126,64 @@
       src: "./images/figures/fig_p6_heron_hardware_wave2.png"
     },
     {
-      tag: "Supp. Figure SM14",
+      tag: "Supp. Figure SM16",
       title: "Driven-FHN Transition Network & Linked State-Space Orbits",
       desc: "Query-order Algorithm 1 crossings, narrow Arnold tongues, open fronts U, and four integrated (v(t), w(t)) phase portraits.",
       src: "./images/figures/fig_s_driven_fhn_network.png"
     },
     {
-      tag: "Supp. Figure SM15",
+      tag: "Supp. Figure SM17",
       title: "3D Qi-Wu-Zhang Topological Surfaces (m = \u00b1t_x \u00b1t_y)",
-      desc: "431 real 3D crossings achieving 2.5x tighter plane error than static point-cloud continuation, with 9/9 exact FHS Chern checks.",
+      desc: "431 crossings with median plane error 0.0195 against 0.0526 for static point-cloud continuation (2.7 times lower), and 9 of 9 exact FHS Chern checks.",
       src: "./images/figures/fig_s_qwz_3d_surfaces.png"
     },
     {
-      tag: "Supp. Figure SM16",
+      tag: "Supp. Figure SM18",
       title: "Correlated GP, a\u2192c\u2192b Splitting, Fisher & Metric Controls",
-      desc: "Verifies Sheppard's orthant savings (-21%), multi-regime splitting (+0.44 LC), 100% Fisher sign accuracy, and stacked gap vs. G_ll.",
+      desc: "Sheppard's orthant identity for correlated edge scoring, multi-regime splitting, Fisher sign accuracy, and the energy gap stacked against the metric G_ll.",
       src: "./images/figures/fig_s_edge_risk_and_controls.png"
     },
     {
-      tag: "Supp. Figure SM17",
-      title: "Narrow-Gap Ladder, d\u226450 Nuisance & Open Fronts |U(B)|",
-      desc: "Tracks wrong bridges across shrinking gaps, d=50 nuisance perturbations, static PCC comparison, and open-front decay.",
+      tag: "Supp. Figure SM19",
+      title: "Narrow-Gap Ladder, d \u2264 50 Perturbation, and Open Fronts |U(B)|",
+      desc: "Incorrect links across shrinking gaps, rank-one orthogonal perturbations up to d = 50, the static point-cloud comparison, and the decay of open fronts.",
       src: "./images/figures/fig_s_complexity_ladder_and_baselines.png"
+    },
+    {
+      tag: "Main Figure 4",
+      title: "Quantum Metric Geometry Near Avoided and Exact Crossings",
+      desc: "The Fubini-Study metric g_ss = 1/(4 r^2) along arclength, its peak at an avoided crossing, and the undefined value at an exact degeneracy.",
+      src: "./images/figures/quantum_geometry.png"
+    },
+    {
+      tag: "Main Figure 9",
+      title: "Four-Qubit Coherent Edge Search and Break-Even Map",
+      desc: "Grover amplification of a marked edge under depolarizing noise, and the cost ratio of coherent to classical screening.",
+      src: "./images/figures/fig_d2_alg2_discovery_breakeven.png"
+    },
+    {
+      tag: "Main Figure 11",
+      title: "Algorithm 1 Ablations and Algorithm 4 Cross-Family Transfer",
+      desc: "Removing tangent continuation raises mean d_H by 2.9 times; a policy fitted on three families transfers to the fourth without retraining.",
+      src: "./images/figures/fig_h1_alg1_ablations_alg4_loso.png"
+    },
+    {
+      tag: "Supp. Figure SM2",
+      title: "Why Reconstruction Gets Harder: Rarity, Gap Width, and Resolution",
+      desc: "Analytical difficulty scalings for component discovery, offset-homology tolerance, the Bautin collar, and Hopf-collar decay.",
+      src: "./images/figures/fig_reconstruction_difficulty.png"
+    },
+    {
+      tag: "Supp. Figure SM14",
+      title: "Driven-Dissipative Kerr Resonator",
+      desc: "Low-photon and high-photon branches of the bistable Kerr resonator, and the Liouvillian gap that sets metastable lifetimes.",
+      src: "./images/figures/fig_d1_driven_dissipative_kerr.png"
+    },
+    {
+      tag: "Supp. Figure SM9",
+      title: "Two-Dimensional Gray-Scott Pattern Map",
+      desc: "Pattern morphologies over feed and kill rates, convergence checks, and multifidelity acquisition at equal cost.",
+      src: "./images/figures/fig_c3_gray_scott_pde.png"
     }
   ];
 
