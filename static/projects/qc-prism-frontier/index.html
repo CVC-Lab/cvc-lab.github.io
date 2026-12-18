@@ -4,14 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
-  <title>QC PRISM Frontier | Interactive Visual Laboratory | UT Austin CVC-Lab</title>
-  <meta name="description" content="Interactive visual explainer and 2D/3D simulation laboratory for QC PRISM Frontier: Quantum-Classical Discovery and Continuation of Transition Manifolds.">
+  <title>QC PRISM Frontier | Project Page | UT Austin CVC-Lab</title>
+  <meta name="description" content="Companion page for QC PRISM Frontier: Quantum-Classical Discovery and Continuation of Transition Manifolds. Explains the method, compares Classical, Quantum and Multifidelity Frontier, and shows where earlier methods break.">
   <link rel="stylesheet" href="./katex/katex.min.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 
-  <!-- Sticky CVC-Lab Brand Strip + Chapter Jump Rail -->
   <header class="site-topbar">
     <div class="topbar-inner">
       <div class="brand-cluster">
@@ -19,75 +18,75 @@
         <span class="brand-divider">|</span>
         <span class="brand-project-name">QC PRISM Frontier</span>
       </div>
-      <nav class="chapter-rail" aria-label="Interactive visual chapters">
-        <a class="rail-link" href="#story">The Big Idea</a>
-        <a class="rail-link" href="#lab1">1. Two Spaces</a>
-        <a class="rail-link" href="#lab2">2. Trilogy</a>
-        <a class="rail-link" href="#lab3">3. Thin Gaps</a>
-        <a class="rail-link" href="#lab4">4. 50D Subspace</a>
-        <a class="rail-link" href="#lab5">5. Quantum Bloch</a>
-        <a class="rail-link" href="#lab6">6. 3D Chern &amp; 156Q</a>
-        <a class="rail-link" href="#gallery">Figures &amp; Code</a>
+      <nav class="chapter-rail" aria-label="Chapters">
+        <a class="rail-link" href="#overview">Overview</a>
+        <a class="rail-link" href="#spaces">1 Two spaces</a>
+        <a class="rail-link" href="#modes">2 Three modes</a>
+        <a class="rail-link" href="#prior">3 Earlier methods</a>
+        <a class="rail-link" href="#highd">4 Many parameters</a>
+        <a class="rail-link" href="#quantum">5 Quantum</a>
+        <a class="rail-link" href="#gallery">6 Figures and code</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Observatory with Live Mouse-Interactive Dual-Space Stage -->
-  <section class="hero-observatory">
+  <section class="hero-observatory" id="overview">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow-pill">UT Austin CVC-Lab &middot; Interactive Dynamical &amp; Quantum Observatory</div>
+        <div class="eyebrow-pill">Computational Visualization Center &middot; UT Austin</div>
         <h1 class="hero-title">QC PRISM Frontier: Quantum-Classical Discovery and Continuation of Transition Manifolds</h1>
         <p class="hero-lead">
-          Turn a physical knob smoothly (temperature, electrical current, chemical feed rate, or magnetic field) and a system can suddenly jump into a completely new behavior. Those critical thresholds form thin curves and surfaces in knob space called <strong>transition manifolds</strong>.
-          <strong>QC PRISM Frontier</strong> discovers and traces those hidden boundaries directly from short simulations and quantum measurements, without needing analytical bifurcation equations and without bridging falsely across narrow gaps.
+          Turn one control setting slowly and a physical system can change its behavior abruptly: a cell stops resting and starts to fire, a chemical dish grows stripes, a quantum material becomes topological. The settings where this happens form curves and surfaces in parameter space, called <strong>transition manifolds</strong>.
+        </p>
+        <p class="hero-lead">
+          Frontier finds these boundaries from simulations and quantum measurements alone. It records how their pieces connect, keeps neighboring sheets apart, and states plainly where the evidence is not yet enough.
         </p>
 
         <div class="author-block">
           <div class="author-names">Chandrajit Bajaj<sup>1,2</sup> &middot; Garvit Bansal<sup>2,3</sup> &middot; Harsh Milind Tirhekar<sup>1</sup></div>
           <div class="author-affils">
             <sup>1</sup>Department of Computer Science, UT Austin &middot;
-            <sup>2</sup>Oden Institute for Computational Engineering &amp; Sciences &middot;
+            <sup>2</sup>Oden Institute for Computational Engineering and Sciences &middot;
             <sup>3</sup>Department of Physics, UT Austin
           </div>
         </div>
 
         <div class="hero-actions">
-          <a class="btn-action btn-primary" href="#lab1">Launch Interactive Labs &darr;</a>
-          <a class="btn-action btn-teal" href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">Code &amp; Data (GitHub)</a>
-          <a class="btn-action btn-ghost" href="/publications/">CVC-Lab Publications</a>
-          <a class="btn-action btn-ghost" href="#citation">Cite Paper (BibTeX)</a>
+          <a class="btn-action btn-primary" href="#prior">See where earlier methods break</a>
+          <a class="btn-action btn-teal" href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">Code and data</a>
+          <a class="btn-action btn-ghost" href="/publications/">CVC-Lab publications</a>
+          <a class="btn-action btn-ghost" href="#citation">Cite</a>
         </div>
 
         <div class="hero-metrics">
           <div class="metric-chip">
             <span class="metric-val" id="stat-configs">15,189</span>
-            <span class="metric-lbl">Parallel TACC simulation runs</span>
-          </div>
-          <div class="metric-chip">
-            <span class="metric-val">0.00</span>
-            <span class="metric-lbl">Cross-gap false bridges (vs. 98.1)</span>
-          </div>
-          <div class="metric-chip">
-            <span class="metric-val">d &le; 50</span>
-            <span class="metric-lbl">Rotated active-subspace scaling</span>
+            <span class="metric-lbl">simulation configurations</span>
           </div>
           <div class="metric-chip">
             <span class="metric-val" id="stat-heron">150 / 156Q</span>
-            <span class="metric-lbl">Live IBM Heron quantum circuits</span>
+            <span class="metric-lbl">circuits on IBM Heron processors</span>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-val">4</span>
+            <span class="metric-lbl">algorithms, classical to hybrid</span>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-val">10</span>
+            <span class="metric-lbl">proved guarantees</span>
           </div>
         </div>
       </div>
 
       <div class="hero-stage-card">
         <div class="stage-topbar">
-          <span class="stage-badge"><span class="pulse-dot"></span> LIVE DUAL-SPACE PREVIEW</span>
-          <span class="stage-hint">Move cursor over Parameter Space on the left!</span>
+          <span class="stage-badge"><span class="pulse-dot"></span> Bistable oscillator, normal form</span>
+          <span class="stage-hint">parameters $(b,\alpha)$ and orbits $r(t)$</span>
         </div>
-        <canvas id="hero-dual-canvas" class="hero-canvas" width="700" height="350" aria-label="Live dual-space preview linking parameter space to physical state space"></canvas>
+        <canvas id="hero-dual-canvas" class="hero-canvas" width="700" height="350" aria-label="Parameter space on the left and the matching state-space orbits on the right"></canvas>
         <div class="stage-caption">
-          <span id="hero-readout-left">Parameter knob (b, &alpha;) = (0.75, -0.08)</span>
-          <span id="hero-readout-right">State space: Bistable coexistence (rest + outer cycle)</span>
+          <span id="hero-readout-left">Parameters (b, &alpha;) = (0.75, -0.08)</span>
+          <span id="hero-readout-right">State space: bistable coexistence</span>
         </div>
       </div>
     </div>
@@ -95,193 +94,406 @@
 
   <main class="page-main">
 
-    <!-- Visual Concept Story Strip (Plain English First!) -->
-    <section id="story" class="story-strip">
-      <div class="story-media">
-        <img src="./images/dual_space_concept.jpg" alt="Visual illustration linking pins in Parameter Space to oscillatory orbits, chemical Turing patterns, and 3D quantum Bloch spheres in Physical State Space">
-      </div>
-      <div class="story-copy">
-        <h2>First, Picture Two Different Spaces</h2>
-        <p>
-          Papers on dynamical systems and quantum physics often mix two spaces that look totally different. Keeping them separate makes our entire paper effortless to understand:
-        </p>
-        <p>
-          On the <strong>left</strong> is <strong>Parameter Space</strong> ($\Theta$): every point is a <em>choice of control knobs</em> you dial before running an experiment. On the <strong>right</strong> is <strong>Physical State Space</strong> ($\mathcal{X}$ or $\mathcal{H}$): what the system actually <em>does over time</em> at that knob setting, whether spiraling into a rhythm, growing chemical stripes in a dish, or rotating a quantum state on a sphere.
-        </p>
-        <div class="plain-glossary">
-          <div class="glossary-card">
-            <strong>Transition Manifold ($\Gamma$)</strong>
-            <span>The thin curve or surface in Parameter Space where physical behavior suddenly switches regimes.</span>
-          </div>
-          <div class="glossary-card">
-            <strong>Signed Crossing Chord ($u_i$)</strong>
-            <span>A tiny localized arrow pointing from Regime A into Regime B, telling inner and outer walls apart.</span>
-          </div>
-          <div class="glossary-card">
-            <strong>Co-Oriented Charts ($\mathcal{C}, \mathcal{G}$)</strong>
-            <span>Overlapping local tangent ribbons stitched only when their crossing arrows point the same way.</span>
-          </div>
-          <div class="glossary-card">
-            <strong>Honest Open Front ($\mathcal{U}, \bot$)</strong>
-            <span>Where short runs or finite quantum shots cannot yet tell regimes apart, Frontier leaves the edge open instead of guessing.</span>
-          </div>
-        </div>
-      </div>
+    <section class="prose-section sec-abstract" id="abstract">
+      <p class="section-tag">Abstract</p>
+      <p class="abstract-text">
+        Smooth changes in physical control parameters often trigger sudden shifts in collective behavior across nonlinear oscillators, reaction-diffusion systems, and quantum matter. In parameter space, these critical thresholds form lower-dimensional curves, surfaces, and junctions known as <em>transition manifolds</em>. Classical numerical continuation traces bifurcation branches accurately when governing equations and initial branch seeds are available. Black-box active level-set methods estimate boundaries from sampled queries, but connecting points by proximity alone can join antiparallel sheets across narrow gaps, and sampling cost grows rapidly with dimension. We introduce <strong>QC PRISM Frontier</strong>, a quantum-classical framework that discovers, localizes, and continues transition manifolds from finite-time simulations and quantum measurements while leaving unresolved regions explicitly open. Classical Frontier combines periodic global edge discovery with co-oriented predictor-corrector continuation on signed crossing chords, retains intermediate regimes uncovered during bisection, and reduces suitable high-dimensional domains through gradient-covariance active subspaces. Quantum Frontier pairs adaptive measurement-basis selection, coherent edge discovery, and amplitude or phase localization with Fubini&ndash;Study metric step regulation and discrete Berry plaquettes, coordinated by a cost-aware multifidelity controller using dimensionless geometric features. We establish localization, discovery, tangent-perturbation, and offset-homology guarantees, relate spatial resolution to local spectral gaps, and prove that any continuous global seed on a nonzero-Chern band vanishes at some crystal momentum. Across nonlinear dynamical systems, rotated high-dimensional domains, many-body quantum models, and superconducting processors, Frontier reconstructs transition geometry and topology and transfers its acquisition policy to held-out families without retraining.
+      </p>
     </section>
 
-    <!-- ====================================================================
-         LAB 1: TWO SPACES, THREE PHYSICAL WORLDS (LIVE ODE & 2D PDE SOLVERS!)
-         ==================================================================== -->
-    <section id="lab1" class="lab-section">
+    <!-- 1. TWO SPACES -->
+    <section id="spaces" class="lab-section">
       <div class="lab-header">
         <div class="lab-title-group">
-          <span class="lab-kicker">Interactive Visual Lab 1 &middot; Dual-Space Physics</span>
-          <h2 class="lab-title">Explore Parameter Space &harr; Physical State Space Live</h2>
+          <span class="lab-kicker">1 &middot; Two spaces</span>
+          <h2 class="lab-title">The settings we choose, and the behavior we get</h2>
           <p class="lab-subtitle">
-            Pick one of three real physical worlds from our paper, then <strong>click or drag the glowing probe anywhere inside Parameter Space (left)</strong> to watch Physical State Space (right) respond at 60 frames per second. In the Chemical Pattern world, you can even paint directly inside the right-hand Petri dish!
+            Every experiment lives in two spaces. <strong>Parameter space</strong> $\Theta$ holds the settings we choose: a drive amplitude, a feed rate, a magnetic field. <strong>State space</strong> holds what the system then does: an orbit, a chemical pattern, a quantum state. A transition manifold $\Gamma$ is the set of settings where the qualitative behavior changes. It is drawn in parameter space, but the only way to see it is to run the system in state space. In each panel pair below, the probe on the left chooses the system shown on the right.
           </p>
         </div>
       </div>
 
       <div class="control-bar">
-        <div class="pill-group" role="tablist" aria-label="Physical world selector">
-          <button type="button" class="pill-btn accent active" data-lab1-world="fhn">World A: Excitable Neuron (Driven FHN)</button>
-          <button type="button" class="pill-btn accent" data-lab1-world="bautin">World B: Bistable Oscillator (Hopf-Bautin)</button>
-          <button type="button" class="pill-btn accent" data-lab1-world="grayscott">World C: Chemical Turing Dish (2D Gray-Scott PDE)</button>
+        <div class="pill-group" role="tablist" aria-label="Physical system">
+          <button type="button" class="pill-btn accent active" data-lab1-world="fhn">Driven neuron (FitzHugh&ndash;Nagumo)</button>
+          <button type="button" class="pill-btn accent" data-lab1-world="bautin">Bistable oscillator (Hopf&ndash;Bautin)</button>
+          <button type="button" class="pill-btn accent" data-lab1-world="grayscott">Reaction-diffusion dish (Gray&ndash;Scott)</button>
         </div>
-        <div id="lab1-presets" class="pill-group" aria-label="Quick regime presets"></div>
+        <div id="lab1-presets" class="pill-group" aria-label="Preset settings"></div>
       </div>
 
       <div class="dual-viewport">
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title" id="lab1-left-title">Parameter Space &Theta;: Driven-FHN Forcing Map</span>
-            <span class="viewport-tag">Click or Drag Probe</span>
+            <span class="viewport-title" id="lab1-left-title">Parameter space</span>
+            <span class="viewport-tag">$\Theta$</span>
           </div>
-          <canvas id="lab1-param-canvas" class="lab-canvas tall" width="580" height="400"></canvas>
+          <canvas id="lab1-param-canvas" class="lab-canvas tall" width="580" height="400" aria-label="Parameter space with the selected setting marked"></canvas>
           <div class="viewport-foot">
             <span id="lab1-param-coords">Drive amplitude A = 0.036, frequency f = 0.011</span>
-            <span>Teal dots = real Frontier crossings</span>
+            <span>Teal dots: crossings found by Frontier</span>
           </div>
         </div>
 
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title" id="lab1-right-title">Physical State Space &mathcal;X;: Live Trajectory &amp; Waveform</span>
-            <span class="viewport-tag orange" id="lab1-regime-badge">1:1 Phase-Locked Spiking</span>
+            <span class="viewport-title" id="lab1-right-title">State space</span>
+            <span class="viewport-tag orange" id="lab1-regime-badge">1:1 phase-locked spiking</span>
           </div>
-          <canvas id="lab1-state-canvas" class="lab-canvas tall" width="580" height="400"></canvas>
+          <canvas id="lab1-state-canvas" class="lab-canvas tall" width="580" height="400" aria-label="State space of the selected system"></canvas>
           <div class="viewport-foot">
-            <span id="lab1-state-hint">Top: phase loop (v, w) + stroboscopic dots &middot; Bottom: live voltage v(t)</span>
-            <button type="button" class="preset-btn" id="lab1-perturb-btn">Perturb / Reseed State</button>
+            <span id="lab1-state-hint">Phase loop (v, w) with stroboscopic points above, voltage v(t) below</span>
+            <button type="button" class="preset-btn" id="lab1-perturb-btn">Reseed the state</button>
           </div>
         </div>
       </div>
 
       <div class="intuition-callout" id="lab1-intuition">
-        <strong>What to notice:</strong> In the Excitable Neuron world, smooth regions of Parameter Space share the same qualitative rhythm, while narrow Arnold tongues pack five distinct regimes side by side. Frontier traces the smooth boundaries at 95.7% precision and leaves ultra-thin unresolved tongue tips honestly open in $\mathcal{U}$ rather than drawing fake bridges across them.
+        In the driven neuron, large smooth regions of parameter space share one rhythm, while narrow Arnold tongues pack several rhythms side by side. Frontier traces the smooth boundaries and leaves the thin tongue tips open in $\mathcal U$ instead of guessing.
       </div>
     </section>
 
-    <!-- ====================================================================
-         LAB 2: SEARCH -> ATLAS -> FRONTIER TRILOGY SCRUBBER
-         ==================================================================== -->
-    <section id="lab2" class="lab-section">
+    <section id="trilogy" class="lab-section">
       <div class="lab-header">
         <div class="lab-title-group">
-          <span class="lab-kicker">Interactive Visual Lab 2 &middot; The Three-Stage Program</span>
-          <h2 class="lab-title">From One Rare Pin Drop to Connected Geometry: Search &rarr; Atlas &rarr; Frontier</h2>
+          <span class="lab-kicker">1b &middot; Where Frontier sits</span>
+          <h2 class="lab-title">From one point, to regions, to a connected boundary</h2>
           <p class="lab-subtitle">
-            Suppose a parameter domain hides three separate transition loops, including a tiny island occupying less than 1% of the space. Step across the three stages below to see what each stage knows, what it outputs, and why <strong>Frontier</strong> is needed when topology and connected boundaries matter.
+            QC PRISM is a three-stage program. <strong>Search</strong> returns one parameter inside a rare regime. <strong>Atlas</strong> partitions the domain into boxes and records witnesses where regimes meet. <strong>Frontier</strong> turns those witnesses into a connected, oriented description of the boundary: local charts, their adjacency, bracketing intervals, an evidence archive, and open fronts where the evidence does not yet decide. The example hides three transition loops, one of them smaller than 1% of the domain.
           </p>
         </div>
       </div>
 
       <div class="control-bar">
-        <div class="pill-group" role="tablist">
-          <button type="button" class="pill-btn accent" data-lab2-stage="1">Stage 1: QC PRISM Search (&theta;*)</button>
-          <button type="button" class="pill-btn accent" data-lab2-stage="2">Stage 2: QC PRISM Atlas (Boxes &amp; Witnesses)</button>
-          <button type="button" class="pill-btn accent active" data-lab2-stage="3">Stage 3: QC PRISM Frontier (Charts &amp; Open Fronts)</button>
-          <button type="button" class="pill-btn accent" data-lab2-stage="all">Compare All 3 Side-by-Side</button>
+        <div class="pill-group" role="tablist" aria-label="Stage">
+          <button type="button" class="pill-btn accent" data-lab2-stage="1">1 Search</button>
+          <button type="button" class="pill-btn accent" data-lab2-stage="2">2 Atlas</button>
+          <button type="button" class="pill-btn accent active" data-lab2-stage="3">3 Frontier</button>
+          <button type="button" class="pill-btn accent" data-lab2-stage="all">All three</button>
         </div>
-        <button type="button" class="preset-btn" id="lab2-animate-btn">Animate Progression</button>
+        <button type="button" class="preset-btn" id="lab2-animate-btn">Step through the stages</button>
       </div>
 
       <div class="single-viewport">
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title" id="lab2-canvas-title">Stage 3: QC PRISM Frontier Output F = (&Gamma;&#770;, C, G, W, E, U)</span>
-            <span class="viewport-tag" id="lab2-canvas-tag">Connected Charts + Honest Open Fronts</span>
+            <span class="viewport-title" id="lab2-canvas-title">Frontier output</span>
+            <span class="viewport-tag" id="lab2-canvas-tag">connected charts and open fronts</span>
           </div>
-          <canvas id="lab2-trilogy-canvas" class="lab-canvas trilogy-height" width="1160" height="335"></canvas>
+          <canvas id="lab2-trilogy-canvas" class="lab-canvas trilogy-height" width="1160" height="335" aria-label="Search, Atlas and Frontier outputs on the same three-loop example"></canvas>
           <div class="viewport-foot">
-            <span id="lab2-foot-left">Dashed gray curves = unknown true boundaries (hidden from the algorithm)</span>
-            <span id="lab2-foot-right">Red dotted arc = unresolved collar kept explicitly in U (&perp;)</span>
+            <span id="lab2-foot-left">Dashed gray: true boundaries, hidden from the algorithm</span>
+            <span id="lab2-foot-right">Red dotted arc: unresolved collar kept explicitly in $\mathcal U$</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         LAB 3: CO-ORIENTED CONTINUATION REPLAY & MICRO-MECHANICS
-         ==================================================================== -->
-    <section id="lab3" class="lab-section">
+    <!-- 2. THREE MODES -->
+    <section id="modes" class="lab-section">
       <div class="lab-header">
         <div class="lab-title-group">
-          <span class="lab-kicker">Interactive Visual Lab 3 &middot; Algorithm 1 Anatomy &amp; Real TACC Replay</span>
-          <h2 class="lab-title">Why Unoriented Baselines Bridge Across Thin Gaps, and How Co-Orientation Fixes It</h2>
+          <span class="lab-kicker">2 &middot; Three modes</span>
+          <h2 class="lab-title">Classical, Quantum, and Multifidelity Frontier</h2>
           <p class="lab-subtitle">
-            On a thin ring (annulus), points on the inner wall and outer wall sit very close in Euclidean distance, so nearest-neighbor and Gaussian-process level-set methods stitch right across the gap. Replay our <strong>actual TACC query trace</strong> on the left, and test our two key analytical safeguards (correlated GP edge scoring and three-regime bisection) on the right.
+            Frontier is one idea with three ways to run it. Which one applies depends on what you can access: a black-box simulator, a coherent quantum oracle or prepared quantum states, or a mixture of both. The cards say what each mode needs and what it adds. The two explorers below use measured and modeled numbers from the paper.
+          </p>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <article class="mode-card mode-classical">
+          <span class="mode-tag">Algorithm 1</span>
+          <h3>Classical Frontier</h3>
+          <dl>
+            <dt>Needs</dt>
+            <dd>A black-box simulator that returns a regime label or a noisy score for any parameter.</dd>
+            <dt>Does</dt>
+            <dd>Draws global edges to find every component, brackets each crossing by bisection, links crossings only when their signed chords point the same way, and reduces rotated domains up to $d = 50$ to their active subspace.</dd>
+            <dt>Use it when</dt>
+            <dd>Evaluations are cheap compared with building a quantum circuit. This is the default.</dd>
+            <dt>Limit</dt>
+            <dd>Finding a component that holds a fraction $p$ of the edges costs on the order of $1/p$ draws.</dd>
+          </dl>
+        </article>
+        <article class="mode-card mode-quantum">
+          <span class="mode-tag">Algorithms 2 and 3</span>
+          <h3>Quantum Frontier</h3>
+          <dl>
+            <dt>Needs</dt>
+            <dd>A coherent, reversible crossing oracle (Algorithm 2), or prepared state copies and overlaps (Algorithm 3).</dd>
+            <dt>Does</dt>
+            <dd>Amplitude amplification finds rare crossing edges in about $p^{-1/2}$ oracle calls. Adaptive measurement bases, amplitude and phase estimation, Fubini&ndash;Study step control, and Berry plaquettes follow the boundary of a quantum phase.</dd>
+            <dt>Use it when</dt>
+            <dd>Components are rare, evaluations are costly, and gate noise is low. Local measurements alone cannot see the transition.</dd>
+            <dt>Limit</dt>
+            <dd>Oracle construction cost and gate noise can erase the gain. The first explorer shows where.</dd>
+          </dl>
+        </article>
+        <article class="mode-card mode-hybrid">
+          <span class="mode-tag">Algorithm 4</span>
+          <h3>Multifidelity Quantum-Classical Frontier</h3>
+          <dl>
+            <dt>Needs</dt>
+            <dd>Any mix of coarse classical runs, shallow circuits, and coherent routines, each with a cost.</dd>
+            <dt>Does</dt>
+            <dd>Ranks every available action by expected reduction of the geometric loss per unit cost, using twelve dimensionless features. A policy fitted on three families is applied to the fourth without retraining.</dd>
+            <dt>Use it when</dt>
+            <dd>Several fidelities are available and the budget is limited.</dd>
+            <dt>Limit</dt>
+            <dd>It replaces neither family. Its value depends on how the costs compare. The second explorer shows both effects.</dd>
+          </dl>
+        </article>
+      </div>
+
+      <div class="explorer-block">
+        <h3 class="explorer-title">When does coherent search pay off?</h3>
+        <p class="explorer-text">
+          Algorithm 2 searches for a rare crossing edge with unknown-count amplitude amplification. Each setting below is one of 144 modeled cases. Choose the fraction of edges that cross, the one-time cost of building the oracle, the noise per Grover iteration, and the cost of one classical evaluation relative to one oracle call. Bars show the expected cost of classical screening and of the coherent search.
+        </p>
+        <div class="control-bar">
+          <label class="slider-control">
+            <span>Crossing fraction $p$</span>
+            <input type="range" id="be-p-slider" min="0" max="3" step="1" value="0">
+            <span class="mono-val" id="be-p-val">0.2%</span>
+          </label>
+          <label class="slider-control">
+            <span>Oracle build cost</span>
+            <input type="range" id="be-build-slider" min="0" max="2" step="1" value="1">
+            <span class="mono-val" id="be-build-val">10</span>
+          </label>
+          <label class="slider-control">
+            <span>Noise per iteration</span>
+            <input type="range" id="be-noise-slider" min="0" max="2" step="1" value="1">
+            <span class="mono-val" id="be-noise-val">0.02</span>
+          </label>
+          <label class="slider-control">
+            <span>Evaluation cost ratio</span>
+            <input type="range" id="be-ratio-slider" min="0" max="3" step="1" value="0">
+            <span class="mono-val" id="be-ratio-val">1</span>
+          </label>
+        </div>
+        <div class="dual-viewport">
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title">Expected cost, classical versus coherent</span>
+              <span class="viewport-tag orange" id="be-verdict">coherent search is cheaper</span>
+            </div>
+            <canvas id="paradigm-breakeven" class="lab-canvas" width="580" height="340" aria-label="Expected cost of classical screening and coherent search for the selected setting"></canvas>
+            <div class="viewport-foot">
+              <span id="be-readout">cost ratio quantum / classical = 0.23</span>
+              <span id="be-summary">144 modeled settings; coherent search is cheaper in 97.9%</span>
+            </div>
+          </div>
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title">Four-qubit edge search on IBM Heron</span>
+              <span class="viewport-tag" id="be-heron-tag">one Grover step</span>
+            </div>
+            <canvas id="paradigm-heron" class="lab-canvas" width="580" height="340" aria-label="Marked-edge probability on two IBM Heron processors after zero, one and two Grover steps"></canvas>
+            <div class="viewport-foot">
+              <span>Readout-mitigated probability of the marked edge</span>
+              <span>Hardware noise damps the second step</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="explorer-block">
+        <h3 class="explorer-title">What the multifidelity controller adds</h3>
+        <p class="explorer-text">
+          Algorithm 4 was compared with high-fidelity Sobol sampling, a fixed multifidelity rule, and two variants of its own policy over 640 episodes on four physical families. The first view shows the combined geometric loss $\mathcal J$ and the fraction of whole components recovered. The second shows modeled processor time relative to classical screening.
+        </p>
+        <div class="control-bar">
+          <div class="pill-group" role="tablist" aria-label="Controller view">
+            <button type="button" class="pill-btn accent active" data-hybrid-view="loss">Loss and component recall</button>
+            <button type="button" class="pill-btn accent" data-hybrid-view="time">Modeled processor time</button>
+          </div>
+          <div class="pill-group" role="tablist" aria-label="Physical family" id="hybrid-family-group">
+            <button type="button" class="pill-btn active" data-hybrid-family="overall">All four families</button>
+            <button type="button" class="pill-btn" data-hybrid-family="planar_multi">Planar curves</button>
+            <button type="button" class="pill-btn" data-hybrid-family="bautin_bifurcation">Hopf&ndash;Bautin</button>
+            <button type="button" class="pill-btn" data-hybrid-family="kerr_bistable">Driven Kerr</button>
+            <button type="button" class="pill-btn" data-hybrid-family="qwz_chern_2d">2D Chern map</button>
+          </div>
+        </div>
+        <div class="single-viewport">
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title" id="hy-title">Combined geometric loss and component recall</span>
+              <span class="viewport-tag" id="hy-tag">lower loss is better</span>
+            </div>
+            <canvas id="paradigm-hybrid" class="lab-canvas" width="1160" height="340" aria-label="Comparison of sampling policies"></canvas>
+            <div class="viewport-foot">
+              <span id="hy-foot-left">640 episodes, budgets of 24 to 88 high-fidelity-equivalent units</span>
+              <span id="hy-foot-right">Sobol sampling gives the lowest mean Hausdorff distance at small budgets but recovers almost no whole components</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EARLIER METHODS -->
+    <section id="prior" class="lab-section">
+      <div class="lab-header">
+        <div class="lab-title-group">
+          <span class="lab-kicker">3 &middot; Earlier methods</span>
+          <h2 class="lab-title">Where earlier methods break, and what Frontier does instead</h2>
+          <p class="lab-subtitle">
+            Earlier methods are good at what they were built for. Equation-based continuation needs equations and a seed. Contour-tree methods need a precomputed mesh. Gaussian-process level-set learners, static point-cloud continuation, and single-seed pattern continuation work from samples, but none of them keeps track of which side of a sheet a crossing is on. Each pair of panels below uses the same benchmark and the same query budget. Left: the earlier method. Right: Frontier. Red links join points that belong to different true components.
+          </p>
+        </div>
+      </div>
+
+      <div class="control-bar">
+        <div class="pill-group" role="tablist" aria-label="Benchmark" id="cmp-bench-group">
+          <button type="button" class="pill-btn accent active" data-cmp-bench="annulus_b1024">Thin annulus, 1024 queries</button>
+          <button type="button" class="pill-btn accent" data-cmp-bench="annulus_b512">Thin annulus, 512 queries</button>
+          <button type="button" class="pill-btn accent" data-cmp-bench="narrow_gap_0015_b1024">Narrow gap 0.015</button>
+          <button type="button" class="pill-btn accent" data-cmp-bench="narrow_gap_016_b1024">Wide gap 0.16</button>
+          <button type="button" class="pill-btn accent" data-cmp-bench="rare_island_035_b1024">Small island, radius 0.035</button>
+          <button type="button" class="pill-btn accent" data-cmp-bench="rare_island_016_b1024">Larger island, radius 0.16</button>
+          <button type="button" class="pill-btn accent" data-cmp-bench="gray_scott">Gray&ndash;Scott pattern map</button>
+        </div>
+        <div class="pill-group" role="tablist" aria-label="Earlier method" id="cmp-method-group"></div>
+      </div>
+
+      <div class="dual-viewport">
+        <div class="viewport-card">
+          <div class="viewport-head">
+            <span class="viewport-title" id="cmp-left-title">Earlier method</span>
+            <span class="viewport-tag orange" id="cmp-left-badge">links across the gap</span>
+          </div>
+          <canvas id="compare-prior" class="lab-canvas tall" width="580" height="420" aria-label="Reconstruction by the selected earlier method"></canvas>
+          <div class="cmp-metrics" id="cmp-left-metrics"></div>
+        </div>
+        <div class="viewport-card">
+          <div class="viewport-head">
+            <span class="viewport-title">QC PRISM Frontier</span>
+            <span class="viewport-tag" id="cmp-right-badge">co-oriented charts</span>
+          </div>
+          <canvas id="compare-frontier" class="lab-canvas tall" width="580" height="420" aria-label="Reconstruction by Frontier on the same benchmark"></canvas>
+          <div class="cmp-metrics" id="cmp-right-metrics"></div>
+        </div>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-box why-left">
+          <h4>Why the earlier method fails here</h4>
+          <p id="cmp-why-prior"></p>
+        </div>
+        <div class="why-box why-right">
+          <h4>What Frontier does differently</h4>
+          <p id="cmp-why-frontier"></p>
+        </div>
+      </div>
+      <p class="fine-print" id="cmp-fine-print"></p>
+
+      <div class="table-scroll matrix-wrap">
+        <table class="matrix-table">
+          <caption>Theory and evidence for each earlier family, on black-box transition boundaries</caption>
+          <thead>
+            <tr><th>Method</th><th>What it needs</th><th>Where it breaks</th><th>What we measured</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Equation continuation (AUTO, COCO)</td>
+              <td>Defining equations and a seed on every branch</td>
+              <td>No equations for a simulator, an experiment, or a quantum state</td>
+              <td>Out of scope; used as the reference for smooth branches</td>
+            </tr>
+            <tr>
+              <td>Contour trees and seed sets</td>
+              <td>A scalar field precomputed on a mesh</td>
+              <td>A mesh in $d$ dimensions has on the order of $m^d$ vertices</td>
+              <td>Out of scope for black-box queries; the mesh contrast is in Supplementary Table SM6</td>
+            </tr>
+            <tr>
+              <td>Static point-cloud continuation</td>
+              <td>A cloud sampled once near the manifold</td>
+              <td>No guided resampling and no crossing orientation, so close sheets overlap</td>
+              <td>At 2048 queries on four multicomponent geometries: 285.9 incorrect links versus 0.00</td>
+            </tr>
+            <tr>
+              <td>Single-seed pattern continuation</td>
+              <td>One starting boundary point and pattern distances</td>
+              <td>Follows one connected branch; islands off its path stay unseen</td>
+              <td>On the Gray&ndash;Scott map: lower coverage than Frontier over 12 seeds</td>
+            </tr>
+            <tr>
+              <td>GP-Straddle and GP-SUR</td>
+              <td>Active label or score queries</td>
+              <td>The boundary is an unordered point set, so close sheets are linked</td>
+              <td>2048 queries, label access: 98.1 incorrect links versus 0.00</td>
+            </tr>
+            <tr>
+              <td>Fixed-basis shots, shadows, metric peaks</td>
+              <td>State copies and measurements</td>
+              <td>Basis blindness; metric peaks also appear at avoided crossings with no transition</td>
+              <td>2048 shots: sign accuracy 41.7% for fixed $Z$ versus 100% for adaptive bases</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="anatomy" class="lab-section">
+      <div class="lab-header">
+        <div class="lab-title-group">
+          <span class="lab-kicker">3b &middot; Anatomy of Algorithm 1</span>
+          <h2 class="lab-title">How a single run builds the oriented boundary</h2>
+          <p class="lab-subtitle">
+            This replay shows the recorded query order of one Algorithm 1 run on two of the benchmarks. Crossings on the same wall are linked only when their signed chords agree, $u_i \cdot u_j &gt; 0.15$. The right panel shows two safeguards that were tested in isolation: correlated edge scoring for Gaussian-process acquisition, and splitting of chords that cross a third regime.
           </p>
         </div>
       </div>
 
       <div class="control-bar">
         <div class="pill-group">
-          <button type="button" class="pill-btn accent active" data-lab3-geom="annulus">Thin Annulus (Antiparallel Gap)</button>
-          <button type="button" class="pill-btn accent" data-lab3-geom="unequal_pair">Unequal Disjoint Islands</button>
+          <button type="button" class="pill-btn accent active" data-lab3-geom="annulus">Thin annulus</button>
+          <button type="button" class="pill-btn accent" data-lab3-geom="unequal_pair">Unequal islands</button>
         </div>
-        <button type="button" class="preset-btn" id="lab3-play-btn">&#9654; Play Query Replay</button>
+        <button type="button" class="preset-btn" id="lab3-play-btn">&#9654; Replay queries</button>
         <label class="slider-control">
-          <span>Budget $B$:</span>
+          <span>Budget $B$</span>
           <input type="range" id="lab3-budget-slider" min="32" max="512" step="8" value="512">
           <span class="mono-val" id="lab3-budget-val">512</span>
         </label>
         <div class="pill-group">
-          <button type="button" class="pill-btn active" data-lab3-view="frontier">Frontier Only</button>
-          <button type="button" class="pill-btn" data-lab3-view="compare">Overlay GP-Straddle False Bridges</button>
+          <button type="button" class="pill-btn active" data-lab3-view="frontier">Frontier only</button>
+          <button type="button" class="pill-btn" data-lab3-view="compare">With GP-Straddle links</button>
         </div>
       </div>
 
       <div class="wide-viewport">
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title">Verified Query-Order Continuation Trace (Algorithm 1)</span>
-            <span class="viewport-tag" id="lab3-ic-badge">Frontier Wrong Bridges: 0</span>
+            <span class="viewport-title">Recorded query order, Algorithm 1</span>
+            <span class="viewport-tag" id="lab3-ic-badge">Frontier incorrect links: 0</span>
           </div>
-          <canvas id="lab3-replay-canvas" class="lab-canvas tall" width="660" height="400"></canvas>
+          <canvas id="lab3-replay-canvas" class="lab-canvas tall" width="660" height="400" aria-label="Replay of the queries made by Algorithm 1"></canvas>
           <div class="viewport-foot">
-            <span>Teal/Purple = co-oriented walls ($u_i\cdot u_j &gt; 0.15$) &middot; Arrows = signed crossing normals</span>
-            <span id="lab3-progress-lbl">Evaluated 512 / 512 queries</span>
+            <span>Teal and violet: the two walls, linked where $u_i \cdot u_j &gt; 0.15$</span>
+            <span id="lab3-progress-lbl">512 of 512 queries</span>
           </div>
         </div>
 
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title">Safeguard Inspector: Correlated GP &amp; $a\to c\to b$ Splitting</span>
+            <span class="viewport-title">Two safeguards, tested separately</span>
             <div class="pill-group">
-              <button type="button" class="pill-btn active" data-lab3-micro="gp">E1: Correlated GP</button>
-              <button type="button" class="pill-btn" data-lab3-micro="split">E2: 3-Regime Split</button>
+              <button type="button" class="pill-btn active" data-lab3-micro="gp">Correlated GP</button>
+              <button type="button" class="pill-btn" data-lab3-micro="split">Three-regime split</button>
             </div>
           </div>
-          <canvas id="lab3-micro-canvas" class="lab-canvas tall" width="480" height="400"></canvas>
+          <canvas id="lab3-micro-canvas" class="lab-canvas tall" width="480" height="400" aria-label="Correlated Gaussian-process edge scoring and three-regime chord splitting"></canvas>
           <div class="viewport-foot">
             <label class="slider-control">
-              <span id="lab3-micro-slider-lbl">Correlation &rho;:</span>
+              <span id="lab3-micro-slider-lbl">Correlation &rho;</span>
               <input type="range" id="lab3-micro-slider" min="-95" max="98" step="1" value="90">
               <span class="mono-val" id="lab3-micro-val">0.90</span>
             </label>
-            <span id="lab3-micro-note">Exact sign-flip: 14.4% (saves 21% draws)</span>
+            <span id="lab3-micro-note">Opposite-sign probability arccos(&rho;)/&pi;</span>
           </div>
         </div>
       </div>
@@ -290,50 +502,48 @@
         <div class="readout-box">
           <span class="readout-label">Frontier Hausdorff $d_H$</span>
           <span class="readout-value" id="lab3-stat-dh">0.0131</span>
-          <span class="readout-note">3.7&times; tighter than Static PCC (0.0489)</span>
+          <span class="readout-note">at the selected budget</span>
         </div>
         <div class="readout-box">
-          <span class="readout-label">Component Recall (CR)</span>
+          <span class="readout-label">Component recall</span>
           <span class="readout-value" id="lab3-stat-cr">1.000</span>
-          <span class="readout-note">All disconnected walls recovered</span>
+          <span class="readout-note">fraction of components recovered</span>
         </div>
         <div class="readout-box">
-          <span class="readout-label">Wrong Cross-Gap Bridges</span>
+          <span class="readout-label">Incorrect cross-gap links</span>
           <span class="readout-value" id="lab3-stat-ic">0.00</span>
-          <span class="readout-note">vs. 98.1 (GP-Straddle) &amp; 285.9 (Static PCC)</span>
+          <span class="readout-note">GP-Straddle on the annulus at 1024 queries: 548</span>
         </div>
         <div class="readout-box">
-          <span class="readout-label">Active Open Fronts $|\mathcal{U}|$</span>
+          <span class="readout-label">Open fronts $|\mathcal U|$</span>
           <span class="readout-value" id="lab3-stat-open">0</span>
-          <span class="readout-note">Drops to 0 once both loops close</span>
+          <span class="readout-note">drops to 0 once both loops close</span>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         LAB 4: SCALING TO 50 DIMENSIONS VIA ACTIVE SUBSPACES
-         ==================================================================== -->
-    <section id="lab4" class="lab-section">
+    <!-- 4. MANY PARAMETERS -->
+    <section id="highd" class="lab-section">
       <div class="lab-header">
         <div class="lab-title-group">
-          <span class="lab-kicker">Interactive Visual Lab 4 &middot; High-Dimensional Scaling ($d \le 50$)</span>
-          <h2 class="lab-title">Finding a Low-Dimensional Transition Sheet Rotated Inside 50 Dimensions</h2>
+          <span class="lab-kicker">4 &middot; Many parameters</span>
+          <h2 class="lab-title">A two-dimensional boundary hidden inside fifty dimensions</h2>
           <p class="lab-subtitle">
-            Grid search and standard Gaussian processes collapse above 10 dimensions because volume explodes exponentially. When physical transitions are driven mainly by a few coupled parameter combinations, Frontier estimates the gradient covariance $C_g = \mathbb{E}[\nabla g \nabla g^\top]$, rotates onto that active plane, and traces charts there. Drag the 3D cube on the left or click <strong>Align to Active Subspace</strong>!
+            Grids and Gaussian processes degrade quickly as the number of parameters grows. But a transition often depends on only a few combinations of them. Frontier estimates the gradient covariance $C_g = \mathbb{E}[\nabla g\,\nabla g^\top]$ from probes, finds the few directions that carry the gradient, and traces the boundary in that subspace. At $d = 10$ the median projected Hausdorff distance is 0.0116 with this projection and 0.2369 for full-dimensional Sobol sampling; at $d = 32$ it is 0.0725 and 0.2687.
           </p>
         </div>
       </div>
 
       <div class="control-bar">
-        <button type="button" class="btn-action btn-primary" id="lab4-align-btn">Snap Camera to Active Subspace ($C_g$)</button>
-        <button type="button" class="preset-btn" id="lab4-scramble-btn">Scramble $SO(d)$ Rotation</button>
+        <button type="button" class="btn-action btn-primary" id="lab4-align-btn">Align with the active subspace</button>
+        <button type="button" class="preset-btn" id="lab4-scramble-btn">Apply a random rotation</button>
         <div class="pill-group">
           <button type="button" class="pill-btn active" data-lab4-dim="10">d = 10</button>
           <button type="button" class="pill-btn" data-lab4-dim="32">d = 32</button>
           <button type="button" class="pill-btn" data-lab4-dim="50">d = 50</button>
         </div>
         <label class="slider-control">
-          <span>Nuisance warping $\epsilon_{\text{nuis}}$:</span>
+          <span>Orthogonal perturbation $\epsilon$</span>
           <input type="range" id="lab4-nuis-slider" min="0" max="80" step="5" value="25">
           <span class="mono-val" id="lab4-nuis-val">0.25</span>
         </label>
@@ -342,178 +552,208 @@
       <div class="dual-viewport">
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title">3D View of Rotated Transition Manifold &amp; Gradient Probes</span>
-            <span class="viewport-tag">Drag to Rotate 3D Cube</span>
+            <span class="viewport-title">Schematic: a boundary that varies in two directions only</span>
+            <span class="viewport-tag">3D view</span>
           </div>
-          <canvas id="lab4-subspace-canvas" class="lab-canvas" width="580" height="360"></canvas>
+          <canvas id="lab4-subspace-canvas" class="lab-canvas" width="580" height="360" aria-label="Schematic of a transition sheet extended along a direction the score does not depend on"></canvas>
           <div class="viewport-foot">
-            <span id="lab4-angle-lbl">Projection alignment: angled view (nuisance coordinates mixed)</span>
-            <span>Orange arrows = directional score gradients</span>
+            <span id="lab4-angle-lbl">Projection: oblique view, the ambient axes are mixed</span>
+            <span>Orange arrows: score gradients, all inside the active plane</span>
           </div>
         </div>
 
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title">Verified Nuisance Stress Test up to $d = 50$ (Module E4B)</span>
-            <span class="viewport-tag orange" id="lab4-dh-badge">d=10, &epsilon;=0.25 &rarr; d_H = 0.044</span>
+            <span class="viewport-title">Measured accuracy under a rank-one orthogonal perturbation</span>
+            <span class="viewport-tag orange" id="lab4-dh-badge">d = 10, &epsilon; = 0.25</span>
           </div>
-          <canvas id="lab4-nuisance-canvas" class="lab-canvas" width="580" height="360"></canvas>
+          <canvas id="lab4-nuisance-canvas" class="lab-canvas" width="580" height="360" aria-label="Median Hausdorff distance against perturbation strength at three dimensions"></canvas>
           <div class="viewport-foot">
-            <span>Real TACC E4B runs across $d \in \{10, 32, 50\}$</span>
-            <span>20&times; lower error than full-$d$ Sobol at $d=10$</span>
+            <span>The score is $g_d(x) + \epsilon \sin(\pi a^\top x)$ with $a$ orthogonal to the active subspace</span>
+            <span>At $d = 50$ accuracy degrades gradually, and boundary precision falls to zero at $\epsilon = 0.8$</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Visual Feature Break: Quantum Geometry & Superconducting Chip -->
-    <section class="quantum-feature-banner">
+    <!-- 5. QUANTUM -->
+    <section class="quantum-feature-banner" id="quantum">
       <div class="quantum-feature-media">
-        <img src="./images/quantum_manifold_chip.jpg" alt="Intersecting 3D topological planes with overlapping coordinate charts above a 156-qubit superconducting quantum processor">
+        <img src="./images/quantum_manifold_chip.jpg" alt="Intersecting topological planes with overlapping coordinate charts above a 156-qubit superconducting processor">
       </div>
       <div class="quantum-feature-copy">
-        <h2>Extending Continuation into the Quantum World</h2>
+        <span class="lab-kicker dark">5 &middot; Quantum</span>
+        <h2>Two traps that catch quantum boundary learners</h2>
         <p>
-          In a quantum system, querying a parameter prepares a quantum state $\rho(\theta)$ on hardware and measures it with finite shots. Two subtle quantum traps break naive boundary learners:
+          In a quantum system a query prepares a state $\rho(\theta)$ and measures it a finite number of times. Two things go wrong for methods that treat this like a classical score.
         </p>
         <p>
-          <strong>Trap 1 (Blind Measurement Bases):</strong> Two completely orthogonal quantum phases (like $|+\rangle$ and $|-\rangle$, or a symmetry-protected Cluster-Ising chain) can produce <em>identical</em> 50/50 coin-flip statistics in the standard computational $Z$ basis. Frontier rotates measurements adaptively via mutual information (BALD) and normal-projected Fisher sensitivity.
+          <strong>Basis blindness.</strong> The states $|+\rangle$ and $|-\rangle$ give identical 50/50 statistics in the computational $Z$ basis, so a fixed $Z$ measurement cannot tell them apart. A symmetry-protected phase of a Cluster-Ising chain hides in the same way. Frontier chooses the measurement basis adaptively, using mutual information (BALD) and a Fisher sensitivity projected onto the boundary normal.
         </p>
         <p>
-          <strong>Trap 2 (Metric Spikes Without a Phase Transition):</strong> Near an avoided energy crossing, the Fubini-Study quantum metric spikes dramatically even though the energy gap never closes. Frontier uses the quantum metric strictly as a <em>speed limit</em> for step size while verifying true transitions via gap closure and gauge-invariant Berry plaquettes.
+          <strong>Metric peaks without a transition.</strong> Near an avoided crossing the Fubini&ndash;Study metric becomes large although the energy gap never closes. Frontier uses the metric only to limit the step size, and certifies transitions with gap, stabilizer, and Berry-plaquette tests.
         </p>
       </div>
     </section>
 
-    <!-- ====================================================================
-         LAB 5: 3D QUANTUM BLOCH SPHERE, BASIS BLINDNESS & FUBINI-STUDY METRIC
-         ==================================================================== -->
     <section id="lab5" class="lab-section">
       <div class="lab-header">
         <div class="lab-title-group">
-          <span class="lab-kicker">Interactive Visual Lab 5 &middot; Quantum State Geometry (Algorithm 3)</span>
-          <h2 class="lab-title">3D Quantum Bloch Sphere, Basis Blindness &amp; Avoided-Crossing Speed Control</h2>
+          <span class="lab-kicker">5a &middot; One qubit</span>
+          <h2 class="lab-title">The Bloch sphere, basis blindness, and the speed limit near a crossing</h2>
           <p class="lab-subtitle">
-            Scrub detuning $\lambda$ and coupling gap $\Delta$ for $H(\lambda,\Delta) = \lambda\sigma_z + \Delta\sigma_x$. Watch the ground state $|\psi(\lambda)\rangle$ twist across the 3D Bloch sphere on the left, switch measurement bases to see $Z$-blindness vanish, and inspect the stacked energy gap versus Fubini-Study metric peak $G_{\lambda\lambda}$ on the right!
+            Take $H(\lambda, \Delta) = \lambda \sigma_z + \Delta \sigma_x$. The ground state moves along a great circle of the Bloch sphere as $\lambda$ changes. The energy gap is $2\sqrt{\lambda^2 + \Delta^2}$ and the metric component is $G_{\lambda\lambda} = \Delta^2 / \big(4(\lambda^2 + \Delta^2)^2\big)$. For $\Delta &gt; 0$ the gap stays open and the metric has a finite peak at $\lambda = 0$. At the exact crossing $\Delta = 0$ the metric is zero for every $\lambda \ne 0$ and undefined at $\lambda = 0$, so a metric detector sees nothing, while the signed energy difference still locates the crossing.
           </p>
         </div>
       </div>
 
       <div class="control-bar">
         <label class="slider-control">
-          <span>Detuning $\lambda$:</span>
+          <span>Detuning $\lambda$</span>
           <input type="range" id="lab5-lambda-slider" min="-100" max="100" step="2" value="0">
           <span class="mono-val" id="lab5-lambda-val">0.00</span>
         </label>
         <label class="slider-control">
-          <span>Coupling $\Delta$:</span>
+          <span>Coupling $\Delta$</span>
           <input type="range" id="lab5-delta-slider" min="0" max="50" step="1" value="10">
           <span class="mono-val" id="lab5-delta-val">0.10</span>
         </label>
         <div class="pill-group">
-          <button type="button" class="pill-btn accent active" data-lab5-basis="fisher">Normal-Fisher / Pauli-X (100% Resolved)</button>
-          <button type="button" class="pill-btn accent" data-lab5-basis="zblind">Fixed Pauli-Z (50/50 Blind at &lambda;=0!)</button>
+          <button type="button" class="pill-btn accent active" data-lab5-basis="fisher">Adaptive basis</button>
+          <button type="button" class="pill-btn accent" data-lab5-basis="zblind">Fixed $Z$ basis</button>
         </div>
-        <button type="button" class="preset-btn" id="lab5-zero-btn">Test Exact Crossing (&Delta; = 0)</button>
+        <button type="button" class="preset-btn" id="lab5-zero-btn">Exact crossing, $\Delta = 0$</button>
       </div>
 
       <div class="dual-viewport">
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title">3D Bloch Sphere State $|\psi(\lambda)\rangle$ &amp; Measurement Outcomes</span>
-            <span class="viewport-tag">Drag Sphere in 3D</span>
+            <span class="viewport-title">Ground state on the Bloch sphere and measurement outcomes</span>
+            <span class="viewport-tag">3D view</span>
           </div>
-          <canvas id="lab5-bloch-canvas" class="lab-canvas tall" width="580" height="400"></canvas>
+          <canvas id="lab5-bloch-canvas" class="lab-canvas tall" width="580" height="400" aria-label="Bloch sphere showing the ground state"></canvas>
           <div class="viewport-foot">
-            <span id="lab5-bloch-readout">At &lambda;=0, &Delta;=0.10: ground state sits on equator |&minus;&rangle;</span>
-            <span>E6 6Q Cluster-Ising: Fisher 100% vs. Fixed-Z 42%</span>
+            <span id="lab5-bloch-readout">At &lambda; = 0 and &Delta; = 0.10 the ground state sits on the equator</span>
+            <span>Six-qubit Cluster-Ising, 2048 shots: adaptive 100% versus fixed $Z$ 42% sign accuracy</span>
           </div>
         </div>
 
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title">Energy Gap $2\sqrt{\lambda^2+\Delta^2}$ vs. Fubini-Study Metric $G_{\lambda\lambda}$</span>
-            <span class="viewport-tag orange" id="lab5-trap-badge">Avoided Crossing: Gap Open (2&Delta; = 0.20)</span>
+            <span class="viewport-title">Energy gap and Fubini&ndash;Study metric $G_{\lambda\lambda}$</span>
+            <span class="viewport-tag orange" id="lab5-trap-badge">Avoided crossing: gap open</span>
           </div>
-          <canvas id="lab5-metric-canvas" class="lab-canvas tall" width="580" height="400"></canvas>
+          <canvas id="lab5-metric-canvas" class="lab-canvas tall" width="580" height="400" aria-label="Energy gap and quantum metric as functions of detuning"></canvas>
           <div class="viewport-foot">
-            <span>Teal ticks = adaptive Fubini-Study step spacing ($F_{\min}=0.936$)</span>
-            <span>Alg. 3: 0% false positives (&Delta;&gt;0) &amp; 100% recall (&Delta;=0)</span>
+            <span>Teal ticks: step positions chosen by metric-regulated stepping</span>
+            <span>Algorithm 3 raises no false alarm for $\Delta &gt; 0$ and recovers the crossing at $\Delta = 0$</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="explorer-block">
+        <h3 class="explorer-title">How many shots does each measurement strategy need?</h3>
+        <p class="explorer-text">
+          The task is to decide the sign of an order parameter that a fixed $Z$ measurement cannot see. Bars show the sign accuracy and the mean absolute error of the estimate for five strategies at the chosen shot budget, from 12 held-out settings per model.
+        </p>
+        <div class="control-bar">
+          <div class="pill-group" role="tablist" aria-label="Quantum model">
+            <button type="button" class="pill-btn accent active" data-ms-model="cluster_ising_6q">Six-qubit Cluster-Ising</button>
+            <button type="button" class="pill-btn accent" data-ms-model="bloch_avoided">Two-level avoided crossing</button>
+          </div>
+          <div class="pill-group" role="tablist" aria-label="Shot budget">
+            <button type="button" class="pill-btn" data-ms-shots="128">128 shots</button>
+            <button type="button" class="pill-btn" data-ms-shots="512">512 shots</button>
+            <button type="button" class="pill-btn active" data-ms-shots="2048">2048 shots</button>
+          </div>
+        </div>
+        <div class="single-viewport">
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title" id="ms-title">Sign accuracy and error by strategy</span>
+              <span class="viewport-tag" id="ms-tag">2048 shots</span>
+            </div>
+            <canvas id="measure-canvas" class="lab-canvas" width="1160" height="300" aria-label="Sign accuracy and mean absolute error for five measurement strategies"></canvas>
+            <div class="viewport-foot">
+              <span>Fixed-basis bars use $Z$ for the chain and $X$ for the two-level model</span>
+              <span>Normal-Fisher and BALD choose the basis from the current estimate</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         LAB 6: 3D QWZ TOPOLOGICAL SURFACES & LIVE 156-QUBIT IBM HERON HARDWARE
-         ==================================================================== -->
     <section id="lab6" class="lab-section">
       <div class="lab-header">
         <div class="lab-title-group">
-          <span class="lab-kicker">Interactive Visual Lab 6 &middot; 3D Topological Surfaces &amp; 156-Qubit Hardware</span>
-          <h2 class="lab-title">3D Qi-Wu-Zhang Chern Planes &amp; Live 156-Qubit IBM Heron Circuits</h2>
+          <span class="lab-kicker">5b &middot; Topology and hardware</span>
+          <h2 class="lab-title">Chern planes in three parameters, and the circuits we ran on IBM Heron</h2>
           <p class="lab-subtitle">
-            On the left, rotate the four intersecting gap-closing planes $m = \pm t_x \pm t_y$ of the 3D Qi-Wu-Zhang Chern insulator overlaid with <strong>431 real Algorithm 1 crossings</strong> and slice across $t_y$. On the right, inspect physical quantum circuits and readout-mitigated results from <strong>150 circuits (243,712 physical shots)</strong> executed on IBM's 156-qubit Heron processors (<code>ibm_kingston</code>, <code>ibm_fez</code>, and <code>ibm_marrakesh</code>).
+            The Qi&ndash;Wu&ndash;Zhang insulator changes its Chern number across four planes $m = \pm t_x \pm t_y$ in $(m, t_x, t_y)$ space. The left panel shows 431 crossings found by Algorithm 1; switch the cloud to see the static point-cloud baseline on the same planes. Median distance to the nearest true plane is 0.0195 for Frontier and 0.0526 for static continuation, which is 2.7 times lower. Frontier covers less of each plane (coverage 0.556 against 0.715), so the two are not simply ranked. The right panel shows results from 150 circuits and 243,712 shots on three 156-qubit Heron processors (<code>ibm_kingston</code>, <code>ibm_fez</code>, and <code>ibm_marrakesh</code>).
           </p>
         </div>
       </div>
 
       <div class="control-bar">
         <label class="slider-control">
-          <span>3D Slice $t_y$:</span>
+          <span>Slice $t_y$</span>
           <input type="range" id="lab6-ty-slider" min="35" max="135" step="5" value="100">
           <span class="mono-val" id="lab6-ty-val">1.00</span>
         </label>
-        <div class="pill-group">
-          <button type="button" class="pill-btn accent active" data-lab6-qpu="ibm_kingston">QPU: ibm_kingston (156Q)</button>
-          <button type="button" class="pill-btn accent" data-lab6-qpu="ibm_fez">QPU: ibm_fez (156Q)</button>
+        <div class="pill-group" aria-label="Point cloud">
+          <button type="button" class="pill-btn active" data-lab6-cloud="alg1">Frontier crossings</button>
+          <button type="button" class="pill-btn" data-lab6-cloud="pcc">Static point cloud</button>
         </div>
         <div class="pill-group">
-          <button type="button" class="pill-btn active" data-lab6-exp="cluster">6Q Cluster-Ising SPT</button>
-          <button type="button" class="pill-btn" data-lab6-exp="berry">5Q Berry Plaquettes (8/8)</button>
-          <button type="button" class="pill-btn" data-lab6-exp="iqae">1Q Coherent IQAE</button>
-          <button type="button" class="pill-btn" data-lab6-exp="grover">4Q Grover Boost</button>
+          <button type="button" class="pill-btn accent active" data-lab6-qpu="ibm_kingston">ibm_kingston</button>
+          <button type="button" class="pill-btn accent" data-lab6-qpu="ibm_fez">ibm_fez</button>
+        </div>
+        <div class="pill-group">
+          <button type="button" class="pill-btn active" data-lab6-exp="cluster">Six-qubit Cluster-Ising</button>
+          <button type="button" class="pill-btn" data-lab6-exp="berry">Five-qubit Berry plaquettes</button>
+          <button type="button" class="pill-btn" data-lab6-exp="iqae">One-qubit IQAE</button>
+          <button type="button" class="pill-btn" data-lab6-exp="grover">Four-qubit Grover</button>
         </div>
       </div>
 
       <div class="dual-viewport">
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title">3D QWZ Gap-Closing Planes &amp; Live $(m, t_x)$ Chern Slice</span>
-            <span class="viewport-tag">Drag 3D Octahedron</span>
+            <span class="viewport-title">Gap-closing planes and the $(m, t_x)$ Chern slice</span>
+            <span class="viewport-tag" id="lab6-cloud-tag">Frontier crossings</span>
           </div>
-          <canvas id="lab6-qwz-canvas" class="lab-canvas tall" width="580" height="400"></canvas>
+          <canvas id="lab6-qwz-canvas" class="lab-canvas tall" width="580" height="400" aria-label="Four gap-closing planes of the Qi-Wu-Zhang model with the crossings found"></canvas>
           <div class="viewport-foot">
-            <span>431 Alg. 1 crossings (plane err 0.021 vs. 0.054 static PCC)</span>
-            <span>9/9 FHS lattice Chern invariants exact</span>
+            <span id="lab6-cloud-foot">431 Frontier crossings, median plane error 0.0195</span>
+            <span>9 of 9 lattice Chern numbers match exactly (Fukui&ndash;Hatsugai&ndash;Suzuki)</span>
           </div>
         </div>
 
         <div class="viewport-card">
           <div class="viewport-head">
-            <span class="viewport-title" id="lab6-hw-title">156-Qubit IBM Heron Hardware: 6Q Cluster-Ising Stabilizers</span>
+            <span class="viewport-title" id="lab6-hw-title">Six-qubit Cluster-Ising stabilizers</span>
             <span class="viewport-tag orange" id="lab6-job-tag">Job: dcglelasm80s...</span>
           </div>
-          <canvas id="lab6-heron-canvas" class="lab-canvas tall" width="580" height="400"></canvas>
+          <canvas id="lab6-heron-canvas" class="lab-canvas tall" width="580" height="400" aria-label="Readout-mitigated hardware results"></canvas>
           <div class="viewport-foot">
-            <span id="lab6-chain-lbl">Zero-SWAP physical Heron chain: qubits [6 - 5 - 4 - 3 - 16 - 23]</span>
-            <span>XY4 dynamical decoupling + tensored readout mitigation</span>
+            <span id="lab6-chain-lbl">Zero-SWAP chain of physical qubits</span>
+            <span>XY4 dynamical decoupling and tensored readout mitigation</span>
           </div>
         </div>
       </div>
 
       <details class="ledger-details">
-        <summary>View Complete Verified 156-Qubit IBM Heron Job Ledger (150 Circuits, 243,712 Physical Shots)</summary>
+        <summary>Hardware job ledger: 150 circuits, 243,712 shots</summary>
         <div class="table-scroll">
           <table class="hw-table">
             <thead>
               <tr>
-                <th>Hardware Suite &amp; Processor</th>
-                <th>IBM Quantum Job ID</th>
+                <th>Suite and processor</th>
+                <th>IBM Quantum job ID</th>
                 <th>Qubits</th>
                 <th>Circuits</th>
-                <th>Physical Shots</th>
-                <th>Verified Outcome</th>
+                <th>Shots</th>
+                <th>Outcome</th>
               </tr>
             </thead>
             <tbody id="hw-ledger-tbody"></tbody>
@@ -522,16 +762,14 @@
       </details>
     </section>
 
-    <!-- ====================================================================
-         PUBLICATION FIGURE GALLERY (CLICK TO ZOOM) & BIBTEX
-         ==================================================================== -->
+    <!-- 6. FIGURES AND CODE -->
     <section id="gallery" class="lab-section">
       <div class="lab-header">
         <div class="lab-title-group">
-          <span class="lab-kicker">High-Resolution Manuscript Visuals</span>
-          <h2 class="lab-title">Publication Figure Gallery (Click Any Figure to Inspect Full-Screen)</h2>
+          <span class="lab-kicker">6 &middot; Figures and code</span>
+          <h2 class="lab-title">Figures from the paper</h2>
           <p class="lab-subtitle">
-            Every plot in the SIADS and ArXiv manuscripts is generated directly from SHA-256 verified JSON artifacts produced on our 144-core ARM Neoverse-V2 TACC cluster and IBM Heron quantum processors. Click any card to inspect the high-resolution figure.
+            Every plot in the manuscript is generated from SHA-256-verified result files produced on a 144-core ARM Neoverse-V2 node at TACC and on IBM Heron processors. Select a figure to enlarge it.
           </p>
         </div>
       </div>
@@ -541,10 +779,10 @@
     <section id="citation" class="lab-section">
       <div class="lab-header">
         <div class="lab-title-group">
-          <span class="lab-kicker">Open Science &amp; Citation</span>
-          <h2 class="lab-title">Code Repository, Data Manifests &amp; BibTeX</h2>
+          <span class="lab-kicker">Open science</span>
+          <h2 class="lab-title">Code, data, and citation</h2>
           <p class="lab-subtitle">
-            All Python, C99, and Qiskit implementations of Algorithms 1-4, the 15-test mathematical invariant verification suite, and raw IBM Heron hardware manifests are openly available at <a href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">github.com/CVC-Lab/QC-Frontier</a>.
+            The Python, C99, and Qiskit implementations of Algorithms 1 to 4, the 15 tests of mathematical invariants, and the raw IBM Heron manifests are at <a href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">github.com/CVC-Lab/QC-Frontier</a>.
           </p>
         </div>
         <button type="button" class="btn-action btn-primary" id="copy-bib-btn">Copy BibTeX</button>
@@ -560,14 +798,13 @@
 
   </main>
 
-  <!-- Native Accessible Lightbox Modal (Zero innerHTML!) -->
   <dialog class="fig-dialog" id="fig-lightbox">
     <div class="dialog-head">
-      <h3 class="dialog-title" id="lightbox-title">Figure Preview</h3>
+      <h3 class="dialog-title" id="lightbox-title">Figure</h3>
       <button type="button" class="dialog-close" id="lightbox-close">Close &times;</button>
     </div>
     <div class="dialog-img-wrap">
-      <img id="lightbox-img" src="./images/figures/fig_intro_trilogy_progression.png" alt="Full-resolution manuscript figure">
+      <img id="lightbox-img" src="./images/figures/fig_intro_trilogy_progression.png" alt="Manuscript figure">
     </div>
     <p class="dialog-caption" id="lightbox-caption"></p>
   </dialog>
@@ -575,10 +812,10 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong>Computational Visualization Center (CVC-Lab)</strong> &middot; Oden Institute &amp; Department of Computer Science, The University of Texas at Austin
+        <strong>Computational Visualization Center (CVC-Lab)</strong> &middot; Oden Institute and Department of Computer Science, The University of Texas at Austin
       </div>
       <div>
-        <a href="/">CVC-Lab Home</a> &middot;
+        <a href="/">CVC-Lab home</a> &middot;
         <a href="/publications/">Publications</a> &middot;
         <a href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">GitHub: CVC-Lab/QC-Frontier</a>
       </div>
@@ -589,5 +826,6 @@
   <script src="./katex/katex.min.js"></script>
   <script src="./katex/auto-render.min.js"></script>
   <script src="./script.js"></script>
+  <script src="./compare.js"></script>
 </body>
 </html>
