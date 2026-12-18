@@ -7,24 +7,27 @@
    Every number drawn here is read from window.FRONTIER_LIVE_DATA, which is
    exported from the verified result files and from re-runs of the benchmark
    code. DOM-safe: createElement and textContent only, no HTML strings.
+   Light paper palette; text colors keep at least 4.5:1 contrast on the canvas.
    ========================================================================== */
 (function () {
   "use strict";
 
   var COL = {
-    bg: "#070d19",
-    grid: "#1b2942",
-    axis: "#2a3b5c",
-    text: "#e2e8f0",
-    muted: "#94a3b8",
-    teal: "#14b8a6",
-    cyan: "#38bdf8",
-    amber: "#fbbf24",
-    orange: "#f97316",
-    coral: "#f43f5e",
-    violet: "#a78bfa",
+    bg: "#fcfcfb",
+    grid: "#e2e8f0",
+    axis: "#94a3b8",
+    text: "#0f172a",
+    muted: "#475569",
+    teal: "#0f766e",
+    tealFill: "#0d9488",
+    blue: "#0072b2",
+    cyan: "#0284c7",
+    amber: "#b45309",
+    orange: "#c2410c",
+    coral: "#dc2626",
+    violet: "#6d28d9",
     slate: "#64748b",
-    emerald: "#10b981"
+    emerald: "#047857"
   };
 
   function byId(id) { return document.getElementById(id); }
@@ -32,9 +35,11 @@
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function fontFam() { return getComputedStyle(document.body).fontFamily || "sans-serif"; }
 
-  function setup(canvas) {
+  /* Resize the canvas box (CSSOM, allowed under the page CSP) and prepare a paper-colored 2D context. */
+  function setup(canvas, cssHeight) {
     if (!canvas) return null;
-    var dpr = window.devicePixelRatio || 1;
+    if (cssHeight !== undefined) canvas.style.height = cssHeight ? cssHeight + "px" : "";
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var r = canvas.getBoundingClientRect();
     var w = Math.round(r.width) || canvas.width || 400;
     var h = Math.round(r.height) || canvas.height || 300;
@@ -46,6 +51,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = COL.bg;
     ctx.fillRect(0, 0, w, h);
+    ctx.textAlign = "start";
+    ctx.textBaseline = "alphabetic";
     return { ctx: ctx, w: w, h: h };
   }
 
@@ -54,15 +61,40 @@
     return Number(v).toFixed(d);
   }
 
-  /* Vertical bar chart. items: [{label, value, color, text}] */
+  /* Largest font size (down to 9 px) at which every line fits in maxW. */
+  function fitFont(ctx, lines, maxW, weight, start) {
+    var size = start;
+    while (size > 9) {
+      ctx.font = weight + " " + size + "px " + fontFam();
+      var ok = true;
+      for (var i = 0; i < lines.length; i++) {
+        if (ctx.measureText(lines[i]).width > maxW) { ok = false; break; }
+      }
+      if (ok) break;
+      size -= 0.5;
+    }
+    ctx.font = weight + " " + size + "px " + fontFam();
+    return size;
+  }
+
+  /* Vertical bar chart. items: [{label, value, color, text}]. Bars and the baseline share one scale. */
   function drawBars(ctx, box, items, opts) {
     var max = opts.max;
     var x0 = box.x, y0 = box.y, w = box.w, h = box.h;
-    ctx.strokeStyle = COL.axis;
+    var plotH = h - 20;
+    var yBase = y0 + h;
+
     ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x0, y0 + h); ctx.lineTo(x0 + w, y0 + h); ctx.stroke();
+    ctx.strokeStyle = COL.grid;
+    for (var g = 1; g <= 4; g++) {
+      var gy = yBase - (g / 4) * plotH;
+      ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x0 + w, gy); ctx.stroke();
+    }
+    ctx.strokeStyle = COL.axis;
+    ctx.beginPath(); ctx.moveTo(x0, yBase); ctx.lineTo(x0 + w, yBase); ctx.stroke();
+
     if (opts.baseline !== undefined) {
-      var yb = y0 + h - (opts.baseline / max) * h;
+      var yb = yBase - clamp(opts.baseline / max, 0, 1) * plotH;
       ctx.save();
       ctx.setLineDash([4, 4]);
       ctx.strokeStyle = COL.muted;
@@ -70,26 +102,32 @@
       ctx.restore();
       ctx.fillStyle = COL.muted;
       ctx.font = "10.5px " + fontFam();
-      ctx.fillText(opts.baselineLabel || "", x0 + 2, yb - 4);
+      ctx.fillText(opts.baselineLabel || "", x0 + 4, yb - 5);
     }
+
     var n = items.length;
     var slot = w / n;
-    var bw = Math.min(54, slot * 0.56);
+    var bw = Math.min(opts.maxBar || 54, slot * 0.56);
+    var allLines = [];
+    items.forEach(function (it) { String(it.label).split("\n").forEach(function (l) { allLines.push(l); }); });
+    var labSize = fitFont(ctx, allLines, slot - 4, "400", 10.5);
+    var valSize = fitFont(ctx, items.map(function (it) { return it.text; }), Math.max(bw + 10, slot - 2), "600", 11.5);
+
     for (var i = 0; i < n; i++) {
       var it = items[i];
-      var bh = clamp(it.value / max, 0, 1) * (h - 18);
+      var bh = clamp(it.value / max, 0, 1) * plotH;
       var bx = x0 + slot * i + (slot - bw) / 2;
       ctx.fillStyle = it.color;
-      ctx.fillRect(bx, y0 + h - bh, bw, bh);
-      ctx.fillStyle = COL.text;
-      ctx.font = "600 11.5px " + fontFam();
+      ctx.fillRect(bx, yBase - bh, bw, bh);
       ctx.textAlign = "center";
-      ctx.fillText(it.text, bx + bw / 2, y0 + h - bh - 6);
+      ctx.fillStyle = COL.text;
+      ctx.font = "600 " + valSize + "px " + fontFam();
+      ctx.fillText(it.text, bx + bw / 2, yBase - bh - 5);
       ctx.fillStyle = COL.muted;
-      ctx.font = "10.5px " + fontFam();
+      ctx.font = "400 " + labSize + "px " + fontFam();
       var parts = String(it.label).split("\n");
       for (var k = 0; k < parts.length; k++) {
-        ctx.fillText(parts[k], bx + bw / 2, y0 + h + 14 + k * 12);
+        ctx.fillText(parts[k], bx + bw / 2, yBase + 14 + k * (labSize + 2));
       }
       ctx.textAlign = "start";
     }
@@ -98,7 +136,20 @@
   function panelTitle(ctx, x, y, txt) {
     ctx.fillStyle = COL.text;
     ctx.font = "600 12px " + fontFam();
+    ctx.textAlign = "start";
     ctx.fillText(txt, x, y);
+  }
+
+  function legendRow(ctx, x, y, entries) {
+    ctx.font = "10.5px " + fontFam();
+    var cx = x;
+    entries.forEach(function (e) {
+      ctx.fillStyle = e.color;
+      ctx.fillRect(cx, y - 8, 10, 10);
+      ctx.fillStyle = COL.muted;
+      ctx.fillText(e.label, cx + 14, y);
+      cx += 14 + ctx.measureText(e.label).width + 14;
+    });
   }
 
   /* ----------------------------------------------------------------------
@@ -140,9 +191,9 @@
     var cl = rec.cl_exp_cost, q = rec.q_mean_cost;
     var max = Math.max(cl, q) * 1.18;
     panelTitle(ctx, 18, 24, "Expected cost in oracle-call units");
-    drawBars(ctx, { x: 40, y: 44, w: w - 80, h: h - 96 }, [
+    drawBars(ctx, { x: 40, y: 44, w: w - 80, h: h - 100 }, [
       { label: "Classical\nscreening", value: cl, color: COL.slate, text: fmt(cl, 1) },
-      { label: "Coherent search\n(Algorithm 2)", value: q, color: rec.quantum_wins ? COL.teal : COL.coral, text: fmt(q, 1) }
+      { label: "Coherent search\n(Algorithm 2)", value: q, color: rec.quantum_wins ? COL.tealFill : COL.coral, text: fmt(q, 1) }
     ], { max: max });
     var ratio = rec.net_cost_ratio_q_over_cl;
     setText("be-verdict", rec.quantum_wins ? "coherent search is cheaper" : "classical screening is cheaper");
@@ -152,29 +203,71 @@
     setText("be-summary", recs.length + " modeled settings; coherent search wins in " + wins + " (" + fmt(100 * wins / recs.length, 1) + "%)");
   }
 
+  /* Four-qubit Grover on IBM Heron: one panel per processor, one pair of bars (ideal, hardware) per k. */
   function drawHeronGrover(DATA) {
     var info = setup(byId("paradigm-heron"));
     if (!info) return;
     var ctx = info.ctx, w = info.w, h = info.h;
     var names = ["ibm_fez", "ibm_kingston"];
-    var groupW = (w - 60) / 2;
-    panelTitle(ctx, 18, 24, "Marked-edge probability after k Grover steps");
+    panelTitle(ctx, 18, 22, w < 400 ? "Marked-edge probability vs. k" : "Marked-edge probability after k Grover steps");
+    legendRow(ctx, 18, 40, [
+      { color: COL.cyan, label: "Ideal" },
+      { color: COL.tealFill, label: "Heron hardware" }
+    ]);
+    var gap = 22;
+    var pw = (w - 36 - gap) / 2;
     var amp = [];
     names.forEach(function (nm, gi) {
       var suite = DATA.heron_suites[nm];
       if (!suite) return;
       var rows = suite.grover_4q;
-      var items = [];
-      rows.forEach(function (r) {
-        items.push({ label: "k=" + r.k + "\nideal", value: r.ideal, color: COL.cyan, text: fmt(r.ideal, 2) });
-        items.push({ label: "k=" + r.k + "\nhardware", value: r.mit, color: COL.teal, text: fmt(r.mit, 2) });
-      });
-      drawBars(ctx, { x: 30 + gi * (groupW + 0), y: 70, w: groupW - 10, h: h - 124 }, items, { max: 1.05 });
-      ctx.fillStyle = COL.muted;
+      var px = 18 + gi * (pw + gap);
+      ctx.fillStyle = COL.text;
       ctx.font = "600 11px " + fontFam();
-      ctx.fillText(nm, 34 + gi * groupW, 56);
+      ctx.fillText(nm, px, 64);
+      var plotTop = 76, plotH = h - plotTop - 40;
+      var yBase = plotTop + plotH;
+      ctx.strokeStyle = COL.grid; ctx.lineWidth = 1;
+      [0.25, 0.5, 0.75, 1].forEach(function (g) {
+        var gy = yBase - g * (plotH - 14);
+        ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px + pw, gy); ctx.stroke();
+      });
+      ctx.strokeStyle = COL.axis;
+      ctx.beginPath(); ctx.moveTo(px, yBase); ctx.lineTo(px + pw, yBase); ctx.stroke();
+      var slot = pw / rows.length;
+      var bw = Math.min(26, slot * 0.34);
+      var valFont = bw < 22 ? 9.5 : 10.5;
+      rows.forEach(function (r, i) {
+        var cxm = px + slot * i + slot / 2;
+        var pair = [{ v: r.ideal, c: COL.cyan, dx: -bw - 1 }, { v: r.mit, c: COL.tealFill, dx: 1 }];
+        pair.forEach(function (b) {
+          var bh = clamp(b.v, 0, 1) * (plotH - 14);
+          ctx.fillStyle = b.c;
+          ctx.fillRect(cxm + b.dx, yBase - bh, bw, bh);
+          if (bw >= 22 || b.c === COL.tealFill) {
+            ctx.fillStyle = COL.text;
+            ctx.font = "600 " + valFont + "px " + fontFam();
+            ctx.textAlign = "center";
+            ctx.fillText(fmt(b.v, 2), cxm + b.dx + bw / 2, yBase - bh - 4);
+            ctx.textAlign = "start";
+          }
+        });
+        ctx.fillStyle = COL.muted;
+        ctx.font = "10.5px " + fontFam();
+        ctx.textAlign = "center";
+        ctx.fillText("k = " + r.k, cxm, yBase + 15);
+        ctx.textAlign = "start";
+      });
       var r0 = rows[0].mit, r1 = rows[1].mit;
-      amp.push(nm + " " + fmt(r1 / r0, 2) + "x");
+      var gain = r1 / r0;
+      if (pw >= 190) {
+        ctx.fillStyle = COL.teal;
+        ctx.font = "600 11px " + fontFam();
+        ctx.textAlign = "right";
+        ctx.fillText("k = 1: " + fmt(gain, 2) + "x", px + pw, 64);
+        ctx.textAlign = "start";
+      }
+      amp.push(nm + " " + fmt(gain, 2) + "x");
     });
     setText("be-heron-tag", "amplification at k = 1: " + amp.join(", "));
   }
@@ -208,30 +301,42 @@
      ---------------------------------------------------------------------- */
   var hy = { view: "loss", family: "overall" };
   var POLICIES = [
-    { key: "high_only_sobol", label: "High-fidelity\nSobol", color: COL.slate },
-    { key: "fixed_rule", label: "Fixed\nmultifidelity rule", color: COL.violet },
-    { key: "alg4_mc", label: "Algorithm 4\nMonte Carlo", color: COL.cyan },
-    { key: "alg4_ridge_online", label: "Algorithm 4\nonline ridge", color: COL.teal },
-    { key: "alg4_ridge_loso", label: "Algorithm 4\nheld-out family", color: COL.emerald }
+    { key: "high_only_sobol", label: "Sobol\n(high-fid.)", color: COL.slate },
+    { key: "fixed_rule", label: "Fixed\nrule", color: COL.violet },
+    { key: "alg4_mc", label: "Alg. 4\n(MC)", color: COL.cyan },
+    { key: "alg4_ridge_online", label: "Alg. 4\n(online)", color: COL.tealFill },
+    { key: "alg4_ridge_loso", label: "Alg. 4\n(held-out)", color: COL.emerald }
   ];
 
   function drawHybrid(DATA) {
-    var info = setup(byId("paradigm-hybrid"));
-    if (!info || !DATA.alg4_multifidelity) return;
+    var canvas = byId("paradigm-hybrid");
+    if (!canvas || !DATA.alg4_multifidelity) return;
+    var wide = canvas.getBoundingClientRect().width >= 720;
+    var stackedView = hy.view !== "time" && !wide;
+    var info = setup(canvas, stackedView ? 560 : 340);
+    if (!info) return;
     var ctx = info.ctx, w = info.w, h = info.h;
     var A = DATA.alg4_multifidelity;
     var famBtns = document.querySelectorAll("[data-hybrid-family]");
+    var famGroup = byId("hybrid-family-group");
+    if (famGroup) famGroup.classList.toggle("is-hidden", hy.view === "time");
     if (hy.view === "time") {
       famBtns.forEach(function (b) { b.disabled = true; });
       setText("hy-title", "Modeled processor time relative to classical screening");
       setText("hy-tag", "higher is faster, averaged over 120 operating regimes");
       var sp = A.speedup;
-      var items = [
+      var narrow = w < 480;
+      var items = narrow ? [
+        { label: "Uniform\nQPU use", value: sp.uniform_qpu, color: COL.slate, text: fmt(sp.uniform_qpu, 2) + "x" },
+        { label: "Alg. 4,\nnear-term\nHeron", value: sp.heron_nisq_alg4, color: COL.tealFill, text: fmt(sp.heron_nisq_alg4, 2) + "x" },
+        { label: "Alg. 4,\nfault-tolerant\nroutines", value: sp.fault_tolerant, color: COL.emerald, text: fmt(sp.fault_tolerant, 1) + "x" }
+      ] : [
         { label: "Uniform QPU use\n(no scheduling)", value: sp.uniform_qpu, color: COL.slate, text: fmt(sp.uniform_qpu, 2) + "x" },
-        { label: "Algorithm 4 on\nnear-term Heron", value: sp.heron_nisq_alg4, color: COL.teal, text: fmt(sp.heron_nisq_alg4, 2) + "x" },
-        { label: "Algorithm 4 with\nfault-tolerant coherent routines", value: sp.fault_tolerant, color: COL.emerald, text: fmt(sp.fault_tolerant, 1) + "x" }
+        { label: "Algorithm 4 on\nnear-term Heron", value: sp.heron_nisq_alg4, color: COL.tealFill, text: fmt(sp.heron_nisq_alg4, 2) + "x" },
+        { label: "Algorithm 4 with\nfault-tolerant\ncoherent routines", value: sp.fault_tolerant, color: COL.emerald, text: fmt(sp.fault_tolerant, 1) + "x" }
       ];
-      drawBars(ctx, { x: 60, y: 40, w: w - 120, h: h - 96 }, items, { max: 15, baseline: 1, baselineLabel: "classical screening = 1" });
+      panelTitle(ctx, narrow ? 12 : 60, 22, "Dashed line: classical screening = 1x");
+      drawBars(ctx, { x: narrow ? 12 : 60, y: 36, w: narrow ? w - 24 : w - 120, h: h - 104 }, items, { max: 15, baseline: 1, baselineLabel: "", maxBar: 90 });
       setText("hy-foot-left", "Averages over 120 hybrid operating regimes with the stated resource costs");
       setText("hy-foot-right", "Without scheduling, coherent routines cost more than classical screening in these regimes");
       return;
@@ -240,9 +345,6 @@
     var src = hy.family === "overall" ? A.overall : (A.by_family[hy.family] || A.overall);
     setText("hy-title", "Combined geometric loss and whole-component recall");
     setText("hy-tag", hy.family === "overall" ? "640 episodes" : "family subset");
-    var half = (w - 100) / 2;
-    panelTitle(ctx, 30, 24, "Combined geometric loss (lower is better)");
-    panelTitle(ctx, 70 + half, 24, "Whole-component recall (higher is better)");
     var lossItems = [], crItems = [];
     var maxLoss = 0;
     POLICIES.forEach(function (p) {
@@ -252,8 +354,21 @@
       lossItems.push({ label: p.label, value: s.mean_J_loss, color: p.color, text: fmt(s.mean_J_loss, 3) });
       crItems.push({ label: p.label, value: s.mean_CR, color: p.color, text: fmt(s.mean_CR, 3) });
     });
-    drawBars(ctx, { x: 30, y: 40, w: half, h: h - 100 }, lossItems, { max: Math.max(0.8, maxLoss * 1.1) });
-    drawBars(ctx, { x: 70 + half, y: 40, w: half, h: h - 100 }, crItems, { max: 0.6 });
+    var lossMax = Math.max(0.8, maxLoss * 1.1);
+    if (wide) {
+      var half = (w - 100) / 2;
+      panelTitle(ctx, 30, 24, "Combined geometric loss (lower is better)");
+      panelTitle(ctx, 70 + half, 24, "Whole-component recall (higher is better)");
+      drawBars(ctx, { x: 30, y: 40, w: half, h: h - 92 }, lossItems, { max: lossMax });
+      drawBars(ctx, { x: 70 + half, y: 40, w: half, h: h - 92 }, crItems, { max: 0.6 });
+    } else {
+      var ph = (h - 40) / 2 - 56;
+      panelTitle(ctx, 16, 22, "Combined geometric loss (lower is better)");
+      drawBars(ctx, { x: 16, y: 34, w: w - 32, h: ph }, lossItems, { max: lossMax });
+      var y2 = 34 + ph + 66;
+      panelTitle(ctx, 16, y2 - 12, "Whole-component recall (higher is better)");
+      drawBars(ctx, { x: 16, y: y2, w: w - 32, h: ph }, crItems, { max: 0.6 });
+    }
     setText("hy-foot-left", "640 episodes on four families; budgets of 24 to 88 high-fidelity-equivalent units");
     setText("hy-foot-right", "Sobol sampling gives the lowest mean Hausdorff distance at small budgets but recovers almost no whole components");
   }
@@ -345,37 +460,67 @@
   }
 
   var GS_COLORS = {
-    homogeneous: "rgba(148,163,184,0.16)",
-    spots: "rgba(251,191,36,0.40)",
-    stripes: "rgba(167,139,250,0.40)",
-    other_inhom: "rgba(56,189,248,0.30)",
-    bot: "rgba(244,63,94,0.20)",
-    unresolved: "rgba(244,63,94,0.20)"
+    homogeneous: "rgba(148,163,184,0.18)",
+    spots: "rgba(245,158,11,0.38)",
+    stripes: "rgba(139,92,246,0.32)",
+    other_inhom: "rgba(2,132,199,0.26)",
+    bot: "rgba(220,38,38,0.20)",
+    unresolved: "rgba(220,38,38,0.20)"
   };
 
   function drawRecon(canvas, bench, m, isFrontier, DATA) {
     var info = setup(canvas);
     if (!info || !bench || !m) return;
     var ctx = info.ctx, w = info.w, h = info.h;
-    var pad = 22;
-    var side = Math.min(w, h) - 2 * pad;
-    var ox = (w - side) / 2, oy = (h - side) / 2;
+    var padTop = 36, padSide = 20, padBot = 26;
+    var side = Math.max(120, Math.min(w - 2 * padSide, h - padTop - padBot));
+    var ox = (w - side) / 2, oy = padTop;
     function mp(p) { return [ox + p[0] * side, oy + (1 - p[1]) * side]; }
-    ctx.strokeStyle = COL.grid;
-    ctx.strokeRect(ox, oy, side, side);
-
     var isGS = bench.name === "gray_scott";
     var comps = isGS ? [] : bench.ref;
+
+    /* legend */
+    var okLink = isFrontier ? COL.tealFill : COL.cyan;
+    ctx.font = "10.5px " + fontFam();
+    var lx = w < 400 ? 8 : ox;
+    function legendLine(label, color, dash) {
+      ctx.save();
+      ctx.strokeStyle = color; ctx.lineWidth = 2;
+      if (dash) ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(lx, 20); ctx.lineTo(lx + 16, 20); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = COL.muted;
+      ctx.fillText(label, lx + 20, 24);
+      lx += 20 + ctx.measureText(label).width + 12;
+    }
+    function legendBox(label, color) {
+      ctx.fillStyle = color; ctx.fillRect(lx, 14, 12, 10);
+      ctx.fillStyle = COL.muted;
+      ctx.fillText(label, lx + 16, 24);
+      lx += 16 + ctx.measureText(label).width + 12;
+    }
+    if (isGS) {
+      legendBox("Pattern regimes", "rgba(245,158,11,0.45)");
+      legendLine("Reference boundary", "rgba(15,23,42,0.6)", false);
+    } else {
+      legendLine("Boundary", "#475569", true);
+      legendLine("Same component", okLink, false);
+      legendLine("Cross-gap", COL.coral, false);
+    }
+
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(ox, oy, side, side);
 
     if (isGS) {
       var g = bench.grid;
       var cell = side / 20;
       for (var gi = 0; gi < g.points.length; gi++) {
         var q = mp(g.points[gi]);
-        ctx.fillStyle = GS_COLORS[g.labels[gi]] || "rgba(148,163,184,0.16)";
+        ctx.fillStyle = GS_COLORS[g.labels[gi]] || "rgba(148,163,184,0.18)";
         ctx.fillRect(q[0] - cell / 2, q[1] - cell / 2, cell, cell);
       }
-      ctx.fillStyle = "rgba(226,232,240,0.55)";
+      ctx.fillStyle = "rgba(15,23,42,0.5)";
       bench.ref[0].forEach(function (p) {
         var q = mp(p);
         ctx.fillRect(q[0] - 1, q[1] - 1, 2, 2);
@@ -383,7 +528,7 @@
     } else {
       ctx.save();
       ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = "rgba(148,163,184,0.55)";
+      ctx.strokeStyle = "#475569";
       ctx.lineWidth = 1.3;
       comps.forEach(function (curve) {
         ctx.beginPath();
@@ -406,11 +551,13 @@
       var cross = !isGS && compOf[e[0]] !== compOf[e[1]];
       if (cross) bad++;
       var pa = mp(a), pb = mp(b);
-      ctx.strokeStyle = cross ? "rgba(244,63,94,0.85)" : (isFrontier ? "rgba(45,212,191,0.85)" : "rgba(125,211,252,0.55)");
+      ctx.strokeStyle = cross ? "rgba(220,38,38,0.85)" : okLink;
+      ctx.globalAlpha = cross ? 1 : 0.8;
       ctx.lineWidth = cross ? 1.4 : 1.8;
       ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
+      ctx.globalAlpha = 1;
     });
-    var palette = [COL.teal, COL.violet, COL.amber, COL.cyan];
+    var palette = [COL.teal, COL.violet, COL.amber, COL.blue];
     pts.forEach(function (p, i) {
       var q = mp(p);
       ctx.beginPath();
@@ -420,7 +567,9 @@
     });
     ctx.fillStyle = COL.muted;
     ctx.font = "10.5px " + fontFam();
-    ctx.fillText(pts.length + " crossings, " + m.edges.length + " links", ox + 6, oy + side - 8);
+    ctx.textAlign = "center";
+    ctx.fillText(pts.length + " crossings, " + m.edges.length + " links", w / 2, oy + side + 17);
+    ctx.textAlign = "start";
     return bad;
   }
 
@@ -438,7 +587,7 @@
     parent.appendChild(d);
   }
 
-  function fillMetrics(id, mm, isGS, other, side) {
+  function fillMetrics(id, mm, isGS, other) {
     var box = byId(id);
     if (!box) return;
     box.replaceChildren();
@@ -482,8 +631,8 @@
     var pm = b.methods[cmp.method];
     var fm = b.methods.frontier;
     var isGS = b.name === "gray_scott";
-    var badL = drawRecon(byId("compare-prior"), b, pm, false, DATA);
-    var badR = drawRecon(byId("compare-frontier"), b, fm, true, DATA);
+    drawRecon(byId("compare-prior"), b, pm, false, DATA);
+    drawRecon(byId("compare-frontier"), b, fm, true, DATA);
     setText("cmp-left-title", METHOD_LABEL[cmp.method] || cmp.method);
     if (!isGS) {
       setText("cmp-left-badge", fmt(pm.metrics.incorrect_connections, 0) + " incorrect links");
@@ -527,16 +676,19 @@
   var ms = { model: "cluster_ising_6q", shots: 2048 };
 
   function drawMeasure(DATA) {
-    var info = setup(byId("measure-canvas"));
-    if (!info || !DATA.e6_all_shots) return;
+    var canvas = byId("measure-canvas");
+    if (!canvas || !DATA.e6_all_shots) return;
+    var wide = canvas.getBoundingClientRect().width >= 720;
+    var info = setup(canvas, wide ? 300 : 520);
+    if (!info) return;
     var ctx = info.ctx, w = info.w, h = info.h;
     var fixedKey = ms.model === "cluster_ising_6q" ? "fixed_z_blind" : "fixed_x_blind";
     var order = [
-      { key: fixedKey, label: "Fixed basis", color: COL.slate },
-      { key: "random_pauli", label: "Random Pauli", color: COL.violet },
+      { key: fixedKey, label: "Fixed\nbasis", color: COL.slate },
+      { key: "random_pauli", label: "Random\nPauli", color: COL.violet },
       { key: "shadows", label: "Classical\nshadows", color: COL.cyan },
-      { key: "bald_mi", label: "BALD", color: COL.teal },
-      { key: "fisher_normal", label: "Normal-Fisher", color: COL.emerald }
+      { key: "bald_mi", label: "BALD", color: COL.tealFill },
+      { key: "fisher_normal", label: "Normal-\nFisher", color: COL.emerald }
     ];
     var accItems = [], errItems = [], maxErr = 0;
     order.forEach(function (o) {
@@ -548,11 +700,21 @@
       accItems.push({ label: o.label, value: row.sign_acc, color: o.color, text: fmt(100 * row.sign_acc, 0) + "%" });
       errItems.push({ label: o.label, value: row.mean_mae, color: o.color, text: fmt(row.mean_mae, 3) });
     });
-    var half = (w - 100) / 2;
-    panelTitle(ctx, 30, 22, "Sign accuracy (higher is better)");
-    panelTitle(ctx, 70 + half, 22, "Mean absolute error (lower is better)");
-    drawBars(ctx, { x: 30, y: 34, w: half, h: h - 84 }, accItems, { max: 1.1 });
-    drawBars(ctx, { x: 70 + half, y: 34, w: half, h: h - 84 }, errItems, { max: Math.max(0.05, maxErr * 1.15) });
+    var errMax = Math.max(0.05, maxErr * 1.15);
+    if (wide) {
+      var half = (w - 100) / 2;
+      panelTitle(ctx, 30, 22, "Sign accuracy (higher is better)");
+      panelTitle(ctx, 70 + half, 22, "Mean absolute error (lower is better)");
+      drawBars(ctx, { x: 30, y: 34, w: half, h: h - 84 }, accItems, { max: 1.1 });
+      drawBars(ctx, { x: 70 + half, y: 34, w: half, h: h - 84 }, errItems, { max: errMax });
+    } else {
+      var ph = (h - 40) / 2 - 56;
+      panelTitle(ctx, 16, 22, "Sign accuracy (higher is better)");
+      drawBars(ctx, { x: 16, y: 34, w: w - 32, h: ph }, accItems, { max: 1.1 });
+      var y2 = 34 + ph + 66;
+      panelTitle(ctx, 16, y2 - 12, "Mean absolute error (lower is better)");
+      drawBars(ctx, { x: 16, y: y2, w: w - 32, h: ph }, errItems, { max: errMax });
+    }
     setText("ms-tag", ms.shots + " shots");
     setText("ms-title", (ms.model === "cluster_ising_6q" ? "Six-qubit Cluster-Ising chain" : "Two-level avoided crossing") + ": sign accuracy and error by strategy");
   }

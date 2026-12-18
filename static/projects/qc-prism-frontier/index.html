@@ -83,7 +83,7 @@
           <span class="stage-badge"><span class="pulse-dot"></span> Bistable oscillator, normal form</span>
           <span class="stage-hint">parameters $(b,\alpha)$ and orbits $r(t)$</span>
         </div>
-        <canvas id="hero-dual-canvas" class="hero-canvas" width="700" height="350" aria-label="Parameter space on the left and the matching state-space orbits on the right"></canvas>
+        <canvas id="hero-dual-canvas" class="hero-canvas canvas-probe" width="700" height="350" aria-label="Parameter space on the left and the matching state-space orbits on the right"></canvas>
         <div class="stage-caption">
           <span id="hero-readout-left">Parameters (b, &alpha;) = (0.75, -0.08)</span>
           <span id="hero-readout-right">State space: bistable coexistence</span>
@@ -128,7 +128,7 @@
             <span class="viewport-title" id="lab1-left-title">Parameter space</span>
             <span class="viewport-tag">$\Theta$</span>
           </div>
-          <canvas id="lab1-param-canvas" class="lab-canvas tall" width="580" height="400" aria-label="Parameter space with the selected setting marked"></canvas>
+          <canvas id="lab1-param-canvas" class="lab-canvas tall canvas-probe" width="580" height="400" aria-label="Parameter space with the selected setting marked"></canvas>
           <div class="viewport-foot">
             <span id="lab1-param-coords">Drive amplitude A = 0.036, frequency f = 0.011</span>
             <span>Teal dots: crossings found by Frontier</span>
@@ -140,7 +140,7 @@
             <span class="viewport-title" id="lab1-right-title">State space</span>
             <span class="viewport-tag orange" id="lab1-regime-badge">1:1 phase-locked spiking</span>
           </div>
-          <canvas id="lab1-state-canvas" class="lab-canvas tall" width="580" height="400" aria-label="State space of the selected system"></canvas>
+          <canvas id="lab1-state-canvas" class="lab-canvas tall canvas-dish" width="580" height="400" aria-label="State space of the selected system"></canvas>
           <div class="viewport-foot">
             <span id="lab1-state-hint">Phase loop (v, w) with stroboscopic points above, voltage v(t) below</span>
             <button type="button" class="preset-btn" id="lab1-perturb-btn">Reseed the state</button>
@@ -180,7 +180,7 @@
             <span class="viewport-title" id="lab2-canvas-title">Frontier output</span>
             <span class="viewport-tag" id="lab2-canvas-tag">connected charts and open fronts</span>
           </div>
-          <canvas id="lab2-trilogy-canvas" class="lab-canvas trilogy-height" width="1160" height="335" aria-label="Search, Atlas and Frontier outputs on the same three-loop example"></canvas>
+          <canvas id="lab2-trilogy-canvas" class="lab-canvas trilogy-height canvas-chart" width="1160" height="335" aria-label="Search, Atlas and Frontier outputs on the same three-loop example"></canvas>
           <div class="viewport-foot">
             <span id="lab2-foot-left">Dashed gray: true boundaries, hidden from the algorithm</span>
             <span id="lab2-foot-right">Red dotted arc: unresolved collar kept explicitly in $\mathcal U$</span>
@@ -279,7 +279,7 @@
               <span class="viewport-title">Expected cost, classical versus coherent</span>
               <span class="viewport-tag orange" id="be-verdict">coherent search is cheaper</span>
             </div>
-            <canvas id="paradigm-breakeven" class="lab-canvas" width="580" height="340" aria-label="Expected cost of classical screening and coherent search for the selected setting"></canvas>
+            <canvas id="paradigm-breakeven" class="lab-canvas canvas-chart" width="580" height="340" aria-label="Expected cost of classical screening and coherent search for the selected setting"></canvas>
             <div class="viewport-foot">
               <span id="be-readout">cost ratio quantum / classical = 0.23</span>
               <span id="be-summary">144 modeled settings; coherent search is cheaper in 97.9%</span>
@@ -290,7 +290,7 @@
               <span class="viewport-title">Four-qubit edge search on IBM Heron</span>
               <span class="viewport-tag" id="be-heron-tag">one Grover step</span>
             </div>
-            <canvas id="paradigm-heron" class="lab-canvas" width="580" height="340" aria-label="Marked-edge probability on two IBM Heron processors after zero, one and two Grover steps"></canvas>
+            <canvas id="paradigm-heron" class="lab-canvas canvas-chart" width="580" height="340" aria-label="Marked-edge probability on two IBM Heron processors after zero, one and two Grover steps"></canvas>
             <div class="viewport-foot">
               <span>Readout-mitigated probability of the marked edge</span>
               <span>Hardware noise damps the second step</span>
@@ -323,7 +323,7 @@
               <span class="viewport-title" id="hy-title">Combined geometric loss and component recall</span>
               <span class="viewport-tag" id="hy-tag">lower loss is better</span>
             </div>
-            <canvas id="paradigm-hybrid" class="lab-canvas" width="1160" height="340" aria-label="Comparison of sampling policies"></canvas>
+            <canvas id="paradigm-hybrid" class="lab-canvas canvas-chart" width="1160" height="340" aria-label="Comparison of sampling policies"></canvas>
             <div class="viewport-foot">
               <span id="hy-foot-left">640 episodes, budgets of 24 to 88 high-fidelity-equivalent units</span>
               <span id="hy-foot-right">Sobol sampling gives the lowest mean Hausdorff distance at small budgets but recovers almost no whole components</span>
@@ -364,7 +364,7 @@
             <span class="viewport-title" id="cmp-left-title">Earlier method</span>
             <span class="viewport-tag orange" id="cmp-left-badge">links across the gap</span>
           </div>
-          <canvas id="compare-prior" class="lab-canvas tall" width="580" height="420" aria-label="Reconstruction by the selected earlier method"></canvas>
+          <canvas id="compare-prior" class="lab-canvas tall canvas-chart" width="580" height="420" aria-label="Reconstruction by the selected earlier method"></canvas>
           <div class="cmp-metrics" id="cmp-left-metrics"></div>
         </div>
         <div class="viewport-card">
@@ -372,7 +372,7 @@
             <span class="viewport-title">QC PRISM Frontier</span>
             <span class="viewport-tag" id="cmp-right-badge">co-oriented charts</span>
           </div>
-          <canvas id="compare-frontier" class="lab-canvas tall" width="580" height="420" aria-label="Reconstruction by Frontier on the same benchmark"></canvas>
+          <canvas id="compare-frontier" class="lab-canvas tall canvas-chart" width="580" height="420" aria-label="Reconstruction by Frontier on the same benchmark"></canvas>
           <div class="cmp-metrics" id="cmp-right-metrics"></div>
         </div>
       </div>
@@ -471,7 +471,7 @@
             <span class="viewport-title">Recorded query order, Algorithm 1</span>
             <span class="viewport-tag" id="lab3-ic-badge">Frontier incorrect links: 0</span>
           </div>
-          <canvas id="lab3-replay-canvas" class="lab-canvas tall" width="660" height="400" aria-label="Replay of the queries made by Algorithm 1"></canvas>
+          <canvas id="lab3-replay-canvas" class="lab-canvas tall canvas-chart" width="660" height="400" aria-label="Replay of the queries made by Algorithm 1"></canvas>
           <div class="viewport-foot">
             <span>Teal and violet: the two walls, linked where $u_i \cdot u_j &gt; 0.15$</span>
             <span id="lab3-progress-lbl">512 of 512 queries</span>
@@ -486,7 +486,7 @@
               <button type="button" class="pill-btn" data-lab3-micro="split">Three-regime split</button>
             </div>
           </div>
-          <canvas id="lab3-micro-canvas" class="lab-canvas tall" width="480" height="400" aria-label="Correlated Gaussian-process edge scoring and three-regime chord splitting"></canvas>
+          <canvas id="lab3-micro-canvas" class="lab-canvas tall canvas-chart" width="480" height="400" aria-label="Correlated Gaussian-process edge scoring and three-regime chord splitting"></canvas>
           <div class="viewport-foot">
             <label class="slider-control">
               <span id="lab3-micro-slider-lbl">Correlation &rho;</span>
@@ -555,7 +555,7 @@
             <span class="viewport-title">Schematic: a boundary that varies in two directions only</span>
             <span class="viewport-tag">3D view</span>
           </div>
-          <canvas id="lab4-subspace-canvas" class="lab-canvas" width="580" height="360" aria-label="Schematic of a transition sheet extended along a direction the score does not depend on"></canvas>
+          <canvas id="lab4-subspace-canvas" class="lab-canvas canvas-orbit" width="580" height="360" aria-label="Schematic of a transition sheet extended along a direction the score does not depend on"></canvas>
           <div class="viewport-foot">
             <span id="lab4-angle-lbl">Projection: oblique view, the ambient axes are mixed</span>
             <span>Orange arrows: score gradients, all inside the active plane</span>
@@ -567,7 +567,7 @@
             <span class="viewport-title">Measured accuracy under a rank-one orthogonal perturbation</span>
             <span class="viewport-tag orange" id="lab4-dh-badge">d = 10, &epsilon; = 0.25</span>
           </div>
-          <canvas id="lab4-nuisance-canvas" class="lab-canvas" width="580" height="360" aria-label="Median Hausdorff distance against perturbation strength at three dimensions"></canvas>
+          <canvas id="lab4-nuisance-canvas" class="lab-canvas canvas-chart" width="580" height="360" aria-label="Median Hausdorff distance against perturbation strength at three dimensions"></canvas>
           <div class="viewport-foot">
             <span>The score is $g_d(x) + \epsilon \sin(\pi a^\top x)$ with $a$ orthogonal to the active subspace</span>
             <span>At $d = 50$ accuracy degrades gradually, and boundary precision falls to zero at $\epsilon = 0.8$</span>
@@ -631,7 +631,7 @@
             <span class="viewport-title">Ground state on the Bloch sphere and measurement outcomes</span>
             <span class="viewport-tag">3D view</span>
           </div>
-          <canvas id="lab5-bloch-canvas" class="lab-canvas tall" width="580" height="400" aria-label="Bloch sphere showing the ground state"></canvas>
+          <canvas id="lab5-bloch-canvas" class="lab-canvas tall canvas-orbit" width="580" height="400" aria-label="Bloch sphere showing the ground state"></canvas>
           <div class="viewport-foot">
             <span id="lab5-bloch-readout">At &lambda; = 0 and &Delta; = 0.10 the ground state sits on the equator</span>
             <span>Six-qubit Cluster-Ising, 2048 shots: adaptive 100% versus fixed $Z$ 42% sign accuracy</span>
@@ -643,7 +643,7 @@
             <span class="viewport-title">Energy gap and Fubini&ndash;Study metric $G_{\lambda\lambda}$</span>
             <span class="viewport-tag orange" id="lab5-trap-badge">Avoided crossing: gap open</span>
           </div>
-          <canvas id="lab5-metric-canvas" class="lab-canvas tall" width="580" height="400" aria-label="Energy gap and quantum metric as functions of detuning"></canvas>
+          <canvas id="lab5-metric-canvas" class="lab-canvas tall canvas-probe" width="580" height="400" aria-label="Energy gap and quantum metric as functions of detuning"></canvas>
           <div class="viewport-foot">
             <span>Teal ticks: step positions chosen by metric-regulated stepping</span>
             <span>Algorithm 3 raises no false alarm for $\Delta &gt; 0$ and recovers the crossing at $\Delta = 0$</span>
@@ -673,7 +673,7 @@
               <span class="viewport-title" id="ms-title">Sign accuracy and error by strategy</span>
               <span class="viewport-tag" id="ms-tag">2048 shots</span>
             </div>
-            <canvas id="measure-canvas" class="lab-canvas" width="1160" height="300" aria-label="Sign accuracy and mean absolute error for five measurement strategies"></canvas>
+            <canvas id="measure-canvas" class="lab-canvas canvas-chart" width="1160" height="300" aria-label="Sign accuracy and mean absolute error for five measurement strategies"></canvas>
             <div class="viewport-foot">
               <span>Fixed-basis bars use $Z$ for the chain and $X$ for the two-level model</span>
               <span>Normal-Fisher and BALD choose the basis from the current estimate</span>
@@ -722,7 +722,7 @@
             <span class="viewport-title">Gap-closing planes and the $(m, t_x)$ Chern slice</span>
             <span class="viewport-tag" id="lab6-cloud-tag">Frontier crossings</span>
           </div>
-          <canvas id="lab6-qwz-canvas" class="lab-canvas tall" width="580" height="400" aria-label="Four gap-closing planes of the Qi-Wu-Zhang model with the crossings found"></canvas>
+          <canvas id="lab6-qwz-canvas" class="lab-canvas tall canvas-orbit" width="580" height="400" aria-label="Four gap-closing planes of the Qi-Wu-Zhang model with the crossings found"></canvas>
           <div class="viewport-foot">
             <span id="lab6-cloud-foot">431 Frontier crossings, median plane error 0.0195</span>
             <span>9 of 9 lattice Chern numbers match exactly (Fukui&ndash;Hatsugai&ndash;Suzuki)</span>
@@ -734,7 +734,7 @@
             <span class="viewport-title" id="lab6-hw-title">Six-qubit Cluster-Ising stabilizers</span>
             <span class="viewport-tag orange" id="lab6-job-tag">Job: dcglelasm80s...</span>
           </div>
-          <canvas id="lab6-heron-canvas" class="lab-canvas tall" width="580" height="400" aria-label="Readout-mitigated hardware results"></canvas>
+          <canvas id="lab6-heron-canvas" class="lab-canvas tall canvas-chart" width="580" height="400" aria-label="Readout-mitigated hardware results"></canvas>
           <div class="viewport-foot">
             <span id="lab6-chain-lbl">Zero-SWAP chain of physical qubits</span>
             <span>XY4 dynamical decoupling and tensored readout mitigation</span>
@@ -769,9 +769,14 @@
           <span class="lab-kicker">6 &middot; Figures and code</span>
           <h2 class="lab-title">Figures from the paper</h2>
           <p class="lab-subtitle">
-            Every plot in the manuscript is generated from SHA-256-verified result files produced on a 144-core ARM Neoverse-V2 node at TACC and on IBM Heron processors. Select a figure to enlarge it.
+            Every plot in the manuscript is generated from SHA-256-verified result files produced on a 144-core ARM Neoverse-V2 node at TACC and on IBM Heron processors. Figures open in a viewer that steps through the set.
           </p>
         </div>
+      </div>
+      <div class="gallery-filter pill-group" role="tablist" aria-label="Figure group">
+        <button type="button" class="pill-btn accent active" data-gallery-group="all">All figures (19)</button>
+        <button type="button" class="pill-btn accent" data-gallery-group="main">Main paper (11)</button>
+        <button type="button" class="pill-btn accent" data-gallery-group="supp">Supplement (8)</button>
       </div>
       <div class="gallery-grid" id="figure-gallery-grid"></div>
     </section>
@@ -801,7 +806,11 @@
   <dialog class="fig-dialog" id="fig-lightbox">
     <div class="dialog-head">
       <h3 class="dialog-title" id="lightbox-title">Figure</h3>
-      <button type="button" class="dialog-close" id="lightbox-close">Close &times;</button>
+      <div class="dialog-nav">
+        <button type="button" class="dialog-step" id="lightbox-prev">Previous</button>
+        <button type="button" class="dialog-step" id="lightbox-next">Next</button>
+        <button type="button" class="dialog-close" id="lightbox-close">Close &times;</button>
+      </div>
     </div>
     <div class="dialog-img-wrap">
       <img id="lightbox-img" src="./images/figures/fig_intro_trilogy_progression.png" alt="Manuscript figure">

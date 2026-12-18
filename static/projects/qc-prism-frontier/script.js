@@ -6,20 +6,20 @@
   "use strict";
 
   var COL = {
-    bg: "#070d19",
-    panel: "#0e1729",
-    grid: "#1b2942",
-    text: "#e2e8f0",
-    muted: "#94a3b8",
-    teal: "#14b8a6",
-    cyan: "#38bdf8",
-    orange: "#f97316",
+    bg: "#fcfcfb",
+    panel: "#f8fafc",
+    grid: "#e2e8f0",
+    text: "#0f172a",
+    muted: "#475569",
+    teal: "#0f766e",
+    cyan: "#0284c7",
+    orange: "#c2410c",
     utOrange: "#bf5700",
-    amber: "#fbbf24",
-    violet: "#a78bfa",
-    coral: "#f43f5e",
-    emerald: "#10b981",
-    blue: "#3b82f6"
+    amber: "#b45309",
+    violet: "#6d28d9",
+    coral: "#dc2626",
+    emerald: "#047857",
+    blue: "#0072b2"
   };
 
   function byId(id) {
@@ -74,6 +74,67 @@
       depth: y2,
       persp: persp
     };
+  }
+
+  function drawProbe(ctx, x, y, rOuter, rInner) {
+    ctx.beginPath(); ctx.arc(x, y, rOuter, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(245, 158, 11, 0.22)"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, rInner + 1.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff"; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = "#b45309"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = "#b45309"; ctx.fill();
+  }
+
+  function drawTriad(ctx, yaw, pitch, x, y) {
+    var axes = [[1, 0, 0, "x", "#dc2626"], [0, 1, 0, "y", "#047857"], [0, 0, 1, "z", "#0072b2"]];
+    var o = project3D(0, 0, 0, yaw, pitch, x, y, 20);
+    ctx.save();
+    ctx.font = "600 10px " + getComputedStyle(document.body).fontFamily;
+    axes.forEach(function (a) {
+      var p = project3D(a[0], a[1], a[2], yaw, pitch, x, y, 20);
+      ctx.strokeStyle = a[4]; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(o.sx, o.sy); ctx.lineTo(p.sx, p.sy); ctx.stroke();
+      ctx.fillStyle = a[4];
+      ctx.fillText(a[3], p.sx + (p.sx >= o.sx ? 3 : -9), p.sy + (p.sy >= o.sy ? 9 : -2));
+    });
+    ctx.restore();
+  }
+
+  function heronLegend(ctx, x, py0, items) {
+    ctx.font = "10.5px " + getComputedStyle(document.body).fontFamily;
+    items.forEach(function (it, i) {
+      var yy = py0 - 22 + i * 13;
+      ctx.fillStyle = it[0]; ctx.fillRect(x, yy - 8, 9, 9);
+      ctx.fillStyle = COL.muted; ctx.fillText(it[1], x + 14, yy);
+    });
+  }
+
+  function attachOrbit(c, st, pitchLim, onMove) {
+    function pt(e) {
+      var t = e.touches && e.touches[0] ? e.touches[0] : e;
+      return { x: t.clientX, y: t.clientY };
+    }
+    function down(e) {
+      var p = pt(e);
+      st.dragging = true; st.snapping = false; st.lastX = p.x; st.lastY = p.y;
+      c.classList.add("is-dragging");
+    }
+    function move(e) {
+      if (!st.dragging) return;
+      var p = pt(e);
+      st.yaw += (p.x - st.lastX) * 0.01;
+      st.pitch = clamp(st.pitch + (p.y - st.lastY) * 0.01, -pitchLim, pitchLim);
+      st.lastX = p.x; st.lastY = p.y;
+      if (onMove) onMove();
+    }
+    function up() { st.dragging = false; c.classList.remove("is-dragging"); }
+    c.addEventListener("mousedown", down);
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up);
+    c.addEventListener("touchstart", down, { passive: true });
+    c.addEventListener("touchmove", move, { passive: true });
+    c.addEventListener("touchend", up);
   }
 
   /* ------------------------------------------------------------------------
@@ -132,7 +193,7 @@
     var regName = inWedge
       ? "Bistable coexistence (rest + outer cycle)"
       : (al >= 0 ? "Self-sustained limit cycle" : "Stable resting equilibrium");
-    setText("hero-readout-left", "Parameter knob (b, \u03b1) = (" + b.toFixed(2) + ", " + al.toFixed(2) + ")");
+    setText("hero-readout-left", "Parameters (b, \u03b1) = (" + b.toFixed(2) + ", " + al.toFixed(2) + ")");
     setText("hero-readout-right", "State space: " + regName);
 
     ctx.fillStyle = COL.bg;
@@ -194,14 +255,17 @@
 
     ctx.fillStyle = COL.text;
     ctx.font = "600 12px " + getComputedStyle(document.body).fontFamily;
-    ctx.fillText("PARAMETER SPACE \u0398 (Knobs b, \u03b1)", px0, py0 - 10);
+    ctx.font = "600 " + (w < 500 ? 10.5 : 12) + "px " + getComputedStyle(document.body).fontFamily;
+    ctx.fillText("Parameter space \u0398 (b, \u03b1)", px0, py0 - 10);
     ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
-    ctx.fillStyle = "#5eead4";
-    ctx.fillText("Limit Cycle", px0 + 10, py0 + 20);
-    ctx.fillStyle = "#93c5fd";
-    ctx.fillText("Quiet Rest", px0 + 10, py0 + ph - 14);
-    ctx.fillStyle = "#fdba74";
-    ctx.fillText("Bistable", px0 + pw - 62, pZero.y + 24);
+    ctx.fillStyle = "#0f766e";
+    ctx.fillText("Limit cycle", px0 + 10, py0 + 20);
+    ctx.fillStyle = "#0072b2";
+    ctx.fillText("Quiet rest", px0 + 10, py0 + ph - 14);
+    ctx.fillStyle = "#9a3412";
+    ctx.textAlign = "right";
+    ctx.fillText("Bistable", px0 + pw - 6, pZero.y + 15);
+    ctx.textAlign = "start";
 
     var probe = mapP(b, al);
 
@@ -211,8 +275,8 @@
     // Golden projection arc from Parameter probe -> State Space center
     ctx.save();
     var grad = ctx.createLinearGradient(probe.x, probe.y, scx - srad, scy);
-    grad.addColorStop(0, "rgba(251, 191, 36, 0.85)");
-    grad.addColorStop(1, "rgba(20, 184, 166, 0.35)");
+    grad.addColorStop(0, "rgba(180, 83, 9, 0.8)");
+    grad.addColorStop(1, "rgba(15, 118, 110, 0.4)");
     ctx.strokeStyle = grad;
     ctx.setLineDash([5, 4]);
     ctx.lineWidth = 1.6;
@@ -222,20 +286,13 @@
     ctx.stroke();
     ctx.restore();
 
-    // Glowing parameter probe
-    ctx.beginPath();
-    ctx.arc(probe.x, probe.y, 9, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(251, 191, 36, 0.28)";
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(probe.x, probe.y, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = COL.amber;
-    ctx.fill();
+    drawProbe(ctx, probe.x, probe.y, 10, 4.5);
 
     // State space frame
     ctx.fillStyle = COL.text;
     ctx.font = "600 12px " + getComputedStyle(document.body).fontFamily;
-    ctx.fillText("PHYSICAL STATE SPACE \ud835\udcab (Live Orbits)", scx - srad, py0 - 10);
+    ctx.font = "600 " + (w < 500 ? 10.5 : 12) + "px " + getComputedStyle(document.body).fontFamily;
+    ctx.fillText("State space: orbits r(t)", scx - srad, py0 - 10);
 
     ctx.strokeStyle = COL.grid;
     ctx.lineWidth = 1;
@@ -294,7 +351,7 @@
       var toRest = (al < 0 && (!inWedge || ptc.r < rMinus));
       ctx.beginPath();
       ctx.arc(x, y, 2.7, 0, Math.PI * 2);
-      ctx.fillStyle = toRest ? "#60a5fa" : "#2dd4bf";
+      ctx.fillStyle = toRest ? "#0072b2" : "#0d9488";
       ctx.fill();
     }
   }
@@ -605,7 +662,7 @@
     if (lab1.world === "fhn") {
       // Draw real 28x28 Driven-FHN map
       var grid = DATA.driven_fhn.grid;
-      var cols = ["#17253d", "#114e4a", "#5c3d1e", "#3b2663", "#69202a"];
+      var cols = ["#e2e8f0", "#ccfbf1", "#fef3c7", "#ede9fe", "#ffe4e6"];
       var cw = bw / 28, ch = bh / 28;
       for (var ix = 0; ix < 28; ix++) {
         for (var iy = 0; iy < 28; iy++) {
@@ -620,17 +677,14 @@
         var cy = by + (1 - pts[i][1]) * bh;
         pctx.beginPath();
         pctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
-        pctx.fillStyle = "#2dd4bf";
+        pctx.fillStyle = "#0f766e";
         pctx.fill();
-        pctx.strokeStyle = "#042f2e";
+        pctx.strokeStyle = "#ffffff";
         pctx.lineWidth = 0.8;
         pctx.stroke();
       }
       var prX = bx + lab1.fhnU0 * bw, prY = by + (1 - lab1.fhnU1) * bh;
-      pctx.beginPath(); pctx.arc(prX, prY, 11, 0, Math.PI * 2);
-      pctx.fillStyle = "rgba(251,191,36,0.28)"; pctx.fill();
-      pctx.beginPath(); pctx.arc(prX, prY, 5, 0, Math.PI * 2);
-      pctx.fillStyle = COL.amber; pctx.fill();
+      drawProbe(pctx, prX, prY, 11, 5);
 
       // Right: Phase portrait (top 65%) + Live scrolling voltage v(t) (bottom 30%)
       var orb = lab1.fhnOrbit;
@@ -643,13 +697,13 @@
           if (orb.tw[k] < wmin) wmin = orb.tw[k] - 0.01;
           if (orb.tw[k] > wmax) wmax = orb.tw[k] + 0.01;
         }
-        var sx0 = sw * 0.10, sy0 = sh * 0.07, sww = sw * 0.83, shh = sh * 0.54;
+        var sx0 = sw * 0.10, sy0 = sh * 0.10, sww = sw * 0.83, shh = sh * 0.52;
         sctx.strokeStyle = COL.grid;
         sctx.strokeRect(sx0, sy0, sww, shh);
 
         // Cubic v-nullcline w = (1-v)v(v-0.25) + 0.10
         sctx.save();
-        sctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+        sctx.strokeStyle = "rgba(71, 85, 105, 0.55)";
         sctx.setLineDash([4, 4]);
         sctx.beginPath();
         for (var ns = 0; ns <= 60; ns++) {
@@ -679,8 +733,11 @@
           var my = sy0 + (1 - (orb.sw[m] - wmin) / (wmax - wmin)) * shh;
           sctx.beginPath();
           sctx.arc(mx, my, 3.2, 0, Math.PI * 2);
-          sctx.fillStyle = "#f8fafc";
+          sctx.fillStyle = "#0f172a";
           sctx.fill();
+          sctx.strokeStyle = "#ffffff";
+          sctx.lineWidth = 1;
+          sctx.stroke();
         }
 
         // Animated live head along orbit
@@ -691,7 +748,7 @@
         sctx.fillStyle = COL.amber; sctx.fill();
 
         // Bottom strip: Voltage waveform v(t)
-        var wx0 = sw * 0.10, wy0 = sh * 0.69, www = sw * 0.83, whh = sh * 0.23;
+        var wx0 = sw * 0.10, wy0 = sh * 0.72, www = sw * 0.83, whh = sh * 0.20;
         sctx.strokeStyle = COL.grid;
         sctx.strokeRect(wx0, wy0, www, whh);
         sctx.strokeStyle = COL.amber;
@@ -707,8 +764,8 @@
         sctx.stroke();
         sctx.fillStyle = COL.muted;
         sctx.font = "11px " + getComputedStyle(document.body).fontFamily;
-        sctx.fillText("Phase Portrait (v, w) + Stroboscopic Return Points", sx0 + 6, sy0 + 15);
-        sctx.fillText("Membrane Voltage Waveform v(t)", wx0 + 6, wy0 + 15);
+        sctx.fillText("Phase portrait (v, w) and stroboscopic points", sx0, sy0 - 5);
+        sctx.fillText("Membrane voltage v(t)", wx0, wy0 - 5);
       }
     } else if (lab1.world === "bautin") {
       // Bautin parameter plane [-1.0, 1.2] x [-0.40, 0.35]
@@ -770,12 +827,10 @@
 
       pctx.beginPath(); pctx.arc(z0.x, z0.y, 5, 0, Math.PI * 2);
       pctx.fillStyle = "#ffffff"; pctx.fill();
+      pctx.strokeStyle = "#0f172a"; pctx.lineWidth = 2; pctx.stroke();
 
       var pb = mapB(lab1.bauB, lab1.bauAlpha);
-      pctx.beginPath(); pctx.arc(pb.x, pb.y, 11, 0, Math.PI * 2);
-      pctx.fillStyle = "rgba(251,191,36,0.28)"; pctx.fill();
-      pctx.beginPath(); pctx.arc(pb.x, pb.y, 5, 0, Math.PI * 2);
-      pctx.fillStyle = COL.amber; pctx.fill();
+      drawProbe(pctx, pb.x, pb.y, 11, 5);
 
       // Right: 44-particle live state-space swarm
       var scx = sw * 0.5, scy = sh * 0.5, rad = Math.min(sw, sh) * 0.39;
@@ -809,7 +864,7 @@
         var py = scy - part.r * rSc * Math.sin(part.ang);
         var restBasin = (a2 < 0 && (!inW2 || part.r < rm2));
         sctx.beginPath(); sctx.arc(px, py, 3.2, 0, Math.PI * 2);
-        sctx.fillStyle = restBasin ? "#60a5fa" : "#2dd4bf";
+        sctx.fillStyle = restBasin ? "#0072b2" : "#0d9488";
         sctx.fill();
       }
     } else {
@@ -822,7 +877,7 @@
         };
       }
       // Draw Pearson Turing instability region smoothly
-      pctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+      pctx.fillStyle = "#f1f5f9";
       pctx.fillRect(bx, by, bw, bh);
 
       pctx.beginPath();
@@ -855,17 +910,14 @@
       pctx.stroke();
       pctx.restore();
 
-      pctx.fillStyle = "#5eead4";
+      pctx.fillStyle = "#0f766e";
       pctx.font = "11px " + getComputedStyle(document.body).fontFamily;
-      pctx.fillText("Turing Pattern Band (Spots / Coral Stripes)", bx + 14, by + 24);
+      pctx.fillText("Turing pattern band (spots and stripes)", bx + 14, by + 24);
       pctx.fillStyle = COL.muted;
-      pctx.fillText("Uniform Chemical State (1, 0)", bx + 14, by + bh - 16);
+      pctx.fillText("Uniform chemical state (1, 0)", bx + 14, by + bh - 16);
 
       var pgs = mapGS(lab1.gsF, lab1.gsK);
-      pctx.beginPath(); pctx.arc(pgs.x, pgs.y, 11, 0, Math.PI * 2);
-      pctx.fillStyle = "rgba(251,191,36,0.3)"; pctx.fill();
-      pctx.beginPath(); pctx.arc(pgs.x, pgs.y, 5, 0, Math.PI * 2);
-      pctx.fillStyle = COL.amber; pctx.fill();
+      drawProbe(pctx, pgs.x, pgs.y, 11, 5);
 
       // Step 2D PDE 12 substeps per frame and render vivid Turing field
       stepGrayScott(12);
@@ -910,8 +962,8 @@
 
   function drawTrilogyPanel(ctx, x0, y0, w, h, stg, showTitle) {
     ctx.save();
-    ctx.strokeStyle = COL.grid;
-    ctx.fillStyle = "#0a1324";
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.fillStyle = "#f8fafc";
     ctx.fillRect(x0, y0, w, h);
     ctx.strokeRect(x0, y0, w, h);
 
@@ -927,7 +979,7 @@
 
     if (stg === 2) {
       // Adaptive quadtree grid lines
-      ctx.strokeStyle = "rgba(148,163,184,0.18)";
+      ctx.strokeStyle = "rgba(100,116,139,0.28)";
       ctx.lineWidth = 1;
       [0.25, 0.5, 0.75].forEach(function (g) {
         var p1 = mp(g, 0), p2 = mp(g, 1);
@@ -946,7 +998,7 @@
     // Unknown true curves (dashed)
     ctx.save();
     ctx.setLineDash([5, 4]);
-    ctx.strokeStyle = "rgba(148,163,184,0.45)";
+    ctx.strokeStyle = "rgba(71,85,105,0.55)";
     ctx.lineWidth = 1.4;
     loops.forEach(function (L) {
       var c = mp(L.cx, L.cy);
@@ -1001,7 +1053,7 @@
         var rad0 = loops[0].r * rScale;
         var nx0 = c0.x + rad0 * Math.cos(angN), ny0 = c0.y + rad0 * Math.sin(angN);
         var nx1 = c0.x + (rad0 + 13) * Math.cos(angN), ny1 = c0.y + (rad0 + 13) * Math.sin(angN);
-        ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 1.4;
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.moveTo(nx0, ny0); ctx.lineTo(nx1, ny1); ctx.stroke();
       }
       // Discovered tiny island closed
@@ -1021,25 +1073,33 @@
 
     if (showTitle) {
       var titles = {
-        1: "1. Search: One Rare Target Pin \u03b8*",
-        2: "2. Atlas: Boxes & Isolated Witnesses",
-        3: "3. Frontier: Charts, Islands & Open Fronts U"
+        1: "1. Search: one rare-regime target",
+        2: "2. Atlas: boxes and crossings",
+        3: "3. Frontier: charts and open fronts"
       };
       ctx.fillStyle = COL.text;
-      ctx.font = "600 12px " + getComputedStyle(document.body).fontFamily;
+      ctx.font = "600 " + (w < 300 ? 11 : 12) + "px " + getComputedStyle(document.body).fontFamily;
       ctx.fillText(titles[stg], x0 + 12, y0 + 22);
     }
     ctx.restore();
   }
 
   function drawLab2() {
-    var info = setupCanvas(byId("lab2-trilogy-canvas"));
+    var lc = byId("lab2-trilogy-canvas");
+    var narrow = lc.getBoundingClientRect().width < 560;
+    lc.style.height = narrow && lab2.stage === "all" ? "640px" : "";
+    var info = setupCanvas(lc);
     if (!info) return;
     var ctx = info.ctx, w = info.w, h = info.h;
     ctx.fillStyle = COL.bg;
     ctx.fillRect(0, 0, w, h);
 
-    if (lab2.stage === "all") {
+    if (lab2.stage === "all" && narrow) {
+      var ph = (h - 12 * 4) / 3;
+      for (var s2 = 1; s2 <= 3; s2++) {
+        drawTrilogyPanel(ctx, 16, 12 + (s2 - 1) * (ph + 12), w - 32, ph, s2, true);
+      }
+    } else if (lab2.stage === "all") {
       var pad = 16;
       var pw = (w - pad * 4) / 3;
       for (var s = 1; s <= 3; s++) {
@@ -1057,10 +1117,10 @@
         btn.classList.add("active");
         lab2.stage = btn.getAttribute("data-lab2-stage");
         var titles = {
-          "1": "Stage 1: QC PRISM Search Output \u03b8* \u2208 A_\u03c4 (First-Hit Discovery)",
-          "2": "Stage 2: QC PRISM Atlas Output (A, W, E) (Regional Partition & Isolated Witnesses)",
-          "3": "Stage 3: QC PRISM Frontier Output F = (\u0393\u0302, C, G, W, E, U) (Connected Charts & Open Fronts)",
-          "all": "Side-by-Side Comparison: Search \u2192 Atlas \u2192 Frontier"
+          "1": "Stage 1: Search returns one parameter inside a rare regime",
+          "2": "Stage 2: Atlas returns boxes and isolated crossing witnesses",
+          "3": "Stage 3: Frontier returns connected charts and open fronts",
+          "all": "Search, Atlas, and Frontier side by side"
         };
         setText("lab2-canvas-title", titles[lab2.stage]);
         drawLab2();
@@ -1117,7 +1177,7 @@
     // True reference geometry (dashed)
     ctx.save();
     ctx.setLineDash([5, 4]);
-    ctx.strokeStyle = "rgba(148,163,184,0.42)";
+    ctx.strokeStyle = "rgba(71,85,105,0.55)";
     ctx.lineWidth = 1.5;
     if (lab3.geom === "annulus") {
       var cA = mp(0.5, 0.5);
@@ -1136,7 +1196,7 @@
       var sp = mp(tr.samples_x[i][0], tr.samples_x[i][1]);
       ctx.beginPath();
       ctx.arc(sp.x, sp.y, 2.0, 0, Math.PI * 2);
-      ctx.fillStyle = tr.samples_l[i] > 0 ? "rgba(249,115,22,0.42)" : "rgba(56,189,248,0.36)";
+      ctx.fillStyle = tr.samples_l[i] > 0 ? "rgba(194,65,12,0.45)" : "rgba(2,132,199,0.40)";
       ctx.fill();
     }
 
@@ -1171,7 +1231,7 @@
         : (Math.hypot(pc[0] - 0.35, pc[1] - 0.52) < 0.30);
       var mpc = mp(pc[0], pc[1]);
       ctx.beginPath(); ctx.arc(mpc.x, mpc.y, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = outer ? "#5eead4" : "#c4b5fd";
+      ctx.fillStyle = outer ? "#0f766e" : "#6d28d9";
       ctx.fill();
     }
 
@@ -1188,7 +1248,7 @@
           var w2 = Math.hypot(p2[0] - 0.5, p2[1] - 0.5) > 0.295 ? 1 : 0;
           if (w1 !== w2 && Math.hypot(p1[0] - p2[0], p1[1] - p2[1]) < 0.125) {
             var mp1 = mp(p1[0], p1[1]), mp2 = mp(p2[0], p2[1]);
-            ctx.strokeStyle = "rgba(244, 63, 94, 0.72)";
+            ctx.strokeStyle = "rgba(220, 38, 38, 0.75)";
             ctx.lineWidth = 1.5;
             ctx.beginPath(); ctx.moveTo(mp1.x, mp1.y); ctx.lineTo(mp2.x, mp2.y); ctx.stroke();
             wrongCount++;
@@ -1257,10 +1317,15 @@
 
       mctx.fillStyle = COL.text;
       mctx.font = "600 12px " + getComputedStyle(document.body).fontFamily;
-      mctx.fillText("Exact Opposite-Sign Prob. arccos(\u03c1)/\u03c0 vs. Naive 0.50", gx0 - 10, 22);
+      mctx.fillText("Opposite-sign probability arccos(\u03c1)/\u03c0", gx0 - 10, 22);
       mctx.font = "11px " + getComputedStyle(document.body).fontFamily;
-      mctx.fillStyle = "#5eead4";
-      mctx.fillText("TACC E1: High-\u03c1 wasted draws cut 21% (" + DATA.e1_gp.indep_high_rho_draws + " \u2192 " + DATA.e1_gp.corr_high_rho_draws + ")", gx0, gy0 + gh + 28);
+      mctx.fillStyle = "#0f766e";
+      mctx.fillText("High-\u03c1 wasted draws cut by 21%", gx0, gy0 + gh + 28);
+      mctx.fillText("(" + DATA.e1_gp.indep_high_rho_draws.toFixed(2) + " to " + DATA.e1_gp.corr_high_rho_draws.toFixed(2) + " per run)", gx0, gy0 + gh + 42);
+      mctx.fillStyle = COL.muted;
+      mctx.textAlign = "right";
+      mctx.fillText("naive: 0.50", gx0 + gw - 4, yHalf - 6);
+      mctx.textAlign = "start";
       mctx.fillStyle = COL.muted;
       mctx.fillText("\u03c1 = -1.0", gx0, gy0 + gh + 14);
       mctx.fillText("\u03c1 = 0.0", gx0 + gw * 0.48, gy0 + gh + 14);
@@ -1269,25 +1334,25 @@
       // E2: Multi-regime a -> c -> b bisection & coverage bars
       mctx.fillStyle = COL.text;
       mctx.font = "600 12px " + getComputedStyle(document.body).fontFamily;
-      mctx.fillText("Multi-Regime Chord a \u2192 c \u2192 b: both subsegments are kept", 24, 24);
+      mctx.fillText("Chord a to c to b: both pieces are kept", 24, 24);
 
       var sx = 32, sy = 48, sw2 = mw - 64, shBar = 28;
       // True underlying 3-phase bar: Blue [0..0.38], Violet [0.38..0.66], Orange [0.66..1.0]
       mctx.fillStyle = "rgba(59,130,246,0.35)"; mctx.fillRect(sx, sy, sw2 * 0.38, shBar);
-      mctx.fillStyle = "rgba(167,139,250,0.40)"; mctx.fillRect(sx + sw2 * 0.38, sy, sw2 * 0.28, shBar);
+      mctx.fillStyle = "rgba(139,92,246,0.34)"; mctx.fillRect(sx + sw2 * 0.38, sy, sw2 * 0.28, shBar);
       mctx.fillStyle = "rgba(249,115,22,0.38)"; mctx.fillRect(sx + sw2 * 0.66, sy, sw2 * 0.34, shBar);
-      mctx.strokeStyle = "#f8fafc"; mctx.strokeRect(sx, sy, sw2, shBar);
+      mctx.strokeStyle = "#475569"; mctx.strokeRect(sx, sy, sw2, shBar);
 
       mctx.font = "11px " + getComputedStyle(document.body).fontFamily;
-      mctx.fillStyle = "#93c5fd"; mctx.fillText("Regime a", sx + 12, sy + 18);
-      mctx.fillStyle = "#ddd6fe"; mctx.fillText("Hidden Regime c", sx + sw2 * 0.40, sy + 18);
-      mctx.fillStyle = "#fdba74"; mctx.fillText("Regime b", sx + sw2 * 0.74, sy + 18);
+      mctx.fillStyle = "#0072b2"; mctx.fillText("Regime a", sx + 12, sy + 18);
+      mctx.fillStyle = "#5b21b6"; mctx.fillText("Regime c", sx + sw2 * 0.43, sy + 18);
+      mctx.fillStyle = "#9a3412"; mctx.fillText("Regime b", sx + sw2 * 0.74, sy + 18);
 
       // Show active brackets at bisection depth splitStep (0..4)
       var st = lab3.splitStep;
       var yBr = sy + 52;
       mctx.fillStyle = COL.emerald;
-      mctx.fillText("Frontier queues BOTH [a, c] and [c, b] branches (Depth k = " + st + "):", sx, yBr - 8);
+      mctx.fillText("Both [a, c] and [c, b] stay queued (depth k = " + st + ")", sx, yBr - 8);
       var wLeft = 0.5 / Math.pow(2, Math.max(0, st - 1));
       var c1x = sx + sw2 * (0.38 - wLeft * 0.35), c1y = sx + sw2 * (0.38 + wLeft * 0.35);
       var c2x = sx + sw2 * (0.66 - wLeft * 0.35), c2y = sx + sw2 * (0.66 + wLeft * 0.35);
@@ -1296,6 +1361,10 @@
       mctx.strokeStyle = COL.amber; mctx.lineWidth = 3.2;
       mctx.beginPath(); mctx.moveTo(c2x, yBr + 8); mctx.lineTo(c2y, yBr + 8); mctx.stroke();
 
+      mctx.fillStyle = "#475569"; mctx.fillRect(sx, 150, 9, 9);
+      mctx.fillStyle = COL.muted; mctx.fillText("Single branch", sx + 14, 158);
+      mctx.fillStyle = COL.teal; mctx.fillRect(sx + 110, 150, 9, 9);
+      mctx.fillStyle = COL.muted; mctx.fillText("Both subsegments kept", sx + 124, 158);
       // Plot real E2 locus coverage bars below
       var rows = DATA.e2_splitting;
       var by0 = 175, bh2 = mh - 220;
@@ -1406,17 +1475,9 @@
 
   function initLab4(DATA) {
     var c = byId("lab4-subspace-canvas");
-    c.addEventListener("mousedown", function (e) {
-      lab4.dragging = true; lab4.snapping = false;
-      lab4.lastX = e.clientX; lab4.lastY = e.clientY;
-    });
-    window.addEventListener("mouseup", function () { lab4.dragging = false; });
-    window.addEventListener("mousemove", function (e) {
-      if (!lab4.dragging) return;
-      lab4.yaw += (e.clientX - lab4.lastX) * 0.01;
-      lab4.pitch = clamp(lab4.pitch + (e.clientY - lab4.lastY) * 0.01, -1.35, 1.35);
-      lab4.lastX = e.clientX; lab4.lastY = e.clientY;
+    attachOrbit(c, lab4, 1.35, function () {
       setText("lab4-angle-lbl", "Projection: manual angle, the ambient axes are mixed");
+      drawLab4(DATA);
     });
 
     byId("lab4-align-btn").addEventListener("click", function () {
@@ -1475,7 +1536,7 @@
       [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]
     ];
     var edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-    ctx.strokeStyle = "rgba(148,163,184,0.28)";
+    ctx.strokeStyle = "rgba(71,85,105,0.40)";
     ctx.lineWidth = 1.1;
     edges.forEach(function (e) {
       var p1 = project3D(verts[e[0]][0], verts[e[0]][1], verts[e[0]][2], lab4.yaw, lab4.pitch, cx, cy, sc);
@@ -1487,7 +1548,7 @@
     for (var zi = -4; zi <= 4; zi++) {
       var zv = (zi / 4) * 0.82;
       var warp = lab4.epsNuis * 0.22 * Math.sin(zv * Math.PI);
-      ctx.strokeStyle = zi === 0 ? "#2dd4bf" : "rgba(20, 184, 166, 0.38)";
+      ctx.strokeStyle = zi === 0 ? "#0f766e" : "rgba(15, 118, 110, 0.45)";
       ctx.lineWidth = zi === 0 ? 2.6 : 1.3;
       ctx.beginPath();
       for (var ti = 0; ti <= 48; ti++) {
@@ -1512,6 +1573,8 @@
       ctx.fillStyle = COL.amber; ctx.fill();
     }
 
+    drawTriad(ctx, lab4.yaw, lab4.pitch, 40, h - 46);
+
     // Right: Verified E4B high-d nuisance curves (d = 10, 32, 50)
     var nctx = nInfo.ctx, nw = nInfo.w, nh = nInfo.h;
     nctx.fillStyle = COL.bg;
@@ -1522,7 +1585,7 @@
 
     var rows = DATA.e4_nuisance_d50 || [];
     var dimSpecs = [
-      { d: 10, col: COL.cyan, lbl: "d = 10" },
+      { d: 10, col: COL.blue, lbl: "d = 10" },
       { d: 32, col: COL.teal, lbl: "d = 32" },
       { d: 50, col: COL.violet, lbl: "d = 50" }
     ];
@@ -1568,7 +1631,9 @@
 
     nctx.fillStyle = COL.muted;
     nctx.font = "11px " + getComputedStyle(document.body).fontFamily;
-    nctx.fillText("Orthogonal perturbation \u03b5 (0.00 \u2192 0.80)", px + pw * 0.24, py + ph + 24);
+    nctx.textAlign = "center";
+    nctx.fillText("Perturbation \u03b5 (0 to 0.80)", px + pw / 2, py + ph + 24);
+    nctx.textAlign = "start";
   }
 
   /* ------------------------------------------------------------------------
@@ -1587,17 +1652,26 @@
 
   function initLab5(DATA) {
     var c = byId("lab5-bloch-canvas");
-    c.addEventListener("mousedown", function (e) {
-      lab5.dragging = true; lab5.lastX = e.clientX; lab5.lastY = e.clientY;
-    });
-    window.addEventListener("mouseup", function () { lab5.dragging = false; });
-    window.addEventListener("mousemove", function (e) {
-      if (!lab5.dragging) return;
-      lab5.yaw += (e.clientX - lab5.lastX) * 0.01;
-      lab5.pitch = clamp(lab5.pitch + (e.clientY - lab5.lastY) * 0.01, -1.3, 1.3);
-      lab5.lastX = e.clientX; lab5.lastY = e.clientY;
+    attachOrbit(c, lab5, 1.3, function () { drawLab5(DATA); });
+
+    var mc = byId("lab5-metric-canvas");
+    var scrubbing = false;
+    function scrubTo(e) {
+      var t = e.touches && e.touches[0] ? e.touches[0] : e;
+      var r = mc.getBoundingClientRect();
+      var u = clamp((t.clientX - r.left - 54) / Math.max(1, r.width - 78), 0, 1);
+      var v = Math.round((-1 + 2 * u) * 50) * 2;
+      lab5.lam = v / 100;
+      byId("lab5-lambda-slider").value = String(v);
+      setText("lab5-lambda-val", lab5.lam.toFixed(2));
       drawLab5(DATA);
-    });
+    }
+    mc.addEventListener("mousedown", function (e) { scrubbing = true; scrubTo(e); });
+    window.addEventListener("mousemove", function (e) { if (scrubbing) scrubTo(e); });
+    window.addEventListener("mouseup", function () { scrubbing = false; });
+    mc.addEventListener("touchstart", function (e) { scrubbing = true; scrubTo(e); }, { passive: true });
+    mc.addEventListener("touchmove", function (e) { if (scrubbing) scrubTo(e); }, { passive: true });
+    mc.addEventListener("touchend", function () { scrubbing = false; });
 
     var lSl = byId("lab5-lambda-slider");
     var dSl = byId("lab5-delta-slider");
@@ -1641,15 +1715,15 @@
     // 3D Bloch Sphere in top 68%
     var cx = w * 0.48, cy = h * 0.37, rad = Math.min(w, h) * 0.27;
     var sphGrad = ctx.createRadialGradient(cx - rad * 0.3, cy - rad * 0.3, rad * 0.1, cx, cy, rad);
-    sphGrad.addColorStop(0, "rgba(56, 189, 248, 0.16)");
-    sphGrad.addColorStop(1, "rgba(15, 23, 42, 0.55)");
+    sphGrad.addColorStop(0, "rgba(2, 132, 199, 0.07)");
+    sphGrad.addColorStop(1, "rgba(15, 23, 42, 0.11)");
     ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2);
     ctx.fillStyle = sphGrad; ctx.fill();
-    ctx.strokeStyle = "rgba(148,163,184,0.45)"; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.3; ctx.stroke();
 
     // Great circles (equator + meridian)
     [0, 1].forEach(function (mode) {
-      ctx.strokeStyle = "rgba(148,163,184,0.25)";
+      ctx.strokeStyle = "rgba(100,116,139,0.45)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (var s = 0; s <= 64; s++) {
@@ -1678,7 +1752,7 @@
     ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
     ctx.fillText("|0\u27e9 (+Z)", pNorth.sx + 6, pNorth.sy - 4);
     ctx.fillText("|1\u27e9 (-Z)", pSouth.sx + 6, pSouth.sy + 12);
-    ctx.fillStyle = "#5eead4";
+    ctx.fillStyle = "#0f766e";
     ctx.fillText("|+\u27e9 (+X)", pPlus.sx + 5, pPlus.sy);
     ctx.fillText("|-\u27e9 (-X)", pMinus.sx - 48, pMinus.sy);
 
@@ -1687,16 +1761,17 @@
     ctx.beginPath(); ctx.moveTo(pO.sx, pO.sy); ctx.lineTo(pVec.sx, pVec.sy); ctx.stroke();
     ctx.beginPath(); ctx.arc(pVec.sx, pVec.sy, 6, 0, Math.PI * 2);
     ctx.fillStyle = COL.amber; ctx.fill();
+    drawTriad(ctx, lab5.yaw, lab5.pitch, 36, 40);
 
     // Bottom 26%: Live Born outcome probability bars under selected measurement basis
     var pUp = lab5.basis === "zblind" ? 0.5 * (1 + rz) : 0.5 * (1 + rx);
     var pDn = 1 - pUp;
-    var by0 = h * 0.74, bwMax = w * 0.62;
+    var by0 = h * 0.74, bwMax = Math.min(w * 0.62, w - 150);
     ctx.fillStyle = COL.text;
     ctx.font = "600 11.5px " + getComputedStyle(document.body).fontFamily;
     var bTitle = lab5.basis === "zblind"
-      ? "Fixed Z-basis outcome probabilities (50/50 on the equator):"
-      : "Adaptive-basis (X) outcome probabilities:";
+      ? "Fixed Z basis: outcome probabilities"
+      : "Adaptive X basis: outcome probabilities";
     ctx.fillText(bTitle, 24, by0);
 
     var lbl0 = lab5.basis === "zblind" ? "P(0 | Z)" : "P(+ | X)";
@@ -1705,13 +1780,13 @@
     ctx.fillText(lbl0, 24, by0 + 24);
     ctx.fillText(lbl1, 24, by0 + 48);
 
-    ctx.fillStyle = "#1e293b";
+    ctx.fillStyle = "#e2e8f0";
     ctx.fillRect(92, by0 + 12, bwMax, 15);
     ctx.fillRect(92, by0 + 36, bwMax, 15);
 
     ctx.fillStyle = lab5.basis === "zblind" ? COL.coral : COL.teal;
     ctx.fillRect(92, by0 + 12, bwMax * pUp, 15);
-    ctx.fillStyle = lab5.basis === "zblind" ? "#fb7185" : COL.cyan;
+    ctx.fillStyle = lab5.basis === "zblind" ? "#ef4444" : COL.cyan;
     ctx.fillRect(92, by0 + 36, bwMax * pDn, 15);
 
     ctx.fillStyle = COL.text;
@@ -1777,15 +1852,15 @@
     // Current lambda vertical cursor
     var cxLam = mx0 + ((lab5.lam + 1) / 2) * mwPlot;
     mctx.save();
-    mctx.strokeStyle = "rgba(248,250,252,0.5)";
+    mctx.strokeStyle = "rgba(15,23,42,0.45)";
     mctx.setLineDash([4, 4]);
     mctx.beginPath(); mctx.moveTo(cxLam, ty0); mctx.lineTo(cxLam, gy0 + ghPlot); mctx.stroke();
     mctx.restore();
 
     mctx.fillStyle = COL.text;
     mctx.font = "11px " + getComputedStyle(document.body).fontFamily;
-    mctx.fillText("Energy bands E\u00b1(\u03bb), minimum gap 2\u0394 = " + (2 * lab5.delta).toFixed(2), mx0 + 8, ty0 + 16);
-    mctx.fillText("Fubini-Study metric G\u03bb\u03bb(\u03bb) with step ticks", mx0 + 8, gy0 + 16);
+    mctx.fillText("Bands E\u00b1(\u03bb), gap 2\u0394 = " + (2 * lab5.delta).toFixed(2), mx0 + 8, ty0 + 16);
+    mctx.fillText("Metric G\u03bb\u03bb(\u03bb) with step ticks", mx0 + 8, gy0 + 16);
 
     if (lab5.delta < 0.005) {
       setText("lab5-trap-badge", "Exact crossing (\u0394 = 0): metric is 0 for \u03bb \u2260 0 and undefined at \u03bb = 0");
@@ -1811,17 +1886,7 @@
 
   function initLab6(DATA) {
     var c = byId("lab6-qwz-canvas");
-    c.addEventListener("mousedown", function (e) {
-      lab6.dragging = true; lab6.lastX = e.clientX; lab6.lastY = e.clientY;
-    });
-    window.addEventListener("mouseup", function () { lab6.dragging = false; });
-    window.addEventListener("mousemove", function (e) {
-      if (!lab6.dragging) return;
-      lab6.yaw += (e.clientX - lab6.lastX) * 0.01;
-      lab6.pitch = clamp(lab6.pitch + (e.clientY - lab6.lastY) * 0.01, -1.25, 1.25);
-      lab6.lastX = e.clientX; lab6.lastY = e.clientY;
-      drawLab6(DATA);
-    });
+    attachOrbit(c, lab6, 1.25, function () { drawLab6(DATA); });
 
     var tySl = byId("lab6-ty-slider");
     tySl.addEventListener("input", function () {
@@ -1930,13 +1995,15 @@
       var pr = project3D(npt.x, npt.y, npt.z, lab6.yaw, lab6.pitch, cx, cy, sc);
       ctx.beginPath();
       ctx.arc(pr.sx, pr.sy, nearSlice ? 3.2 : 1.9, 0, Math.PI * 2);
-      ctx.fillStyle = nearSlice ? COL.amber : "#2dd4bf";
+      ctx.fillStyle = nearSlice ? COL.amber : "#0f766e";
       ctx.fill();
     }
 
+    drawTriad(ctx, lab6.yaw, lab6.pitch, 40, h - 46);
+
     // Right inset on Left Canvas: Live 2D (m, tx) Chern phase slice at ty = lab6.tySlice
     var ix0 = w * 0.67, iy0 = 34, iw = w * 0.29, ih = h - 72;
-    ctx.fillStyle = "#0b1528";
+    ctx.fillStyle = "#f8fafc";
     ctx.fillRect(ix0, iy0, iw, ih);
     var ty = lab6.tySlice;
     for (var py = 0; py < 44; py++) {
@@ -1947,7 +2014,7 @@
         if (mS > -(txS + ty) && mS < -Math.abs(txS - ty)) C = 1;
         else if (mS > Math.abs(txS - ty) && mS < (txS + ty)) C = -1;
         if (C !== 0) {
-          ctx.fillStyle = C === 1 ? "rgba(244, 63, 94, 0.34)" : "rgba(59, 130, 246, 0.34)";
+          ctx.fillStyle = C === 1 ? "rgba(220, 38, 38, 0.28)" : "rgba(2, 132, 199, 0.28)";
           ctx.fillRect(ix0 + (px / 44) * iw, iy0 + (py / 44) * ih, iw / 42, ih / 42);
         }
       }
@@ -1956,9 +2023,9 @@
     ctx.strokeRect(ix0, iy0, iw, ih);
     ctx.fillStyle = COL.text;
     ctx.font = "600 11px " + getComputedStyle(document.body).fontFamily;
-    ctx.fillText("2D Slice t_y = " + ty.toFixed(2), ix0 + 4, iy0 - 8);
-    ctx.fillStyle = "#fda4af"; ctx.fillText("C=+1", ix0 + 10, iy0 + ih * 0.45);
-    ctx.fillStyle = "#93c5fd"; ctx.fillText("C=-1", ix0 + iw - 38, iy0 + ih * 0.45);
+    ctx.fillText("Slice t_y = " + ty.toFixed(2), ix0 + 2, iy0 - 8);
+    ctx.fillStyle = "#991b1b"; ctx.fillText("C=+1", ix0 + 10, iy0 + ih * 0.45);
+    ctx.fillStyle = "#075985"; ctx.fillText("C=-1", ix0 + iw - 38, iy0 + ih * 0.45);
     ctx.fillStyle = COL.muted; ctx.fillText("C=0", ix0 + iw * 0.40, iy0 + ih - 12);
 
     // 2. Right Canvas: Live 156-Qubit IBM Heron Processor Chain & Verified Circuit Data
@@ -1972,37 +2039,37 @@
 
     // Top 26%: Stylized 156-Qubit Heron heavy-hex chip strip highlighting active zero-SWAP chain
     var chipY = 18, chipH = 74;
-    hctx.fillStyle = "#0d182c";
-    hctx.strokeStyle = "#23385c";
+    hctx.fillStyle = "#f8fafc";
+    hctx.strokeStyle = "#cbd5e1";
     hctx.fillRect(20, chipY, hw - 40, chipH);
     hctx.strokeRect(20, chipY, hw - 40, chipH);
 
     hctx.fillStyle = COL.muted;
     hctx.font = "600 11px " + getComputedStyle(document.body).fontFamily;
-    hctx.fillText("156-Qubit IBM Heron r2 (" + suite.backend + ") \u00b7 Active Zero-SWAP Qubit Chain:", 32, chipY + 18);
+    hctx.fillText("IBM Heron r2, active qubit chain", 32, chipY + 18);
 
     var nActive = lab6.exp === "cluster" ? 6 : (lab6.exp === "berry" ? 5 : (lab6.exp === "grover" ? 4 : 1));
     for (var q = 0; q < 6; q++) {
       var qx = 58 + q * ((hw - 130) / 5);
       var qy = chipY + 48;
       if (q < 5) {
-        hctx.strokeStyle = q < nActive - 1 ? COL.utOrange : "#283548";
+        hctx.strokeStyle = q < nActive - 1 ? COL.utOrange : "#cbd5e1";
         hctx.lineWidth = q < nActive - 1 ? 3.2 : 1.4;
         hctx.beginPath(); hctx.moveTo(qx, qy); hctx.lineTo(qx + (hw - 130) / 5, qy); hctx.stroke();
       }
       hctx.beginPath(); hctx.arc(qx, qy, 13, 0, Math.PI * 2);
-      hctx.fillStyle = q < nActive ? "#132a2e" : "#111827";
+      hctx.fillStyle = q < nActive ? "#e6f6f3" : "#f1f5f9";
       hctx.fill();
-      hctx.strokeStyle = q < nActive ? COL.teal : "#334155";
+      hctx.strokeStyle = q < nActive ? COL.teal : "#94a3b8";
       hctx.lineWidth = 2;
       hctx.stroke();
-      hctx.fillStyle = q < nActive ? "#5eead4" : "#64748b";
+      hctx.fillStyle = q < nActive ? "#0f766e" : "#475569";
       hctx.font = "700 10.5px " + getComputedStyle(document.body).fontFamily;
       hctx.fillText("q" + suite.layout6[q], qx - 10, qy + 4);
     }
 
     // Bottom 68%: Plot actual verified hardware bars for the chosen experiment
-    var py0 = 122, phPlot = hh - 166, px0 = 48, pwPlot = hw - 76;
+    var py0 = 132, phPlot = hh - 176, px0 = 48, pwPlot = hw - 76;
     hctx.strokeStyle = COL.grid;
     hctx.strokeRect(px0, py0, pwPlot, phPlot);
 
@@ -2020,10 +2087,24 @@
         hctx.fillRect(gx + bwB + 4, py0 + phPlot - vZ * (phPlot - 26), bwB, vZ * (phPlot - 26));
         hctx.fillStyle = COL.muted;
         hctx.font = "10px " + getComputedStyle(document.body).fontFamily;
-        hctx.fillText(r.phase.replace("Cluster-", ""), gx - 4, py0 + phPlot + 15);
       });
-      hctx.fillStyle = "#5eead4"; hctx.fillText("\u25a0 Mitigated 3-Body Stabilizer m_K (100% phase ID)", px0 + 12, py0 + 18);
-      hctx.fillStyle = "#fda4af"; hctx.fillText("\u25a0 Local-Z Magnetization (\u2264 0.056, blind)", px0 + 275, py0 + 18);
+      var slotC = (pwPlot - 24) / rowsC.length;
+      var ABBR = { "Paramagnet-X": "Para-X", "Near-Boundary": "Near" };
+      var runs = [];
+      rowsC.forEach(function (r, idx) {
+        var nm = r.phase.replace("Cluster-", "");
+        if (runs.length && runs[runs.length - 1].nm === nm) runs[runs.length - 1].n++;
+        else runs.push({ nm: nm, i: idx, n: 1 });
+      });
+      hctx.fillStyle = COL.muted;
+      hctx.font = "10px " + getComputedStyle(document.body).fontFamily;
+      hctx.textAlign = "center";
+      runs.forEach(function (rn) {
+        var label = hw < 420 ? (ABBR[rn.nm] || rn.nm) : rn.nm;
+        hctx.fillText(label, px0 + 32 + (rn.i + (rn.n - 1) / 2) * slotC, py0 + phPlot + 15);
+      });
+      hctx.textAlign = "start";
+      heronLegend(hctx, px0, py0, [[COL.teal, "Mitigated stabilizer m_K (100% phase ID)"], [COL.coral, "Local-Z magnetization (\u2264 0.056, blind)"]]);
     } else if (lab6.exp === "berry") {
       setText("lab6-hw-title", "156Q Heron: 5Q Cyclic-Permutation QWZ Berry Plaquettes (100% Certified)");
       var rowsB = suite.berry_5q;
@@ -2040,10 +2121,12 @@
         hctx.font = "10px " + getComputedStyle(document.body).fontFamily;
         hctx.fillText("err " + r.err_rad.toFixed(3), gx, py0 + phPlot - Math.max(hEx, hMit) - 6);
         hctx.fillStyle = COL.muted;
-        hctx.fillText("m=" + r.m + " (C=" + r.chern + ")", gx - 4, py0 + phPlot + 15);
+        hctx.textAlign = "center";
+        hctx.fillText("m=" + r.m, gx + bwB + 2, py0 + phPlot + 14);
+        hctx.fillText("(C=" + r.chern + ")", gx + bwB + 2, py0 + phPlot + 26);
+        hctx.textAlign = "start";
       });
-      hctx.fillStyle = "#7dd3fc"; hctx.fillText("\u25a0 Exact |arg Tr(P0 P1 P2 P3)| (rad)", px0 + 12, py0 + 18);
-      hctx.fillStyle = "#6ee7b7"; hctx.fillText("\u25a0 Heron Hardware Phase (4/4 Certified)", px0 + 235, py0 + 18);
+      heronLegend(hctx, px0, py0, [[COL.cyan, "Exact |arg Tr(P0 P1 P2 P3)| (rad)"], [COL.emerald, "Heron hardware phase (4/4 certified)"]]);
     } else if (lab6.exp === "iqae") {
       setText("lab6-hw-title", "156Q Heron: Coherent IQAE Amplification sin\u00b2((2k+1)\u03c6) (k = 0..4)");
       var rowsI = suite.iqae_1q;
@@ -2060,8 +2143,7 @@
         hctx.font = "10.5px " + getComputedStyle(document.body).fontFamily;
         hctx.fillText("k = " + r.k, gx + 4, py0 + phPlot + 15);
       });
-      hctx.fillStyle = "#7dd3fc"; hctx.fillText("\u25a0 Exact sin\u00b2((2k+1)\u03c6)", px0 + 12, py0 + 18);
-      hctx.fillStyle = "#fcd34d"; hctx.fillText("\u25a0 Readout-Mitigated Heron P(1)", px0 + 185, py0 + 18);
+      heronLegend(hctx, px0, py0, [[COL.cyan, "Exact sin\u00b2((2k+1)\u03c6)"], [COL.amber, "Readout-mitigated Heron P(1)"]]);
     } else {
       setText("lab6-hw-title", "156Q Heron: 4-Qubit Coherent Grover Crossing-Edge Boost");
       var rowsG = suite.grover_4q;
@@ -2078,10 +2160,11 @@
         hctx.font = "10.5px " + getComputedStyle(document.body).fontFamily;
         hctx.fillText(r.mit.toFixed(3), gx + bwB + 4, py0 + phPlot - hMit - 6);
         hctx.fillStyle = COL.muted;
-        hctx.fillText("Grover k = " + r.k, gx + 2, py0 + phPlot + 15);
+        hctx.textAlign = "center";
+        hctx.fillText("k = " + r.k, gx + bwB + 3, py0 + phPlot + 15);
+        hctx.textAlign = "start";
       });
-      hctx.fillStyle = "#7dd3fc"; hctx.fillText("\u25a0 Ideal Marked Edge Prob.", px0 + 12, py0 + 18);
-      hctx.fillStyle = "#5eead4"; hctx.fillText("\u25a0 Mitigated Heron Hardware (2.47\u00d7 boost at k=1)", px0 + 195, py0 + 18);
+      heronLegend(hctx, px0, py0, [[COL.cyan, "Ideal marked-edge probability"], [COL.teal, "Mitigated Heron hardware (2.47\u00d7 at k = 1)"]]);
     }
   }
 
@@ -2090,109 +2173,145 @@
      ------------------------------------------------------------------------ */
   var GALLERY_ITEMS = [
     {
-      tag: "Main Figure 1",
-      title: "Search \u2192 Atlas \u2192 Frontier & Real Driven-FHN Dual Space",
-      desc: "Contrasts the three QC PRISM stages alongside parameter-space Arnold tongues, physical state-space orbits, and thin-gap co-orientation.",
+      group: "main", tag: "Main Figure 1",
+      title: "Search, Atlas, and Frontier on a driven neuron",
+      desc: "The three QC PRISM stages side by side, with the driven FitzHugh-Nagumo parameter space, its state-space orbits, and how signed chords separate close sheets.",
       src: "./images/figures/fig_intro_trilogy_progression.png"
     },
     {
-      tag: "Main Figure 2",
-      title: "Classical Bautin Basins & Three-Level Quantum Loci",
-      desc: "Hopf-Bautin bistable wedge, rest-basin contours, embedded phase portraits, and quantum conical vs. avoided crossings.",
+      group: "main", tag: "Main Figure 2",
+      title: "Bautin basins and three-level quantum crossings",
+      desc: "The Hopf-Bautin bistable wedge with rest-basin contours and phase portraits, next to an exact crossing and an avoided crossing in a three-level system.",
       src: "./images/figures/physical_loci.png"
     },
     {
-      tag: "Main Figure 5",
-      title: "Planar Benchmarks & Zero Cross-Gap False Bridges",
-      desc: "Across 1,792 runs on eight geometries, Algorithm 1 cuts Hausdorff error 3.5x-3.8x and holds wrong cross-gap bridges at 0.00.",
-      src: "./images/figures/fig_c1_planar_benchmarks.png"
+      group: "main", tag: "Main Figure 3",
+      title: "The four stages of Classical Frontier",
+      desc: "Global edge discovery, bracket contraction by bisection, one predictor-corrector step, and co-oriented chart assembly with an open front.",
+      src: "./images/figures/classical_geometry.png"
     },
     {
-      tag: "Main Figure 6",
-      title: "Classical ODE Collars & Preturbulent Reclassification",
-      desc: "Bautin basin scaling, Brusselator T^-1 Hopf collar contraction, and Lorenz-63 preturbulent archive updates.",
-      src: "./images/figures/fig_c2_classical_odes.png"
-    },
-    {
-      tag: "Main Figure 7",
-      title: "High-Dimensional Active-Subspace Scaling (SO(d))",
-      desc: "At d = 10 the gradient-covariance projection reaches median projected d_H 0.0116 against 0.2369 for full-dimensional Sobol, and boundary precision stays at 1.0 at d = 32.",
-      src: "./images/figures/fig_c4_3d_and_highd.png"
-    },
-    {
-      tag: "Main Figure 10",
-      title: "156-Qubit IBM Heron Superconducting Hardware Validation",
-      desc: "6Q Cluster-Ising commuting stabilizers, 1Q IQAE, 5Q QWZ Berry plaquettes (8/8 certified), and 4Q Grover edge boost.",
-      src: "./images/figures/fig_p6_heron_hardware_wave2.png"
-    },
-    {
-      tag: "Supp. Figure SM16",
-      title: "Driven-FHN Transition Network & Linked State-Space Orbits",
-      desc: "Query-order Algorithm 1 crossings, narrow Arnold tongues, open fronts U, and four integrated (v(t), w(t)) phase portraits.",
-      src: "./images/figures/fig_s_driven_fhn_network.png"
-    },
-    {
-      tag: "Supp. Figure SM17",
-      title: "3D Qi-Wu-Zhang Topological Surfaces (m = \u00b1t_x \u00b1t_y)",
-      desc: "431 crossings with median plane error 0.0195 against 0.0526 for static point-cloud continuation (2.7 times lower), and 9 of 9 exact FHS Chern checks.",
-      src: "./images/figures/fig_s_qwz_3d_surfaces.png"
-    },
-    {
-      tag: "Supp. Figure SM18",
-      title: "Correlated GP, a\u2192c\u2192b Splitting, Fisher & Metric Controls",
-      desc: "Sheppard's orthant identity for correlated edge scoring, multi-regime splitting, Fisher sign accuracy, and the energy gap stacked against the metric G_ll.",
-      src: "./images/figures/fig_s_edge_risk_and_controls.png"
-    },
-    {
-      tag: "Supp. Figure SM19",
-      title: "Narrow-Gap Ladder, d \u2264 50 Perturbation, and Open Fronts |U(B)|",
-      desc: "Incorrect links across shrinking gaps, rank-one orthogonal perturbations up to d = 50, the static point-cloud comparison, and the decay of open fronts.",
-      src: "./images/figures/fig_s_complexity_ladder_and_baselines.png"
-    },
-    {
-      tag: "Main Figure 4",
-      title: "Quantum Metric Geometry Near Avoided and Exact Crossings",
-      desc: "The Fubini-Study metric g_ss = 1/(4 r^2) along arclength, its peak at an avoided crossing, and the undefined value at an exact degeneracy.",
+      group: "main", tag: "Main Figure 4",
+      title: "Quantum metric near avoided and exact crossings",
+      desc: "The Fubini-Study metric g_ss = 1/(4 r^2) along arclength, the quadratic infidelity it predicts, and why a metric peak alone does not certify a transition.",
       src: "./images/figures/quantum_geometry.png"
     },
     {
-      tag: "Main Figure 9",
-      title: "Four-Qubit Coherent Edge Search and Break-Even Map",
-      desc: "Grover amplification of a marked edge under depolarizing noise, and the cost ratio of coherent to classical screening.",
+      group: "main", tag: "Main Figure 5",
+      title: "Planar benchmarks and cross-gap links",
+      desc: "Across 1,792 runs on eight geometries, Algorithm 1 gives 3.5 to 3.8 times lower Hausdorff error at B = 512 and no incorrect cross-gap links at B = 2048.",
+      src: "./images/figures/fig_c1_planar_benchmarks.png"
+    },
+    {
+      group: "main", tag: "Main Figure 6",
+      title: "Classical ODE collars and preturbulent reclassification",
+      desc: "Bautin basin-probability scaling, the Brusselator Hopf collar shrinking with the integration horizon, and Lorenz-63 reclassifications at longer horizons.",
+      src: "./images/figures/fig_c2_classical_odes.png"
+    },
+    {
+      group: "main", tag: "Main Figure 7",
+      title: "Active subspaces in rotated high-dimensional domains",
+      desc: "At d = 10 the median projected Hausdorff distance is 0.0116 with the gradient-covariance projection and 0.2369 for full-dimensional Sobol; boundary precision stays at 1.0 at d = 32.",
+      src: "./images/figures/fig_c4_3d_and_highd.png"
+    },
+    {
+      group: "main", tag: "Main Figure 8",
+      title: "Crossing localization and metric-regulated steps",
+      desc: "Iterative amplitude estimation uses 62 times fewer preparations at epsilon = 0.0025, and metric-regulated stepping keeps minimum overlap at 0.936 against 0.694 for uniform steps at Delta = 0.02.",
+      src: "./images/figures/fig_q1_bloch_qgt_iqae.png"
+    },
+    {
+      group: "main", tag: "Main Figure 9",
+      title: "Four-qubit coherent edge search and break-even map",
+      desc: "Grover amplification of a marked edge under the Heron noise model, and the modeled cost ratio of coherent search to classical screening.",
       src: "./images/figures/fig_d2_alg2_discovery_breakeven.png"
     },
     {
-      tag: "Main Figure 11",
-      title: "Algorithm 1 Ablations and Algorithm 4 Cross-Family Transfer",
-      desc: "Removing tangent continuation raises mean d_H by 2.9 times; a policy fitted on three families transfers to the fourth without retraining.",
+      group: "main", tag: "Main Figure 10",
+      title: "Measurements on IBM Heron processors",
+      desc: "Six-qubit Cluster-Ising stabilizers, one-qubit IQAE, five-qubit Berry plaquettes (8 of 8 certified), and four-qubit Grover edge search.",
+      src: "./images/figures/fig_p6_heron_hardware_wave2.png"
+    },
+    {
+      group: "main", tag: "Main Figure 11",
+      title: "Algorithm 1 ablations and Algorithm 4 transfer",
+      desc: "Removing tangent continuation raises mean d_H by 2.9 times, and a policy fitted on three families transfers to the fourth without retraining.",
       src: "./images/figures/fig_h1_alg1_ablations_alg4_loso.png"
     },
     {
-      tag: "Supp. Figure SM2",
-      title: "Why Reconstruction Gets Harder: Rarity, Gap Width, and Resolution",
-      desc: "Analytical difficulty scalings for component discovery, offset-homology tolerance, the Bautin collar, and Hopf-collar decay.",
+      group: "supp", tag: "Supp. Figure SM1",
+      title: "Two benchmark geometries behind the difficulty analysis",
+      desc: "A rare component covering 0.64% of the domain, and two boundaries separated by a gap of width 0.05 with opposite crossing directions.",
+      src: "./images/figures/discovery_difficulty.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM2",
+      title: "Why reconstruction gets harder: rarity, gap width, resolution",
+      desc: "Analytical scalings for component discovery, the offset-homology tolerance, the Bautin collar, and Hopf-collar decay.",
       src: "./images/figures/fig_reconstruction_difficulty.png"
     },
     {
-      tag: "Supp. Figure SM14",
-      title: "Driven-Dissipative Kerr Resonator",
-      desc: "Low-photon and high-photon branches of the bistable Kerr resonator, and the Liouvillian gap that sets metastable lifetimes.",
+      group: "supp", tag: "Supp. Figure SM9",
+      title: "Two-dimensional Gray-Scott pattern map",
+      desc: "Pattern morphologies over feed and kill rates, convergence checks, and multifidelity acquisition at equal cost.",
+      src: "./images/figures/fig_c3_gray_scott_pde.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM14",
+      title: "Driven-dissipative Kerr resonator",
+      desc: "Low-photon and high-photon branches of the bistable resonator, and the Liouvillian gap that sets metastable lifetimes.",
       src: "./images/figures/fig_d1_driven_dissipative_kerr.png"
     },
     {
-      tag: "Supp. Figure SM9",
-      title: "Two-Dimensional Gray-Scott Pattern Map",
-      desc: "Pattern morphologies over feed and kill rates, convergence checks, and multifidelity acquisition at equal cost.",
-      src: "./images/figures/fig_c3_gray_scott_pde.png"
+      group: "supp", tag: "Supp. Figure SM16",
+      title: "Driven FitzHugh-Nagumo transition network",
+      desc: "Algorithm 1 crossings in query order, narrow Arnold tongues, open fronts, and four integrated phase portraits.",
+      src: "./images/figures/fig_s_driven_fhn_network.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM17",
+      title: "Qi-Wu-Zhang gap-closing planes in three parameters",
+      desc: "431 crossings with median plane distance 0.0195 against 0.0526 for static point-cloud continuation, and 9 of 9 exact lattice Chern checks.",
+      src: "./images/figures/fig_s_qwz_3d_surfaces.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM18",
+      title: "Edge scoring, splitting, Fisher selection, and metric controls",
+      desc: "Sheppard's orthant identity for correlated edge scores, multi-regime splitting, Fisher sign accuracy, and the energy gap stacked against the metric.",
+      src: "./images/figures/fig_s_edge_risk_and_controls.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM19",
+      title: "Narrow-gap ladder, d up to 50 perturbation, open fronts",
+      desc: "Incorrect links across shrinking gaps, rank-one orthogonal perturbations up to d = 50, the static point-cloud comparison, and the decay of open fronts.",
+      src: "./images/figures/fig_s_complexity_ladder_and_baselines.png"
     }
   ];
 
   function initGalleryAndBib() {
     var grid = byId("figure-gallery-grid");
     var dlg = byId("fig-lightbox");
-    if (grid) {
+    var current = { group: "all", index: 0 };
+
+    function visibleItems() {
+      return GALLERY_ITEMS.filter(function (it) { return current.group === "all" || it.group === current.group; });
+    }
+
+    function showInViewer(i) {
+      var list = visibleItems();
+      if (!list.length) return;
+      current.index = (i + list.length) % list.length;
+      var item = list[current.index];
+      setText("lightbox-title", item.tag + " \u00b7 " + item.title);
+      setText("lightbox-caption", item.desc);
+      var lImg = byId("lightbox-img");
+      if (lImg) { lImg.src = item.src; lImg.alt = item.title; }
+    }
+
+    function renderGrid() {
+      if (!grid) return;
       grid.replaceChildren();
-      GALLERY_ITEMS.forEach(function (item) {
+      visibleItems().forEach(function (item, i) {
         var card = document.createElement("article");
         card.className = "gallery-card";
 
@@ -2223,21 +2342,38 @@
         card.appendChild(meta);
 
         card.addEventListener("click", function () {
-          setText("lightbox-title", item.tag + " \u00b7 " + item.title);
-          setText("lightbox-caption", item.desc);
-          var lImg = byId("lightbox-img");
-          if (lImg) { lImg.src = item.src; lImg.alt = item.title; }
+          showInViewer(i);
           if (dlg && typeof dlg.showModal === "function") dlg.showModal();
         });
         grid.appendChild(card);
       });
     }
+    renderGrid();
+
+    document.querySelectorAll("[data-gallery-group]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("[data-gallery-group]").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        current.group = btn.getAttribute("data-gallery-group");
+        renderGrid();
+      });
+    });
 
     var closeBtn = byId("lightbox-close");
     if (closeBtn && dlg) {
       closeBtn.addEventListener("click", function () { dlg.close(); });
       dlg.addEventListener("click", function (e) {
         if (e.target === dlg) dlg.close();
+      });
+    }
+    var prevBtn = byId("lightbox-prev");
+    var nextBtn = byId("lightbox-next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { showInViewer(current.index - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { showInViewer(current.index + 1); });
+    if (dlg) {
+      dlg.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); showInViewer(current.index - 1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); showInViewer(current.index + 1); }
       });
     }
 
@@ -2253,6 +2389,30 @@
         }
       });
     }
+  }
+
+  /* Highlight the chapter link whose section is currently in view. */
+  function initScrollSpy() {
+    if (!("IntersectionObserver" in window)) return;
+    var parentOf = { trilogy: "spaces", anatomy: "prior", lab5: "quantum", lab6: "quantum", citation: "gallery" };
+    var links = {};
+    document.querySelectorAll(".rail-link").forEach(function (a) {
+      links[(a.getAttribute("href") || "").replace("#", "")] = a;
+    });
+    function activate(id) {
+      var key = parentOf[id] || id;
+      if (!links[key]) return;
+      Object.keys(links).forEach(function (k) { links[k].classList.remove("active"); });
+      links[key].classList.add("active");
+    }
+    var ids = ["overview", "spaces", "trilogy", "modes", "prior", "anatomy", "highd", "quantum", "lab5", "lab6", "gallery", "citation"];
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) activate(en.target.id); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    ids.forEach(function (id) {
+      var el = byId(id);
+      if (el) obs.observe(el);
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -2272,6 +2432,7 @@
     initLab5(DATA);
     initLab6(DATA);
     initGalleryAndBib();
+    initScrollSpy();
 
     drawLab2();
     drawLab3(DATA);
@@ -2291,12 +2452,30 @@
 
     var lastTime = performance.now();
     var replayAcc = 0;
+    var vis = { hero: true, lab1: true };
+    var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if ("IntersectionObserver" in window) {
+      var visObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.target.id === "hero-dual-canvas") vis.hero = en.isIntersecting;
+          if (en.target.id === "lab1-param-canvas") vis.lab1 = en.isIntersecting;
+        });
+      }, { threshold: 0.01 });
+      ["hero-dual-canvas", "lab1-param-canvas"].forEach(function (id) {
+        var el = byId(id);
+        if (el) visObs.observe(el);
+      });
+    }
     function frame(now) {
-      var dt = Math.min(0.05, Math.max(0.005, (now - lastTime) / 1000));
+      var elapsed = now - lastTime;
+      if (reduced && elapsed < 250) { window.requestAnimationFrame(frame); return; }
+      var dt = Math.min(0.05, Math.max(0.005, elapsed / 1000));
       lastTime = now;
 
-      stepAndDrawHero(dt);
-      drawLab1(DATA, dt);
+      if (!document.hidden) {
+        if (vis.hero) stepAndDrawHero(dt);
+        if (vis.lab1) drawLab1(DATA, dt);
+      }
       if (lab4.snapping) drawLab4(DATA);
 
       if (lab3.playing) {
