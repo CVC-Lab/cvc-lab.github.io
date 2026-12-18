@@ -244,15 +244,6 @@
   thumbnail: publications/PUB_Tri-Modal Sensitivity Audit
   thumbnail_alt: Tri-modal gene-therapy sensitivity audit publication thumbnail
 
-- title: 'AI4PD: A Multi-Agent Clinical Web Portal for Querying the Unseen States of Patients with Parkinson’s Disease'
-  authors: Ryan Farell, Harsh Milind Tirhekar, Garvit Bansal, Shubham Bhardwaj, Aditya Sai Ellendula, Andrew Farell, Kartheek Nekkanti, Aparna Dev, Priyanshi Yadav, Ashwin Vinod, Yi Wang, Chandrajit Bajaj
-  venue: Submitted to MICAD 2026, 7th International Conference on Medical Imaging and Computer-Aided Diagnosis (under review)
-  type: Conference Presentations & Publications
-  year: 2026
-  month: 9
-  pdf: /papers/ai4pd-micad2026-submission.pdf
-  project: /projects/ai4pd/
-
 # 2025
 
 - title: A Differential and Pointwise Control Approach to Reinforcement Learning
