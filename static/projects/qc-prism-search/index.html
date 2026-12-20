@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>QC PRISM Search | Quantum and Classical Rare-Regime Search | UT Austin CVC-Lab</title>
+  <meta name="description" content="Interactive research companion for QC PRISM Search (arXiv:2607.21995): classical and quantum first-hit discovery of rare dynamical regimes and atomistic transition states.">
+  <link rel="stylesheet" href="./katex/katex.min.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <header class="academic-header">
+    <div class="series-bar" role="navigation" aria-label="QC PRISM Series">
+      <a class="lab-home-link" href="/">&larr; <strong>Computational Visualization Center</strong> &middot; UT Austin</a>
+      <div class="series-nav">
+        <span class="series-label">QC PRISM:</span>
+        <a class="series-link active" href="/projects/qc-prism-search/" aria-current="page">I. Search</a>
+        <span class="series-sep" aria-hidden="true">&middot;</span>
+        <a class="series-link" href="/projects/qc-prism-atlas/">II. Atlas</a>
+        <span class="series-sep" aria-hidden="true">&middot;</span>
+        <a class="series-link" href="/projects/qc-prism-frontier/">III. Frontier</a>
+      </div>
+    </div>
+    <nav class="chapter-bar" aria-label="Article sections">
+      <div class="chapter-bar-inner">
+        <a class="rail-link active" href="#overview">Overview</a>
+        <a class="rail-link" href="#lab-purity">1. Rarity &amp; Label Purity</a>
+        <a class="rail-link" href="#lab-saddles">2. Atomistic Transition States</a>
+        <a class="rail-link" href="#lab-breakeven">3. Reversible Gate Costs</a>
+        <a class="rail-link" href="#gallery">Figures</a>
+        <a class="rail-link" href="#citation">Code &amp; Citation</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="paper-masthead" id="overview">
+    <p class="paper-venue">npj Quantum Information (submitted) &middot; arXiv:2607.21995</p>
+    <h1 class="paper-title">Quantum and Classical Rare-Regime Search Across Dynamical Systems and Atomistic Transition States</h1>
+
+    <div class="paper-authors">
+      <span>Harsh Milind Tirhekar<sup>1</sup></span>
+      <span>Chandrajit Bajaj<sup>1,2</sup></span>
+    </div>
+    <p class="paper-affiliations">
+      <sup>1</sup>Department of Computer Science, College of Natural Sciences, The University of Texas at Austin<br>
+      <sup>2</sup>Oden Institute for Computational Engineering and Sciences, The University of Texas at Austin
+    </p>
+
+    <div class="paper-links">
+      <a class="resource-link primary" href="https://arxiv.org/abs/2607.21995" target="_blank" rel="noopener noreferrer">Paper (arXiv:2607.21995)</a>
+      <a class="resource-link" href="https://github.com/CVC-Lab/QC-PHAST-ML" target="_blank" rel="noopener noreferrer">Code Repository</a>
+      <a class="resource-link" href="#lab-purity">Interactive Figures</a>
+      <a class="resource-link" href="#gallery">Paper Figures</a>
+      <a class="resource-link" href="#citation">BibTeX</a>
+    </div>
+
+    <figure class="teaser-figure">
+      <div class="teaser-header">
+        <span class="teaser-title">Interactive Probe: FitzHugh&ndash;Nagumo Hopf Stability Ribbon in $(\epsilon, I)$</span>
+        <span class="teaser-hint">Move your cursor across the parameter plane to inspect local stability</span>
+      </div>
+      <canvas id="hero-search-canvas" class="hero-canvas canvas-probe" width="700" height="360" aria-label="FitzHugh-Nagumo parameter library showing the thin curved Hopf target ribbon and exact Jacobian stability readout"></canvas>
+      <div class="teaser-readout">
+        <span id="hero-probe-left">Parameter (&epsilon;, I) = (0.080, 0.331)</span>
+        <span id="hero-probe-right">Score s(&theta;) = 0.0002 &middot; Marked hit O_&tau; = 1</span>
+      </div>
+      <figcaption class="teaser-caption">
+        <strong>Why blind screening wastes almost every simulation.</strong> In a fast-slow neuron model, nearly all control settings $(\epsilon, I)$ sit deep inside uniform resting or spiking regions; only a narrow curved ribbon (highlighted in gold, occupying $0.1\%$ of the library) sits on the Hopf stability boundary where rhythmic firing begins.
+      </figcaption>
+    </figure>
+  </section>
+
+  <main class="essay-main">
+
+    <section class="essay-chapter" id="abstract">
+      <div class="essay-prose">
+        <span class="chapter-eyebrow">Research Question</span>
+        <h2>When does quantum search genuinely speed up scientific screening?</h2>
+        <p>
+          In early-stage computational screening, a scientist often wants to find <strong>one verified setting</strong> where a nonlinear model changes qualitative behavior: a resting neuron beginning to fire, a forced oscillator tipping into chaos, or an ion hopping across a low-energy transition saddle in a battery crystal. When qualifying settings make up only one part in a thousand of a candidate library $\mathcal X = \{\theta_i\}_{i=1}^N$, unguided random checks discard hundreds of expensive simulations before landing on a single hit.
+        </p>
+        <p>
+          In abstract query complexity, unknown-count Boyer&ndash;Brassard&ndash;H&oslash;yer&ndash;Tapp (BBHT) amplitude amplification finds a marked element in $O(\sqrt{N/M})$ oracle calls without knowing the target count $M$ beforehand. Yet real scientific models do not live in an abstract black-box vacuum. Smooth numerical scores let Gaussian-process surrogates steer rapidly inward; known differential equations allow direct algebraic root-finding; fast proxy classifiers introduce static false alarms; and running an ordinary differential equation reversibly inside a fault-tolerant quantum circuit requires uncomputing every intermediate time step.
+        </p>
+        <p>
+          <strong>QC PRISM Search</strong> holds the candidate pool, physical target, and exact verifier $O_\tau(\theta) = \mathbf 1\{s(\theta) \le \tau\}$ fixed while separating four explicit levels of information and hardware cost:
+        </p>
+      </div>
+
+      <div class="editorial-notes-grid">
+        <div class="editorial-note">
+          <span class="editorial-note-label">Regime P &middot; Binary Labels</span>
+          <h3>Yes/no feedback only</h3>
+          <p>When both classical and quantum rules see only exact hit/miss checks on $\mathcal X$, BBHT reduces verified queries by $15.16\times$ at $p = 10^{-3}$.</p>
+        </div>
+        <div class="editorial-note">
+          <span class="editorial-note-label">Regime S &middot; Scalar Scores</span>
+          <h3>Smooth proximity scores</h3>
+          <p>Exposing continuous scores $s(\theta)$ lets adaptive classical heuristics and Gaussian processes narrow BBHT&rsquo;s query margin to $2.24\times$ ($1.36\times$ post-pilot).</p>
+        </div>
+        <div class="editorial-note">
+          <span class="editorial-note-label">Regime C &middot; Equations</span>
+          <h3>Algebraic structure</h3>
+          <p>Whenever explicit stability equations are available, classical analytic inversion solves four canonical systems in $1.00$ to $1.29$ checks.</p>
+        </div>
+        <div class="editorial-note">
+          <span class="editorial-note-label">Regime R &middot; Physical Gates</span>
+          <h3>Reversible circuit cost</h3>
+          <p>Pricing fixed-point arithmetic, radix-4 Bennett pebbling, and QROM lookup pushes single-target wall-clock parity beyond $10^{16}$ candidates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: RARITY, PURITY & SURVIVAL -->
+    <section id="lab-purity" class="essay-chapter">
+      <div class="essay-prose">
+        <span class="chapter-eyebrow">Section 1 &middot; Target Rarity &amp; Proxy Noise</span>
+        <h2>Why false alarms create a sharp cliff for binary quantum search</h2>
+        <p>
+          Suppose we replace an expensive simulator inside the search loop with a fast approximate proxy (such as a short trajectory screen or a learned classifier). Unlike random gate drift, a static proxy makes the <em>same</em> classification mistakes every time it is queried. Because Grover rotations amplify every marked state equally, false positives are boosted right alongside genuine targets.
+        </p>
+        <p>
+          At true target rarity $p = M/N$, false-positive rate $\eta_{\mathrm{fp}}$, and false-negative rate $\eta_{\mathrm{fn}}$, the fraction of amplified nominations that pass exact verification is $\chi = p(1-\eta_{\mathrm{fn}})/[p(1-\eta_{\mathrm{fn}}) + (1-p)\eta_{\mathrm{fp}}]$. Once $\eta_{\mathrm{fp}}$ approaches or exceeds $p$, amplified decoys outnumber true hits and verified quantum search spends more queries rejecting false alarms than classical search spends directly. Switch across the four scenarios in Figure&nbsp;1 below, or open the parameter drawer to vary pool size, rarity, and pilot budget continuously.
+        </p>
+      </div>
+
+      <figure class="essay-figure">
+        <div class="figure-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Oracle regime:</span>
+            <div class="pill-group" role="group" aria-label="Noise and rarity presets">
+              <button type="button" class="pill-btn accent active" data-lab1-preset="exact">Exact verifier ($\eta_{\mathrm{fp}}=0$)</button>
+              <button type="button" class="pill-btn accent" data-lab1-preset="at_rarity">Noise = rarity ($\eta_{\mathrm{fp}}=p$)</button>
+              <button type="button" class="pill-btn accent" data-lab1-preset="parity_cliff">Parity cliff ($\eta_{\mathrm{fp}}=10p$)</button>
+              <button type="button" class="pill-btn accent" data-lab1-preset="noisy_5pct">5% false alarms ($\eta_{\mathrm{fp}}=0.05$)</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="param-drawer">
+          <summary>Fine-tune pool size $N$, rarity $p$, label error rates $(\eta_{\mathrm{fp}}, \eta_{\mathrm{fn}})$, and pilot budget $n$</summary>
+          <div class="sliders-grid">
+            <label class="slider-box">
+              <span class="slider-head"><span>Pool size $N$</span><span class="mono-val" id="l1-n-val">10,000</span></span>
+              <input type="range" id="l1-n-slider" min="3" max="6" step="0.05" value="4">
+              <span class="slider-sub">Candidate library size ($10^3$ to $10^6$)</span>
+            </label>
+            <label class="slider-box">
+              <span class="slider-head"><span>Target rarity $p = M/N$</span><span class="mono-val" id="l1-p-val">0.0010 (M = 10)</span></span>
+              <input type="range" id="l1-p-slider" min="-4" max="-1" step="0.05" value="-3">
+              <span class="slider-sub">Qualifying fraction ($10^{-4}$ to $10^{-1}$)</span>
+            </label>
+            <label class="slider-box">
+              <span class="slider-head"><span>False-positive rate $\eta_{\mathrm{fp}}$</span><span class="mono-val" id="l1-fp-val">0.0000</span></span>
+              <input type="range" id="l1-fp-slider" min="0" max="500" step="1" value="0">
+              <span class="slider-sub">Unmarked points misflagged as hits (0% to 5%)</span>
+            </label>
+            <label class="slider-box">
+              <span class="slider-head"><span>False-negative rate $\eta_{\mathrm{fn}}$</span><span class="mono-val" id="l1-fn-val">0.0%</span></span>
+              <input type="range" id="l1-fn-slider" min="0" max="20" step="1" value="0">
+              <span class="slider-sub">Missed targets (shrinks effective $p$ without adding decoys)</span>
+            </label>
+            <label class="slider-box">
+              <span class="slider-head"><span>Calibration pilot size $n$</span><span class="mono-val" id="l1-pilot-val">256</span></span>
+              <input type="range" id="l1-pilot-slider" min="16" max="4096" step="16" value="256">
+              <span class="slider-sub">Pilot draws used to estimate an unknown cutoff $\widehat\tau$</span>
+            </label>
+          </div>
+        </details>
+
+        <div class="dual-viewport">
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title">a. Expected verified queries across target rarity $p$</span>
+              <span class="viewport-tag" id="l1-scaling-badge">BBHT beats random by 19.3&times;</span>
+            </div>
+            <canvas id="lab1-scaling-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Log-log query scaling of classical random, exact BBHT, Zalka early-restart, and noisy BBHT across target rarity p"></canvas>
+            <div class="viewport-foot">
+              <span>Curves: Random $(N+1)/(M+1)$, BBHT $O(p^{-1/2})$, Zalka restart, Noisy BBHT</span>
+              <span>Diamonds: 875-pool empirical medians</span>
+            </div>
+          </div>
+
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title">b. Label purity $\chi$ and pilot tail-miss probability $(1-p)^n$</span>
+              <span class="viewport-tag orange" id="l1-purity-badge">&chi; = 100.0% (&eta;_fp/p = 0.00)</span>
+            </div>
+            <canvas id="lab1-purity-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Static purity cliff versus noise-to-rarity ratio and pilot tail-miss probability versus pilot budget"></canvas>
+            <div class="viewport-foot">
+              <span>Top: majority purity requires $\eta_{\mathrm{fp}} &lt; p(1-\eta_{\mathrm{fn}})/(1-p)$</span>
+              <span>Bottom: 90% tail capture needs $n \approx 2.30/p$</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="readout-strip">
+          <div class="readout-box">
+            <span class="readout-label">Random vs. Exact BBHT</span>
+            <span class="readout-value" id="l1-stat-queries">909.2 vs. 51.8</span>
+            <span class="readout-note" id="l1-stat-zalka">Zalka early-restart: 21.8 (12.14% below &pi;/4)</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">Noisy BBHT Verified Queries</span>
+            <span class="readout-value good" id="l1-stat-noisy">51.8 queries</span>
+            <span class="readout-note" id="l1-stat-restarts">0.0 wasted false-positive checks per true hit</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">Hit Purity $\chi$</span>
+            <span class="readout-value good" id="l1-stat-purity">100.0%</span>
+            <span class="readout-note" id="l1-stat-verdict">Gate passes: binary amplification admissible</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">Pilot Tail-Miss $(1-p)^n$</span>
+            <span class="readout-value warn" id="l1-stat-miss">77.4% miss</span>
+            <span class="readout-note" id="l1-stat-n90">90% tail coverage needs n = 2,302 pilot calls</span>
+          </div>
+        </div>
+
+        <figcaption class="figure-caption" id="l1-callout">
+          At $p=0.001$, even $5\%$ static false-positive noise ($\eta_{\mathrm{fp}}/p = 50$) drops purity to $1.87\%$, forcing roughly $52$ false alarms to be verified and discarded for every true target and pushing BBHT to $4{,}405$ queries ($0.29\times$ ratio vs. classical).
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 2: BLIND PILOT ROUTER & MATERIALSSADDLES -->
+    <section id="lab-saddles" class="essay-chapter">
+      <div class="essay-prose">
+        <span class="chapter-eyebrow">Section 2 &middot; Atomistic Transition States &amp; Superconducting Hardware</span>
+        <h2>Blind pilot routing across 55,616 reaction saddles and live 156-qubit QPUs</h2>
+        <p>
+          To test rare-regime discovery beyond low-dimensional differential equations, we benchmark 55,616 real transition-state pathways from <em>MaterialsSaddles</em> spanning battery ion migration, oxide-surface catalysis (Open Catalyst 2022), and density-functional-theory (DFT) re-optimizations. Fast machine-learned interatomic potentials (UMA-S-1.2) rank smooth index-1 barriers reliably on Tasks&nbsp;T1 and&nbsp;T2, yet carry $187\,\mathrm{meV}$ mean absolute barrier discrepancy against DFT (Task&nbsp;T3) and provide little guidance when targets sit on second-order Morse saddles ($k = 2$, Task&nbsp;T4) or extended flat catalytic ridges (Task&nbsp;T5).
+        </p>
+        <p>
+          Rather than assuming we know in advance whether a proxy can be trusted, our router spends 24 initial Sobol evaluations (billed inside every adaptive and routed total) to measure rank correlation $\rho_s$, local smoothness, leave-one-out surrogate fit, and top-quartile enrichment without seeing task labels. Across 649 runs not already solved during the pilot, this transparent diagnostic routes <strong>93.53%</strong> of pools accurately: keeping aligned tasks on classical Gaussian-process search while switching misaligned, higher-index, and flat-ridge tasks to exact verification. In parallel, shallow Grover circuits and three-basis Pauli stabilizer measurements ($Z + X + Y + ZXZ$) execute directly on 156-qubit IBM Kingston and IBM Marrakesh processors.
+        </p>
+      </div>
+
+      <figure class="essay-figure">
+        <div class="figure-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Task:</span>
+            <div class="pill-group" role="tablist" aria-label="MaterialsSaddles task">
+              <button type="button" class="pill-btn accent active" data-saddles-task="T1">T1: Battery ($k=1$)</button>
+              <button type="button" class="pill-btn accent" data-saddles-task="T2">T2: Catalysis ($k=1$)</button>
+              <button type="button" class="pill-btn accent" data-saddles-task="T3">T3: UMA&ndash;DFT mismatch</button>
+              <button type="button" class="pill-btn accent" data-saddles-task="T4">T4: Index-2 Morse ($k=2$)</button>
+              <button type="button" class="pill-btn accent" data-saddles-task="T5">T5: Flat ridges</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <span class="toolbar-label">Companion panel:</span>
+            <div class="pill-group" role="tablist" aria-label="Right panel view">
+              <button type="button" class="pill-btn active" data-saddles-right="morse">Morse barrier asymmetry</button>
+              <button type="button" class="pill-btn" data-saddles-right="qpu">IBM Kingston &amp; Marrakesh</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dual-viewport">
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title" id="l2-left-title">T1: Battery fast-ion migration ($k=1$, 33,087 triplets)</span>
+              <span class="viewport-tag" id="l2-route-badge">Blind route: GP-LCB</span>
+            </div>
+            <canvas id="lab2-routing-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Mean verified queries and solve rates across ten search policies on the selected MaterialsSaddles task"></canvas>
+            <div class="viewport-foot">
+              <span>24-query pilot billed in totals (384-query cap)</span>
+              <span>Shorter bar = fewer verified queries</span>
+            </div>
+          </div>
+
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title" id="l2-right-title">Steric Morse-index barrier staircase (33,087 battery pathways)</span>
+              <span class="viewport-tag orange" id="l2-right-badge">0.76 eV &rarr; 1.50 eV</span>
+            </div>
+            <canvas id="lab2-right-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Morse index population and median barrier staircase or live IBM Kingston and Marrakesh QPU Grover and ZXZ stabilizer results"></canvas>
+            <div class="viewport-foot">
+              <span id="l2-right-foot-l">Local Hessian duality broken globally by short-range nuclear repulsion</span>
+              <span id="l2-right-foot-r">k=8 reaches 1.87 eV median barrier</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="readout-strip">
+          <div class="readout-box">
+            <span class="readout-label">Pilot Rank Alignment $\rho_s$</span>
+            <span class="readout-value good" id="l2-stat-rho">0.987</span>
+            <span class="readout-note" id="l2-stat-q1">Top-quartile miss rate: 0.0% &middot; &rho;_NN = 0.452</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">Selected Policy &amp; Task Accuracy</span>
+            <span class="readout-value good" id="l2-stat-decision">GP-LCB (92.2%)</span>
+            <span class="readout-note" id="l2-stat-overall">93.53% accuracy across all 649 non-pilot runs</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">Routed vs. Unrouted GP-LCB</span>
+            <span class="readout-value" id="l2-stat-gain">34.1 vs. 34.2 queries</span>
+            <span class="readout-note" id="l2-stat-solve">100% solve vs. 100% GP-LCB (Noisy BBHT: 58.6)</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">156-Qubit Heron Stabilizer Readout</span>
+            <span class="readout-value good" id="l2-stat-qpu">87.93&times; / 34.55&times; ZXZ</span>
+            <span class="readout-note">All 5/5 nonzero Grover circuits beat classical sampling</span>
+          </div>
+        </div>
+
+        <figcaption class="figure-caption" id="l2-callout">
+          On smooth, proxy-aligned battery ion migration (T1, $\rho_s = 0.987$), the 24-query pilot confirms strong rank alignment and stays on classical GP-LCB ($34.1$ queries, $100\%$ solve), outperforming uniform sampling ($184.1$) by $5.4\times$. Select T3, T4, or T5 above to see how pilot checks detect proxy breakdown automatically.
+        </figcaption>
+      </figure>
+
+      <details class="ledger-details">
+        <summary>View 156-qubit IBM Heron R2 hardware provenance (IBM Kingston &amp; IBM Marrakesh)</summary>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Processor &amp; Experiment</th>
+                <th>IBM Quantum Job ID</th>
+                <th>Qubits &amp; Shots</th>
+                <th>Measured Hardware Result</th>
+              </tr>
+            </thead>
+            <tbody id="search-qpu-ledger-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 3: FAULT-TOLERANT REVERSIBLE ODE & QROM BREAK-EVEN -->
+    <section id="lab-breakeven" class="essay-chapter">
+      <div class="essay-prose">
+        <span class="chapter-eyebrow">Section 3 &middot; Physical Resource Accounting</span>
+        <h2>Why fewer oracle queries do not yet mean faster wall-clock discovery</h2>
+        <p>
+          Even where exact-verifier BBHT uses fewer queries than classical search, wall-clock runtime improves only if each coherent quantum oracle call runs nearly as fast as a classical simulation. Evaluating a dynamical verifier coherently inside a fault-tolerant circuit exposes two steep engineering costs.
+        </p>
+        <p>
+          First, loading an unstructured classical candidate table through unitary serial QROM scans all $N$ entries on <em>every</em> Grover iteration ($8(N-2)$ $T$-gates per call), scaling total work as $\Theta(N^{3/2})$ so it never crosses classical parity at any pool size. Second, stepping an explicit Runge&ndash;Kutta trajectory reversibly must uncompute every intermediate state checkpoint so leftover scratch registers do not destroy quantum interference. Even under verified radix-4 Bennett pebbling ($O(\log K)$ state registers and $8\cdot 7^{n-1}$ merged steps) and a $1\,\mu\mathrm{s}$ $T$-gate clock, single-target parity sits between $N^\star \approx 10^{16.1}$ and $10^{18.8}$ candidates, and shifts further by $P^2$ against $P$ parallel classical CPU cores.
+        </p>
+      </div>
+
+      <figure class="essay-figure">
+        <div class="figure-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Verifier circuit:</span>
+            <div class="pill-group" role="tablist" aria-label="Oracle architecture">
+              <button type="button" class="pill-btn accent active" data-ft-arch="m3_coord">M3 algebraic (1.93&times;10<sup>6</sup> T)</button>
+              <button type="button" class="pill-btn accent" data-ft-arch="rk4_2d">2D RK4 (1.8&times;10<sup>10</sup> T)</button>
+              <button type="button" class="pill-btn accent" data-ft-arch="m4_4d">4D M4 chaos (1.62&times;10<sup>12</sup> T)</button>
+              <button type="button" class="pill-btn accent" data-ft-arch="m3_qrom">M3 + serial QROM</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <div class="pill-group" role="tablist" aria-label="Parallelism model">
+              <button type="button" class="pill-btn active" data-ft-par="single_qpu">1 QPU vs. $P$ CPUs (&times;$P^2$)</button>
+              <button type="button" class="pill-btn" data-ft-par="zalka_p">Zalka $P$ QPUs vs. $P$ CPUs (&times;$P$)</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="param-drawer">
+          <summary>Adjust fault-tolerant $T$-gate clock speed, parallel CPU cores $P$, and classical ODE baseline</summary>
+          <div class="sliders-grid">
+            <label class="slider-box">
+              <span class="slider-head"><span>Fault-tolerant $T$-gate clock $t_T$</span><span class="mono-val" id="l3-clock-val">1.00 &mu;s</span></span>
+              <input type="range" id="l3-clock-slider" min="-7" max="-5" step="0.05" value="-6">
+              <span class="slider-sub">From 100 ns optimistic to 10 &mu;s conservative ($1\,\mu\mathrm{s}$ baseline)</span>
+            </label>
+            <label class="slider-box">
+              <span class="slider-head"><span>Parallel classical CPU cores $P$</span><span class="mono-val" id="l3-cores-val">1 core</span></span>
+              <input type="range" id="l3-cores-slider" min="1" max="144" step="1" value="1">
+              <span class="slider-sub">1 core up to 144 cores on a two-socket compute node</span>
+            </label>
+            <label class="slider-box">
+              <span class="slider-head"><span>Classical M4 chaos solver</span><span class="mono-val" id="l3-m4cpu-val">62.5 ms fixed RK4</span></span>
+              <input type="range" id="l3-m4cpu-slider" min="0" max="1" step="1" value="0">
+              <span class="slider-sub">Compare matched fixed-step RK4 (62.5 ms) or adaptive DOP853 (2.8 ms)</span>
+            </label>
+          </div>
+        </details>
+
+        <div class="dual-viewport">
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title">a. Modeled quantum-to-classical runtime ratio $C_Q(N) / C_C(N)$</span>
+              <span class="viewport-tag orange" id="l3-crossover-badge">log10(N*) = 17.1</span>
+            </div>
+            <canvas id="lab3-breakeven-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Log-log wall-clock runtime ratio of fault-tolerant reversible oracles and unary QROM across pool size N"></canvas>
+            <div class="viewport-foot">
+              <span>Values below 1 indicate quantum wall-clock speedup</span>
+              <span>Red dashed: serial unary QROM diverges as $\Theta(\sqrt{N})$</span>
+            </div>
+          </div>
+
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title">b. Radix-4 Bennett reversible checkpointing ($K = 4^n$ steps)</span>
+              <span class="viewport-tag" id="l3-bennett-badge">n=7: 941,192 steps, 23 registers</span>
+            </div>
+            <canvas id="lab3-bennett-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Verified radix-4 Bennett pebbling step count and memory registers compared with unpebbled trajectories"></canvas>
+            <div class="viewport-foot">
+              <span>Recursive uncomputation keeps scratch memory at $3n+2 = O(\log K)$</span>
+              <span>SelectSwap ($N=2^{24}$): $\ge 7.52\times 10^4\times$ slower</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="readout-strip">
+          <div class="readout-box">
+            <span class="readout-label">Logical Qubits &amp; $T$-Gates</span>
+            <span class="readout-value" id="l3-stat-gates">400 qubits &middot; 1.93&times;10^6 T</span>
+            <span class="readout-note" id="l3-stat-and">481,792 temporary-AND gates (32-bit Q4.28)</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">Per-Call Runtime ($t_Q$ vs. $t_C$)</span>
+            <span class="readout-value warn" id="l3-stat-times">1.93 s vs. 25 ns</span>
+            <span class="readout-note" id="l3-stat-ratio">Per-call slowdown &mu;/c = 7.71&times;10^7&times;</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">Single-Target Parity $\log_{10} N^\star$</span>
+            <span class="readout-value bad" id="l3-stat-nstar">17.1 (N* = 1.2&times;10^17)</span>
+            <span class="readout-note" id="l3-stat-parnote">1-core baseline; P cores multiply N* by P^2</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">Runtime Ratio at $N = 4{,}096$</span>
+            <span class="readout-value bad" id="l3-stat-n4096">5.4&times;10^6&times; slower</span>
+            <span class="readout-note">Despite 9.8&times;&ndash;18.0&times; fewer abstract oracle calls</span>
+          </div>
+        </div>
+
+        <figcaption class="figure-caption" id="l3-callout">
+          At a $1\,\mu\mathrm{s}$ fault-tolerant $T$-gate clock on one classical core, coordinate M3 ($1.93\times 10^6$ $T$-gates) runs $7.7\times 10^7\times$ slower per call than a $25\,\mathrm{ns}$ CPU check, placing single-target parity near $N^\star \approx 10^{17.1}$.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- MANUSCRIPT FIGURES -->
+    <section id="gallery" class="essay-chapter">
+      <div class="essay-prose">
+        <span class="chapter-eyebrow">Manuscript Visuals</span>
+        <h2>Selected figures from the paper</h2>
+        <p>
+          Figures from the manuscript covering rarity scaling across seven dynamical systems, static label-error phase diagrams, 55,616 <em>MaterialsSaddles</em> transition states, live 156-qubit IBM Heron circuits, and reversible oracle resource curves. Click any figure to inspect at full resolution.
+        </p>
+      </div>
+      <div class="gallery-grid" id="search-gallery-grid"></div>
+    </section>
+
+    <!-- CITATION & ACKNOWLEDGMENTS -->
+    <section id="citation" class="essay-chapter">
+      <div class="essay-prose">
+        <div class="citation-header">
+          <div>
+            <span class="chapter-eyebrow">Reference &amp; Resources</span>
+            <h2>Code, citation, and acknowledgments</h2>
+          </div>
+          <button type="button" class="resource-link primary" id="copy-bib-btn">Copy BibTeX</button>
+        </div>
+        <p>
+          The preprint is available at <a href="https://arxiv.org/abs/2607.21995" target="_blank" rel="noopener noreferrer">arXiv:2607.21995</a>. Source code, benchmark generators, and evaluation scripts reside at <a href="https://github.com/CVC-Lab/QC-PHAST-ML" target="_blank" rel="noopener noreferrer">github.com/CVC-Lab/QC-PHAST-ML</a>; repository access and complete hardware run records can be provided by the authors upon request.
+        </p>
+      </div>
+
+      <pre class="bibtex-pre" id="bibtex-block">@article{tirhekar2026qcprismsearch,
+  title   = {Quantum and Classical Rare-Regime Search Across Dynamical Systems and Atomistic Transition States},
+  author  = {Tirhekar, Harsh Milind and Bajaj, Chandrajit},
+  journal = {npj Quantum Information (submitted) / arXiv preprint arXiv:2607.21995},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2607.21995}
+}</pre>
+
+      <div class="ack-prose" id="acknowledgments">
+        <p><strong>Acknowledgments.</strong> This research was supported in part by grants and gifts from the Peter O&rsquo;Donnell Foundation, The Michael J. Fox Foundation, the Jim Holland-Backcountry Foundation, and the Michael-Connie Rasor Foundation towards curing Parkinson&rsquo;s disease. Computational analyses used resources of the Texas Advanced Computing Center (TACC) at The University of Texas at Austin. We also thank IBM Quantum for access to the 156-qubit Heron R2 superconducting processors (<code>ibm_kingston</code> and <code>ibm_marrakesh</code>).</p>
+      </div>
+
+      <div class="companion-nav">
+        <div class="companion-nav-text">
+          <strong>Next in the Series &middot; II. QC PRISM Atlas</strong>
+          Once a single rare regime is confirmed, how do we map an entire parameter domain, preserve boundary brackets across spatial splits, and interpolate waveforms across sharp jumps?
+        </div>
+        <a class="resource-link primary" href="/projects/qc-prism-atlas/">Read Part II: Atlas &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog class="fig-dialog" id="fig-lightbox">
+    <div class="dialog-head">
+      <h3 class="dialog-title" id="lightbox-title">Figure</h3>
+      <div class="dialog-nav">
+        <button type="button" class="dialog-step" id="lightbox-prev">Previous</button>
+        <button type="button" class="dialog-step" id="lightbox-next">Next</button>
+        <button type="button" class="dialog-close" id="lightbox-close">Close &times;</button>
+      </div>
+    </div>
+    <div class="dialog-img-wrap">
+      <img id="lightbox-img" src="./images/figures/qcphast_teaser_regime_map.png" alt="QC PRISM Search manuscript figure">
+    </div>
+    <p class="dialog-caption" id="lightbox-caption"></p>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Computational Visualization Center (CVC-Lab)</strong> &middot; The University of Texas at Austin
+      </div>
+      <div>
+        <a href="/">CVC-Lab</a> &middot;
+        <a href="/projects/qc-prism-atlas/">II. Atlas</a> &middot;
+        <a href="/projects/qc-prism-frontier/">III. Frontier</a> &middot;
+        <a href="/publications/">Publications</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./katex/katex.min.js"></script>
+  <script src="./katex/auto-render.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

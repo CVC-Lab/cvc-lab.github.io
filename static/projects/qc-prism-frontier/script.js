@@ -2566,6 +2566,11 @@
       drawLab5(DATA);
       drawLab6(DATA);
     });
+    document.querySelectorAll("details").forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (d.open) window.dispatchEvent(new Event("resize"));
+      });
+    });
   }
 
   document.addEventListener("DOMContentLoaded", function () {

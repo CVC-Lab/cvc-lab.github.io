@@ -11,6 +11,8 @@ export const STATIC_PREFIXES = [
   '/projects/cphast/',
   '/projects/pd-research-companion/',
   '/projects/posterior-aware-pd-phenotyping-miccai/',
+  '/projects/qc-prism-search/',
+  '/projects/qc-prism-atlas/',
   '/projects/qc-prism-frontier/',
   '/papers/',
   '/media/',

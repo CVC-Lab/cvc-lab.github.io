@@ -17,12 +17,32 @@ module.exports = [
   {
     name: 'QC PRISM Frontier',
     description:
-      'Interactive discovery and co-oriented continuation of hidden transition manifolds linking parameter space to physical state space across nonlinear oscillators, chemical Turing patterns, 50-dimensional rotated domains, and 156-qubit superconducting quantum processors.',
+      'Stage 3 of QC PRISM: interactive discovery and co-oriented continuation of hidden transition manifolds linking parameter space to physical state space across nonlinear oscillators, chemical Turing patterns, 50-dimensional rotated domains, and 156-qubit superconducting quantum processors.',
     img_name: 'publications/PUB_QC_PRISM_FRONTIER',
     link: '/projects/qc-prism-frontier/',
     tags: ['Dynamical Systems', 'Quantum Computing', 'Scientific ML', 'Continuation'],
     themes: ['AI for Science'],
     date: '2026-12-16',
+  },
+  {
+    name: 'QC PRISM Atlas',
+    description:
+      'Stage 2 of QC PRISM: budgeted active mapping of dynamical regimes and transition boundaries pairing an adaptive box tree with a split-invariant witness ledger, phase-registered cross-regime waveform interpolation, and an 800-run ten-policy benchmark.',
+    img_name: 'publications/PUB_QC_PRISM_ATLAS',
+    link: '/projects/qc-prism-atlas/',
+    tags: ['Dynamical Systems', 'Active Learning', 'Scientific ML', 'Bifurcations'],
+    themes: ['AI for Science'],
+    date: '2026-12-14',
+  },
+  {
+    name: 'QC PRISM Search',
+    description:
+      'Stage 1 of QC PRISM: fair classical-versus-quantum query, noise-purity, and fault-tolerant reversible-oracle benchmarks for first-hit rare-regime discovery across nonlinear oscillators, 55,616 MaterialsSaddles transition states, and 156-qubit IBM Heron processors.',
+    img_name: 'publications/PUB_QC_PRISM_SEARCH',
+    link: '/projects/qc-prism-search/',
+    tags: ['Dynamical Systems', 'Quantum Computing', 'Scientific ML'],
+    themes: ['AI for Science'],
+    date: '2026-12-12',
   },
   {
     name: 'C-PHAST',
@@ -380,16 +400,6 @@ module.exports = [
     themes: ['World Models'],
     featuredRank: 1,
     date: '2026-02-19',
-  },
-  {
-    name: 'QC-PHAST Search',
-    description:
-      'An evidence-gated protocol for comparing classical and quantum query models in finite-pool rare-regime discovery.',
-    img_name: 'publications/PUB_QC-PHAST_Search',
-    link: '/projects/qc-phast-search',
-    tags: ['Scientific ML', 'Quantum Computing'],
-    themes: ['AI for Science'],
-    date: '2026-07-24',
   },
   {
     name: 'Material-Aware Hamiltonian Risk Fields',

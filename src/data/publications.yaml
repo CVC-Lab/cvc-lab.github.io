@@ -44,6 +44,16 @@
   thumbnail: publications/PUB_QC_PRISM_FRONTIER
   thumbnail_alt: QC PRISM Frontier visual progression from rare seed search to adaptive atlas and co-oriented 3D transition manifolds with quantum geometry
 
+- title: 'QC PRISM Atlas: Budgeted Active Mapping of Dynamical Regimes and Transition Boundaries'
+  authors: Harsh Milind Tirhekar, Chandrajit Bajaj
+  venue: Submitted to Journal of Computational Physics (JCP)
+  type: arXiv
+  year: 2026
+  month: 12
+  project: /projects/qc-prism-atlas/
+  thumbnail: publications/PUB_QC_PRISM_ATLAS
+  thumbnail_alt: QC PRISM Atlas multi-system 2D corroborated phase maps with persistent witness chords across five nonlinear dynamical systems
+
 - title: 'C-PHAST: Compositional Port-Hamiltonian World Models for Structured Dynamics Transfer'
   authors: Shubham Bhardwaj, Chandrajit Bajaj
   venue: arXiv:2612.03677
@@ -221,17 +231,17 @@
   thumbnail: publications/PUB_Posterior-Aware Phenotyping
   thumbnail_alt: Posterior-calibrated multimodal motor states publication thumbnail
 
-- title: 'QC-PHAST Search: Classical--Quantum Query Benchmarks for Finite-Pool Rare-Regime Discovery'
+- title: 'QC PRISM Search: Quantum and Classical Query Methods for Finding Rare Dynamical Regimes'
   authors: Harsh Milind Tirhekar, Chandrajit Bajaj
-  venue: arXiv:2607.21995
+  venue: 'Submitted to npj Quantum Information · arXiv:2607.21995 (superseding v1 QC-PHAST Search)'
   type: arXiv
   year: 2026
   month: 7
   pdf: https://arxiv.org/abs/2607.21995
-  project: /projects/qc-phast-search
+  project: /projects/qc-prism-search/
   arxiv: '2607.21995'
-  thumbnail: publications/PUB_QC-PHAST_Search
-  thumbnail_alt: QC-PHAST Search publication thumbnail
+  thumbnail: publications/PUB_QC_PRISM_SEARCH
+  thumbnail_alt: QC PRISM Search regime map summarizing when classical structure versus unknown-M BBHT saves queries across access, geometry, and equations
 
 - title: A Prior-Robust Sensitivity and Factorial-Necessity Analysis of Tri-Modal Viral-Ultrasound Gene Delivery for Lysosomal Neurodegeneration
   authors: Kartheek Nekkanti, Chandrajit Bajaj

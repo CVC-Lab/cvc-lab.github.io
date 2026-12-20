@@ -14,6 +14,8 @@ const STATIC_MICROSITES = [
   'cphast',
   'pd-research-companion',
   'posterior-aware-pd-phenotyping-miccai',
+  'qc-prism-search',
+  'qc-prism-atlas',
   'qc-prism-frontier',
 ]
 
