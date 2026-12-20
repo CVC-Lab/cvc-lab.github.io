@@ -2468,7 +2468,7 @@
       Object.keys(links).forEach(function (k) { links[k].classList.remove("active"); });
       links[key].classList.add("active");
     }
-    var ids = ["overview", "spaces", "trilogy", "modes", "prior", "anatomy", "highd", "quantum", "lab5", "lab6", "gallery", "citation"];
+    var ids = ["overview", "spaces", "trilogy", "modes", "prior", "anatomy", "highd", "quantum", "lab5", "lab6", "topology", "gallery", "citation"];
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) activate(en.target.id); });
     }, { rootMargin: "-30% 0px -60% 0px" });
@@ -2483,8 +2483,7 @@
      ------------------------------------------------------------------------ */
   function startApp(DATA) {
     if (DATA.meta) {
-      setText("stat-configs", DATA.meta.total_tacc_configs.toLocaleString());
-      setText("stat-heron", DATA.meta.total_heron_circuits + " / 156Q");
+      setText("stat-heron", DATA.meta.total_heron_circuits + " quantum circuits");
     }
 
     initHeroStage();
