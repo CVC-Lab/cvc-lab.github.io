@@ -61,20 +61,20 @@
 
         <div class="hero-metrics">
           <div class="metric-chip">
-            <span class="metric-val" id="stat-configs">16,317</span>
-            <span class="metric-lbl">simulation configurations</span>
+            <span class="metric-val">Zero false bridges</span>
+            <span class="metric-lbl">keeps nearby boundaries apart across narrow gaps</span>
           </div>
           <div class="metric-chip">
-            <span class="metric-val" id="stat-heron">150 / 156Q</span>
-            <span class="metric-lbl">circuits on IBM Heron processors</span>
+            <span class="metric-val">Up to 50 parameters</span>
+            <span class="metric-lbl">projects high-dimensional systems onto active directions</span>
           </div>
           <div class="metric-chip">
-            <span class="metric-val">4</span>
-            <span class="metric-lbl">algorithms, classical to hybrid</span>
+            <span class="metric-val">Classical to Quantum</span>
+            <span class="metric-lbl">oscillators, pattern-forming PDEs, and spin chains</span>
           </div>
           <div class="metric-chip">
-            <span class="metric-val">11</span>
-            <span class="metric-lbl">proved guarantees</span>
+            <span class="metric-val" id="stat-heron">150 quantum circuits</span>
+            <span class="metric-lbl">run on three 156-qubit IBM Heron processors</span>
           </div>
         </div>
       </div>
@@ -109,7 +109,7 @@
           <span class="lab-kicker">1 &middot; Two spaces</span>
           <h2 class="lab-title">The settings we choose, and the behavior we get</h2>
           <p class="lab-subtitle">
-            Every experiment lives in two spaces. <strong>Parameter space</strong> $\Theta$ holds the settings we choose: a drive amplitude, a feed rate, a magnetic field. <strong>State space</strong> holds what the system then does: an orbit, a chemical pattern, a quantum state. A transition manifold $\Gamma$ is the set of settings where the qualitative behavior changes. It is drawn in parameter space, but the only way to see it is to run the system in state space. In each panel pair below, the probe on the left chooses the system shown on the right.
+            Every experiment lives in two spaces. <strong>Parameter space</strong> $\Theta$ holds the settings we choose: a drive amplitude, a feed rate, a magnetic field. <strong>State space</strong> holds what the system then does: an orbit, a chemical pattern, a quantum state. A transition manifold $\Gamma$ is the set of settings where the qualitative behavior changes. It is drawn in parameter space, but the only way to see it is to run the system in state space. On the left is the space of control settings; on the right is the live behavior of the system at that setting.
           </p>
         </div>
       </div>
@@ -197,7 +197,7 @@
           <span class="lab-kicker">2 &middot; Three modes</span>
           <h2 class="lab-title">Classical, Quantum, and Multifidelity Frontier</h2>
           <p class="lab-subtitle">
-            Frontier is one idea with three ways to run it. Which one applies depends on what you can access: a black-box simulator, a coherent quantum oracle or prepared quantum states, or a mixture of both. The cards say what each mode needs and what it adds. The two explorers below use measured and modeled numbers from the paper.
+            Frontier runs in three ways depending on how the system is accessed: through a classical simulator, through quantum circuits and state copies, or through a shared budget combining both.
           </p>
         </div>
       </div>
@@ -207,42 +207,42 @@
           <span class="mode-tag">Algorithm 1</span>
           <h3>Classical Frontier</h3>
           <dl>
-            <dt>Needs</dt>
+            <dt>Input</dt>
             <dd>A black-box simulator that returns a regime label or a noisy score for any parameter.</dd>
-            <dt>Does</dt>
-            <dd>Draws global edges to find every component, brackets each crossing by bisection, links crossings only when their signed chords point the same way, and reduces rotated domains up to $d = 50$ to their active subspace.</dd>
-            <dt>Use it when</dt>
-            <dd>Evaluations are cheap compared with building a quantum circuit. This is the default.</dd>
-            <dt>Limit</dt>
-            <dd>Finding a component that holds a fraction $p$ of the edges costs on the order of $1/p$ draws.</dd>
+            <dt>How it works</dt>
+            <dd>Draws global edges to find every component, brackets each crossing by bisection, links crossings only when their signed chords point the same way, and projects rotated domains up to $d = 50$ onto their active subspace.</dd>
+            <dt>Best suited for</dt>
+            <dd>Settings where classical simulations are inexpensive compared with building a quantum circuit (the default regime).</dd>
+            <dt>Trade-off</dt>
+            <dd>Finding a rare component that holds a fraction $p$ of candidate edges takes on the order of $1/p$ draws.</dd>
           </dl>
         </article>
         <article class="mode-card mode-quantum">
           <span class="mode-tag">Algorithms 2 and 3</span>
           <h3>Quantum Frontier</h3>
           <dl>
-            <dt>Needs</dt>
-            <dd>A coherent, reversible crossing oracle (Algorithm 2), or prepared state copies and overlaps (Algorithm 3).</dd>
-            <dt>Does</dt>
-            <dd>Amplitude amplification finds rare crossing edges in about $p^{-1/2}$ oracle calls. Adaptive measurement bases, amplitude and phase estimation, Fubini&ndash;Study step control, and Berry plaquettes follow the boundary of a quantum phase.</dd>
-            <dt>Use it when</dt>
-            <dd>Components are rare, evaluations are costly, and gate noise is low. Local measurements alone cannot see the transition.</dd>
-            <dt>Limit</dt>
-            <dd>Oracle construction cost and gate noise can erase the gain. The first explorer shows where.</dd>
+            <dt>Input</dt>
+            <dd>A coherent, reversible crossing oracle (Algorithm 2), or prepared quantum states and overlaps (Algorithm 3).</dd>
+            <dt>How it works</dt>
+            <dd>Amplitude amplification finds rare crossing edges in $O(p^{-1/2})$ oracle calls, while adaptive measurement bases, amplitude or phase estimation, Fubini&ndash;Study step control, and Berry plaquettes trace quantum phase boundaries.</dd>
+            <dt>Best suited for</dt>
+            <dd>Rare boundaries with expensive endpoint checks and low gate noise, or quantum phases invisible to fixed-basis measurements.</dd>
+            <dt>Trade-off</dt>
+            <dd>Oracle synthesis overhead and gate noise can outweigh the query speedup when circuits grow deep.</dd>
           </dl>
         </article>
         <article class="mode-card mode-hybrid">
           <span class="mode-tag">Algorithm 4</span>
           <h3>Multifidelity Quantum-Classical Frontier</h3>
           <dl>
-            <dt>Needs</dt>
-            <dd>Any mix of coarse classical runs, shallow circuits, and coherent routines, each with a cost.</dd>
-            <dt>Does</dt>
-            <dd>Ranks every available action by expected reduction of the geometric loss per unit cost, using twelve dimensionless features. A policy fitted on three families is applied to the fourth without retraining.</dd>
-            <dt>Use it when</dt>
-            <dd>Several fidelities are available and the budget is limited.</dd>
-            <dt>Limit</dt>
-            <dd>It replaces neither family. Its value depends on how the costs compare. The second explorer shows both effects.</dd>
+            <dt>Input</dt>
+            <dd>Any mix of coarse classical runs, shallow hardware circuits, and coherent routines, each with its own cost.</dd>
+            <dt>How it works</dt>
+            <dd>Ranks feasible actions by expected reduction in geometric loss per unit cost using twelve dimensionless features, allowing a policy fitted on three families to transfer to a fourth without retraining.</dd>
+            <dt>Best suited for</dt>
+            <dd>Multi-tier studies where inexpensive probes screen interiors and high-precision evaluations finish narrow brackets.</dd>
+            <dt>Trade-off</dt>
+            <dd>Coordinates classical and quantum evaluations under one shared budget rather than replacing either method.</dd>
           </dl>
         </article>
       </div>
@@ -250,7 +250,7 @@
       <div class="explorer-block">
         <h3 class="explorer-title">When does coherent search pay off?</h3>
         <p class="explorer-text">
-          Algorithm 2 searches for a rare crossing edge with unknown-count amplitude amplification. Each setting below is one of 144 modeled cases. Choose the fraction of edges that cross, the one-time cost of building the oracle, the noise per Grover iteration, and the cost of one classical evaluation relative to one oracle call. Bars show the expected cost of classical screening and of the coherent search.
+          Unknown-count amplitude amplification (Algorithm 2) finds rare crossing edges in fewer oracle calls, provided circuit synthesis and gate noise remain small. Across 144 modeled operating regimes spanning target rarity, oracle build cost, per-step noise, and classical evaluation cost, coherent search lowers expected discovery cost in 97.9% of rare-target cases.
         </p>
         <div class="control-bar">
           <label class="slider-control">
@@ -303,7 +303,7 @@
       <div class="explorer-block">
         <h3 class="explorer-title">What the multifidelity controller adds</h3>
         <p class="explorer-text">
-          Algorithm 4 was compared with high-fidelity Sobol sampling, a fixed multifidelity rule, and two variants of its own policy over 640 episodes on four physical families. The first view shows the combined geometric loss $\mathcal J$ and the fraction of whole components recovered. The second shows modeled processor time relative to classical screening.
+          Across 640 episodes spanning four physical families, ranking coarse probes and high-fidelity evaluations by expected geometric gain per unit cost lowers combined reconstruction loss $\mathcal J$, raises whole-component recall, and transfers directly to held-out families without retraining.
         </p>
         <div class="control-bar">
           <div class="pill-group" role="tablist" aria-label="Controller view">
@@ -341,7 +341,7 @@
           <span class="lab-kicker">3 &middot; Earlier methods</span>
           <h2 class="lab-title">Where earlier methods break, and what Frontier does instead</h2>
           <p class="lab-subtitle">
-            Earlier methods are good at what they were built for. Equation-based continuation needs equations and a seed. Contour-tree methods need a precomputed mesh. Gaussian-process level-set learners, static point-cloud continuation, and single-seed pattern continuation work from samples, but none of them keeps track of which side of a sheet a crossing is on. Each pair of panels below uses the same benchmark and the same query budget. Left: the earlier method. Right: Frontier. Red links join points that belong to different true components.
+            Equation-based continuation requires governing equations and a seed on each branch, while contour-tree methods require a precomputed mesh. Sample-driven methods (Gaussian-process level-set learners, static point-cloud continuation, and single-seed pattern continuation) work directly from black-box queries, yet none tracks which side of a sheet a crossing lies on. Under the same benchmark and query budget, proximity-based methods link opposing walls across narrow gaps (shown in red) or miss disconnected islands, whereas signed crossing chords keep neighboring boundaries separate.
           </p>
         </div>
       </div>
@@ -655,7 +655,7 @@
       <div class="explorer-block">
         <h3 class="explorer-title">How many shots does each measurement strategy need?</h3>
         <p class="explorer-text">
-          The task is to decide the sign of an order parameter that a fixed $Z$ measurement cannot see. Bars show the sign accuracy and the mean absolute error of the estimate for five strategies at the chosen shot budget, from 12 held-out settings per model.
+          When a phase transition leaves computational-$Z$ statistics unchanged, adaptive measurement selection (normal-projected Fisher information and BALD) identifies the distinguishing observable within a modest shot budget across 12 held-out settings per model.
         </p>
         <div class="control-bar">
           <div class="pill-group" role="tablist" aria-label="Quantum model">
@@ -690,7 +690,7 @@
           <span class="lab-kicker">5b &middot; Topology and hardware</span>
           <h2 class="lab-title">Chern planes in three parameters, and the circuits we ran on IBM Heron</h2>
           <p class="lab-subtitle">
-            The Qi&ndash;Wu&ndash;Zhang insulator changes its Chern number across four planes $m = \pm t_x \pm t_y$ in $(m, t_x, t_y)$ space. The left panel shows 431 crossings found by Algorithm 1; switch the cloud to see the static point-cloud baseline on the same planes. Median distance to the nearest true plane is 0.0195 for Frontier and 0.0526 for static continuation, which is 2.7 times lower. Frontier covers less of each plane (coverage 0.556 against 0.715), so the two are not simply ranked. The right panel shows results from 150 circuits and 243,712 shots on three 156-qubit Heron processors (<code>ibm_kingston</code>, <code>ibm_fez</code>, and <code>ibm_marrakesh</code>).
+            The Qi&ndash;Wu&ndash;Zhang insulator changes its Chern number across four intersecting planes $m = \pm t_x \pm t_y$ in $(m, t_x, t_y)$ space. Algorithm 1 localizes 431 crossings with $2.7\times$ lower median plane error than static point-cloud continuation (0.0195 versus 0.0526, while static clouds spread wider across the planes at 0.715 versus 0.556 coverage). Alongside the 3D phase map are physical measurements from 150 circuits (243,712 shots) executed on three 156-qubit IBM Heron processors (<code>ibm_kingston</code>, <code>ibm_fez</code>, and <code>ibm_marrakesh</code>).
           </p>
         </div>
       </div>
@@ -770,7 +770,7 @@
           <span class="lab-kicker">6 &middot; Persistent homology and bottleneck stability</span>
           <h2 class="lab-title">Keeping nearby sheets separate across scales</h2>
           <p class="lab-subtitle">
-            Finding boundary points is only half the task; we also need their global connected components and loops $(\beta_0, \beta_1)$. Standard Euclidean Alpha and Vietoris&ndash;Rips complexes connect any two points within distance $2r$, merging opposing walls across narrow gaps. Frontier stores a signed unit crossing chord $u_i$ at every bracket, building a co-oriented complex ($u_i \cdot u_j &gt; 0.15$) whose persistence-diagram bottleneck error satisfies $d_B \le d_H$ (Propositions 7.5 and 7.10) and whose 1-skeleton collapses by 90.5% without changing the diagram. In quantum and multifidelity settings, BBHT rare-island seeding, normal-Fisher stabilizers, IQAE contraction, and dynamic zigzag updates sharpen the boundary before persistent homology and the persistent combinatorial Laplacian $\Delta_1^{r,s}$ are evaluated.
+            Tracing boundary points is only half the problem; we also want to count connected pieces and closed loops $(\beta_0, \beta_1)$ accurately. Standard Alpha and Vietoris&ndash;Rips complexes connect any two points within distance $2r$, which merges opposite walls across narrow gaps. By keeping only edges whose signed crossing chords agree ($u_i \cdot u_j &gt; 0.15$), Frontier preserves separate sheets across scales, bounds persistence barcode error by Hausdorff error ($d_B \le d_H$), and collapses 90.5% of redundant edges without changing the barcode.
           </p>
         </div>
       </div>
@@ -862,7 +862,7 @@
           <span class="lab-kicker">7 &middot; Figures and code</span>
           <h2 class="lab-title">Figures from the paper</h2>
           <p class="lab-subtitle">
-            Main-paper and supplementary figures from our classical dynamical-systems simulations at TACC and superconducting circuit experiments on IBM Heron processors. Select any figure to inspect it at full resolution.
+            Main-paper and supplementary figures from our classical dynamical-systems simulations at TACC and superconducting circuit experiments on IBM Heron processors.
           </p>
         </div>
       </div>
@@ -880,7 +880,7 @@
           <span class="lab-kicker">Open science &amp; support</span>
           <h2 class="lab-title">Code, data, citation, and acknowledgments</h2>
           <p class="lab-subtitle">
-            Source code and experimental data for Algorithms 1 to 4 (Python, C, and Qiskit simulations and IBM Heron hardware runs) can be provided upon request.
+            Code and data are archived at <a href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">github.com/CVC-Lab/QC-Frontier</a>, and access can be provided by the authors upon request.
           </p>
         </div>
         <button type="button" class="btn-action btn-primary" id="copy-bib-btn">Copy BibTeX</button>
