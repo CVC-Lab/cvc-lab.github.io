@@ -25,7 +25,8 @@
         <a class="rail-link" href="#prior">3 Earlier methods</a>
         <a class="rail-link" href="#highd">4 Many parameters</a>
         <a class="rail-link" href="#quantum">5 Quantum</a>
-        <a class="rail-link" href="#gallery">6 Figures and code</a>
+        <a class="rail-link" href="#topology">6 Topology</a>
+        <a class="rail-link" href="#gallery">7 Figures and code</a>
       </nav>
     </div>
   </header>
@@ -53,14 +54,14 @@
 
         <div class="hero-actions">
           <a class="btn-action btn-primary" href="#prior">See where earlier methods break</a>
-          <a class="btn-action btn-teal" href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">Code and data</a>
+          <a class="btn-action btn-teal" href="#topology">Persistent homology lab</a>
           <a class="btn-action btn-ghost" href="/publications/">CVC-Lab publications</a>
           <a class="btn-action btn-ghost" href="#citation">Cite</a>
         </div>
 
         <div class="hero-metrics">
           <div class="metric-chip">
-            <span class="metric-val" id="stat-configs">15,189</span>
+            <span class="metric-val" id="stat-configs">16,317</span>
             <span class="metric-lbl">simulation configurations</span>
           </div>
           <div class="metric-chip">
@@ -72,7 +73,7 @@
             <span class="metric-lbl">algorithms, classical to hybrid</span>
           </div>
           <div class="metric-chip">
-            <span class="metric-val">10</span>
+            <span class="metric-val">11</span>
             <span class="metric-lbl">proved guarantees</span>
           </div>
         </div>
@@ -97,7 +98,7 @@
     <section class="prose-section sec-abstract" id="abstract">
       <p class="section-tag">Abstract</p>
       <p class="abstract-text">
-        Smooth changes in physical control parameters often trigger sudden shifts in collective behavior across nonlinear oscillators, reaction-diffusion systems, and quantum matter. In parameter space, these critical thresholds form lower-dimensional curves, surfaces, and junctions known as <em>transition manifolds</em>. Classical numerical continuation traces bifurcation branches accurately when governing equations and initial branch seeds are available. Black-box active level-set methods estimate boundaries from sampled queries, but connecting points by proximity alone can join antiparallel sheets across narrow gaps, and sampling cost grows rapidly with dimension. We introduce <strong>QC PRISM Frontier</strong>, a quantum-classical framework that discovers, localizes, and continues transition manifolds from finite-time simulations and quantum measurements while leaving unresolved regions explicitly open. Classical Frontier combines periodic global edge discovery with co-oriented predictor-corrector continuation on signed crossing chords, retains intermediate regimes uncovered during bisection, and reduces suitable high-dimensional domains through gradient-covariance active subspaces. Quantum Frontier pairs adaptive measurement-basis selection, coherent edge discovery, and amplitude or phase localization with Fubini&ndash;Study metric step regulation and discrete Berry plaquettes, coordinated by a cost-aware multifidelity controller using dimensionless geometric features. We establish localization, discovery, tangent-perturbation, and offset-homology guarantees, relate spatial resolution to local spectral gaps, and prove that any continuous global seed on a nonzero-Chern band vanishes at some crystal momentum. Across nonlinear dynamical systems, rotated high-dimensional domains, many-body quantum models, and superconducting processors, Frontier reconstructs transition geometry and topology and transfers its acquisition policy to held-out families without retraining.
+        Smooth changes in physical control parameters often trigger sudden shifts in collective behavior across nonlinear oscillators, reaction-diffusion systems, and quantum matter. In parameter space, these critical thresholds form lower-dimensional curves, surfaces, and junctions known as <em>transition manifolds</em>. Classical numerical continuation traces bifurcation branches accurately when governing equations and initial branch seeds are available. Black-box active level-set methods estimate boundaries from sampled queries. Connecting points by proximity alone, however, can join antiparallel sheets across narrow gaps, and sampling cost grows rapidly with dimension. We introduce <strong>QC PRISM Frontier</strong>, a quantum-classical framework that discovers, localizes, and continues transition manifolds from finite-time simulations and quantum measurements while leaving unresolved regions explicitly open. In Classical Frontier, we combine periodic global edge discovery with co-oriented predictor-corrector continuation on signed crossing chords. We retain intermediate regimes uncovered during bisection and reduce suitable high-dimensional domains through gradient-covariance active subspaces. In Quantum Frontier, we pair adaptive measurement-basis selection, coherent edge discovery, and amplitude or phase localization with Fubini&ndash;Study metric step regulation and discrete Berry plaquettes. A cost-aware multifidelity controller coordinates classical and quantum actions using dimensionless geometric features. We establish localization, discovery, tangent-perturbation, simplicial Hausdorff, and offset-homology guarantees, and relate spatial resolution to local spectral gaps. We also prove that any continuous global seed on a nonzero-Chern band vanishes at some crystal momentum. Across nonlinear dynamical systems, rotated high-dimensional domains, many-body quantum models, and superconducting processors, we reconstruct transition geometry and topology and transfer our acquisition policy to held-out families without retraining.
       </p>
     </section>
 
@@ -762,21 +763,113 @@
       </details>
     </section>
 
-    <!-- 6. FIGURES AND CODE -->
+    <!-- 6. TOPOLOGY & PERSISTENT HOMOLOGY -->
+    <section id="topology" class="lab-section">
+      <div class="lab-header">
+        <div class="lab-title-group">
+          <span class="lab-kicker">6 &middot; Persistent homology and bottleneck stability</span>
+          <h2 class="lab-title">Keeping nearby sheets separate across scales</h2>
+          <p class="lab-subtitle">
+            Finding boundary points is only half the task; we also need their global connected components and loops $(\beta_0, \beta_1)$. Standard Euclidean Alpha and Vietoris&ndash;Rips complexes connect any two points within distance $2r$, merging opposing walls across narrow gaps. Frontier stores a signed unit crossing chord $u_i$ at every bracket, building a co-oriented complex ($u_i \cdot u_j &gt; 0.15$) whose persistence-diagram bottleneck error satisfies $d_B \le d_H$ (Propositions 7.5 and 7.10) and whose 1-skeleton collapses by 90.5% without changing the diagram. In quantum and multifidelity settings, BBHT rare-island seeding, normal-Fisher stabilizers, IQAE contraction, and dynamic zigzag updates sharpen the boundary before persistent homology and the persistent combinatorial Laplacian $\Delta_1^{r,s}$ are evaluated.
+          </p>
+        </div>
+      </div>
+
+      <div class="control-bar">
+        <div class="pill-group" role="tablist" aria-label="Topology benchmark">
+          <button type="button" class="pill-btn accent active" data-topo-scenario="narrow_gap">Narrow annular gap ($g = 0.024$)</button>
+          <button type="button" class="pill-btn accent" data-topo-scenario="quantum_spt">Quantum 3-loop SPT &amp; avoided crossing</button>
+          <button type="button" class="pill-btn accent" data-topo-scenario="zigzag_lorenz">Multifidelity zigzag transient pruning</button>
+        </div>
+        <div class="pill-group" role="tablist" aria-label="Filtration method">
+          <button type="button" class="pill-btn active" data-topo-method="co_frontier">Co-oriented Frontier complex</button>
+          <button type="button" class="pill-btn" data-topo-method="unoriented_alpha">Unoriented GUDHI Alpha / Rips</button>
+          <button type="button" class="pill-btn" data-topo-method="fixedz_metric">Fixed-$Z$ / Metric-peak baseline</button>
+        </div>
+      </div>
+
+      <div class="topo-controls-grid">
+        <div class="topo-slider-box">
+          <div class="topo-slider-label">
+            <span>Filtration radius $r$</span>
+            <span class="topo-slider-val" id="topo-r-val">r = 0.048</span>
+          </div>
+          <input type="range" id="topo-r-slider" min="0.015" max="0.115" step="0.002" value="0.048" aria-label="Filtration radius r">
+        </div>
+        <div class="topo-slider-box">
+          <div class="topo-slider-label">
+            <span id="topo-gap-title">Inter-sheet gap width $g$</span>
+            <span class="topo-slider-val" id="topo-gap-val">g = 0.024</span>
+          </div>
+          <input type="range" id="topo-gap-slider" min="0.015" max="0.120" step="0.003" value="0.024" aria-label="Inter-sheet gap or horizon tier">
+        </div>
+      </div>
+
+      <div class="dual-viewport">
+        <div class="viewport-card">
+          <div class="viewport-head">
+            <span class="viewport-title">Simplicial filtration and crossing chords</span>
+            <span class="viewport-tag">$\mathcal R_{2r}^{\mathrm{co}}(X)$</span>
+          </div>
+          <canvas id="topo-complex-canvas" class="lab-canvas tall" width="580" height="390" aria-label="Simplicial filtration and co-oriented crossing chords"></canvas>
+          <div class="viewport-foot">
+            <span>Teal: co-oriented simplices &amp; chords $u_i$</span>
+            <span>Red: false cross-gap links or avoided-crossing peaks</span>
+          </div>
+        </div>
+
+        <div class="viewport-card">
+          <div class="viewport-head">
+            <span class="viewport-title">Persistence barcode and bottleneck error $d_B$</span>
+            <span class="viewport-tag orange">$\ker \Delta_1^{r,s} \cong H_1^{r,s}$</span>
+          </div>
+          <canvas id="topo-barcode-canvas" class="lab-canvas tall" width="580" height="390" aria-label="H1 persistence barcodes and current filtration scanline"></canvas>
+          <div class="viewport-foot">
+            <span>Gray bars: exact manifold $H_1$</span>
+            <span>Teal / amber bars: reconstructed $H_1$ intervals</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topo-metrics-strip">
+        <div class="topo-metric-card">
+          <span class="topo-metric-num good" id="topo-stat-betti">(2, 2)  [target (2, 2)]</span>
+          <span class="topo-metric-cap">Betti numbers $(\beta_0(r), \beta_1(r))$</span>
+        </div>
+        <div class="topo-metric-card">
+          <span class="topo-metric-num good" id="topo-stat-db">d_B = 0.0134</span>
+          <span class="topo-metric-cap">$H_1$ bottleneck distance $d_B \le d_H$</span>
+        </div>
+        <div class="topo-metric-card">
+          <span class="topo-metric-num" id="topo-stat-lap">&lambda;_min&#8314; = 0.0384</span>
+          <span class="topo-metric-cap">Persistent Laplacian gap $\lambda_{\min}^+(\Delta_1^{r,s})$</span>
+        </div>
+        <div class="topo-metric-card">
+          <span class="topo-metric-num" id="topo-stat-edges">54 kept (90% collapsed)</span>
+          <span class="topo-metric-cap">1-skeleton after flag edge collapse</span>
+        </div>
+      </div>
+
+      <div class="intuition-callout" id="topo-callout">
+        Co-oriented Rips rejects edges whose crossing chords point in opposite directions ($u_i \cdot u_j \le 0.15$). Across 360 concentric clouds, it recovers $(\beta_0, \beta_1) = (2, 2)$ on all 96 narrow-gap clouds, while GUDHI-style flag edge collapse removes 90.5% of redundant edges with zero diagram change ($d_B = 0$).
+      </div>
+    </section>
+
+    <!-- 7. FIGURES AND CODE -->
     <section id="gallery" class="lab-section">
       <div class="lab-header">
         <div class="lab-title-group">
-          <span class="lab-kicker">6 &middot; Figures and code</span>
+          <span class="lab-kicker">7 &middot; Figures and code</span>
           <h2 class="lab-title">Figures from the paper</h2>
           <p class="lab-subtitle">
-            Every plot in the manuscript is generated from SHA-256-verified result files produced on a 144-core ARM Neoverse-V2 node at TACC and on IBM Heron processors. Figures open in a viewer that steps through the set.
+            Main-paper and supplementary figures from our classical dynamical-systems simulations at TACC and superconducting circuit experiments on IBM Heron processors. Select any figure to inspect it at full resolution.
           </p>
         </div>
       </div>
       <div class="gallery-filter pill-group" role="tablist" aria-label="Figure group">
-        <button type="button" class="pill-btn accent active" data-gallery-group="all">All figures (19)</button>
+        <button type="button" class="pill-btn accent active" data-gallery-group="all">All figures (21)</button>
         <button type="button" class="pill-btn accent" data-gallery-group="main">Main paper (11)</button>
-        <button type="button" class="pill-btn accent" data-gallery-group="supp">Supplement (8)</button>
+        <button type="button" class="pill-btn accent" data-gallery-group="supp">Supplement (10)</button>
       </div>
       <div class="gallery-grid" id="figure-gallery-grid"></div>
     </section>
@@ -784,10 +877,10 @@
     <section id="citation" class="lab-section">
       <div class="lab-header">
         <div class="lab-title-group">
-          <span class="lab-kicker">Open science</span>
-          <h2 class="lab-title">Code, data, and citation</h2>
+          <span class="lab-kicker">Open science &amp; support</span>
+          <h2 class="lab-title">Code, data, citation, and acknowledgments</h2>
           <p class="lab-subtitle">
-            The Python, C99, and Qiskit implementations of Algorithms 1 to 4, the 15 tests of mathematical invariants, and the raw IBM Heron manifests are at <a href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">github.com/CVC-Lab/QC-Frontier</a>.
+            Source code and experimental data for Algorithms 1 to 4 (Python, C, and Qiskit simulations and IBM Heron hardware runs) can be provided upon request.
           </p>
         </div>
         <button type="button" class="btn-action btn-primary" id="copy-bib-btn">Copy BibTeX</button>
@@ -799,6 +892,10 @@
   year    = {2026},
   url     = {https://cvc-lab.github.io/projects/qc-prism-frontier/}
 }</pre>
+      <div class="ack-card" id="acknowledgments">
+        <p><strong>Acknowledgments (QC PRISM Search, Atlas, and Frontier).</strong> This research program was supported in part by grants and gifts from the <strong>Peter O&rsquo;Donnell Foundation</strong>, <strong>The Michael J. Fox Foundation</strong>, the <strong>Jim Holland-Backcountry Foundation</strong>, and the <strong>Michael-Connie Rasor Foundation</strong> towards curing Parkinson&rsquo;s disease.</p>
+        <p>Computational analyses across the <em>Search</em>, <em>Atlas</em>, and <em>Frontier</em> studies used resources of the <strong>Texas Advanced Computing Center (TACC)</strong> at The University of Texas at Austin. We also thank <strong>IBM Quantum</strong> for access to the 156-qubit Heron superconducting processors (<code>ibm_fez</code>, <code>ibm_kingston</code>, and <code>ibm_marrakesh</code>).</p>
+      </div>
     </section>
 
   </main>
@@ -826,7 +923,7 @@
       <div>
         <a href="/">CVC-Lab home</a> &middot;
         <a href="/publications/">Publications</a> &middot;
-        <a href="https://github.com/CVC-Lab/QC-Frontier" target="_blank" rel="noopener noreferrer">GitHub: CVC-Lab/QC-Frontier</a>
+        <a href="#citation">Citation &amp; acknowledgments</a>
       </div>
     </div>
   </footer>
@@ -836,5 +933,6 @@
   <script src="./katex/auto-render.min.js"></script>
   <script src="./script.js"></script>
   <script src="./compare.js"></script>
+  <script src="./topology_lab.js"></script>
 </body>
 </html>

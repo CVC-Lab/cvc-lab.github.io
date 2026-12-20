@@ -82,6 +82,10 @@ A candidate induces a dynamical object, simulator-derived criticality score, and
 
 The result is a regime map. Direct boundary constructions, geometry controls, online simulator loops, and learned-label accounting further identify when classical structure, false positives, calibration cost, or state preparation erases the query-model margin. QC-PHAST is therefore an auditable protocol for deciding when a finite-pool marked-set reference is informative and when classical or resource-aware search should dominate.
 
+### Acknowledgments
+
+This research was supported in part by grants and gifts from the Peter O'Donnell Foundation, The Michael J. Fox Foundation, the Jim Holland-Backcountry Foundation, and the Michael-Connie Rasor Foundation towards curing Parkinson's disease, supporting the QC PRISM Search, Atlas, and Frontier research program. Computational analyses used resources of the Texas Advanced Computing Center (TACC) at The University of Texas at Austin, alongside quantum hardware access provided by IBM Quantum.
+
 ### Citation
 
 ```bibtex
