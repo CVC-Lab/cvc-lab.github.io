@@ -506,24 +506,72 @@
     var items = [];
     if (lab1.world === "fhn") {
       items = [
-        { lbl: "Subthreshold", fn: function () { lab1.fhnU0 = 0.16; lab1.fhnU1 = 0.55; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } },
-        { lbl: "1:1 spiking", fn: function () { lab1.fhnU0 = 0.73; lab1.fhnU1 = 0.13; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } },
-        { lbl: "Quasiperiodic", fn: function () { lab1.fhnU0 = 0.52; lab1.fhnU1 = 0.73; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } },
-        { lbl: "Chaotic", fn: function () { lab1.fhnU0 = 0.87; lab1.fhnU1 = 0.84; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); } }
+        {
+          lbl: "Subthreshold rest",
+          fn: function () { lab1.fhnU0 = 0.16; lab1.fhnU1 = 0.55; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); },
+          note: "At weak drive (c = 0.008, f = 0.030), membrane voltage oscillates gently below the firing threshold without action-potential spikes (Figure 1D\u2013E, Probe 1)."
+        },
+        {
+          lbl: "1:1 phase-locked",
+          fn: function () { lab1.fhnU0 = 0.73; lab1.fhnU1 = 0.13; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); },
+          note: "Inside the wide 1:1 locking region (c = 0.037, f = 0.011), the neuron fires one spike per drive cycle and stroboscopic points collapse onto a single fixed phase (Figure 1D\u2013E, Probe 2)."
+        },
+        {
+          lbl: "Narrow Arnold tongue tip",
+          fn: function () { lab1.fhnU0 = 0.62; lab1.fhnU1 = 0.64; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); },
+          note: "At narrow high-frequency tongue tips (c = 0.031, f = 0.034), quasiperiodic tori and locked tongues sit closer than coarse grid steps. Frontier traces the resolved walls and marks undecided tongue tips as open fronts in U (Supp. Figure SM16B)."
+        },
+        {
+          lbl: "Chaotic bursting",
+          fn: function () { lab1.fhnU0 = 0.87; lab1.fhnU1 = 0.84; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); },
+          note: "Strong fast forcing (c = 0.044, f = 0.043) breaks the invariant torus into a folded chaotic attractor with scattered stroboscopic points (Figure 1D\u2013E, Probe 4)."
+        }
       ];
     } else if (lab1.world === "bautin") {
       items = [
-        { lbl: "Pure Rest", fn: function () { lab1.bauB = -0.45; lab1.bauAlpha = -0.22; seedBautinParticles(); } },
-        { lbl: "Bistable Wedge", fn: function () { lab1.bauB = 0.95; lab1.bauAlpha = -0.11; seedBautinParticles(); } },
-        { lbl: "Bautin Point (0,0)", fn: function () { lab1.bauB = 0.02; lab1.bauAlpha = -0.01; seedBautinParticles(); } },
-        { lbl: "Global limit cycle", fn: function () { lab1.bauB = 0.65; lab1.bauAlpha = 0.20; seedBautinParticles(); } }
+        {
+          lbl: "Thin bistable wedge",
+          fn: function () { lab1.bauB = 0.52; lab1.bauAlpha = -0.04; seedBautinParticles(); },
+          note: "Inside the narrow coexistence wedge (b = 0.52, \u03b1 = \u22120.04, width b\u00b2/4 = 0.068), rest and limit-cycle attractors coexist across the unstable cycle r\u2212. Unoriented samples join the subcritical Hopf line to the fold of cycles, whereas co-oriented chords keep both sheets separate (Figure 2A\u2013B)."
+        },
+        {
+          lbl: "Codim-2 Bautin point (0, 0)",
+          fn: function () { lab1.bauB = 0.03; lab1.bauAlpha = -0.005; seedBautinParticles(); },
+          note: "Near the codimension-two Bautin organizing center (b \u2248 0, \u03b1 \u2248 0), the Hopf and fold-of-cycles curves meet tangentially and radial relaxation slows as T\u22121. Finite-horizon evaluations abstain (\u22a5) inside this critical collar rather than placing a false boundary (Figure 6B)."
+        },
+        {
+          lbl: "Deep bistable basin",
+          fn: function () { lab1.bauB = 0.95; lab1.bauAlpha = -0.11; seedBautinParticles(); },
+          note: "At (b = 0.95, \u03b1 = \u22120.11), ensemble trajectories resolve smooth rest-basin probability contours \u03c0_rest = 0.10 and 0.25 with O(n_ic\u22121/2) binomial precision (Figure 2A, Figure 6A)."
+        },
+        {
+          lbl: "Global limit cycle",
+          fn: function () { lab1.bauB = 0.65; lab1.bauAlpha = 0.20; seedBautinParticles(); },
+          note: "For \u03b1 > 0 (b = 0.65, \u03b1 = 0.20), the origin is unstable and every nonzero initial state spirals onto the outer limit cycle r+ (Figure 2B)."
+        }
       ];
     } else {
       items = [
-        { lbl: "Mitosis Spots", fn: function () { lab1.gsF = 0.029; lab1.gsK = 0.061; seedGrayScott(); } },
-        { lbl: "Coral Labyrinth", fn: function () { lab1.gsF = 0.054; lab1.gsK = 0.062; seedGrayScott(); } },
-        { lbl: "Worms & Stripes", fn: function () { lab1.gsF = 0.039; lab1.gsK = 0.060; seedGrayScott(); } },
-        { lbl: "Uniform State", fn: function () { lab1.gsF = 0.068; lab1.gsK = 0.069; seedGrayScott(); } }
+        {
+          lbl: "Isolated mitosis spots",
+          fn: function () { lab1.gsF = 0.029; lab1.gsK = 0.061; seedGrayScott(); },
+          note: "Self-dividing Turing spots (F = 0.029, k = 0.061) form a disconnected island separated from labyrinth stripes. Single-seed pattern continuation misses off-branch pockets, whereas periodic global edge discovery seeds them (Supp. Figure SM9)."
+        },
+        {
+          lbl: "Coral labyrinth",
+          fn: function () { lab1.gsF = 0.054; lab1.gsK = 0.062; seedGrayScott(); },
+          note: "At (F = 0.054, k = 0.062), reaction-diffusion fronts fold into space-filling coral labyrinths. Multifidelity Algorithm 4 screens coarse grids first and refines fine PDE meshes only inside active brackets, reaching d_H = 0.307 vs. 0.371 for Sobol."
+        },
+        {
+          lbl: "Worms and stripes",
+          fn: function () { lab1.gsF = 0.039; lab1.gsK = 0.060; seedGrayScott(); },
+          note: "Along the narrow stripe corridor (F = 0.039, k = 0.060), co-oriented continuation follows the pattern boundary without wasting fine PDE integrations in the uniform interior."
+        },
+        {
+          lbl: "Homogeneous medium",
+          fn: function () { lab1.gsF = 0.068; lab1.gsK = 0.069; seedGrayScott(); },
+          note: "Beyond the saddle-node pattern boundary (F = 0.068, k = 0.069), perturbations decay back to the uniform chemical state."
+        }
       ];
     }
     items.forEach(function (it) {
@@ -532,8 +580,11 @@
       b.className = "pill-btn";
       b.textContent = it.lbl;
       b.addEventListener("click", function () {
+        Array.prototype.forEach.call(wrap.children, function (c) { c.classList.remove("active"); });
+        b.classList.add("active");
         it.fn();
         updateLab1Headers(DATA);
+        if (it.note) setText("lab1-intuition", it.note);
       });
       wrap.appendChild(b);
     });
@@ -2249,6 +2300,18 @@
       title: "Why reconstruction gets harder: rarity, gap width, resolution",
       desc: "Analytical scalings for component discovery, the offset-homology tolerance, the Bautin collar, and Hopf-collar decay.",
       src: "./images/figures/fig_reconstruction_difficulty.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM11",
+      title: "Co-oriented vs. proximity persistent homology across narrow gaps",
+      desc: "Across 360 concentric-circle clouds, co-oriented Rips recovers (beta_0, beta_1) = (2, 2) on all 96 narrow-gap clouds (g <= 0.08) where ordinary Alpha and Vietoris-Rips merge the two loops.",
+      src: "./images/figures/fig_topology_filtrations.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM12",
+      title: "Active, quantum, and multifidelity persistent homology (768 runs)",
+      desc: "Active GUDHI filtration and 90.5% lossless flag edge collapse, Quantum Frontier 4.0x lower H_1 bottleneck distance d_B, persistent combinatorial Laplacian spectra, and non-monotone zigzag transient pruning.",
+      src: "./images/figures/fig_quantum_classical_persistent_homology.png"
     },
     {
       group: "supp", tag: "Supp. Figure SM9",

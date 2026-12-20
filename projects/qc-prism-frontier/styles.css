@@ -1158,6 +1158,102 @@ a {
   color: var(--ut-charcoal);
 }
 
+/* ---------- Topology lab & Acknowledgments ---------- */
+.topo-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+  margin: 0.85rem 0 1.15rem;
+  padding: 0.9rem 1.05rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.topo-slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.topo-slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ut-charcoal);
+}
+
+.topo-slider-val {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--teal-ink);
+  font-weight: 700;
+}
+
+.topo-slider-box input[type="range"] {
+  width: 100%;
+  accent-color: var(--teal-ink);
+  cursor: pointer;
+}
+
+.topo-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0 0.85rem;
+}
+
+.topo-metric-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+}
+
+.topo-metric-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ut-charcoal-dark);
+}
+
+.topo-metric-num.good {
+  color: var(--teal-ink);
+}
+
+.topo-metric-num.warn {
+  color: var(--amber-ink);
+}
+
+.topo-metric-cap {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ut-charcoal-light);
+  margin-top: 0.15rem;
+}
+
+.ack-card {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ut-burnt-orange);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+  margin-top: 1.25rem;
+  font-size: 0.94rem;
+  color: var(--ut-charcoal-dark);
+}
+
+.ack-card p {
+  margin: 0 0 0.65rem;
+}
+
+.ack-card p:last-child {
+  margin-bottom: 0;
+}
+
 /* ---------- Citation and footer ---------- */
 .bibtex-pre {
   background: #f6f5f0;
@@ -1214,12 +1310,16 @@ a {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .cmp-metrics {
+  .cmp-metrics,
+  .topo-metrics-strip {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 640px) {
+  .topo-metrics-strip {
+    grid-template-columns: 1fr;
+  }
   .lab-section {
     padding: 1.25rem;
   }
