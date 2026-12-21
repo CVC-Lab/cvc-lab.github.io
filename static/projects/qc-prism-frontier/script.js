@@ -1,5 +1,5 @@
 /* ==========================================================================
-   QC PRISM Frontier — Interactive 2D/3D Dynamical & Quantum Visual Engine
+   QC PRISM Frontier: Interactive 2D/3D Dynamical & Quantum Visual Engine
    DOM-safe: createElement and textContent only, no dynamic code, no external origins
    ========================================================================== */
 (function () {
@@ -1138,7 +1138,7 @@
   function drawLab2() {
     var lc = byId("lab2-trilogy-canvas");
     var narrow = lc.getBoundingClientRect().width < 560;
-    lc.style.height = narrow && lab2.stage === "all" ? "640px" : "";
+    lc.classList.toggle("canvas-h-640", Boolean(narrow && lab2.stage === "all"));
     var info = setupCanvas(lc);
     if (!info) return;
     var ctx = info.ctx, w = info.w, h = info.h;
@@ -2125,7 +2125,7 @@
     hctx.strokeRect(px0, py0, pwPlot, phPlot);
 
     if (lab6.exp === "cluster") {
-      setText("lab6-hw-title", "156Q Heron: 6Q Cluster-Ising Stabilizers vs. Blind Local-Z");
+      setText("lab6-hw-title", "IBM Heron 156-Qubit Chip: 6-Qubit Stabilizers vs. Blind Local Readings");
       var rowsC = suite.cluster_6q;
       rowsC.forEach(function (r, idx) {
         var gx = px0 + 16 + idx * ((pwPlot - 24) / rowsC.length);
@@ -2157,7 +2157,7 @@
       hctx.textAlign = "start";
       heronLegend(hctx, px0, py0, [[COL.teal, "Mitigated stabilizer m_K (100% phase ID)"], [COL.coral, "Local-Z magnetization (\u2264 0.056, blind)"]]);
     } else if (lab6.exp === "berry") {
-      setText("lab6-hw-title", "156Q Heron: 5Q Cyclic-Permutation QWZ Berry Plaquettes (100% Certified)");
+      setText("lab6-hw-title", "IBM Heron 156-Qubit Chip: 5-Qubit Topological Phase Loops (4 of 4 Certified)");
       var rowsB = suite.berry_5q;
       rowsB.forEach(function (r, idx) {
         var gx = px0 + 26 + idx * ((pwPlot - 40) / rowsB.length);
@@ -2179,7 +2179,7 @@
       });
       heronLegend(hctx, px0, py0, [[COL.cyan, "Exact |arg Tr(P0 P1 P2 P3)| (rad)"], [COL.emerald, "Heron hardware phase (4/4 certified)"]]);
     } else if (lab6.exp === "iqae") {
-      setText("lab6-hw-title", "156Q Heron: Coherent IQAE Amplification sin\u00b2((2k+1)\u03c6) (k = 0..4)");
+      setText("lab6-hw-title", "IBM Heron 156-Qubit Chip: Coherent Signal Amplification (k = 0 to 4)");
       var rowsI = suite.iqae_1q;
       rowsI.forEach(function (r, idx) {
         var gx = px0 + 22 + idx * ((pwPlot - 36) / rowsI.length);
@@ -2196,7 +2196,7 @@
       });
       heronLegend(hctx, px0, py0, [[COL.cyan, "Exact sin\u00b2((2k+1)\u03c6)"], [COL.amber, "Readout-mitigated Heron P(1)"]]);
     } else {
-      setText("lab6-hw-title", "156Q Heron: 4-Qubit Coherent Grover Crossing-Edge Boost");
+      setText("lab6-hw-title", "IBM Heron 156-Qubit Chip: 4-Qubit Coherent Crossing-Edge Boost");
       var rowsG = suite.grover_4q;
       rowsG.forEach(function (r, idx) {
         var gx = px0 + 44 + idx * ((pwPlot - 72) / rowsG.length);

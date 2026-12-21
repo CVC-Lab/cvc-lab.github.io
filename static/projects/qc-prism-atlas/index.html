@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
-  <title>QC PRISM Atlas | Budgeted Active Mapping of Dynamical Regimes | UT Austin CVC-Lab</title>
-  <meta name="description" content="Interactive research companion for QC PRISM Atlas: budgeted active mapping of nonlinear dynamical regimes and transition boundaries with a split-invariant witness ledger and branch-separated waveform surrogates.">
+  <title>QC PRISM Atlas | Mapping Dynamical Regimes &amp; Borders | UT Austin CVC-Lab</title>
+  <meta name="description" content="Interactive 3D and plain-English visual companion for QC PRISM Atlas: mapping dynamical behaviors, keeping border brackets alive across box splits, and preventing fake waveform spikes.">
   <link rel="stylesheet" href="./katex/katex.min.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -26,11 +26,12 @@
     <nav class="chapter-bar" aria-label="Article sections">
       <div class="chapter-bar-inner">
         <a class="rail-link active" href="#overview">Overview</a>
-        <a class="rail-link" href="#lab-atlas">1. Live Phase-Map Explorer</a>
-        <a class="rail-link" href="#lab-interp">2. Cross-Regime Waveforms</a>
-        <a class="rail-link" href="#lab-policies">3. Ten-Policy Comparison</a>
-        <a class="rail-link" href="#gallery">Figures</a>
-        <a class="rail-link" href="#citation">Code &amp; Citation</a>
+        <a class="rail-link" href="#stage-3d">3D Cliff &amp; Torus</a>
+        <a class="rail-link" href="#lab-atlas">Explore the Map Live</a>
+        <a class="rail-link" href="#lab-interp">Preventing Fake Spikes</a>
+        <a class="rail-link" href="#lab-policies">Comparing Ten Methods</a>
+        <a class="rail-link" href="#gallery">Paper Figures</a>
+        <a class="rail-link" href="#citation">Code &amp; Cite</a>
       </div>
     </nav>
   </header>
@@ -38,6 +39,9 @@
   <section class="paper-masthead" id="overview">
     <p class="paper-venue">Journal of Computational Physics (submitted) &middot; Companion to QC PRISM Search &amp; Frontier</p>
     <h1 class="paper-title">QC PRISM Atlas: Budgeted Active Mapping of Dynamical Regimes and Transition Boundaries</h1>
+    <p class="paper-subtitle-plain">
+      How to map all the behaviors of a nonlinear system on a tight simulation budget without losing sharp transition borders when subdividing space or inventing fake pulses across jumps.
+    </p>
 
     <div class="paper-authors">
       <span>Harsh Milind Tirhekar<sup>1</sup></span>
@@ -49,16 +53,46 @@
     </p>
 
     <div class="paper-links">
-      <a class="resource-link primary" href="#lab-atlas">Interactive Figures</a>
+      <a class="resource-link accent-3d" href="#stage-3d">Explore in 3D</a>
+      <a class="resource-link primary" href="#lab-atlas">Live Physics Map</a>
       <a class="resource-link" href="https://github.com/CVC-Lab/QC-PHAST-ML-AAAI" target="_blank" rel="noopener noreferrer">Code Repository</a>
       <a class="resource-link" href="#gallery">Paper Figures</a>
       <a class="resource-link" href="#citation">BibTeX</a>
     </div>
 
+    <!-- 2026 INTERACTIVE 3D SPATIAL STAGE -->
+    <div class="spatial-3d-stage" id="stage-3d">
+      <div class="stage3d-topbar">
+        <div class="stage3d-title-cluster">
+          <span class="stage3d-badge">Interactive 3D</span>
+          <span class="stage3d-heading">Drag to rotate: why a sudden onset of spiking acts like a sheer 3D cliff</span>
+        </div>
+        <div class="stage3d-controls">
+          <div class="stage3d-pill-group" role="tablist" aria-label="3D view mode">
+            <button type="button" class="stage3d-btn active" data-stage3d-mode="cliff">3D Tipping-Point Cliff</button>
+            <button type="button" class="stage3d-btn" data-stage3d-mode="torus">3D Forced Neuron Torus</button>
+          </div>
+          <button type="button" class="stage3d-btn" id="stage3d-overlay-btn">Show smooth-curve wobble</button>
+          <button type="button" class="stage3d-btn" id="stage3d-stereo-btn">Spatial Stereo 3D</button>
+          <span data-guide-target="atlas-3d-stage" data-guide-theme="dark"></span>
+        </div>
+      </div>
+      <canvas id="spatial-3d-canvas" class="stage3d-canvas" data-stage-page="atlas" width="1040" height="410" aria-label="Interactive 3D bifurcation cliff and forced neuron phase torus"></canvas>
+      <div class="stage3d-footer">
+        <span class="stage3d-caption-text">
+          <strong>What this 3D scene shows:</strong> When quiet rest (blue plain) jumps abruptly to tall oscillations (teal plateau), a single smooth surface ripples across the cliff. Our gold border brackets keep both sides separate. Hover or click <strong>(i) Explain figure</strong> for a full visual guide.
+        </span>
+        <span class="stage3d-gesture-hint">Drag to rotate &middot; Scroll to zoom</span>
+      </div>
+    </div>
+
     <figure class="teaser-figure">
       <div class="teaser-header">
-        <span class="teaser-title">Interactive Probe: Chemical Brusselator Plane $(a, b)$ and Live Runge&ndash;Kutta Orbit</span>
-        <span class="teaser-hint">Move your cursor across $(a, b)$ to integrate the reactant trajectory live</span>
+        <span class="teaser-title">Live Chemical Reaction Map: move across $(a, b)$ to solve the reactant motion in real time</span>
+        <div class="teaser-right-tools">
+          <span class="teaser-hint">Move across the map on the left</span>
+          <span data-guide-target="atlas-hero"></span>
+        </div>
       </div>
       <canvas id="hero-atlas-canvas" class="hero-canvas canvas-probe" width="700" height="360" aria-label="Unseen chemical Brusselator parameter plane on the left and live RK4 reactant phase orbit on the right"></canvas>
       <div class="teaser-readout">
@@ -66,7 +100,7 @@
         <span id="hero-atlas-right">Limit cycle &middot; Corroborated</span>
       </div>
       <figcaption class="teaser-caption">
-        <strong>Critical slowing down along a hidden boundary.</strong> Below the Hopf parabola $b = 1 + a^2$, reactant concentrations spiral inward to a steady state; above it, they lock onto a sustained chemical oscillation. Near the curve itself, decay slows sharply ($\tau_{\mathrm{relax}} \sim 2/|b - 1 - a^2|$), causing short simulations to confuse slow spirals with genuine limit cycles.
+        <strong>Why short runs get fooled near borders.</strong> Below the curve $b = 1 + a^2$, the chemical mixture spirals inward to a steady balance; above it, it pulses forever. Right near the curve, decay slows down so much that a quick run looks just like a steady oscillation unless double-checked over a longer time window.
       </figcaption>
     </figure>
   </section>
@@ -75,45 +109,45 @@
 
     <section class="essay-chapter" id="abstract">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">Core Idea</span>
-        <h2>Why mapping a phase diagram needs separate memories for interiors and boundaries</h2>
+        <span class="chapter-eyebrow">The Core Idea</span>
+        <h2>Why mapping a whole control space needs two separate memories</h2>
         <p>
-          Confirming one rare parameter setting (as in <a href="/projects/qc-prism-search/">QC PRISM Search</a>) proves that a regime exists, yet leaves safe operating margins and instability curves unmapped. Charting an entire parameter domain from finite black-box trajectories runs into three structural tensions. First, discovering every regime family, predicting broad spatial interiors, and pinpointing thin transition curves are mathematically independent objectives (Proposition&nbsp;1): a policy that excels on interiors can miss boundaries almost completely, and vice versa.
+          Finding one rare setting (Part&nbsp;I, <a href="/projects/qc-prism-search/">QC PRISM Search</a>) proves a behavior exists, yet leaves an engineer or physicist without a map of safe operating regions and sharp transition borders. Building that full map from limited simulations runs into a surprising trap whenever you divide space into smaller boxes.
         </p>
         <p>
-          Second, short screening runs are cheap enough to explore broadly, whereas parameters near a bifurcation require multi-horizon reruns ($T_a$ and $4T_a$ from perturbed initial states) before a label can be trusted. Third, standard adaptive trees store boundary resolution inside spatial boxes. The moment a mixed-label box splits to refine a boundary, its two confirmed opposite-regime points frequently land in separate single-label child boxes, erasing the boundary bracket from the tree.
+          Suppose a box contains one confirmed resting point and one confirmed spiking point, proving a border passes between them. To zoom in, a standard tree slices that mixed box down the middle. Immediately, the resting point lands in the left child box and the spiking point lands in the right child box. Because each child box now holds only one label, both children look completely uniform, and the box tree forgets where the border was!
         </p>
         <p>
-          Our classical <strong>Budgeted Evidence Atlas</strong> algorithm resolves all three issues by pairing an adaptive interior box tree with a permanent, split-invariant <strong>witness ledger</strong> scheduled by expected gain per measured wall-clock second:
+          Our classical <strong>Budgeted Evidence Atlas</strong> solves this cleanly by keeping two separate memories and pricing every simulation by real wall-clock seconds:
         </p>
       </div>
 
       <div class="editorial-notes-grid">
         <div class="editorial-note">
-          <span class="editorial-note-label">Adaptive Box Tree $\mathcal A_t$</span>
-          <h3>Interior coverage &amp; abstention</h3>
-          <p>Subdivides mixed cells along their widest axis to certify broad regime interiors while marking slow, uncorroborated collars explicitly as unresolved ($\bot$).</p>
+          <span class="editorial-note-label">Memory 1 &middot; Box Tree</span>
+          <h3>Broad interior regions</h3>
+          <p>Splits mixed areas into clean rectangular zones to map wide interiors while marking slow, uncertain border strips honestly in gray.</p>
         </div>
         <div class="editorial-note">
-          <span class="editorial-note-label">Witness Ledger $\mathcal W_t$</span>
-          <h3>Split-invariant brackets</h3>
-          <p>Stores corroborated opposite-regime pairs $(\theta^-, \theta^+)$ outside the tree so spatial splits never erase a crossing, shrinking bracket width as $2^{-k}$ across $k$ resolved bisections.</p>
+          <span class="editorial-note-label">Memory 2 &middot; Border Notebook</span>
+          <h3>Pairs that survive splits</h3>
+          <p>Stores confirmed opposite-side pairs $(\theta^-, \theta^+)$ outside the box tree (our <em>witness ledger</em>), pinching border width in half ($2^{-k}$) on every bisection.</p>
         </div>
         <div class="editorial-note">
-          <span class="editorial-note-label">Gain-per-Second Router</span>
-          <h3>Runtime-priced actions</h3>
-          <p>Weighs fast screening, multi-horizon corroboration, and witness midpoint bisection per wall-clock second, then certifies the finished map on 4,096 fresh uniform holdouts.</p>
+          <span class="editorial-note-label">Smart Timekeeper</span>
+          <h3>Gain per clock second</h3>
+          <p>Chooses at each step among quick scans, $4\times$-longer double-checks, and midpoint border pinches based on expected progress per second.</p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: LIVE PRIMAL-DUAL PHASE ATLAS EXPLORER -->
+    <!-- SECTION 1: EXPLORE THE MAP LIVE -->
     <section id="lab-atlas" class="essay-chapter">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">Section 1 &middot; Primal&ndash;Dual Dynamics &amp; Split Invariance</span>
-        <h2>Exploring parameter space live and watching box splits preserve or lose boundaries</h2>
+        <span class="chapter-eyebrow">Live Physics Explorer</span>
+        <h2>Click anywhere on the map to watch the system move live</h2>
         <p>
-          In Figure&nbsp;1 below, clicking or moving across the left parameter plane integrates the governing differential equation live in your browser via fourth-order Runge&ndash;Kutta stepping and plots the resulting state-space orbit and waveform on the right. Advance the budget from $t = 16$ to $1{,}024$ across the Brusselator, the subcritical autonomous FitzHugh&ndash;Nagumo neuron, or the twelve-regime driven FitzHugh&ndash;Nagumo Arnold-tongue map. Then toggle the <strong>Witness Ledger $\mathcal W$</strong> off to see how adaptive box subdivision by itself separates opposite-label endpoints into single-regime children and loses its narrowed brackets.
+          Try all three benchmark systems in Figure&nbsp;1 below: the chemical Brusselator, the resting-to-spiking neuron, and the twelve-rhythm forced neuron map packed with wedge-shaped frequency locks (Arnold tongues). Every time you hover or click on the left control map, your browser integrates the actual differential equations forward in time and draws the resulting phase loop and time signal on the right. Flip the green <strong>Witness Ledger</strong> button off to see with your own eyes how box splitting alone loses every narrowed border bracket.
         </p>
       </div>
 
@@ -122,24 +156,27 @@
           <div class="toolbar-group">
             <span class="toolbar-label">System:</span>
             <div class="pill-group" role="tablist" aria-label="Dynamical system">
-              <button type="button" class="pill-btn accent active" data-atlas-sys="brusselator">Brusselator ($b = 1 + a^2$)</button>
-              <button type="button" class="pill-btn accent" data-atlas-sys="fhn_auto">Autonomous FHN ($I^\star = 0.3313$)</button>
-              <button type="button" class="pill-btn accent" data-atlas-sys="fhn_driven">Driven FHN (Arnold tongues)</button>
+              <button type="button" class="pill-btn accent active" data-atlas-sys="brusselator">Chemical Brusselator</button>
+              <button type="button" class="pill-btn accent" data-atlas-sys="fhn_auto">Spiking Neuron</button>
+              <button type="button" class="pill-btn accent" data-atlas-sys="fhn_driven">Forced Neuron (12 rhythms)</button>
             </div>
           </div>
-          <button type="button" class="toggle-ledger-btn" id="atlas-ledger-toggle">Witness Ledger W: ON (Split-Invariant)</button>
+          <div class="toolbar-group">
+            <button type="button" class="toggle-ledger-btn" id="atlas-ledger-toggle">Witness Ledger W: ON (Split-Invariant)</button>
+            <span data-guide-target="atlas-lab1"></span>
+          </div>
         </div>
 
         <div class="figure-toolbar">
           <div class="toolbar-group">
-            <span class="toolbar-label">Query budget:</span>
+            <span class="toolbar-label">Simulations spent:</span>
             <div class="pill-group" role="tablist" aria-label="Sampling budget checkpoint">
-              <button type="button" class="pill-btn" data-atlas-budget="16">t = 16</button>
-              <button type="button" class="pill-btn" data-atlas-budget="64">t = 64</button>
-              <button type="button" class="pill-btn active" data-atlas-budget="256">t = 256</button>
-              <button type="button" class="pill-btn" data-atlas-budget="1024">t = 1,024</button>
+              <button type="button" class="pill-btn" data-atlas-budget="16">16 runs</button>
+              <button type="button" class="pill-btn" data-atlas-budget="64">64 runs</button>
+              <button type="button" class="pill-btn active" data-atlas-budget="256">256 runs</button>
+              <button type="button" class="pill-btn" data-atlas-budget="1024">1,024 runs</button>
             </div>
-            <button type="button" class="preset-btn" id="atlas-play-btn">&#9654; Step budget</button>
+            <button type="button" class="preset-btn" id="atlas-play-btn">&#9654; Watch map grow</button>
           </div>
           <div id="atlas-pin-presets" class="pill-group" aria-label="Trajectory presets"></div>
         </div>
@@ -147,24 +184,24 @@
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title" id="a1-left-title">a. Dual parameter space $\Theta$: Brusselator $(a, b)$</span>
+              <span class="viewport-title" id="a1-left-title">a. Control map $\Theta$: Brusselator $(a, b)$</span>
               <span class="viewport-tag" id="a1-ledger-badge">W ON &middot; 6 contracted brackets</span>
             </div>
             <canvas id="atlas-dual-canvas" class="lab-canvas tall canvas-probe" width="580" height="415" aria-label="Dual parameter space with adaptive box partition, persistent witness chords, and interactive probe"></canvas>
             <div class="viewport-foot">
-              <span>Gray band: slow unresolved collar ($\bot$); gold chords: witness ledger $\mathcal W$</span>
-              <span>Click or hover to integrate ODE</span>
+              <span>Gray band: slow undecided border; gold chords: saved border brackets</span>
+              <span>Click or hover anywhere to run ODE</span>
             </div>
           </div>
 
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title" id="a1-right-title">b. Primal phase portrait $(x, y)$ &amp; waveform $x(t)$</span>
+              <span class="viewport-title" id="a1-right-title">b. Live state orbit $(x, y)$ &amp; time signal $x(t)$</span>
               <span class="viewport-tag orange" id="a1-tier-badge">Corroborated &middot; Limit cycle</span>
             </div>
             <canvas id="atlas-primal-canvas" class="lab-canvas tall" width="580" height="415" aria-label="Live RK4 integrated primal phase portrait and time series waveform"></canvas>
             <div class="viewport-foot">
-              <span>Browser 4th-order Runge&ndash;Kutta trajectory</span>
+              <span>Solved live in your browser via 4th-order Runge&ndash;Kutta</span>
               <span id="a1-right-amp">Tail amplitude: 2.14</span>
             </div>
           </div>
@@ -172,212 +209,213 @@
 
         <div class="readout-strip">
           <div class="readout-box">
-            <span class="readout-label">Selected Parameter $\theta$</span>
+            <span class="readout-label">Cursor Setting</span>
             <span class="readout-value" id="a1-stat-theta">(a, b) = (1.10, 2.75)</span>
             <span class="readout-note" id="a1-stat-dist">Distance to Hopf b = 1 + a^2: +0.54</span>
           </div>
           <div class="readout-box">
-            <span class="readout-label">Relaxation Scale $\tau_{\mathrm{relax}}$</span>
+            <span class="readout-label">Settling Time $\tau_{\mathrm{relax}}$</span>
             <span class="readout-value good" id="a1-stat-tau">3.70 units</span>
-            <span class="readout-note" id="a1-stat-tier">Corroborated (T_a and 4T_a agree)</span>
+            <span class="readout-note" id="a1-stat-tier">Double-checked (standard &amp; 4x runs agree)</span>
           </div>
           <div class="readout-box">
-            <span class="readout-label">Partition $|\mathcal A_t|$ &amp; Witnesses $|\mathcal W_t|$</span>
+            <span class="readout-label">Map Boxes &amp; Saved Borders</span>
             <span class="readout-value good" id="a1-stat-stores">13 boxes &middot; 6 witnesses</span>
-            <span class="readout-note" id="a1-stat-amnesia">Split-invariant ledger preserves opposite pairs</span>
+            <span class="readout-note" id="a1-stat-amnesia">Separate notebook keeps border pairs alive</span>
           </div>
           <div class="readout-box">
-            <span class="readout-label">Bracket Width $h_{w_k} = 2^{-k} h_0$</span>
+            <span class="readout-label">Pinched Border Width</span>
             <span class="readout-value" id="a1-stat-width">0.031 (k = 4 halvings)</span>
-            <span class="readout-note">Contracted across corroborated opposite pairs</span>
+            <span class="readout-note">Halves cleanly on each resolved midpoint check</span>
           </div>
         </div>
 
         <figcaption class="figure-caption" id="a1-callout">
-          Near the Brusselator Hopf parabola $b = 1 + a^2$, multi-horizon corroboration ($T_a$ vs. $4T_a$) flags slow transients honestly as unresolved ($\bot$), while the decoupled ledger $\mathcal W$ contracts opposite-regime chords even after adaptive boxes split.
+          Near the Brusselator tipping curve $b = 1 + a^2$, longer $4\times$ reruns prevent slow spirals from being mislabeled as oscillations, while the separate border notebook keeps narrowed gold brackets intact across box splits.
         </figcaption>
       </figure>
     </section>
 
-    <!-- SECTION 2: CROSS-REGIME WAVEFORM INTERPOLATION -->
+    <!-- SECTION 2: PREVENTING FAKE SPIKES -->
     <section id="lab-interp" class="essay-chapter">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">Section 2 &middot; Piecewise-Smooth Surrogates</span>
-        <h2>Stopping smooth surrogates from inventing ghost spikes across sharp bifurcations</h2>
+        <span class="chapter-eyebrow">Predicting Signals Across Sharp Jumps</span>
+        <h2>Stopping smooth curves from inventing fake spikes in quiet zones</h2>
         <p>
-          Once a dynamical model jumps abruptly from flat rest into large-amplitude relaxation spiking (as at the subcritical FitzHugh&ndash;Nagumo switch $I_{\mathrm{switch}} = 0.32418$), fitting one global Gaussian process or unpartitioned projected quantum kernel across the domain smears the two behaviors together. Just below the threshold, smooth kernel ringing predicts an unphysical sub-spike where the true neuron remains completely quiet.
+          Once you build a fast surrogate model to predict a system&rsquo;s waveform at new control settings, sharp tipping points cause a classic headache. When a quiet nerve cell suddenly jumps into tall spikes across $I_{\mathrm{switch}} = 0.32418$, fitting one smooth Gaussian-process curve across all training points forces the curve to bend and overshoot near the cliff, predicting a fake mini-spike inside the quiet resting region!
         </p>
         <p>
-          Narrowed witnesses in $\mathcal W$ prevent this cross-boundary contamination directly. Bisecting a signed crossing chord $k_{\mathrm{step}}$ times encloses the jump inside a bracket $[s^-, s^+]$ of width $2^{-k_{\mathrm{step}}}$. Fitting separate phase-registered Gaussian-process branches on each confirmed side and abstaining inside $(s^-, s^+)$ cuts 1D quiet-zone spike leakage $10.5\times$ ($0.210 \to 0.020$) and reduces 2D near-boundary waveform error by $2.44\times$ relative to a global GP ($3.19\times$ relative to Jump&nbsp;GP). Drag the query position $s$ across the jump in Figure&nbsp;2 below to watch the global GP ring while the bracketed branch surrogate stays clean.
+          Our narrowed border brackets fix this cleanly. By pinching the jump inside a tiny amber bracket $[s^-, s^+]$ of width $2^{-k}$, we fit one smooth curve exclusively to the quiet points on the left, fit a separate smooth curve to the aligned pulses on the right, and abstain honestly inside the tiny amber gap. That cuts fake quiet-zone spike leakage more than tenfold ($0.210 \to 0.020$) and cuts 2D near-border waveform error by $2.44\times$. Slide the query position $s$ in Figure&nbsp;2 to compare the predicted pulse shapes live.
         </p>
       </div>
 
       <figure class="essay-figure">
         <div class="figure-toolbar">
           <div class="toolbar-group">
-            <span class="toolbar-label">Oscillator:</span>
+            <span class="toolbar-label">System:</span>
             <div class="pill-group" role="tablist" aria-label="Interpolation system">
-              <button type="button" class="pill-btn accent active" data-interp-sys="fhn">Autonomous FHN (subcritical jump)</button>
-              <button type="button" class="pill-btn accent" data-interp-sys="brusselator">Brusselator ($\sqrt{\lambda}$ onset kink)</button>
+              <button type="button" class="pill-btn accent active" data-interp-sys="fhn">Neuron (sudden jump)</button>
+              <button type="button" class="pill-btn accent" data-interp-sys="brusselator">Brusselator (sharp corner)</button>
             </div>
           </div>
           <div class="toolbar-group">
             <button type="button" class="preset-btn" data-interp-jump="quiet">Quiet side near jump</button>
-            <button type="button" class="preset-btn" data-interp-jump="collar">Inside abstention bracket</button>
-            <button type="button" class="preset-btn" data-interp-jump="active">Oscillating branch</button>
+            <button type="button" class="preset-btn" data-interp-jump="collar">Inside border bracket</button>
+            <button type="button" class="preset-btn" data-interp-jump="active">Spiking side</button>
+            <span data-guide-target="atlas-lab2"></span>
           </div>
         </div>
 
         <div class="inline-sliders">
           <label class="slider-box">
-            <span class="slider-head"><span>Query position along chord $s \in [0, 1]$</span><span class="mono-val" id="a2-s-val">s = 0.34 (I = 0.314)</span></span>
+            <span class="slider-head"><span>Test position across the border $s \in [0, 1]$</span><span class="mono-val" id="a2-s-val">s = 0.34 (I = 0.314)</span></span>
             <input type="range" id="a2-s-slider" min="0" max="100" step="1" value="34">
-            <span class="slider-sub">Slide from resting $\theta_A$ across the transition into spiking $\theta_B$</span>
+            <span class="slider-sub">Slide from quiet rest on the left across the jump into spiking on the right</span>
           </label>
           <label class="slider-box">
-            <span class="slider-head"><span>Witness bisection depth $k_{\mathrm{step}}$</span><span class="mono-val" id="a2-k-val">k = 5 (width 0.031)</span></span>
+            <span class="slider-head"><span>Border-pinching steps $k$</span><span class="mono-val" id="a2-k-val">k = 5 (width 0.031)</span></span>
             <input type="range" id="a2-k-slider" min="1" max="7" step="1" value="5">
-            <span class="slider-sub">Bracket width $s^+ - s^- = 2^{-k_{\mathrm{step}}}$</span>
+            <span class="slider-sub">More midpoint checks shrink the amber uncertainty band ($2^{-k}$)</span>
           </label>
         </div>
 
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">a. Amplitude profile $\Delta v(s)$: Global GP vs. Bracketed Branch GP</span>
+              <span class="viewport-title">a. Pulse height across the border: one global curve vs. split branches</span>
               <span class="viewport-tag" id="a2-region-badge">Quiescent branch ($s &lt; s^-$)</span>
             </div>
             <canvas id="atlas-interp-amp-canvas" class="lab-canvas tall" width="580" height="415" aria-label="Tail amplitude profile across the transition comparing exact RK4, global smooth GP, naive linear blending, and witness-bracketed branch GP with selective abstention"></canvas>
             <div class="viewport-foot">
-              <span>Amber strip: abstention bracket $[s^-, s^+]$ of width $2^{-k}$</span>
-              <span>Live browser Cholesky Mat&eacute;rn-5/2 GP fit</span>
+              <span>Amber strip: pinched border bracket $[s^-, s^+]$</span>
+              <span>Fitted live in your browser via Mat&eacute;rn-5/2 Gaussian processes</span>
             </div>
           </div>
 
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">b. Phase-registered cycle waveform $w(\varphi; s)$ &amp; 2D collar error</span>
+              <span class="viewport-title">b. Predicted pulse waveform &amp; 2D near-border prediction error</span>
               <span class="viewport-tag orange" id="a2-wave-badge">Branch RMSE: 0.008 vs. Global GP 0.241</span>
             </div>
             <canvas id="atlas-interp-wave-canvas" class="lab-canvas tall" width="580" height="415" aria-label="Phase-registered waveform at the selected parameter alongside the verified 2D near-boundary collar RMSE bar chart"></canvas>
             <div class="viewport-foot">
-              <span>Top: exact RK4 vs. Global GP ghost spike vs. Branch GP</span>
-              <span>Bottom: 96-run 2D near-boundary collar RMSE ($B = 144$)</span>
+              <span>Top: true signal vs. global curve&rsquo;s fake bump vs. our split branch</span>
+              <span>Bottom: 2D near-border error across 96 runs (shorter bar = better)</span>
             </div>
           </div>
         </div>
 
         <div class="readout-strip">
           <div class="readout-box">
-            <span class="readout-label">Active Branch Status</span>
+            <span class="readout-label">Current Side of Border</span>
             <span class="readout-value good" id="a2-stat-status">Quiescent branch</span>
-            <span class="readout-note" id="a2-stat-err">Branch GP waveform error vs. exact RK4</span>
+            <span class="readout-note" id="a2-stat-err">Split-branch error vs. exact ODE</span>
           </div>
           <div class="readout-box">
-            <span class="readout-label">1D Quiet-Zone Spike Leakage</span>
+            <span class="readout-label">Fake Spikes in Quiet Zone</span>
             <span class="readout-value good">0.020 vs. 0.210</span>
-            <span class="readout-note">10.5&times; lower false-spike amplitude</span>
+            <span class="readout-note">10.5&times; less false ringing on silent settings</span>
           </div>
           <div class="readout-box">
-            <span class="readout-label">2D Collar RMSE ($B = 144$)</span>
-            <span class="readout-value good">0.079 (Branch GP)</span>
-            <span class="readout-note">2.44&times; below Global GP (0.192); 3.19&times; below Jump GP</span>
+            <span class="readout-label">2D Near-Border Error</span>
+            <span class="readout-value good">0.079 (Ours)</span>
+            <span class="readout-note">2.44&times; lower than Global GP (0.192); 3.19&times; lower than Jump GP</span>
           </div>
           <div class="readout-box">
-            <span class="readout-label">Discontinuous &amp; Kernel Baselines</span>
+            <span class="readout-label">Other Surrogate Baselines</span>
             <span class="readout-value">Treed 0.240 &middot; PQK 0.191</span>
-            <span class="readout-note">Bracket-routed PQK improves to 0.152</span>
+            <span class="readout-note">Routing quantum kernels by our brackets drops error to 0.152</span>
           </div>
         </div>
 
         <figcaption class="figure-caption" id="a2-callout">
-          Just below $I_{\mathrm{switch}}=0.32418$, a single global GP rings across the jump and predicts an artificial spike, whereas restricting each branch surrogate to its verified side of $[s^-, s^+]$ keeps quiet waveforms flat.
+          On the quiet side just left of the jump, a single smooth curve rings upward and invents a fake pulse, whereas keeping each side separate across $[s^-, s^+]$ keeps quiet predictions flat.
         </figcaption>
       </figure>
     </section>
 
-    <!-- SECTION 3: TEN-POLICY HEAD-TO-HEAD TRADEOFF EXPLORER -->
+    <!-- SECTION 3: COMPARING TEN METHODS -->
     <section id="lab-policies" class="essay-chapter">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">Section 3 &middot; Empirical Pareto Frontier</span>
-        <h2>What 800 matched runs across ten active mapping policies reveal</h2>
+        <span class="chapter-eyebrow">Head-to-Head Benchmark</span>
+        <h2>How ten mapping strategies compare across 800 runs</h2>
         <p>
-          We benchmarked ten policies across five two-dimensional dynamical systems (Driven Pendulum, Driven Duffing, Driven FitzHugh&ndash;Nagumo, Coupled 4D FitzHugh&ndash;Nagumo, and the withheld chemical Brusselator; 800 runs at budget $B = 256$ with a $10\%$ corroboration reserve). As Proposition&nbsp;1 predicts, interior leaders and boundary leaders trade places: piecewise Jump-GP ($0.874$) and single-fidelity BALPI ($0.865$) lead global interior accuracy, whereas every baseline lacking a decoupled ledger ends with <strong>zero</strong> persistent witnesses once mixed boxes subdivide.
+          We tested ten published and active mapping strategies across five two-dimensional oscillators (800 matched runs at 256 simulations each). As our mathematical proof predicts, no single method wins both broad interiors and thin borders simultaneously: methods designed for global classification (Jump-GP at $87.4\%$ and BALPI at $86.5\%$) lead average interior pixels, yet all nine baselines without a separate border notebook end up with <strong>zero</strong> saved border brackets once mixed boxes split.
         </p>
         <p>
-          <strong>Budgeted Evidence Atlas</strong> is the sole method that retains contracted brackets across spatial splits ($3.19$ witnesses overall; $3.98$ across the four interior-boundary benchmarks), cutting median bracket width nearly in half ($0.064$ vs. $0.115$&ndash;$0.145$) and more than doubling boundary recall at $\varepsilon = 0.02$ ($0.177$ vs. $0.080$ for Multiscale Tree-LSE).
+          <strong>Budgeted Evidence Atlas</strong> is the only strategy that retains pinched border brackets across splits ($3.19$ overall; $3.98$ on interior-border systems), cutting median border bracket width nearly in half ($0.064$) and more than doubling border recall ($0.177$ vs. $0.080$).
         </p>
       </div>
 
       <figure class="essay-figure">
         <div class="figure-toolbar">
           <div class="toolbar-group">
-            <span class="toolbar-label">Metric:</span>
+            <span class="toolbar-label">Compare on:</span>
             <div class="pill-group" role="tablist" aria-label="Benchmark metric">
-              <button type="button" class="pill-btn accent active" data-p-metric="witnesses">Persistent witnesses (&uarr;)</button>
+              <button type="button" class="pill-btn accent active" data-p-metric="witnesses">Saved border brackets (&uarr;)</button>
               <button type="button" class="pill-btn accent" data-p-metric="width">Bracket width (&darr;)</button>
-              <button type="button" class="pill-btn accent" data-p-metric="recall">Boundary recall (&uarr;)</button>
-              <button type="button" class="pill-btn accent" data-p-metric="precision">Witness precision (&uarr;)</button>
-              <button type="button" class="pill-btn accent" data-p-metric="accuracy">Spatial accuracy (&uarr;)</button>
-              <button type="button" class="pill-btn accent" data-p-metric="unresolved">Unresolved runs (&darr;)</button>
-              <button type="button" class="pill-btn accent" data-p-metric="cells">Boundary cells (&uarr;)</button>
+              <button type="button" class="pill-btn accent" data-p-metric="recall">Border recall (&uarr;)</button>
+              <button type="button" class="pill-btn accent" data-p-metric="precision">Border precision (&uarr;)</button>
+              <button type="button" class="pill-btn accent" data-p-metric="accuracy">Interior accuracy (&uarr;)</button>
+              <button type="button" class="pill-btn accent" data-p-metric="unresolved">Undecided runs (&darr;)</button>
+              <button type="button" class="pill-btn accent" data-p-metric="cells">Mixed boxes (&uarr;)</button>
             </div>
           </div>
           <div class="toolbar-group">
-            <span class="toolbar-label">Scatter:</span>
             <div class="pill-group" role="tablist" aria-label="Pareto axes">
-              <button type="button" class="pill-btn active" data-pareto-pair="recall_acc">Recall vs. Accuracy</button>
-              <button type="button" class="pill-btn" data-pareto-pair="width_unres">Width vs. Unresolved</button>
+              <button type="button" class="pill-btn active" data-pareto-pair="recall_acc">Borders vs. Interiors</button>
+              <button type="button" class="pill-btn" data-pareto-pair="width_unres">Width vs. Undecided</button>
               <button type="button" class="pill-btn" data-pareto-pair="prec_recall">Precision vs. Recall</button>
             </div>
+            <span data-guide-target="atlas-lab3"></span>
           </div>
         </div>
 
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title" id="a3-bar-title">a. Persistent witnesses retained across box splits (&uarr; higher is better)</span>
+              <span class="viewport-title" id="a3-bar-title">a. Saved border brackets after box splits (&uarr; higher is better)</span>
               <span class="viewport-tag" id="a3-leader-badge">Leader: Budgeted Evidence (3.19)</span>
             </div>
             <canvas id="atlas-policy-bar-canvas" class="lab-canvas tall" width="580" height="415" aria-label="Ranked bar chart with 95 percent bootstrap intervals across all ten active phase-mapping policies"></canvas>
             <div class="viewport-foot">
-              <span>95% bootstrap confidence intervals across 800 runs</span>
-              <span>Matched budget $B = 256$ (10% corroboration reserve)</span>
+              <span>Error bars show 95% confidence intervals across 800 runs</span>
+              <span>Matched 256-run budget across five 2D systems</span>
             </div>
           </div>
 
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title" id="a3-pareto-title">b. Two-objective tradeoff: Boundary Recall vs. Spatial Accuracy</span>
-              <span class="viewport-tag orange">Interior vs. boundary Pareto front</span>
+              <span class="viewport-title" id="a3-pareto-title">b. Tradeoff curve: Border Recall vs. Interior Map Accuracy</span>
+              <span class="viewport-tag orange">Interior vs. border tradeoff</span>
             </div>
             <canvas id="atlas-policy-pareto-canvas" class="lab-canvas tall" width="580" height="415" aria-label="Two-objective Pareto tradeoff scatter plot across all ten policies"></canvas>
             <div class="viewport-foot">
-              <span>Dashed curve: non-dominated Pareto frontier</span>
-              <span>Star: Budgeted Evidence Atlas</span>
+              <span>Up and right = better on both goals</span>
+              <span>Star = Budgeted Evidence Atlas (Ours)</span>
             </div>
           </div>
         </div>
 
         <figcaption class="figure-caption" id="a3-callout">
-          Budgeted Evidence is the only policy that preserves opposite-label brackets across spatial splits (3.19 overall; 3.98 on interior-boundary systems), halving median bracket width (0.064) and lifting boundary recall 2.2&times; above Multiscale Tree-LSE (0.177 vs. 0.080).
+          Budgeted Evidence is the sole policy preserving opposite-label brackets across spatial splits (3.19 overall; 3.98 on interior-border systems), nearly halving bracket width to 0.064 and lifting border recall 2.2&times; above the closest baseline.
         </figcaption>
       </figure>
 
       <details class="ledger-details">
-        <summary>Inspect complete 800-run ten-policy numerical summary (means and 95% bootstrap intervals)</summary>
+        <summary>View complete 800-run numerical table across all ten mapping methods</summary>
         <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Policy</th>
-                <th>Persistent witnesses (&uarr;)</th>
-                <th>Boundary cells (&uarr;)</th>
+                <th>Method</th>
+                <th>Saved brackets (&uarr;)</th>
+                <th>Mixed boxes (&uarr;)</th>
                 <th>Bracket width (&darr;)</th>
-                <th>Boundary recall &le;0.02 (&uarr;)</th>
-                <th>Witness precision (&uarr;)</th>
-                <th>Spatial accuracy (&uarr;)</th>
-                <th>Unresolved queries (&darr;)</th>
+                <th>Border recall (&uarr;)</th>
+                <th>Border precision (&uarr;)</th>
+                <th>Interior accuracy (&uarr;)</th>
+                <th>Undecided runs (&darr;)</th>
               </tr>
             </thead>
             <tbody id="atlas-table5-tbody"></tbody>
@@ -386,13 +424,13 @@
       </details>
     </section>
 
-    <!-- MANUSCRIPT FIGURES -->
+    <!-- PAPER FIGURES -->
     <section id="gallery" class="essay-chapter">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">Manuscript Visuals</span>
-        <h2>Selected figures from the paper</h2>
+        <span class="chapter-eyebrow">Figures From the Paper</span>
+        <h2>Browse and zoom every figure with plain-English guides</h2>
         <p>
-          Figures from the manuscript covering the primal&ndash;dual mechanism interactome, split-invariant witness architecture, multi-system phase maps, 800-run baseline comparisons, and branch-separated waveform surrogates. Click any figure to view at full size.
+          Click any figure card for full resolution, or hover and click <strong>(i) Explain figure</strong> on any card to open the split-screen zoomed visual walkthrough.
         </p>
       </div>
       <div class="gallery-grid" id="atlas-gallery-grid"></div>
@@ -403,7 +441,7 @@
       <div class="essay-prose">
         <div class="citation-header">
           <div>
-            <span class="chapter-eyebrow">Reference &amp; Resources</span>
+            <span class="chapter-eyebrow">Open Science</span>
             <h2>Code, citation, and acknowledgments</h2>
           </div>
           <button type="button" class="resource-link primary" id="copy-bib-btn">Copy BibTeX</button>
@@ -427,10 +465,10 @@
 
       <div class="companion-nav">
         <div class="companion-nav-text">
-          <strong>Next in the Series &middot; III. QC PRISM Frontier</strong>
-          Local chords still leave unsampled gaps along curved boundaries. Part&nbsp;III connects discrete witnesses into oriented transition manifolds, active subspaces up to 50 parameters, quantum phase boundaries, and persistent homology $(\beta_0, \beta_1)$.
+          <strong>Continue to Part III &middot; QC PRISM Frontier</strong>
+          Individual border brackets still leave gaps along curved surfaces. Part&nbsp;III connects brackets into smooth oriented boundary manifolds, finds boundaries hidden inside 50 settings, and traces quantum phase transitions.
         </div>
-        <a class="resource-link primary" href="/projects/qc-prism-frontier/">Read Part III: Frontier &rarr;</a>
+        <a class="resource-link primary" href="/projects/qc-prism-frontier/">Explore Part III: Frontier &rarr;</a>
       </div>
     </section>
 
@@ -468,5 +506,7 @@
   <script src="./katex/katex.min.js"></script>
   <script src="./katex/auto-render.min.js"></script>
   <script src="./script.js"></script>
+  <script src="./stage3d.js"></script>
+  <script src="./visual_guide.js"></script>
 </body>
 </html>

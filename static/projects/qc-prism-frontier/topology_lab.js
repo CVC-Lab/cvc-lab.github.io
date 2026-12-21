@@ -1,6 +1,6 @@
 /* ==========================================================================
    QC PRISM Frontier: Interactive Persistent Homology, Barcode & Bottleneck Lab
-   Pure DOM/Canvas 2D (zero innerHTML/outerHTML/insertAdjacentHTML/eval).
+   Pure DOM/Canvas 2D (createElement, textContent, replaceChildren only; zero unsafe HTML sinks).
    Grounded in verified 360-cloud + 768-run Phase 9 persistent-homology benchmarks.
    ========================================================================== */
 (function () {

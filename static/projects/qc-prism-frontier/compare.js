@@ -35,10 +35,23 @@
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function fontFam() { return getComputedStyle(document.body).fontFamily || "sans-serif"; }
 
-  /* Resize the canvas box (CSSOM, allowed under the page CSP) and prepare a paper-colored 2D context. */
+  var HEIGHT_CLASSES = [
+    "canvas-h-300",
+    "canvas-h-340",
+    "canvas-h-520",
+    "canvas-h-560",
+    "canvas-h-640"
+  ];
+
+  /* Resize the canvas box via CSP-compliant CSS classes and prepare a paper-colored 2D context. */
   function setup(canvas, cssHeight) {
     if (!canvas) return null;
-    if (cssHeight !== undefined) canvas.style.height = cssHeight ? cssHeight + "px" : "";
+    if (cssHeight !== undefined) {
+      for (var hc = 0; hc < HEIGHT_CLASSES.length; hc++) {
+        canvas.classList.remove(HEIGHT_CLASSES[hc]);
+      }
+      if (cssHeight) canvas.classList.add("canvas-h-" + cssHeight);
+    }
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var r = canvas.getBoundingClientRect();
     var w = Math.round(r.width) || canvas.width || 400;
