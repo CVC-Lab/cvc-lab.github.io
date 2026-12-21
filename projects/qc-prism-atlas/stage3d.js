@@ -326,7 +326,7 @@
             lw: 0.55
           });
 
-          // Overlay global smooth GP sheet wobbling (ghost spikes!) when state.overlay is true
+          // Overlay global smooth GP surface ringing when state.overlay is true
           if (state.overlay && distB < 0.55) {
             var s = (xm - boundaryX);
             var sig = 1 / (1 + Math.exp(-7.0 * s));
@@ -626,34 +626,34 @@
 
     var SCENE_META = {
       saddle: {
-        btn: "Overlay shortcut drift",
-        caption: "In a battery crystal, an ion (blue sphere) hops from one deep blue valley to another over the lowest gold pass (a saddle). Toggle 'Overlay shortcut drift' to see how a fast approximate guess warps the barrier height.",
-        legend: [["#38bdf8", "Hopping ion"], ["#facc15", "Gold mountain pass (saddle)"], ["#fb7185", "Warped shortcut mesh (when toggled)"]]
+        btn: "Show surrogate drift",
+        caption: "An ion migrating through a battery crystal crosses between two stable sites (blue valleys) over the lowest energy pass on the separating ridge (gold saddle). When an approximate energy model distorts that ridge, it shifts the apparent barrier height and introduces misleading candidates.",
+        legend: [["#38bdf8", "Migrating ion"], ["#facc15", "Index-1 saddle pass"], ["#fb7185", "Distorted surrogate surface"]]
       },
       hopf3d: {
-        btn: "Add 5% false-alarm decoys",
-        caption: "Only points lying on the thin curved gold sheet trigger firing (rare hits); gray dots are ordinary settings. Toggle 'Add 5% false-alarm decoys' to watch red false alarms outnumber true gold hits across the 3D box.",
-        legend: [["#fde047", "True rare hits on tipping sheet"], ["#94a3b8", "Ordinary non-target settings"], ["#fb7185", "False-alarm decoys (when toggled)"]]
+        btn: "Show 5% false positives",
+        caption: "In three parameters, the onset of oscillation forms a thin curved surface (gold). Because the target set occupies a vanishing slice of the surrounding volume, even a 5% false-positive rate (coral) floods the search pool with decoys that outnumber genuine hits.",
+        legend: [["#fde047", "True target surface"], ["#94a3b8", "Unmarked parameters"], ["#fb7185", "False-positive decoys (5%)"]]
       },
       cliff: {
-        btn: "Show smooth-curve wobble",
-        caption: "Quiet rest (blue plain) jumps abruptly to tall oscillations (teal plateau). Toggle 'Show smooth-curve wobble' to see how a single smooth curve ripples across the cliff while our gold border brackets keep both sides separate.",
-        legend: [["#3b82f6", "Flat resting plain"], ["#14b8a6", "Oscillating plateau"], ["#facc15", "Pinched gold border brackets"]]
+        btn: "Show global GP ringing",
+        caption: "Across a discontinuous transition, oscillation amplitude rises sharply from a flat resting regime (blue) to a sustained periodic plateau (teal). Fitting one smooth Gaussian process across this step introduces artificial ripples on the resting side, whereas bracketed splits keep both regimes clean.",
+        legend: [["#3b82f6", "Resting regime"], ["#14b8a6", "Oscillating plateau"], ["#facc15", "Witness brackets"]]
       },
       torus: {
-        btn: "Switch to chaotic winding",
-        caption: "Under periodic forcing, the neuron's voltage, recovery, and drive phase wind around a 3D donut (torus). Toggle 'Switch to chaotic winding' to compare a clean 3:1 locked rhythm (teal) against irregular chaos (coral).",
-        legend: [["#2dd4bf", "3:1 phase-locked closed loop"], ["#fb7185", "Chaotic winding orbit (when toggled)"]]
+        btn: "Show chaotic trajectory",
+        caption: "Under periodic forcing, the neuron state and drive phase evolve on a three-dimensional torus. Inside a frequency-locked Arnold tongue the orbit closes cleanly after three drive cycles (teal), whereas inside a chaotic pocket it winds irregularly across the surface (coral).",
+        legend: [["#2dd4bf", "Period-3 locked orbit"], ["#fb7185", "Chaotic trajectory"]]
       },
       sheets: {
-        btn: "Show blind cross-gap bridges",
-        caption: "Two separate 3D boundary walls sit across a narrow corridor. Tracking which direction each wall faces (teal & violet arrows) prevents the false red cross-gap bridges that appear when you toggle 'Show blind cross-gap bridges'.",
-        legend: [["#5eead4", "Outer wall & outward arrows"], ["#c4b5fd", "Inner wall & inward arrows"], ["#fb7185", "Blind cross-gap errors (when toggled)"]]
+        btn: "Show unoriented links",
+        caption: "Two distinct transition surfaces run close together across a narrow corridor. Recording each crossing's orientation (teal outward normals and violet inward normals) keeps both walls separate where proximity-only linking bridges across the gap.",
+        legend: [["#5eead4", "Outer surface & normal"], ["#c4b5fd", "Inner surface & normal"], ["#fb7185", "False cross-gap links"]]
       },
       chern: {
-        btn: "Show gold Berry phase loop",
-        caption: "In the 3D Qi-Wu-Zhang quantum insulator, band topology changes across four intersecting planes. Teal dots mark crossings localized by Frontier; toggle 'Show gold Berry phase loop' to display a topological phase loop.",
-        legend: [["#5eead4", "Localized plane crossings"], ["#38bdf8", "4 intersecting gap-closing planes"], ["#fde047", "Certified Berry phase loop (when toggled)"]]
+        btn: "Show Berry plaquette loop",
+        caption: "In the three-parameter Qi-Wu-Zhang Chern insulator, the spectral gap closes along four intersecting planes that separate phases with distinct topological invariants. Localized crossings (teal) trace these planes, and a closed Berry plaquette loop (gold) certifies the topological phase.",
+        legend: [["#5eead4", "Localized crossings"], ["#38bdf8", "Gap-closing planes"], ["#fde047", "Berry plaquette loop"]]
       }
     };
 
@@ -770,7 +770,7 @@
           cam.eyeOffset = 0;
         }
 
-        // Draw crisp on-canvas 3D color legend strip in top-left corner
+        // Draw crisp on-canvas 3D legend strip in top-left corner
         var activeMeta = SCENE_META[state.mode];
         if (activeMeta && activeMeta.legend && !state.stereo && w >= 480) {
           var leg = activeMeta.legend;

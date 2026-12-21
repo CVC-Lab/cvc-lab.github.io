@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <title>QC PRISM Search | Finding Rare Tipping Points | UT Austin CVC-Lab</title>
-  <meta name="description" content="Interactive 3D and plain-English visual companion for QC PRISM Search (arXiv:2607.21995): finding rare tipping points and reaction passes across dynamical systems, real materials, and quantum chips.">
+  <meta name="description" content="Interactive visual companion for QC PRISM Search (arXiv:2607.21995): quantum and classical rare-regime search across dynamical systems, transition-state chemistry, and superconducting processors.">
   <link rel="stylesheet" href="./katex/katex.min.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -60,19 +60,19 @@
       <a class="resource-link" href="#citation">BibTeX</a>
     </div>
 
-    <!-- 2026 INTERACTIVE 3D SPATIAL STAGE -->
+    <!-- 3D INTERACTIVE LANDSCAPE -->
     <div class="spatial-3d-stage" id="stage-3d">
       <div class="stage3d-topbar">
         <div class="stage3d-title-cluster">
-          <span class="stage3d-badge">Interactive 3D</span>
-          <span class="stage3d-heading">Drag to rotate: how atoms cross an energy pass &amp; how tipping sheets curve in 3D</span>
+          <span class="stage3d-badge">3D View</span>
+          <span class="stage3d-heading">Energy saddles and curved tipping surfaces in 3D</span>
         </div>
         <div class="stage3d-controls">
           <div class="stage3d-pill-group" role="tablist" aria-label="3D view mode">
-            <button type="button" class="stage3d-btn active" data-stage3d-mode="saddle">3D Mountain-Pass Reaction</button>
-            <button type="button" class="stage3d-btn" data-stage3d-mode="hopf3d">3D Curved Tipping Sheet</button>
+            <button type="button" class="stage3d-btn active" data-stage3d-mode="saddle">Reaction Saddle</button>
+            <button type="button" class="stage3d-btn" data-stage3d-mode="hopf3d">Curved Tipping Surface</button>
           </div>
-          <button type="button" class="stage3d-btn" id="stage3d-overlay-btn">Overlay shortcut drift</button>
+          <button type="button" class="stage3d-btn" id="stage3d-overlay-btn">Show surrogate drift</button>
           <button type="button" class="stage3d-btn" id="stage3d-stereo-btn">Spatial Stereo 3D</button>
           <span data-guide-target="search-3d-stage" data-guide-theme="dark"></span>
         </div>
@@ -80,179 +80,179 @@
       <canvas id="spatial-3d-canvas" class="stage3d-canvas" data-stage-page="search" width="1040" height="410" aria-label="Interactive 3D energy saddle pass and curved neuron tipping sheet"></canvas>
       <div class="stage3d-footer">
         <span class="stage3d-caption-text">
-          <strong>What this 3D scene shows:</strong> In a battery crystal, an ion hops from one deep blue valley to another by climbing over the lowest gold pass (a <em>saddle</em>). Hover or click <strong>(i) Explain figure</strong> on any chart to zoom in with plain-English numbered notes.
+          An ion migrating through a battery crystal crosses between two stable sites (blue valleys) over the lowest energy pass on the separating ridge (gold saddle). When an approximate energy model distorts that ridge, it shifts the apparent barrier height and introduces misleading candidates.
         </span>
-        <span class="stage3d-gesture-hint">Drag to rotate &middot; Scroll to zoom</span>
+        <span class="stage3d-gesture-hint">Drag &middot; Scroll</span>
       </div>
     </div>
 
     <figure class="teaser-figure">
       <div class="teaser-header">
-        <span class="teaser-title">Live 2D Neuron Control Map: try finding the thin gold tipping ribbon with your cursor</span>
+        <span class="teaser-title">A rare tipping threshold in the FitzHugh&ndash;Nagumo neuron model</span>
         <div class="teaser-right-tools">
-          <span class="teaser-hint">Move across $(\epsilon, I)$ to test settings</span>
+          <span class="teaser-hint">Interactive plane</span>
           <span data-guide-target="search-hero"></span>
         </div>
       </div>
       <canvas id="hero-search-canvas" class="hero-canvas canvas-probe" width="700" height="360" aria-label="FitzHugh-Nagumo parameter library showing the thin curved Hopf target ribbon and exact stability readout"></canvas>
       <div class="teaser-readout">
         <span id="hero-probe-left">Parameter (&epsilon;, I) = (0.080, 0.331)</span>
-        <span id="hero-probe-right">Distance from tipping = 0.0002 &middot; Rare target hit! (YES)</span>
+        <span id="hero-probe-right">Tipping distance: 0.0002 &middot; Inside target band</span>
       </div>
       <figcaption class="teaser-caption">
-        <strong>Why blind guessing wastes almost every run.</strong> Nearly every dot in this nerve-cell map is either quietly resting (blue) or already firing (coral). Only the hair-thin gold curve (just 1 in 1,000 settings) sits right where firing begins.
+        <strong>Why unguided screening wastes most evaluations.</strong> Almost every candidate in this neuron parameter library settles to rest (blue) or fires continuously (coral). Only a curved ribbon covering 1 in 1,000 points (gold) lies at the onset of oscillation.
       </figcaption>
     </figure>
   </section>
 
   <main class="essay-main">
 
-    <aside class="plain-summary-card" aria-label="30-second plain-English summary">
-      <span class="plain-summary-kicker">In Plain English &middot; The Story in 30 Seconds</span>
+    <aside class="plain-summary-card" aria-label="Study summary">
+      <span class="plain-summary-kicker">Summary</span>
       <div class="plain-summary-grid">
         <div class="plain-summary-item">
-          <strong>1. The everyday problem</strong>
-          <p>Finding one rare working setting (like a low-barrier battery pathway or a neuron&rsquo;s exact firing threshold) inside tens of thousands of candidates without wasting hundreds of blind simulations.</p>
+          <strong>The problem</strong>
+          <p>Locating one rare target setting, such as a low-barrier battery pathway or a bifurcation onset, inside tens of thousands of candidates without exhausting the simulation budget on misses.</p>
         </div>
         <div class="plain-summary-item">
-          <strong>2. Why shortcuts &amp; hype mislead</strong>
-          <p>Quantum search saves steps on clean yes/no tests, yet a fast shortcut with just 5% false alarms floods quantum search with decoys, while reversible logic gates make each quantum step millions of times slower in real seconds today.</p>
+          <strong>Where shortcuts mislead</strong>
+          <p>Exact quantum search cuts query counts quadratically, yet even 5% static false positives flood amplification with decoys, and reversible logic-gate overhead still makes classical CPUs faster per check in wall-clock time.</p>
         </div>
         <div class="plain-summary-item">
-          <strong>3. Our practical solution</strong>
-          <p>Test 24 quick samples upfront: when a fast AI guesser lines up with reality, stay with fast classical surrogate search; when the shortcut breaks on flat ridges or multi-direction passes, switch automatically (93.5% accuracy across 55,616 pathways).</p>
+          <strong>Our approach</strong>
+          <p>A 24-sample upfront pilot checks whether a fast surrogate aligns with exact verification. Aligned tasks stay on classical surrogates while misaligned and flat-ridge tasks switch automatically, reaching 93.5% accuracy across 55,616 chemical pathways.</p>
         </div>
       </div>
     </aside>
 
     <section class="essay-chapter" id="abstract">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">The Question</span>
-        <h2>Finding one rare tipping point inside a giant list of possibilities</h2>
+        <span class="chapter-eyebrow">Overview</span>
+        <h2>Finding one rare transition inside a large candidate library</h2>
         <p>
-          Early in a scientific study, we often just want to confirm <strong>one working example</strong> of a rare behavior: one control setting where a quiet nerve cell begins to pulse, one fluid setting where smooth flow breaks into swirls, or one crystal pathway where a battery ion hops across an unusually low energy barrier. When only one out of a thousand candidate settings qualifies, checking points at random means throwing away hundreds of costly simulations before seeing a single success.
+          Early in a computational study, the first goal is often to certify <strong>one working example</strong> of a rare physical behavior: a parameter setting where a silent neuron begins to fire, a fluid flow transitions to instability, or an ion hops through a crystal across an unusually low energy barrier. When only one candidate in a thousand qualifies, unguided random sampling discards hundreds of expensive simulations before landing on a single success.
         </p>
         <p>
-          On paper, unknown-count quantum search (the Boyer&ndash;Brassard&ndash;H&oslash;yer&ndash;Tapp, or <strong>BBHT</strong>, algorithm) promises to find a marked item in roughly $\sqrt{N}$ steps instead of $N$ steps. In real science, though, calling every test an identical &ldquo;black-box query&rdquo; hides what else a computer knows. Sometimes a simulation gives a smooth &ldquo;warm-or-cold&rdquo; hint showing which way the boundary lies. Sometimes we can solve the equations directly. And sometimes a fast approximate guesser slips in false alarms.
+          In an idealized black-box model, unknown-count quantum search (the Boyer&ndash;Brassard&ndash;H&oslash;yer&ndash;Tapp, or <strong>BBHT</strong>, algorithm) locates a target in roughly $\sqrt{N}$ queries rather than $N$. In real scientific workflows, however, treating every evaluation as an identical binary oracle conceals crucial structure. Some simulators return smooth distance scores pointing toward the threshold, some admit closed-form equations, and fast machine-learned surrogates inevitably introduce false positives.
         </p>
         <p>
-          To keep the comparison completely honest, <strong>QC PRISM Search</strong> tests classical and quantum strategies on the exact same candidate lists across four everyday situations:
+          To evaluate quantum and classical methods on equal footing, <strong>QC PRISM Search</strong> compares both families on the exact same finite libraries across four access regimes:
         </p>
       </div>
 
       <div class="editorial-notes-grid">
         <div class="editorial-note">
-          <span class="editorial-note-label">1. Yes-or-No Only</span>
-          <h3>No warm-or-cold hints</h3>
-          <p>When a test only answers &ldquo;hit&rdquo; or &ldquo;miss&rdquo; with zero errors, quantum search cuts verified checks by $15.16\times$ on $0.1\%$ rare targets.</p>
+          <span class="editorial-note-label">1. Binary access</span>
+          <h3>No informative scores</h3>
+          <p>When an exact verifier returns only hit or miss with zero error, quantum search cuts verified evaluations by $15.16\times$ at $0.1\%$ rarity.</p>
         </div>
         <div class="editorial-note">
-          <span class="editorial-note-label">2. Distance Hints</span>
-          <h3>Smooth warm-or-cold scores</h3>
-          <p>Once classical search can read how close each point sits to the tipping threshold, smart surrogates shrink the quantum query lead to $2.24\times$.</p>
+          <span class="editorial-note-label">2. Smooth scores</span>
+          <h3>Continuous distance hints</h3>
+          <p>Once classical search can read how close each candidate lies to the threshold, surrogate models narrow the quantum query lead to $2.24\times$.</p>
         </div>
         <div class="editorial-note">
-          <span class="editorial-note-label">3. Known Equations</span>
-          <h3>Solving the math directly</h3>
-          <p>Whenever the stability formula is open to inspect, classical math solves four of our seven systems in roughly a single check ($1.00$&ndash;$1.29$).</p>
+          <span class="editorial-note-label">3. Known equations</span>
+          <h3>Direct analytical solvers</h3>
+          <p>Whenever the governing equations are explicit, analytical classical solvers finish four of our seven benchmark systems in $1.00$&ndash;$1.29$ evaluations.</p>
         </div>
         <div class="editorial-note">
-          <span class="editorial-note-label">4. Real Clock Time</span>
-          <h3>Counting every logic gate</h3>
-          <p>Timing the reversible arithmetic and memory lookups needed inside a quantum circuit pushes real wall-clock break-even past $10^{16}$ candidates.</p>
+          <span class="editorial-note-label">4. Wall-clock time</span>
+          <h3>Reversible gate overhead</h3>
+          <p>Accounting for reversible arithmetic and memory lookups inside fault-tolerant circuits pushes single-target wall-clock break-even past $10^{16}$ candidates.</p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: WHY FALSE ALARMS HURT -->
+    <!-- SECTION 1: FALSE POSITIVES AND RARE TARGETS -->
     <section id="lab-purity" class="essay-chapter">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">False Alarms &amp; Rare Targets</span>
-        <h2>Why false alarms hurt quantum search so quickly</h2>
+        <span class="chapter-eyebrow">Purity &amp; Rarity</span>
+        <h2>Why false positives erode quantum search so rapidly</h2>
         <p>
-          What happens if we try to save time by putting a fast, slightly imperfect shortcut inside the search loop (such as a quick short-time simulation or a trained neural classifier)? Unlike random hardware static, a fixed shortcut repeats the <em>exact same mistakes</em> every time you ask it about a candidate.
+          Replacing an expensive exact solver inside a search loop with a fast approximate classifier or short-time simulation introduces a subtle hazard. Unlike independent hardware noise, a fixed surrogate repeats the <em>exact same misclassifications</em> every time a candidate is queried.
         </p>
         <p>
-          Quantum search works by amplifying every candidate marked &ldquo;yes&rdquo; equally. If the real target makes up $0.1\%$ of the list ($1$ in $1{,}000$), and our fast shortcut mistakenly flags $5\%$ of ordinary points ($50$ in $1{,}000$), then false alarms outnumber real hits by 50 to 1. Quantum search dutifully boosts all 50 decoys, forcing us to run dozens of expensive exact checks just to throw away false alarms. Click the four buttons in Figure&nbsp;1 (or click <strong>(i) Explain figure</strong>) to watch that tipping cliff in action.
+          Amplitude amplification boosts every candidate flagged by the predicate equally. When genuine targets occupy $0.1\%$ of the library ($1$ in $1{,}000$) and a surrogate flags $5\%$ of ordinary points ($50$ in $1{,}000$), decoys outnumber true targets by 50 to 1. Amplifying that noisy set forces dozens of wasted exact verifications per true hit. Figure&nbsp;1 tracks how false-positive dilution shifts query scaling and how often a small upfront sample misses a rare tail altogether.
         </p>
       </div>
 
       <figure class="essay-figure">
         <div class="figure-toolbar">
           <div class="toolbar-group">
-            <span class="toolbar-label">Shortcut accuracy:</span>
+            <span class="toolbar-label">Predicate noise:</span>
             <div class="pill-group" role="group" aria-label="Noise and rarity presets">
-              <button type="button" class="pill-btn accent active" data-lab1-preset="exact">Zero false alarms</button>
-              <button type="button" class="pill-btn accent" data-lab1-preset="at_rarity">False alarms = rarity</button>
-              <button type="button" class="pill-btn accent" data-lab1-preset="parity_cliff">10&times; more false alarms</button>
-              <button type="button" class="pill-btn accent" data-lab1-preset="noisy_5pct">5% false alarms</button>
+              <button type="button" class="pill-btn accent active" data-lab1-preset="exact">Exact (0%)</button>
+              <button type="button" class="pill-btn accent" data-lab1-preset="at_rarity">At rarity</button>
+              <button type="button" class="pill-btn accent" data-lab1-preset="parity_cliff">10&times; rarity</button>
+              <button type="button" class="pill-btn accent" data-lab1-preset="noisy_5pct">5% false positives</button>
             </div>
           </div>
           <span data-guide-target="search-lab1"></span>
         </div>
 
         <details class="param-drawer">
-          <summary>Adjust library size, target rarity, false-alarm rate, and upfront test sample size</summary>
+          <summary>Library size, target rarity, error rates, and pilot sample size</summary>
           <div class="sliders-grid">
             <label class="slider-box">
-              <span class="slider-head"><span>Candidate list size $N$</span><span class="mono-val" id="l1-n-val">10,000</span></span>
+              <span class="slider-head"><span>Library size $N$</span><span class="mono-val" id="l1-n-val">10,000</span></span>
               <input type="range" id="l1-n-slider" min="3" max="6" step="0.05" value="4">
-              <span class="slider-sub">From 1,000 up to 1,000,000 candidates</span>
+              <span class="slider-sub">1,000 to 1,000,000 candidates</span>
             </label>
             <label class="slider-box">
-              <span class="slider-head"><span>Target rarity $p = M/N$</span><span class="mono-val" id="l1-p-val">0.0010 (M = 10)</span></span>
+              <span class="slider-head"><span>Target fraction $p = M/N$</span><span class="mono-val" id="l1-p-val">0.0010 (M = 10)</span></span>
               <input type="range" id="l1-p-slider" min="-4" max="-1" step="0.05" value="-3">
-              <span class="slider-sub">Share of true hits ($0.01\%$ to $10\%$)</span>
+              <span class="slider-sub">Share of true targets ($0.01\%$ to $10\%$)</span>
             </label>
             <label class="slider-box">
-              <span class="slider-head"><span>False-alarm rate $\eta_{\mathrm{fp}}$</span><span class="mono-val" id="l1-fp-val">0.0000</span></span>
+              <span class="slider-head"><span>False-positive rate $\eta_{\mathrm{fp}}$</span><span class="mono-val" id="l1-fp-val">0.0000</span></span>
               <input type="range" id="l1-fp-slider" min="0" max="500" step="1" value="0">
-              <span class="slider-sub">Boring points misflagged as hits (0% to 5%)</span>
+              <span class="slider-sub">Unmarked points misflagged as hits (0% to 5%)</span>
             </label>
             <label class="slider-box">
-              <span class="slider-head"><span>Missed-hit rate $\eta_{\mathrm{fn}}$</span><span class="mono-val" id="l1-fn-val">0.0%</span></span>
+              <span class="slider-head"><span>False-negative rate $\eta_{\mathrm{fn}}$</span><span class="mono-val" id="l1-fn-val">0.0%</span></span>
               <input type="range" id="l1-fn-slider" min="0" max="20" step="1" value="0">
-              <span class="slider-sub">True hits overlooked (adds no false decoys)</span>
+              <span class="slider-sub">Missed targets (introduces no decoys)</span>
             </label>
             <label class="slider-box">
-              <span class="slider-head"><span>Upfront test sample $n$</span><span class="mono-val" id="l1-pilot-val">256</span></span>
+              <span class="slider-head"><span>Pilot sample size $n$</span><span class="mono-val" id="l1-pilot-val">256</span></span>
               <input type="range" id="l1-pilot-slider" min="16" max="4096" step="16" value="256">
-              <span class="slider-sub">Random draws used to guess an unknown cutoff</span>
+              <span class="slider-sub">Initial random draws for threshold calibration</span>
             </label>
           </div>
         </details>
 
-        <div class="visual-color-key" aria-label="Color key for Figure 1">
-          <span class="key-title">Color key:</span>
-          <span class="key-item"><span class="key-swatch slate"></span>Gray = Blind random guessing</span>
-          <span class="key-item"><span class="key-swatch blue"></span>Blue = Quantum search (zero false alarms)</span>
-          <span class="key-item"><span class="key-swatch emerald"></span>Green = Early-restart quantum search</span>
-          <span class="key-item"><span class="key-swatch coral"></span>Red = Quantum search slowed by false alarms</span>
-          <span class="key-item"><span class="key-swatch orange"></span>Orange = Share of flagged hits that are genuine</span>
+        <div class="visual-color-key" aria-label="Legend for Figure 1">
+          <span class="key-title">Legend:</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Random search</span>
+          <span class="key-item"><span class="key-swatch blue"></span>Exact quantum search</span>
+          <span class="key-item"><span class="key-swatch emerald"></span>Early-restart quantum</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Noisy quantum search</span>
+          <span class="key-item"><span class="key-swatch orange"></span>True-hit purity</span>
         </div>
 
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">a. Average checks needed to find one real hit</span>
+              <span class="viewport-title">a. Expected verified evaluations to first hit</span>
               <span class="viewport-tag" id="l1-scaling-badge">Quantum search: 17.6&times; fewer checks</span>
             </div>
             <canvas id="lab1-scaling-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Log-log query scaling of classical random, exact BBHT, Zalka early-restart, and noisy BBHT across target rarity p"></canvas>
             <div class="viewport-foot">
-              <span>Lower curve = fewer verified checks required</span>
-              <span>Diamonds: measured across 875 real simulation pools</span>
+              <span>Lower curves require fewer verified evaluations</span>
+              <span>Diamonds mark 875 finite-pool benchmark runs</span>
             </div>
           </div>
 
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">b. Share of true hits &amp; chance a small sample misses rare targets</span>
-              <span class="viewport-tag orange" id="l1-purity-badge">True-hit share: 100.0%</span>
+              <span class="viewport-title">b. True-hit purity &amp; pilot tail-miss probability</span>
+              <span class="viewport-tag orange" id="l1-purity-badge">Purity: 100.0%</span>
             </div>
             <canvas id="lab1-purity-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Static purity cliff versus noise-to-rarity ratio and pilot tail-miss probability versus pilot budget"></canvas>
             <div class="viewport-foot">
-              <span>Top: false alarms must stay rarer than real targets</span>
-              <span>Bottom: catching a 0.1% tail 90% of the time needs ~2,302 samples</span>
+              <span>False positives must stay below target rarity</span>
+              <span>90% capture of a 0.1% tail requires 2,302 pilot draws</span>
             </div>
           </div>
         </div>
@@ -286,104 +286,104 @@
       </figure>
     </section>
 
-    <!-- SECTION 2: TESTING A FAST SHORTCUT ON REAL MATERIALS & QUANTUM CHIPS -->
+    <!-- SECTION 2: PILOT-GUIDED ROUTING ON MATERIALS & QUANTUM HARDWARE -->
     <section id="lab-saddles" class="essay-chapter">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">Smart Routing on Real Materials &amp; Quantum Chips</span>
-        <h2>Testing a fast shortcut on 24 samples before trusting it</h2>
+        <span class="chapter-eyebrow">Transition-State Chemistry &amp; Hardware</span>
+        <h2>Validating a surrogate on 24 pilot samples before committing the budget</h2>
         <p>
-          In real materials discovery, atoms in a battery crystal or chemical catalyst move from one stable pocket to another by climbing over an energy pass (a saddle, just like the 3D mountain pass at the top of this page). A fast machine-learned energy model can guess the height of that pass in milliseconds. When those quick guesses line up well with full quantum-chemistry calculations, classical surrogate search rides those hints directly to low-barrier pathways.
+          In materials discovery, ions inside a battery crystal or reactants on a catalyst surface move between stable minima by crossing an energy saddle. Machine-learned interatomic potentials estimate those saddle heights in milliseconds. When their rankings track full quantum-chemistry calculations closely, classical Gaussian-process surrogates locate low-barrier pathways efficiently.
         </p>
         <p>
-          Sometimes, however, the fast guesser misjudges the true barrier height, or the desired target is a multi-direction pass or a wide flat ridge where smooth curve-fitting gets lost. Rather than guessing blindly which tool to use, our method runs <strong>24 quick test checks first</strong> (and counts all 24 inside its budget). Those 24 checks measure whether the fast shortcut actually lines up with reality, automatically picking the right search tool <strong>93.5% of the time</strong> across 55,616 real chemical pathways from <em>MaterialsSaddles</em>. Use the buttons on the right of Figure&nbsp;2 to switch between real battery barrier heights and our live circuit measurements on 156-qubit IBM quantum processors.
+          When the surrogate misjudges true barriers, or when targets involve higher-order saddles and flat catalytic ridges, smooth surrogate models lose their way. Rather than choosing an algorithm blindly, our method evaluates <strong>24 upfront pilot samples</strong> (counted inside the total budget) to test surrogate alignment directly. Across 55,616 real pathways from <em>MaterialsSaddles</em>, this blind pilot routes accurately <strong>93.5% of the time</strong>. Figure&nbsp;2 pairs those material routing benchmarks with battery barrier heights and live 156-qubit IBM Heron circuit measurements.
         </p>
       </div>
 
       <figure class="essay-figure">
         <div class="figure-toolbar">
           <div class="toolbar-group">
-            <span class="toolbar-label">Material challenge:</span>
+            <span class="toolbar-label">Task:</span>
             <div class="pill-group" role="tablist" aria-label="MaterialsSaddles task">
               <button type="button" class="pill-btn accent active" data-saddles-task="T1">Battery pathways</button>
               <button type="button" class="pill-btn accent" data-saddles-task="T2">Catalyst surfaces</button>
-              <button type="button" class="pill-btn accent" data-saddles-task="T3">Where fast guesses miss</button>
-              <button type="button" class="pill-btn accent" data-saddles-task="T4">Multi-direction passes</button>
-              <button type="button" class="pill-btn accent" data-saddles-task="T5">Flat energy ridges</button>
+              <button type="button" class="pill-btn accent" data-saddles-task="T3">Surrogate mismatch</button>
+              <button type="button" class="pill-btn accent" data-saddles-task="T4">Multi-direction saddles</button>
+              <button type="button" class="pill-btn accent" data-saddles-task="T5">Flat catalytic ridges</button>
             </div>
           </div>
           <div class="toolbar-group">
             <div class="pill-group" role="tablist" aria-label="Right panel view">
-              <button type="button" class="pill-btn active" data-saddles-right="morse">Energy barrier heights</button>
-              <button type="button" class="pill-btn" data-saddles-right="qpu">IBM quantum chip runs</button>
+              <button type="button" class="pill-btn active" data-saddles-right="morse">Barrier staircase</button>
+              <button type="button" class="pill-btn" data-saddles-right="qpu">IBM Heron runs</button>
             </div>
             <span data-guide-target="search-lab2"></span>
           </div>
         </div>
 
-        <div class="visual-color-key" aria-label="Color key for Figure 2">
-          <span class="key-title">Color key:</span>
-          <span class="key-item"><span class="key-swatch blue"></span>Dark blue = Our 24-sample automatic router</span>
-          <span class="key-item"><span class="key-swatch teal"></span>Teal = Fast classical surrogate (GP-LCB)</span>
-          <span class="key-item"><span class="key-swatch coral"></span>Red = Unverified noisy-shortcut quantum search</span>
-          <span class="key-item"><span class="key-swatch slate"></span>Gray = Space-filling / random baselines</span>
+        <div class="visual-color-key" aria-label="Legend for Figure 2">
+          <span class="key-title">Legend:</span>
+          <span class="key-item"><span class="key-swatch blue"></span>Pilot-guided router</span>
+          <span class="key-item"><span class="key-swatch teal"></span>Classical surrogate (GP-LCB)</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Unverified noisy quantum</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Space-filling &amp; random</span>
         </div>
 
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
               <span class="viewport-title" id="l2-left-title">a. Battery ion-hopping pathways (33,087 pathways)</span>
-              <span class="viewport-tag" id="l2-route-badge">Chosen tool: Surrogate search</span>
+              <span class="viewport-tag" id="l2-route-badge">Selected policy: Surrogate search</span>
             </div>
             <canvas id="lab2-routing-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Mean verified queries and solve rates across ten search policies on the selected MaterialsSaddles task"></canvas>
             <div class="viewport-foot">
-              <span>Shorter bar = fewer verified checks (24 test checks included)</span>
-              <span>Percentage on right = pools solved within 384 checks</span>
+              <span>Shorter bars indicate fewer evaluations (24 pilot checks included)</span>
+              <span>Right percentages show pools solved within 384 evaluations</span>
             </div>
           </div>
 
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title" id="l2-right-title">Energy barrier heights across 33,087 battery pathways</span>
+              <span class="viewport-title" id="l2-right-title">b. Energy barrier heights across 33,087 battery pathways</span>
               <span class="viewport-tag orange" id="l2-right-badge">0.76 eV &rarr; 1.50 eV</span>
             </div>
             <canvas id="lab2-right-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Morse index population and median barrier staircase or live IBM Kingston and Marrakesh QPU Grover and ZXZ stabilizer results"></canvas>
             <div class="viewport-foot">
-              <span id="l2-right-foot-l">Crowded multi-direction passes push energy barriers higher</span>
-              <span id="l2-right-foot-r">k=8 reaches 1.87 eV median barrier</span>
+              <span id="l2-right-foot-l">Crowding raises barriers for higher-order saddles</span>
+              <span id="l2-right-foot-r">Index-8 saddles reach 1.87 eV median barrier</span>
             </div>
           </div>
         </div>
 
         <div class="readout-strip">
           <div class="readout-box">
-            <span class="readout-label">24-Sample Shortcut Alignment</span>
+            <span class="readout-label">24-Sample Surrogate Alignment</span>
             <span class="readout-value good" id="l2-stat-rho">0.987</span>
-            <span class="readout-note" id="l2-stat-q1">Top-quartile miss rate: 0.0% &middot; &rho;_NN = 0.452</span>
+            <span class="readout-note" id="l2-stat-q1">Best-quarter misses: 0.0% &middot; neighbor smoothness: 0.452</span>
           </div>
           <div class="readout-box">
-            <span class="readout-label">Automatic Choice &amp; Accuracy</span>
-            <span class="readout-value good" id="l2-stat-decision">GP-LCB (92.2%)</span>
-            <span class="readout-note" id="l2-stat-overall">93.53% right choices across all 649 runs</span>
+            <span class="readout-label">Selected Policy &amp; Accuracy</span>
+            <span class="readout-value good" id="l2-stat-decision">Surrogate search (92.2%)</span>
+            <span class="readout-note" id="l2-stat-overall">93.53% routing accuracy across 649 runs</span>
           </div>
           <div class="readout-box">
-            <span class="readout-label">Smart Router vs. Fixed Surrogate</span>
-            <span class="readout-value" id="l2-stat-gain">34.1 vs. 34.2 queries</span>
-            <span class="readout-note" id="l2-stat-solve">100% solve vs. 100% GP-LCB (Noisy BBHT: 58.6)</span>
+            <span class="readout-label">Router vs. Fixed Surrogate</span>
+            <span class="readout-value" id="l2-stat-gain">34.1 vs. 34.2 checks</span>
+            <span class="readout-note" id="l2-stat-solve">100% solved vs. 100% surrogate</span>
           </div>
           <div class="readout-box">
-            <span class="readout-label">Live 156-Qubit IBM Quantum Chips</span>
-            <span class="readout-value good" id="l2-stat-qpu">88&times; &amp; 35&times; clearer</span>
-            <span class="readout-note">3-angle quantum readout separates pass shapes</span>
+            <span class="readout-label">156-Qubit IBM Heron Chips</span>
+            <span class="readout-value good" id="l2-stat-qpu">88&times; &amp; 35&times; separation</span>
+            <span class="readout-note">Three-basis Pauli readout vs. Z-only</span>
           </div>
         </div>
 
         <figcaption class="figure-caption" id="l2-callout">
-          On battery pathways where the fast AI guesser lines up well ($\rho_s = 0.987$), the 24 test checks stay with classical surrogate search ($34.1$ checks vs. $184.1$ for random guessing). Click &ldquo;Multi-direction passes&rdquo; or &ldquo;Flat energy ridges&rdquo; above to see the 24 test checks detect shortcut breakdown and switch automatically.
+          On battery pathways where the fast surrogate aligns closely with verified barriers, the 24-sample pilot keeps search on classical GP-LCB ($34.1$ evaluations versus $184.1$ for random search). On misaligned, higher-order, and flat-ridge tasks, the pilot detects surrogate failure and switches automatically.
         </figcaption>
       </figure>
 
       <details class="ledger-details">
-        <summary>View recorded IBM Kingston and IBM Marrakesh quantum hardware runs</summary>
+        <summary>IBM Kingston and IBM Marrakesh hardware run log</summary>
         <div class="table-scroll">
           <table class="data-table">
             <thead>
@@ -434,56 +434,56 @@
         </div>
 
         <details class="param-drawer">
-          <summary>Adjust quantum gate clock speed, parallel CPU cores $P$, and classical ODE solver speed</summary>
+          <summary>Clock speed, CPU parallelism, and classical solver assumptions</summary>
           <div class="sliders-grid">
             <label class="slider-box">
-              <span class="slider-head"><span>Quantum $T$-gate clock speed</span><span class="mono-val" id="l3-clock-val">1.00 &mu;s</span></span>
+              <span class="slider-head"><span>Quantum $T$-gate clock</span><span class="mono-val" id="l3-clock-val">1.00 &mu;s</span></span>
               <input type="range" id="l3-clock-slider" min="-7" max="-5" step="0.05" value="-6">
               <span class="slider-sub">100 ns optimistic to 10 &mu;s conservative (1 &mu;s baseline)</span>
             </label>
             <label class="slider-box">
-              <span class="slider-head"><span>Parallel classical CPU cores $P$</span><span class="mono-val" id="l3-cores-val">1 core</span></span>
+              <span class="slider-head"><span>Parallel CPU cores $P$</span><span class="mono-val" id="l3-cores-val">1 core</span></span>
               <input type="range" id="l3-cores-slider" min="1" max="144" step="1" value="1">
-              <span class="slider-sub">From 1 core up to a 144-core compute node</span>
+              <span class="slider-sub">1 core to a 144-core compute node</span>
             </label>
             <label class="slider-box">
-              <span class="slider-head"><span>Classical chaos baseline</span><span class="mono-val" id="l3-m4cpu-val">62.5 ms fixed RK4</span></span>
+              <span class="slider-head"><span>Classical chaos integrator</span><span class="mono-val" id="l3-m4cpu-val">62.5 ms fixed RK4</span></span>
               <input type="range" id="l3-m4cpu-slider" min="0" max="1" step="1" value="0">
-              <span class="slider-sub">Compare fixed-step RK4 (62.5 ms) vs. adaptive DOP853 (2.8 ms)</span>
+              <span class="slider-sub">Fixed-step RK4 (62.5 ms) vs. adaptive DOP853 (2.8 ms)</span>
             </label>
           </div>
         </details>
 
-        <div class="visual-color-key" aria-label="Color key for Figure 3">
-          <span class="key-title">Color key:</span>
-          <span class="key-item"><span class="key-swatch blue"></span>Blue = Algebraic formula circuit</span>
-          <span class="key-item"><span class="key-swatch teal"></span>Teal = 2D trajectory + recursive erasing</span>
-          <span class="key-item"><span class="key-swatch orange"></span>Orange = 4D chaotic trajectory circuit</span>
-          <span class="key-item"><span class="key-swatch coral"></span>Red dashed = Sequential table lookup (never catches up)</span>
+        <div class="visual-color-key" aria-label="Legend for Figure 3">
+          <span class="key-title">Legend:</span>
+          <span class="key-item"><span class="key-swatch blue"></span>Algebraic formula circuit</span>
+          <span class="key-item"><span class="key-swatch teal"></span>2D trajectory with checkpointing</span>
+          <span class="key-item"><span class="key-swatch orange"></span>4D chaotic trajectory circuit</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Serial table lookup (no parity)</span>
         </div>
 
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">a. Quantum runtime divided by classical runtime (below 1 = quantum faster)</span>
-              <span class="viewport-tag orange" id="l3-crossover-badge">log10(N*) = 17.1</span>
+              <span class="viewport-title">a. Quantum-to-classical runtime ratio</span>
+              <span class="viewport-tag orange" id="l3-crossover-badge">Break-even near 10&sup1;&sup7; items</span>
             </div>
             <canvas id="lab3-breakeven-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Log-log wall-clock runtime ratio of fault-tolerant reversible oracles and unary QROM across pool size N"></canvas>
             <div class="viewport-foot">
-              <span>Above dashed line (1): classical computer finishes sooner</span>
-              <span>Red dashed: sequential table lookup never catches up</span>
+              <span>Curves above unity favor classical CPUs in wall-clock time</span>
+              <span>Serial table lookup diverges without crossing unity</span>
             </div>
           </div>
 
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">b. Forward-and-backward scratchpad erasing (Bennett pebbling)</span>
-              <span class="viewport-tag" id="l3-bennett-badge">n=7: 941,192 steps, 23 registers</span>
+              <span class="viewport-title">b. Recursive Bennett checkpointing for reversible ODE steps</span>
+              <span class="viewport-tag" id="l3-bennett-badge">n = 7: 941,192 steps, 23 registers</span>
             </div>
             <canvas id="lab3-bennett-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Verified radix-4 Bennett pebbling step count and memory registers compared with unpebbled trajectories"></canvas>
             <div class="viewport-foot">
-              <span>Keeps qubit memory tiny (23 registers for 16,384 time steps)</span>
-              <span>Even parallel table lookup stays &gt;75,000&times; slower</span>
+              <span>Logarithmic memory: 23 registers for 16,384 time steps</span>
+              <span>Even parallel table lookup remains over 75,000&times; slower</span>
             </div>
           </div>
         </div>
@@ -520,10 +520,10 @@
     <!-- PAPER FIGURES -->
     <section id="gallery" class="essay-chapter">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">Figures From the Paper</span>
-        <h2>Browse and zoom every figure with plain-English guides</h2>
+        <span class="chapter-eyebrow">Manuscript Figures</span>
+        <h2>Figures from the paper</h2>
         <p>
-          Click any figure card to view the full-resolution graphic, or hover and click <strong>(i) Explain figure</strong> on any card to open the split-screen zoomed visual walkthrough.
+          All ten figures from the manuscript, each accompanied by an interactive panel-by-panel breakdown.
         </p>
       </div>
       <div class="gallery-grid" id="search-gallery-grid"></div>
@@ -559,7 +559,7 @@
       <div class="companion-nav">
         <div class="companion-nav-text">
           <strong>Continue to Part II &middot; QC PRISM Atlas</strong>
-          Finding one tipping point is just the start. Part&nbsp;II shows how to map an entire control space, keep border brackets alive when boxes split, and prevent smooth curves from inventing fake spikes.
+          Certifying one rare point is only the first step. Part&nbsp;II maps full parameter spaces, preserves witness brackets across spatial box splits, and prevents spurious waveform ringing across abrupt jumps.
         </div>
         <a class="resource-link primary" href="/projects/qc-prism-atlas/">Explore Part II: Atlas &rarr;</a>
       </div>
