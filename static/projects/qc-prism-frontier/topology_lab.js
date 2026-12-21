@@ -523,16 +523,16 @@
     }
     var dbEl = byId("topo-stat-db");
     if (dbEl) {
-      dbEl.textContent = "d_B = " + topo.bars.dB.toFixed(4);
+      dbEl.textContent = topo.bars.dB.toFixed(4) + " error";
       dbEl.className = "topo-metric-num " + (topo.bars.dB < 0.035 ? "good" : "warn");
     }
-    setText("topo-stat-lap", "\u03bb_min\u207a = " + topo.bars.lam.toFixed(4));
+    setText("topo-stat-lap", "\u03bb\u207a = " + topo.bars.lam.toFixed(4));
     var rawE = Math.max(1, topo.edges.length);
     var pctCollapsed = state.method === "co_frontier" ? Math.round((100 * topo.collapsedCount) / rawE) : 0;
     setText(
       "topo-stat-edges",
       state.method === "co_frontier"
-        ? (topo.keptEdges.length + " kept (" + pctCollapsed + "% collapsed)")
+        ? (topo.keptEdges.length + " kept (" + pctCollapsed + "% trimmed)")
         : (topo.edges.length + " edges (" + topo.crossCount + " cross-gap)")
     );
 
@@ -540,23 +540,23 @@
       setText(
         "topo-callout",
         state.method === "co_frontier"
-          ? "Co-oriented Rips rejects edges whose crossing chords point in opposite directions (u_i \u00b7 u_j \u2264 0.15). Across 360 concentric clouds, it recovers (\u03b2\u2080, \u03b2\u2081) = (2, 2) on all 96 narrow-gap clouds, while GUDHI-style flag edge collapse removes 90.5% of redundant edges with zero diagram change (d_B = 0)."
-          : "Proximity-only Alpha and Vietoris\u2013Rips filtrations connect opposing walls as soon as 2r exceeds the inter-sheet gap g, merging the two circles into one filled ring (\u03b2\u2081 drops from 2 to 1) and stiffening \u03bb_min\u207a(\u0394\u2081)."
+          ? "Direction-aware Frontier connects discs only when their crossing arrows point the same way. Across 360 concentric-ring tests, it recovers the exact count of 2 pieces and 2 closed loops on all 96 narrow-gap cases, while trimming 90.5% of redundant triangles with zero change to the loop barcode."
+          : "Distance-only methods connect opposite walls as soon as ball diameter 2r exceeds the narrow gap g, fusing two separate circles into one blob (closed-loop count drops from 2 to 1)."
       );
     } else if (state.scenario === "quantum_spt") {
       setText(
         "topo-callout",
         state.method === "co_frontier"
-          ? "On the three-loop quantum SPT benchmark (288 runs), Quantum Frontier seeds the rare pocket via BBHT, resolves \u2124\u2082 SPT order with normal-projected Fisher stabilizers, and shrinks brackets via IQAE to reach d_B = 0.0278 (4.0\u00d7 lower than classical shots with an alpha complex)."
+          ? "On the three-loop quantum phase map (288 runs), Quantum Frontier finds the small rare island via coherent search, tells phases apart with smart multi-qubit stabilizers, and pinches borders via amplitude estimation to cut loop-barcode error 4.0\u00d7 (0.0278 vs. 0.1100)."
           : (state.method === "unoriented_alpha"
-            ? "Classical random screening with Bernoulli shots and an unoriented alpha complex misses rare topological islands at modest budgets and bridges the narrow g = 0.024 SPT doublet (d_B = 0.1100)."
-            : "Single-site Z shots have identical statistics across the \u2124\u2082 Cluster-Ising transition, while a Fubini\u2013Study metric-peak detector falsely flags the open-gap avoided-crossing ridge (d_B = 0.1220).")
+            ? "Classical random sampling with standard distance-only balls misses the small rare island at modest budgets and bridges across the narrow 0.024 quantum doublet (barcode error 0.1100)."
+            : "Fixed North-South (Z) measurements give identical coin-flip statistics on both sides of the cluster phase boundary, while a metric speed-bump detector fires false alarms along open avoided crossings (barcode error 0.1220).")
       );
     } else {
-      var tier = state.gapOrTier < 0.048 ? "T\u2081 = 80" : (state.gapOrTier < 0.086 ? "T\u2082 = 240" : "T\u2083 = 960");
+      var tier = state.gapOrTier < 0.048 ? "short run (T = 80)" : (state.gapOrTier < 0.086 ? "medium run (T = 240)" : "long run (T = 960)");
       setText(
         "topo-callout",
-        "At horizon " + tier + ", raw archive records |\u2130_T| grow monotonically while overturned preturbulent brackets leave \ud835\udce6_T (\ud835\udce6_{T\u2081} \u2288 \ud835\udce6_{T\u2083}, Proposition 7.11). Dynamic zigzag vineyard updates prune the spurious transient loop (\u03b2\u2081: 2 \u2192 1, d_B: 0.0391 \u2192 0.0235 across 96 runs)."
+        "At " + tier + ", short simulations temporarily mistake long-lived swirling in the Lorenz system for permanent chaos, creating an extra fake loop. Running longer double-checks prunes away those temporary borders via dynamic zigzag updates, restoring the true single loop (loop count drops from 2 to 1 and barcode error improves from 0.0391 to 0.0235 across 96 runs)."
       );
     }
   }

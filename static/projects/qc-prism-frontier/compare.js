@@ -430,7 +430,7 @@
     sobol: "Space-filling samples cover the domain evenly but spend most queries far from the boundary. Links between nearby crossings carry no orientation, so a link across a narrow gap looks the same as a link along a sheet.",
     zhao_single_seed: "Continuing from a single seed follows one connected branch of the boundary. Pieces of the boundary that the path never touches are not found, however long the continuation runs."
   };
-  var WHY_FRONTIER = "Frontier links two crossings only when their signed chords agree in orientation, so sheets on opposite sides of a gap are not joined. It also keeps drawing global edges, so components far from the first crossing are found, and it keeps unresolved collars open in U instead of closing them.";
+  var WHY_FRONTIER = "Frontier links two crossings only when their signed arrows point the same way, so walls on opposite sides of a narrow gap never stick together. It also tests periodic global segments to discover separate islands far from the first seed, and marks unfinished tips honestly as open fronts instead of guessing.";
 
   function benchData(DATA) { return DATA.side_by_side ? DATA.side_by_side[cmp.bench] : null; }
 
@@ -606,13 +606,13 @@
     box.replaceChildren();
     function better(a, b, lower) { return lower ? a < b : a > b; }
     var dH = mm.hausdorff, lc = mm.lc;
-    metricCell(box, "Hausdorff d_H", fmt(dH, 4), other && better(dH, other.hausdorff, true) ? "good" : "");
-    metricCell(box, "Coverage LC", fmt(lc, 3), other && better(lc, other.lc, false) ? "good" : "");
+    metricCell(box, "Boundary error", fmt(dH, 4), other && better(dH, other.hausdorff, true) ? "good" : "");
+    metricCell(box, "Border covered", fmt(lc, 3), other && better(lc, other.lc, false) ? "good" : "");
     if (!isGS) {
-      metricCell(box, "Components found", fmt(mm.component_recall, 2), other && better(mm.component_recall, other.component_recall, false) ? "good" : "");
-      metricCell(box, "Incorrect links", fmt(mm.incorrect_connections, 0), other && better(mm.incorrect_connections, other.incorrect_connections, true) ? "good" : "");
+      metricCell(box, "Islands found", fmt(mm.component_recall, 2), other && better(mm.component_recall, other.component_recall, false) ? "good" : "");
+      metricCell(box, "False bridges", fmt(mm.incorrect_connections, 0), other && better(mm.incorrect_connections, other.incorrect_connections, true) ? "good" : "");
     } else {
-      metricCell(box, "Precision BP", fmt(mm.bp, 3), other && better(mm.bp, other.bp, false) ? "good" : "");
+      metricCell(box, "Border precision", fmt(mm.bp, 3), other && better(mm.bp, other.bp, false) ? "good" : "");
     }
   }
 
@@ -625,11 +625,11 @@
       var fWins = lower ? a < b : a > b;
       (fWins ? win : lose).push(name + " " + fmt(a, d) + " versus " + fmt(b, d));
     }
-    cmpv("d_H", mf.hausdorff, mp.hausdorff, true, 4);
-    cmpv("coverage", mf.lc, mp.lc, false, 3);
+    cmpv("boundary error", mf.hausdorff, mp.hausdorff, true, 4);
+    cmpv("border covered", mf.lc, mp.lc, false, 3);
     if (!isGS) {
-      cmpv("components found", mf.component_recall, mp.component_recall, false, 2);
-      cmpv("incorrect links", mf.incorrect_connections, mp.incorrect_connections, true, 0);
+      cmpv("islands found", mf.component_recall, mp.component_recall, false, 2);
+      cmpv("false bridges", mf.incorrect_connections, mp.incorrect_connections, true, 0);
     } else {
       cmpv("precision", mf.bp, mp.bp, false, 3);
     }

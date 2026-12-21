@@ -96,7 +96,7 @@
       </div>
       <canvas id="hero-atlas-canvas" class="hero-canvas canvas-probe" width="700" height="360" aria-label="Unseen chemical Brusselator parameter plane on the left and live RK4 reactant phase orbit on the right"></canvas>
       <div class="teaser-readout">
-        <span id="hero-atlas-left">Brusselator (a, b) = (1.15, 2.90) &middot; &tau;_relax = 3.5 s</span>
+        <span id="hero-atlas-left">Chemical settings (a, b) = (1.15, 2.90) &middot; settling time = 3.5</span>
         <span id="hero-atlas-right">Limit cycle &middot; Corroborated</span>
       </div>
       <figcaption class="teaser-caption">
@@ -106,6 +106,24 @@
   </section>
 
   <main class="essay-main">
+
+    <aside class="plain-summary-card" aria-label="30-second plain-English summary">
+      <span class="plain-summary-kicker">In Plain English &middot; The Story in 30 Seconds</span>
+      <div class="plain-summary-grid">
+        <div class="plain-summary-item">
+          <strong>1. The everyday problem</strong>
+          <p>Mapping all the behaviors of a physical or biological system (resting, pulsing, frequency-locked, or chaotic) and its sharp tipping borders when you can afford only a few hundred simulations.</p>
+        </div>
+        <div class="plain-summary-item">
+          <strong>2. Two traps that fool standard mappers</strong>
+          <p>First, dividing a mixed box in half puts opposite behaviors into separate child boxes, erasing border memory. Second, draping one smooth curve over a sharp jump invents fake ghost spikes in quiet zones.</p>
+        </div>
+        <div class="plain-summary-item">
+          <strong>3. Our two-memory solution</strong>
+          <p>Store confirmed opposite-side pairs in a separate border notebook that survives box splits ($3.19$ saved brackets vs. $0.00$ across all 9 baselines), and fit separate curves on each side ($2.44\times$ lower near-border error).</p>
+        </div>
+      </div>
+    </aside>
 
     <section class="essay-chapter" id="abstract">
       <div class="essay-prose">
@@ -162,7 +180,7 @@
             </div>
           </div>
           <div class="toolbar-group">
-            <button type="button" class="toggle-ledger-btn" id="atlas-ledger-toggle">Witness Ledger W: ON (Split-Invariant)</button>
+            <button type="button" class="toggle-ledger-btn" id="atlas-ledger-toggle">Border Notebook (Witness Ledger): ON</button>
             <span data-guide-target="atlas-lab1"></span>
           </div>
         </div>
@@ -181,11 +199,19 @@
           <div id="atlas-pin-presets" class="pill-group" aria-label="Trajectory presets"></div>
         </div>
 
+        <div class="visual-color-key" aria-label="Color key for Figure 1">
+          <span class="key-title">Color key:</span>
+          <span class="key-item"><span class="key-swatch blue"></span>Blue = Quiet steady balance</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Coral / Teal = Repeating oscillation</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Gray strip = Slow undecided border (double-checked)</span>
+          <span class="key-item"><span class="key-swatch gold"></span>Gold chords = Saved border brackets in separate notebook</span>
+        </div>
+
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title" id="a1-left-title">a. Control map $\Theta$: Brusselator $(a, b)$</span>
-              <span class="viewport-tag" id="a1-ledger-badge">W ON &middot; 6 contracted brackets</span>
+              <span class="viewport-title" id="a1-left-title">Control settings: Chemical oscillator $(a, b)$</span>
+              <span class="viewport-tag" id="a1-ledger-badge">Border notebook ON &middot; 6 pinched brackets</span>
             </div>
             <canvas id="atlas-dual-canvas" class="lab-canvas tall canvas-probe" width="580" height="415" aria-label="Dual parameter space with adaptive box partition, persistent witness chords, and interactive probe"></canvas>
             <div class="viewport-foot">
@@ -268,8 +294,8 @@
 
         <div class="inline-sliders">
           <label class="slider-box">
-            <span class="slider-head"><span>Test position across the border $s \in [0, 1]$</span><span class="mono-val" id="a2-s-val">s = 0.34 (I = 0.314)</span></span>
-            <input type="range" id="a2-s-slider" min="0" max="100" step="1" value="34">
+            <span class="slider-head"><span>Test position across the border $s \in [0, 1]$</span><span class="mono-val" id="a2-s-val">s = 0.37 (I = 0.319)</span></span>
+            <input type="range" id="a2-s-slider" min="0" max="100" step="1" value="37">
             <span class="slider-sub">Slide from quiet rest on the left across the jump into spiking on the right</span>
           </label>
           <label class="slider-box">
@@ -279,11 +305,19 @@
           </label>
         </div>
 
+        <div class="visual-color-key" aria-label="Color key for Figure 2">
+          <span class="key-title">Color key:</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Black solid = True simulated signal</span>
+          <span class="key-item"><span class="key-swatch teal"></span>Teal solid = Our split-branch curve (no fake spikes)</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Red dashed = Single global smooth curve (fake ringing)</span>
+          <span class="key-item"><span class="key-swatch gold"></span>Amber band = Narrow border bracket (honest abstention)</span>
+        </div>
+
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
               <span class="viewport-title">a. Pulse height across the border: one global curve vs. split branches</span>
-              <span class="viewport-tag" id="a2-region-badge">Quiescent branch ($s &lt; s^-$)</span>
+              <span class="viewport-tag" id="a2-region-badge">Quiet resting side</span>
             </div>
             <canvas id="atlas-interp-amp-canvas" class="lab-canvas tall" width="580" height="415" aria-label="Tail amplitude profile across the transition comparing exact RK4, global smooth GP, naive linear blending, and witness-bracketed branch GP with selective abstention"></canvas>
             <div class="viewport-foot">
@@ -323,7 +357,7 @@
           </div>
           <div class="readout-box">
             <span class="readout-label">Other Surrogate Baselines</span>
-            <span class="readout-value">Treed 0.240 &middot; PQK 0.191</span>
+            <span class="readout-value">Tree GP 0.240 &middot; Quantum 0.191</span>
             <span class="readout-note">Routing quantum kernels by our brackets drops error to 0.152</span>
           </div>
         </div>
@@ -369,6 +403,12 @@
             </div>
             <span data-guide-target="atlas-lab3"></span>
           </div>
+        </div>
+
+        <div class="visual-color-key" aria-label="Color key for Figure 3">
+          <span class="key-title">Color key:</span>
+          <span class="key-item"><span class="key-swatch gold"></span>Gold / Teal star = Budgeted Evidence Atlas (Ours)</span>
+          <span class="key-item"><span class="key-swatch blue"></span>Blue / Gray = Published active-learning &amp; quantum-kernel baselines</span>
         </div>
 
         <div class="dual-viewport">

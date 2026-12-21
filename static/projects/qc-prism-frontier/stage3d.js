@@ -266,15 +266,18 @@
         var cz = Math.cos(m * 78.233) * 1.15;
         var sheetY = 0.48 * Math.sin(1.35 * cx + 0.6 * cz * cz) - 0.22 * cx * cz;
         var isHit = (m % 17 === 0);
+        var isFalseAlarm = !isHit && state.overlay && (m % 3 !== 0);
         var cy3 = isHit ? sheetY : (((m * 0.6180339) % 1) * 1.5 - 0.75);
         var cp = projectPoint(cx, cy3, cz, cam, vp);
         ctx.beginPath();
-        ctx.arc(cp.sx, cp.sy, isHit ? 5.2 : 2.3, 0, Math.PI * 2);
-        ctx.fillStyle = isHit ? "#fde047" : "rgba(148, 163, 184, 0.48)";
+        ctx.arc(cp.sx, cp.sy, isHit ? 5.6 : (isFalseAlarm ? 4.4 : 2.3), 0, Math.PI * 2);
+        ctx.fillStyle = isHit
+          ? "#fde047"
+          : (isFalseAlarm ? "rgba(251, 113, 133, 0.90)" : "rgba(148, 163, 184, 0.48)");
         ctx.fill();
-        if (isHit) {
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 1.4;
+        if (isHit || isFalseAlarm) {
+          ctx.strokeStyle = isHit ? "#ffffff" : "#fecdd3";
+          ctx.lineWidth = 1.3;
           ctx.stroke();
         }
       }
@@ -621,22 +624,67 @@
       cam.zoom = clamp(cam.zoom * (e.deltaY < 0 ? 1.08 : 0.93), 0.65, 1.85);
     }, { passive: false });
 
+    var SCENE_META = {
+      saddle: {
+        btn: "Overlay shortcut drift",
+        caption: "In a battery crystal, an ion (blue sphere) hops from one deep blue valley to another over the lowest gold pass (a saddle). Toggle 'Overlay shortcut drift' to see how a fast approximate guess warps the barrier height.",
+        legend: [["#38bdf8", "Hopping ion"], ["#facc15", "Gold mountain pass (saddle)"], ["#fb7185", "Warped shortcut mesh (when toggled)"]]
+      },
+      hopf3d: {
+        btn: "Add 5% false-alarm decoys",
+        caption: "Only points lying on the thin curved gold sheet trigger firing (rare hits); gray dots are ordinary settings. Toggle 'Add 5% false-alarm decoys' to watch red false alarms outnumber true gold hits across the 3D box.",
+        legend: [["#fde047", "True rare hits on tipping sheet"], ["#94a3b8", "Ordinary non-target settings"], ["#fb7185", "False-alarm decoys (when toggled)"]]
+      },
+      cliff: {
+        btn: "Show smooth-curve wobble",
+        caption: "Quiet rest (blue plain) jumps abruptly to tall oscillations (teal plateau). Toggle 'Show smooth-curve wobble' to see how a single smooth curve ripples across the cliff while our gold border brackets keep both sides separate.",
+        legend: [["#3b82f6", "Flat resting plain"], ["#14b8a6", "Oscillating plateau"], ["#facc15", "Pinched gold border brackets"]]
+      },
+      torus: {
+        btn: "Switch to chaotic winding",
+        caption: "Under periodic forcing, the neuron's voltage, recovery, and drive phase wind around a 3D donut (torus). Toggle 'Switch to chaotic winding' to compare a clean 3:1 locked rhythm (teal) against irregular chaos (coral).",
+        legend: [["#2dd4bf", "3:1 phase-locked closed loop"], ["#fb7185", "Chaotic winding orbit (when toggled)"]]
+      },
+      sheets: {
+        btn: "Show blind cross-gap bridges",
+        caption: "Two separate 3D boundary walls sit across a narrow corridor. Tracking which direction each wall faces (teal & violet arrows) prevents the false red cross-gap bridges that appear when you toggle 'Show blind cross-gap bridges'.",
+        legend: [["#5eead4", "Outer wall & outward arrows"], ["#c4b5fd", "Inner wall & inward arrows"], ["#fb7185", "Blind cross-gap errors (when toggled)"]]
+      },
+      chern: {
+        btn: "Show gold Berry phase loop",
+        caption: "In the 3D Qi-Wu-Zhang quantum insulator, band topology changes across four intersecting planes. Teal dots mark crossings localized by Frontier; toggle 'Show gold Berry phase loop' to display a topological phase loop.",
+        legend: [["#5eead4", "Localized plane crossings"], ["#38bdf8", "4 intersecting gap-closing planes"], ["#fde047", "Certified Berry phase loop (when toggled)"]]
+      }
+    };
+
+    var overlayBtn = document.getElementById("stage3d-overlay-btn");
+    var captionEl = document.querySelector(".stage3d-caption-text");
+
+    function syncSceneChrome() {
+      var meta = SCENE_META[state.mode];
+      if (!meta) return;
+      if (overlayBtn) overlayBtn.textContent = meta.btn;
+      if (captionEl) captionEl.textContent = meta.caption;
+      canvas.setAttribute("data-active-3d-mode", state.mode);
+    }
+
     document.querySelectorAll("[data-stage3d-mode]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.mode = btn.getAttribute("data-stage3d-mode");
         document.querySelectorAll("[data-stage3d-mode]").forEach(function (b) {
           b.classList.toggle("active", b === btn);
         });
+        syncSceneChrome();
       });
     });
 
-    var overlayBtn = document.getElementById("stage3d-overlay-btn");
     if (overlayBtn) {
       overlayBtn.addEventListener("click", function () {
         state.overlay = !state.overlay;
         overlayBtn.classList.toggle("active", state.overlay);
       });
     }
+    syncSceneChrome();
 
     var stereoBtn = document.getElementById("stage3d-stereo-btn");
     if (stereoBtn) {
@@ -720,6 +768,30 @@
           ctx.lineTo(halfW, h);
           ctx.stroke();
           cam.eyeOffset = 0;
+        }
+
+        // Draw crisp on-canvas 3D color legend strip in top-left corner
+        var activeMeta = SCENE_META[state.mode];
+        if (activeMeta && activeMeta.legend && !state.stereo && w >= 480) {
+          var leg = activeMeta.legend;
+          var ly0 = 14;
+          ctx.font = "600 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          for (var li = 0; li < leg.length; li++) {
+            var lblTxt = leg[li][1];
+            var boxW = ctx.measureText(lblTxt).width + 30;
+            var by = ly0 + li * 24;
+            ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+            ctx.fillRect(14, by, boxW, 20);
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(14, by, boxW, 20);
+            ctx.beginPath();
+            ctx.arc(24, by + 10, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = leg[li][0];
+            ctx.fill();
+            ctx.fillStyle = "#e2e8f0";
+            ctx.fillText(lblTxt, 34, by + 14);
+          }
         }
         ctx.restore();
       }

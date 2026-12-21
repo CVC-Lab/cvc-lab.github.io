@@ -601,7 +601,7 @@
       var names = ["Subthreshold response", "1:1 phase-locked spiking", "Higher-period locking", "Quasiperiodic torus", "Chaos"];
       setText("lab1-regime-badge", names[g[ix][iy]] || "Phase-Locked");
       setText("lab1-param-coords", "Drive amplitude c = " + (0.05 * lab1.fhnU0).toFixed(3) + ", frequency f = " + (0.005 + 0.045 * lab1.fhnU1).toFixed(3));
-      setText("lab1-intuition", "In the driven neuron, each point on the left is one choice of drive amplitude and frequency, and the right panel shows the membrane voltage that choice produces. Large smooth regions share one rhythm, while narrow Arnold tongues pack several rhythms side by side. Frontier traces the smooth boundaries and leaves the thin tongue tips open in U instead of guessing.");
+      setText("lab1-intuition", "In the driven neuron, each point on the left is one choice of drive strength and frequency, and the right panel shows the membrane voltage that choice produces. Wide smooth zones share a single rhythm, while narrow wedge-shaped Arnold tongues pack several rhythms side by side. Frontier traces the resolved borders and marks razor-thin tips honestly as open fronts instead of guessing.");
     } else if (lab1.world === "bautin") {
       setText("lab1-left-title", "Parameter space \u0398: nonlinearity b and growth rate \u03b1");
       setText("lab1-right-title", "State space: 44 particles and the basin separatrix");
@@ -617,7 +617,7 @@
       var mode = lab1.gsF < 0.034 ? "Self-Dividing Turing Spots" : (lab1.gsF < 0.058 && lab1.gsK < 0.065 ? "Coral & Labyrinth Stripes" : "Homogeneous / Damped");
       setText("lab1-regime-badge", mode);
       setText("lab1-param-coords", "Feed rate F = " + lab1.gsF.toFixed(3) + ", kill rate k = " + lab1.gsK.toFixed(3));
-      setText("lab1-intuition", "Every query at a feed and kill rate (F, k) evolves a whole two-dimensional reaction-diffusion field for thousands of steps, which makes each evaluation expensive. Algorithm 4 screens on coarse grids and moves to fine grids only inside uncertain brackets, which gave a lower median Hausdorff distance (0.307) than single-grid GP-SUR (0.378), Sobol (0.371), or single-grid Algorithm 1 (0.346) at equal cost.");
+      setText("lab1-intuition", "Each test at a chemical feed and kill rate (F, k) evolves a full two-dimensional dish over thousands of steps, making every simulation costly. Our multifidelity controller screens quickly on coarse grids and runs fine grids only inside narrow uncertain brackets, reaching sharper boundary accuracy (0.307 error) than single-grid active learning (0.378) or uniform Sobol points (0.371) at the exact same cost.");
     }
   }
 
@@ -1535,7 +1535,7 @@
       lab4.targetYaw = 0.0;
       lab4.targetPitch = 1.52;
       lab4.snapping = true;
-      setText("lab4-angle-lbl", "Aligned to 2D Active Subspace via C_g = E[\u2207g \u2207g^T] (projector err \u2264 10\u207b\u2076)");
+      setText("lab4-angle-lbl", "Aligned to the hidden 2D active directions (projection error \u2264 10\u207b\u2076)");
     });
 
     byId("lab4-scramble-btn").addEventListener("click", function () {
@@ -1677,7 +1677,7 @@
       selRows.forEach(function (r) {
         if (Math.abs(r.eps_nuis - lab4.epsNuis) < Math.abs(near.eps_nuis - lab4.epsNuis)) near = r;
       });
-      setText("lab4-dh-badge", "d=" + lab4.dim + ", \u03b5=" + near.eps_nuis.toFixed(2) + " \u2192 med d_H = " + near.med_dH.toFixed(3));
+      setText("lab4-dh-badge", lab4.dim + " knobs, wiggle " + near.eps_nuis.toFixed(2) + " \u2192 error " + near.med_dH.toFixed(3));
     }
 
     nctx.fillStyle = COL.muted;

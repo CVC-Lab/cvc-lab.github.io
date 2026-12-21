@@ -97,7 +97,7 @@
       <canvas id="hero-search-canvas" class="hero-canvas canvas-probe" width="700" height="360" aria-label="FitzHugh-Nagumo parameter library showing the thin curved Hopf target ribbon and exact stability readout"></canvas>
       <div class="teaser-readout">
         <span id="hero-probe-left">Parameter (&epsilon;, I) = (0.080, 0.331)</span>
-        <span id="hero-probe-right">Score s(&theta;) = 0.0002 &middot; Marked hit O_&tau; = 1</span>
+        <span id="hero-probe-right">Distance from tipping = 0.0002 &middot; Rare target hit! (YES)</span>
       </div>
       <figcaption class="teaser-caption">
         <strong>Why blind guessing wastes almost every run.</strong> Nearly every dot in this nerve-cell map is either quietly resting (blue) or already firing (coral). Only the hair-thin gold curve (just 1 in 1,000 settings) sits right where firing begins.
@@ -107,6 +107,24 @@
 
   <main class="essay-main">
 
+    <aside class="plain-summary-card" aria-label="30-second plain-English summary">
+      <span class="plain-summary-kicker">In Plain English &middot; The Story in 30 Seconds</span>
+      <div class="plain-summary-grid">
+        <div class="plain-summary-item">
+          <strong>1. The everyday problem</strong>
+          <p>Finding one rare working setting (like a low-barrier battery pathway or a neuron&rsquo;s exact firing threshold) inside tens of thousands of candidates without wasting hundreds of blind simulations.</p>
+        </div>
+        <div class="plain-summary-item">
+          <strong>2. Why shortcuts &amp; hype mislead</strong>
+          <p>Quantum search saves steps on clean yes/no tests, yet a fast shortcut with just 5% false alarms floods quantum search with decoys, while reversible logic gates make each quantum step millions of times slower in real seconds today.</p>
+        </div>
+        <div class="plain-summary-item">
+          <strong>3. Our practical solution</strong>
+          <p>Test 24 quick samples upfront: when a fast AI guesser lines up with reality, stay with fast classical surrogate search; when the shortcut breaks on flat ridges or multi-direction passes, switch automatically (93.5% accuracy across 55,616 pathways).</p>
+        </div>
+      </div>
+    </aside>
+
     <section class="essay-chapter" id="abstract">
       <div class="essay-prose">
         <span class="chapter-eyebrow">The Question</span>
@@ -115,7 +133,7 @@
           Early in a scientific study, we often just want to confirm <strong>one working example</strong> of a rare behavior: one control setting where a quiet nerve cell begins to pulse, one fluid setting where smooth flow breaks into swirls, or one crystal pathway where a battery ion hops across an unusually low energy barrier. When only one out of a thousand candidate settings qualifies, checking points at random means throwing away hundreds of costly simulations before seeing a single success.
         </p>
         <p>
-          On paper, quantum search (specifically unknown-count amplitude amplification) promises to find a marked item in roughly $\sqrt{N}$ steps instead of $N$ steps. In real science, though, calling every test an identical &ldquo;black-box query&rdquo; hides what else a computer knows. Sometimes a simulation gives a smooth &ldquo;warm-or-cold&rdquo; hint showing which way the boundary lies. Sometimes we can solve the equations directly. And sometimes a fast approximate guesser slips in false alarms.
+          On paper, unknown-count quantum search (the Boyer&ndash;Brassard&ndash;H&oslash;yer&ndash;Tapp, or <strong>BBHT</strong>, algorithm) promises to find a marked item in roughly $\sqrt{N}$ steps instead of $N$ steps. In real science, though, calling every test an identical &ldquo;black-box query&rdquo; hides what else a computer knows. Sometimes a simulation gives a smooth &ldquo;warm-or-cold&rdquo; hint showing which way the boundary lies. Sometimes we can solve the equations directly. And sometimes a fast approximate guesser slips in false alarms.
         </p>
         <p>
           To keep the comparison completely honest, <strong>QC PRISM Search</strong> tests classical and quantum strategies on the exact same candidate lists across four everyday situations:
@@ -204,11 +222,20 @@
           </div>
         </details>
 
+        <div class="visual-color-key" aria-label="Color key for Figure 1">
+          <span class="key-title">Color key:</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Gray = Blind random guessing</span>
+          <span class="key-item"><span class="key-swatch blue"></span>Blue = Quantum search (zero false alarms)</span>
+          <span class="key-item"><span class="key-swatch emerald"></span>Green = Early-restart quantum search</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Red = Quantum search slowed by false alarms</span>
+          <span class="key-item"><span class="key-swatch orange"></span>Orange = Share of flagged hits that are genuine</span>
+        </div>
+
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
               <span class="viewport-title">a. Average checks needed to find one real hit</span>
-              <span class="viewport-tag" id="l1-scaling-badge">BBHT beats random by 19.3&times;</span>
+              <span class="viewport-tag" id="l1-scaling-badge">Quantum search: 17.6&times; fewer checks</span>
             </div>
             <canvas id="lab1-scaling-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Log-log query scaling of classical random, exact BBHT, Zalka early-restart, and noisy BBHT across target rarity p"></canvas>
             <div class="viewport-foot">
@@ -219,8 +246,8 @@
 
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">b. Share of true hits ($\chi$) &amp; chance a small sample misses rare targets</span>
-              <span class="viewport-tag orange" id="l1-purity-badge">&chi; = 100.0% (&eta;_fp/p = 0.00)</span>
+              <span class="viewport-title">b. Share of true hits &amp; chance a small sample misses rare targets</span>
+              <span class="viewport-tag orange" id="l1-purity-badge">True-hit share: 100.0%</span>
             </div>
             <canvas id="lab1-purity-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Static purity cliff versus noise-to-rarity ratio and pilot tail-miss probability versus pilot budget"></canvas>
             <div class="viewport-foot">
@@ -293,11 +320,19 @@
           </div>
         </div>
 
+        <div class="visual-color-key" aria-label="Color key for Figure 2">
+          <span class="key-title">Color key:</span>
+          <span class="key-item"><span class="key-swatch blue"></span>Dark blue = Our 24-sample automatic router</span>
+          <span class="key-item"><span class="key-swatch teal"></span>Teal = Fast classical surrogate (GP-LCB)</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Red = Unverified noisy-shortcut quantum search</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Gray = Space-filling / random baselines</span>
+        </div>
+
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title" id="l2-left-title">T1: Battery fast-ion migration (33,087 pathways)</span>
-              <span class="viewport-tag" id="l2-route-badge">Blind route: GP-LCB</span>
+              <span class="viewport-title" id="l2-left-title">a. Battery ion-hopping pathways (33,087 pathways)</span>
+              <span class="viewport-tag" id="l2-route-badge">Chosen tool: Surrogate search</span>
             </div>
             <canvas id="lab2-routing-canvas" class="lab-canvas tall" width="580" height="410" aria-label="Mean verified queries and solve rates across ten search policies on the selected MaterialsSaddles task"></canvas>
             <div class="viewport-foot">
@@ -337,8 +372,8 @@
           </div>
           <div class="readout-box">
             <span class="readout-label">Live 156-Qubit IBM Quantum Chips</span>
-            <span class="readout-value good" id="l2-stat-qpu">87.93&times; / 34.55&times; ZXZ</span>
-            <span class="readout-note">Multi-angle quantum readout separates pass shapes</span>
+            <span class="readout-value good" id="l2-stat-qpu">88&times; &amp; 35&times; clearer</span>
+            <span class="readout-note">3-angle quantum readout separates pass shapes</span>
           </div>
         </div>
 
@@ -418,6 +453,14 @@
             </label>
           </div>
         </details>
+
+        <div class="visual-color-key" aria-label="Color key for Figure 3">
+          <span class="key-title">Color key:</span>
+          <span class="key-item"><span class="key-swatch blue"></span>Blue = Algebraic formula circuit</span>
+          <span class="key-item"><span class="key-swatch teal"></span>Teal = 2D trajectory + recursive erasing</span>
+          <span class="key-item"><span class="key-swatch orange"></span>Orange = 4D chaotic trajectory circuit</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Red dashed = Sequential table lookup (never catches up)</span>
+        </div>
 
         <div class="dual-viewport">
           <div class="viewport-card">
