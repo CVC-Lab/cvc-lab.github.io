@@ -988,7 +988,7 @@ a:hover {
   font-weight: 600;
 }
 
-/* ---------- Plain-English Summary Grid ---------- */
+/* ---------- Summary Grid ---------- */
 .editorial-notes-grid {
   max-width: 60rem;
   margin: 1.8rem auto 0.6rem;
@@ -1347,7 +1347,7 @@ input[type='range'] {
   color: var(--ink-muted);
 }
 
-/* ---------- Live Summary Readout Strip & Plain-English Caption ---------- */
+/* ---------- Live Summary Readout Strip & Caption ---------- */
 .readout-strip,
 .topo-metrics-strip {
   display: grid;
@@ -1864,7 +1864,7 @@ input[type='range'] {
   }
 }
 
-/* 30-Second Plain-English Summary Card & Instant Color-Key Strips */
+/* Summary Overview Card & Figure Legend Strips */
 .plain-summary-card {
   max-width: 56rem;
   margin: 0 auto 2.4rem;

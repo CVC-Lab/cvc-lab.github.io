@@ -550,7 +550,7 @@
           ? "On the three-loop quantum phase map (288 runs), Quantum Frontier finds the small rare island via coherent search, tells phases apart with smart multi-qubit stabilizers, and pinches borders via amplitude estimation to cut loop-barcode error 4.0\u00d7 (0.0278 vs. 0.1100)."
           : (state.method === "unoriented_alpha"
             ? "Classical random sampling with standard distance-only balls misses the small rare island at modest budgets and bridges across the narrow 0.024 quantum doublet (barcode error 0.1100)."
-            : "Fixed North-South (Z) measurements give identical coin-flip statistics on both sides of the cluster phase boundary, while a metric speed-bump detector fires false alarms along open avoided crossings (barcode error 0.1220).")
+            : "Fixed Z-basis measurements yield identical statistics on both sides of the cluster phase boundary, while a metric-peak detector triggers false alarms along open avoided crossings (bottleneck error 0.1220).")
       );
     } else {
       var tier = state.gapOrTier < 0.048 ? "short run (T = 80)" : (state.gapOrTier < 0.086 ? "medium run (T = 240)" : "long run (T = 960)");

@@ -380,7 +380,7 @@
     );
     setText(
       "hero-probe-right",
-      "Distance from tipping = " + cur.score.toFixed(4) + " \u00b7 " + (isMarked ? "Rare target hit! (YES)" : "Ordinary point (no)")
+      "Tipping distance: " + cur.score.toFixed(4) + " \u00b7 " + (isMarked ? "Inside target band" : "Outside target band")
     );
   }
 
@@ -504,8 +504,8 @@
     setText(
       "l1-callout",
       st.etaFp === 0
-        ? "With zero false alarms at rarity " + (st.pEff * 100).toFixed(2) + "%, unknown-count quantum search cuts random checking from " + fmtSci(qRand, 1) + " down to " + fmtSci(qBbht, 1) + " checks (" + ratioExact.toFixed(1) + "\u00d7 fewer), whereas a small " + fmtInt(st.nPilot) + "-point upfront sample misses this rare target " + (missProb * 100).toFixed(1) + "% of the time."
-        : "With " + (st.etaFp * 100).toFixed(2) + "% false alarms against a " + (st.pEff * 100).toFixed(2) + "% rare target (" + noiseRatio.toFixed(1) + "\u00d7 more decoys than real hits), only " + (pur.chi * 100).toFixed(2) + "% of flagged items are genuine. Quantum search must verify and discard ~" + wasted.toFixed(1) + " decoys per real hit, climbing to " + fmtSci(pur.qNoisy, 1) + " checks (" + (pur.qNoisy > qRand ? "slower than blind random guessing!" : "still slightly below blind random guessing.") + ")"
+        ? "With an exact predicate at rarity " + (st.pEff * 100).toFixed(2) + "%, unknown-count quantum search lowers expected checks from " + fmtSci(qRand, 1) + " to " + fmtSci(qBbht, 1) + " (" + ratioExact.toFixed(1) + "\u00d7 fewer), whereas a " + fmtInt(st.nPilot) + "-sample random pilot misses the tail " + (missProb * 100).toFixed(1) + "% of the time."
+        : "At " + (st.etaFp * 100).toFixed(2) + "% false positives against a " + (st.pEff * 100).toFixed(2) + "% target (" + noiseRatio.toFixed(1) + "\u00d7 more decoys than targets), only " + (pur.chi * 100).toFixed(2) + "% of flagged items are genuine. Discarding ~" + wasted.toFixed(1) + " false positives per true hit raises noisy quantum search to " + fmtSci(pur.qNoisy, 1) + " checks (" + (pur.qNoisy > qRand ? "exceeding random search." : "still below random search.") + ")"
     );
 
     drawLab1Scaling(st, qRand, qBbht, qZalka, pur);
@@ -995,7 +995,7 @@
     setText("l2-left-title", t.title);
     var rb = byId("l2-route-badge");
     if (rb) {
-      rb.textContent = "Chosen tool: " + t.routeDecision;
+      rb.textContent = "Selected policy: " + t.routeDecision;
       rb.className = "viewport-tag" + (t.routeDecision.indexOf("quantum") >= 0 ? " orange" : "");
     }
 

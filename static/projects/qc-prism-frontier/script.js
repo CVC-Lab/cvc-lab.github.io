@@ -1677,7 +1677,7 @@
       selRows.forEach(function (r) {
         if (Math.abs(r.eps_nuis - lab4.epsNuis) < Math.abs(near.eps_nuis - lab4.epsNuis)) near = r;
       });
-      setText("lab4-dh-badge", lab4.dim + " knobs, wiggle " + near.eps_nuis.toFixed(2) + " \u2192 error " + near.med_dH.toFixed(3));
+      setText("lab4-dh-badge", "d = " + lab4.dim + ", \u03b5 = " + near.eps_nuis.toFixed(2) + " \u00b7 error " + near.med_dH.toFixed(3));
     }
 
     nctx.fillStyle = COL.muted;

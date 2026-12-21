@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <title>QC PRISM Frontier | Tracing Connected Transition Boundaries | UT Austin CVC-Lab</title>
-  <meta name="description" content="Interactive 3D and plain-English visual companion for QC PRISM Frontier: discovering and tracing connected transition boundaries across dynamical systems, 50-knob parameter spaces, and quantum matter.">
+  <meta name="description" content="Interactive visual companion for QC PRISM Frontier: quantum-classical discovery and continuation of transition manifolds across dynamical systems, high-dimensional parameter spaces, and quantum matter.">
   <link rel="stylesheet" href="./katex/katex.min.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -29,7 +29,7 @@
         <a class="rail-link" href="#stage-3d">3D Manifolds</a>
         <a class="rail-link" href="#spaces">Settings &amp; Behavior</a>
         <a class="rail-link" href="#prior">Keeping Borders Apart</a>
-        <a class="rail-link" href="#highd">Fifty Knobs at Once</a>
+        <a class="rail-link" href="#highd">High Dimensions</a>
         <a class="rail-link" href="#quantum">Quantum Phase Changes</a>
         <a class="rail-link" href="#topology">Counting Loops &amp; Islands</a>
         <a class="rail-link" href="#gallery">Paper Figures</a>
@@ -64,19 +64,19 @@
       <a class="resource-link" href="#citation">BibTeX</a>
     </div>
 
-    <!-- 2026 INTERACTIVE 3D SPATIAL STAGE -->
+    <!-- 3D INTERACTIVE LANDSCAPE -->
     <div class="spatial-3d-stage" id="stage-3d">
       <div class="stage3d-topbar">
         <div class="stage3d-title-cluster">
-          <span class="stage3d-badge">Interactive 3D</span>
-          <span class="stage3d-heading">Drag to rotate: twin 3D boundary walls &amp; intersecting quantum phase planes</span>
+          <span class="stage3d-badge">3D View</span>
+          <span class="stage3d-heading">Closely spaced transition walls and intersecting quantum phase planes in 3D</span>
         </div>
         <div class="stage3d-controls">
           <div class="stage3d-pill-group" role="tablist" aria-label="3D view mode">
-            <button type="button" class="stage3d-btn active" data-stage3d-mode="sheets">3D Twin Boundary Walls</button>
-            <button type="button" class="stage3d-btn" data-stage3d-mode="chern">3D Quantum Chern Planes</button>
+            <button type="button" class="stage3d-btn active" data-stage3d-mode="sheets">Nested Transition Walls</button>
+            <button type="button" class="stage3d-btn" data-stage3d-mode="chern">Quantum Chern Planes</button>
           </div>
-          <button type="button" class="stage3d-btn" id="stage3d-overlay-btn">Show blind proximity errors</button>
+          <button type="button" class="stage3d-btn" id="stage3d-overlay-btn">Show unoriented links</button>
           <button type="button" class="stage3d-btn" id="stage3d-stereo-btn">Spatial Stereo 3D</button>
           <span data-guide-target="frontier-3d-stage" data-guide-theme="dark"></span>
         </div>
@@ -84,17 +84,17 @@
       <canvas id="spatial-3d-canvas" class="stage3d-canvas" data-stage-page="frontier" width="1040" height="410" aria-label="Interactive 3D twin transition walls and intersecting quantum topological planes"></canvas>
       <div class="stage3d-footer">
         <span class="stage3d-caption-text">
-          <strong>What this 3D scene shows:</strong> When two boundary sheets sit across a narrow gap, tracking which way each sheet faces (teal &amp; violet arrows) prevents false cross-gap gluing. Hover or click <strong>(i) Explain figure</strong> on any chart for a plain-English visual guide.
+          Two distinct transition surfaces run close together across a narrow corridor. Recording each crossing&rsquo;s orientation (teal outward normals and violet inward normals) keeps both walls separate where proximity-only linking bridges across the gap.
         </span>
-        <span class="stage3d-gesture-hint">Drag to rotate &middot; Scroll to zoom</span>
+        <span class="stage3d-gesture-hint">Drag &middot; Scroll</span>
       </div>
     </div>
 
     <figure class="teaser-figure">
       <div class="teaser-header">
-        <span class="teaser-title">Live Bistable Oscillator: move across $(b, \alpha)$ where two transition curves pinch into a thin wedge</span>
+        <span class="teaser-title">Two transition curves meeting at a narrow bistable wedge</span>
         <div class="teaser-right-tools">
-          <span class="teaser-hint">Move across $(b, \alpha)$ on the left</span>
+          <span class="teaser-hint">Interactive plane</span>
           <span data-guide-target="frontier-hero"></span>
         </div>
       </div>
@@ -104,27 +104,27 @@
         <span id="hero-readout-right">State space: bistable coexistence</span>
       </div>
       <figcaption class="teaser-caption">
-        <strong>Why narrow wedges are hard to trace.</strong> Between the two meeting curves on the left lies a thin sliver where quiet rest and steady pulsing coexist at the exact same setting. Where the curves meet smoothly, the gap between them shrinks as $b^2/4$.
+        <strong>Why narrow wedges challenge boundary reconstruction.</strong> Between the Hopf line and fold parabola on the left lies a thin corridor where rest and periodic oscillation coexist. Because the curves meet tangentially, corridor width shrinks quadratically as $b^2/4$.
       </figcaption>
     </figure>
   </section>
 
   <main class="essay-main">
 
-    <aside class="plain-summary-card" aria-label="30-second plain-English summary">
-      <span class="plain-summary-kicker">In Plain English &middot; The Story in 30 Seconds</span>
+    <aside class="plain-summary-card" aria-label="Study summary">
+      <span class="plain-summary-kicker">Summary</span>
       <div class="plain-summary-grid">
         <div class="plain-summary-item">
-          <strong>1. The everyday problem</strong>
-          <p>Tracing smooth, connected curves and 3D surfaces where classical or quantum systems switch behavior, even when boundaries form narrow corridors, tiny islands, or hide inside 50 control knobs.</p>
+          <strong>The problem</strong>
+          <p>Reconstructing connected transition curves and surfaces where classical or quantum systems change behavior, even across narrow corridors, rare disconnected islands, or up to fifty parameters.</p>
         </div>
         <div class="plain-summary-item">
-          <strong>2. Why earlier tools break</strong>
-          <p>Point-cloud learners forget which direction a border faces, gluing nearby walls together across narrow gaps ($98$&ndash;$735$ false links), while fixed-angle quantum shots miss sideways phase changes ($41.7\%$ accuracy).</p>
+          <strong>Where earlier methods break</strong>
+          <p>Unoriented point-cloud methods bridge across narrow gaps ($98$&ndash;$735$ false links), single-seed continuation misses disconnected islands, and fixed-$Z$ quantum measurements miss sideways phase order ($41.7\%$ accuracy).</p>
         </div>
         <div class="plain-summary-item">
-          <strong>3. What Frontier achieves</strong>
-          <p>Linking only same-direction crossings eliminates cross-gap bridges ($0.00$ false links), recovers exact loop topology across all 96 narrow-gap tests, sharpens 50-knob active subspaces, and certifies quantum transitions across 150 IBM Heron circuits.</p>
+          <strong>What Frontier achieves</strong>
+          <p>Co-oriented chart assembly eliminates false cross-gap links ($0.00$), recovers exact loop homology across all 96 narrow-gap clouds, aligns active subspaces up to $d=50$, and certifies transitions across 150 IBM Heron circuits.</p>
         </div>
       </div>
     </aside>
@@ -135,7 +135,7 @@
         <span class="chapter-eyebrow">How Our Three Studies Connect</span>
         <h2>From one rare point, to boxes, to connected boundary curves</h2>
         <p>
-          Turn a physical control knob slowly and a system&rsquo;s behavior can flip all at once: a silent nerve cell begins to fire, a flat chemical dish erupts into stripes, or a quantum material switches into a topological phase. On a map of control settings, those tipping thresholds form curves and surfaces called <strong>transition manifolds</strong>.
+          Vary a physical control parameter smoothly and a system&rsquo;s qualitative behavior can shift abruptly: a silent neuron begins to fire, a uniform chemical medium breaks into stripes, or a quantum material enters a topological phase. In parameter space, those thresholds form curves and surfaces known as <strong>transition manifolds</strong>.
         </p>
         <p>
           If you already know the exact math equations and have a starting point on every separate branch, classical continuation software traces those curves smoothly. When you can only run black-box simulations or quantum measurements, though, disconnected islands have no starting points and nearby walls get glued together by mistake. Figure&nbsp;1 shows how <a href="/projects/qc-prism-search/">I.&nbsp;Search</a> (finding one needle), <a href="/projects/qc-prism-atlas/">II.&nbsp;Atlas</a> (dividing space into boxes and border brackets), and <strong>III.&nbsp;Frontier</strong> (linking brackets into connected, oriented curves while marking unfinished gaps honestly) build on one another.
@@ -179,18 +179,18 @@
         <span class="chapter-eyebrow">Two Connected Worlds</span>
         <h2>The settings we choose, and how the physical system responds</h2>
         <p>
-          Every experiment lives in two spaces at once. On the left is <strong>parameter space</strong>: the control knobs we choose (like drive strength, frequency, or chemical feed rate). On the right is <strong>state space</strong>: what the system actually does over time (a rhythmic voltage pulse, a bistable spiral, or spots and stripes growing across a dish). Transition boundaries live on the left map, yet the only way to see them is by watching the behavior change on the right.
+          Every experiment lives in two spaces at once. On the left is <strong>parameter space</strong>: the physical settings we choose (drive amplitude, frequency, nonlinearity, or chemical feed and kill rates). On the right is <strong>state space</strong>: the resulting dynamics (a rhythmic voltage orbit, competing bistable attractors, or spatial spots and stripes). Transition manifolds live on the left, yet can be discovered only by observing how trajectories change on the right.
         </p>
       </div>
 
       <figure class="essay-figure">
         <div class="figure-toolbar">
           <div class="toolbar-group">
-            <span class="toolbar-label">Try a system:</span>
+            <span class="toolbar-label">System:</span>
             <div class="pill-group" role="tablist" aria-label="Physical system">
               <button type="button" class="pill-btn accent active" data-lab1-world="fhn">Driven neuron</button>
               <button type="button" class="pill-btn accent" data-lab1-world="bautin">Bistable oscillator</button>
-              <button type="button" class="pill-btn accent" data-lab1-world="grayscott">Pattern-forming chemical dish</button>
+              <button type="button" class="pill-btn accent" data-lab1-world="grayscott">Gray&ndash;Scott chemical dish</button>
             </div>
           </div>
           <div class="toolbar-group">
@@ -202,8 +202,8 @@
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title" id="lab1-left-title">a. Control knobs we choose</span>
-              <span class="viewport-tag">Parameter map</span>
+              <span class="viewport-title" id="lab1-left-title">a. Parameter space</span>
+              <span class="viewport-tag">Parameter plane</span>
             </div>
             <canvas id="lab1-param-canvas" class="lab-canvas tall canvas-probe" width="580" height="400" aria-label="Parameter space with the selected setting marked"></canvas>
             <div class="viewport-foot">
@@ -237,10 +237,10 @@
         <span class="chapter-eyebrow">Side-by-Side Comparison</span>
         <h2>Keeping two nearby boundaries from sticking together</h2>
         <p>
-          Earlier sample-based boundary learners (such as Gaussian-process level-set rules and static point-cloud continuation) collect boundary dots without recording <em>which side is inside and which side is outside</em>. When two boundary walls run close together across a narrow corridor, dots on opposite walls sit closer across the gap than dots along the same wall, so connecting nearby dots weaves hundreds of false red bridges across the corridor! Meanwhile, methods that follow a single starting seed miss any separate island that isn&rsquo;t connected to that first branch.
+          Earlier sample-based boundary learners (such as Gaussian-process level-set rules and static point-cloud continuation) collect boundary points without recording <em>which side belongs to which regime</em>. When two boundary walls run close together across a narrow corridor, opposite-wall samples sit closer across the gap than along the same wall, so distance-only linking weaves hundreds of false cross-gap bridges. Meanwhile, single-seed continuation follows only one connected branch and misses separate islands entirely.
         </p>
         <p>
-          Frontier avoids both traps simply: every bisected crossing remembers its arrow direction from regime&nbsp;A to regime&nbsp;B and links only to neighbors facing the same way ($u_i \cdot u_j &gt; 0.15$), while periodic global test segments search the whole map for separate islands. Compare each earlier method against Frontier on the exact same query budget in Figure&nbsp;3.
+          Frontier prevents both failure modes cleanly: every bisected crossing records its signed orientation from regime&nbsp;A to regime&nbsp;B and links only to neighbors facing the same way ($u_i \cdot u_j &gt; 0.15$), while periodic global exploration segments detect disconnected components. Figure&nbsp;3 compares each baseline directly against Frontier at matched evaluation budgets.
         </p>
       </div>
 
@@ -265,11 +265,11 @@
           </div>
         </div>
 
-        <div class="visual-color-key" aria-label="Color key for Figure 3">
-          <span class="key-title">Color key:</span>
-          <span class="key-item"><span class="key-swatch slate"></span>Gray dashed = True hidden boundary loops</span>
-          <span class="key-item"><span class="key-swatch teal"></span>Teal &amp; Violet = Separate walls kept distinct by arrow direction</span>
-          <span class="key-item"><span class="key-swatch coral"></span>Red lines = False cross-gap bridges gluing two walls together</span>
+        <div class="visual-color-key" aria-label="Legend for Figure 3">
+          <span class="key-title">Legend:</span>
+          <span class="key-item"><span class="key-swatch slate"></span>True hidden boundaries</span>
+          <span class="key-item"><span class="key-swatch teal"></span>Co-oriented walls (distinct orientations)</span>
+          <span class="key-item"><span class="key-swatch coral"></span>False cross-gap bridges</span>
         </div>
 
         <div class="dual-viewport">
@@ -305,7 +305,7 @@
       </figure>
 
       <details class="deep-dive-drawer" id="anatomy">
-        <summary>Watch a recorded 512-step run build both walls of the thin ring step by step</summary>
+        <summary>Step-by-step reconstruction of a narrow annular boundary (512 evaluations)</summary>
         <div class="figure-toolbar">
           <div class="toolbar-group">
             <div class="pill-group">
@@ -384,7 +384,7 @@
       </details>
 
       <details class="deep-dive-drawer">
-        <summary>Quick summary table comparing six families of earlier boundary-finding methods</summary>
+        <summary>Comparison with six families of boundary-finding methods</summary>
         <div class="table-scroll">
           <table class="matrix-table">
             <thead>
@@ -400,7 +400,7 @@
               <tr>
                 <td>Contour trees &amp; mesh grids</td>
                 <td>Values precomputed over an entire grid</td>
-                <td>Grid size explodes exponentially ($m^d$) as control knobs $d$ grow</td>
+                <td>Grid size grows exponentially ($m^d$) with ambient parameter dimension $d$</td>
                 <td>Contrasted in Supplementary Table SM6</td>
               </tr>
               <tr>
@@ -433,30 +433,30 @@
       </details>
     </section>
 
-    <!-- SECTION 3: FIFTY KNOBS AT ONCE -->
+    <!-- SECTION 3: HIGH-DIMENSIONAL ACTIVE SUBSPACES -->
     <section id="highd" class="essay-chapter">
       <div class="essay-prose">
         <span class="chapter-eyebrow">High-Dimensional Systems</span>
-        <h2>Finding a simple boundary hidden inside fifty control knobs</h2>
+        <h2>Uncovering low-dimensional boundaries inside fifty parameters</h2>
         <p>
-          When an experiment has 10, 32, or 50 control knobs, testing a grid across every knob is impossible. Fortunately, physical tipping points usually depend on just two or three combined directions (much like how wind chill depends mainly on a combination of temperature and wind speed rather than 50 unrelated weather readings). Frontier measures local slopes at a small batch of test points to uncover those active directions automatically, rotating the 50-knob space so the hidden 2D boundary comes cleanly into view ($20\times$ sharper than unprojected sampling at $d = 10$).
+          Grid-based sampling becomes intractable across 10, 32, or 50 parameters, yet physical transitions often vary primarily along a few combined directions. Frontier estimates those active directions from local pilot gradients and runs continuation inside the projected active subspace, reducing median boundary error $20\times$ relative to full-space sampling at $d = 10$ while degrading gracefully under orthogonal curvature up to $d = 50$.
         </p>
       </div>
 
       <figure class="essay-figure">
         <div class="figure-toolbar">
           <div class="toolbar-group">
-            <button type="button" class="btn-action btn-primary" id="lab4-align-btn">Align to active directions</button>
-            <button type="button" class="preset-btn" id="lab4-scramble-btn">Scramble 3D rotation</button>
+            <button type="button" class="btn-action btn-primary" id="lab4-align-btn">Align to active subspace</button>
+            <button type="button" class="preset-btn" id="lab4-scramble-btn">Rotate ambient axes</button>
             <div class="pill-group">
-              <button type="button" class="pill-btn active" data-lab4-dim="10">10 knobs</button>
-              <button type="button" class="pill-btn" data-lab4-dim="32">32 knobs</button>
-              <button type="button" class="pill-btn" data-lab4-dim="50">50 knobs</button>
+              <button type="button" class="pill-btn active" data-lab4-dim="10">d = 10</button>
+              <button type="button" class="pill-btn" data-lab4-dim="32">d = 32</button>
+              <button type="button" class="pill-btn" data-lab4-dim="50">d = 50</button>
             </div>
           </div>
           <div class="toolbar-group">
             <label class="slider-control">
-              <span>Extra side-wiggle $\epsilon$</span>
+              <span>Orthogonal perturbation $\epsilon$</span>
               <input type="range" id="lab4-nuis-slider" min="0" max="80" step="5" value="25">
               <span class="mono-val" id="lab4-nuis-val">0.25</span>
             </label>
@@ -467,41 +467,41 @@
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">a. Boundary sheet tilted across many axes (drag to rotate)</span>
+              <span class="viewport-title">a. Boundary sheet tilted across ambient axes</span>
               <span class="viewport-tag">3D Subspace View</span>
             </div>
             <canvas id="lab4-subspace-canvas" class="lab-canvas canvas-orbit" width="580" height="360" aria-label="Schematic of a transition sheet extended along a direction the score does not depend on"></canvas>
             <div class="viewport-foot">
               <span id="lab4-angle-lbl">Projection: oblique view, ambient axes mixed</span>
-              <span>Orange arrows: local change directions all lie in one 2D plane</span>
+              <span>Orange vectors span the hidden 2D active plane</span>
             </div>
           </div>
 
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">b. Boundary accuracy across 10, 32, and 50 knobs</span>
+              <span class="viewport-title">b. Projected boundary error across d = 10, 32, and 50</span>
               <span class="viewport-tag orange" id="lab4-dh-badge">d = 10, &epsilon; = 0.25</span>
             </div>
             <canvas id="lab4-nuisance-canvas" class="lab-canvas canvas-chart" width="580" height="360" aria-label="Median Hausdorff distance against perturbation strength at three dimensions"></canvas>
             <div class="viewport-foot">
-              <span>Lower curve = sharper boundary recovery</span>
-              <span>Degrades smoothly as perpendicular wiggles grow</span>
+              <span>Lower curves indicate sharper boundary recovery</span>
+              <span>Error rises smoothly as orthogonal curvature grows</span>
             </div>
           </div>
         </div>
       </figure>
     </section>
 
-    <!-- SECTION 4: QUANTUM PHASE CHANGES & REAL HARDWARE -->
+    <!-- SECTION 4: QUANTUM PHASE TRANSITIONS & SUPERCONDUCTING HARDWARE -->
     <section id="quantum" class="essay-chapter">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">Quantum Systems &amp; Real Hardware</span>
-        <h2>Seeing quantum phase changes that ordinary measurements miss</h2>
+        <span class="chapter-eyebrow">Quantum Systems &amp; Superconducting Hardware</span>
+        <h2>Seeing quantum phase changes that fixed-axis measurements miss</h2>
         <p>
-          Tracing boundaries in a quantum system introduces two traps that never happen in ordinary classical simulations. First, <strong>looking from a blind angle</strong>: two opposite quantum states pointing East and West on the quantum sphere give the exact same 50/50 coin flip if you only measure North-versus-South ($Z$ basis). Quantum Frontier automatically rotates its measurement angle to whichever direction separates the two sides most clearly.
+          Reconstructing quantum phase boundaries introduces two failure modes absent in classical ODEs. First, <strong>measurement blindness</strong>: two opposite equatorial quantum states yield identical 50/50 statistics under a fixed North&ndash;South ($Z$) measurement. Quantum Frontier selects measurement bases that maximize Fisher distinguishability along each crossing bracket.
         </p>
         <p id="lab5">
-          Second, <strong>near-miss speed bumps</strong>: when two quantum energy levels veer close together without actually touching (an avoided crossing), the quantum state swings rapidly and creates a tall &ldquo;speed peak&rdquo; (Fubini&ndash;Study metric peak) even though no true phase transition occurred! Quantum Frontier uses that speed peak strictly as a cue to take smaller, careful steps, while verifying genuine transitions through energy gaps, multi-qubit stabilizers, and topological Berry loops across <span id="stat-heron">150 quantum circuits</span> (243,712 measurements) on 156-qubit IBM Kingston, Fez, and Marrakesh processors.
+          Second, <strong>avoided-crossing metric peaks</strong>: when two energy levels approach closely without touching, rapid rotation of the ground state produces a sharp Fubini&ndash;Study metric peak even though the spectral gap remains open. Quantum Frontier uses that metric peak strictly to regulate continuation step size while certifying genuine transitions through energy gaps, multi-qubit stabilizers, and topological Berry loops across <span id="stat-heron">150 quantum circuits</span> (243,712 shots) on 156-qubit IBM Kingston, Fez, and Marrakesh processors.
         </p>
       </div>
 
@@ -509,55 +509,55 @@
         <div class="figure-toolbar">
           <div class="toolbar-group">
             <label class="slider-control">
-              <span>Sweep $\lambda$</span>
+              <span>Detuning $\lambda$</span>
               <input type="range" id="lab5-lambda-slider" min="-100" max="100" step="2" value="0">
               <span class="mono-val" id="lab5-lambda-val">0.00</span>
             </label>
             <label class="slider-control">
-              <span>Level coupling $\Delta$</span>
+              <span>Coupling $\Delta$</span>
               <input type="range" id="lab5-delta-slider" min="0" max="50" step="1" value="10">
               <span class="mono-val" id="lab5-delta-val">0.10</span>
             </label>
           </div>
           <div class="toolbar-group">
             <div class="pill-group">
-              <button type="button" class="pill-btn accent active" data-lab5-basis="fisher">Smart adaptive angle</button>
-              <button type="button" class="pill-btn accent" data-lab5-basis="zblind">Fixed North-South ($Z$)</button>
+              <button type="button" class="pill-btn accent active" data-lab5-basis="fisher">Adaptive Fisher basis</button>
+              <button type="button" class="pill-btn accent" data-lab5-basis="zblind">Fixed $Z$ basis</button>
             </div>
-            <button type="button" class="preset-btn" id="lab5-zero-btn">True crossing ($\Delta = 0$)</button>
+            <button type="button" class="preset-btn" id="lab5-zero-btn">Exact crossing ($\Delta = 0$)</button>
             <span data-guide-target="frontier-bloch"></span>
           </div>
         </div>
 
-        <div class="visual-color-key" aria-label="Color key for Figure 5">
-          <span class="key-title">Color key:</span>
-          <span class="key-item"><span class="key-swatch blue"></span>Blue arrow = Quantum ground state on Bloch sphere</span>
-          <span class="key-item"><span class="key-swatch slate"></span>Top curve = Energy gap (closes to 0 only at a true crossing)</span>
-          <span class="key-item"><span class="key-swatch orange"></span>Bottom peak = State-rotation speed bump (shrinks teal step ticks)</span>
+        <div class="visual-color-key" aria-label="Legend for Figure 5">
+          <span class="key-title">Legend:</span>
+          <span class="key-item"><span class="key-swatch blue"></span>Ground-state vector on Bloch sphere</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Spectral energy gap (upper curve)</span>
+          <span class="key-item"><span class="key-swatch orange"></span>Fubini&ndash;Study metric peak (step regulator)</span>
         </div>
 
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">a. Quantum state arrow on the 3D Bloch sphere</span>
-              <span class="viewport-tag">Drag to rotate</span>
+              <span class="viewport-title">a. Ground state on the 3D Bloch sphere</span>
+              <span class="viewport-tag">Interactive 3D</span>
             </div>
             <canvas id="lab5-bloch-canvas" class="lab-canvas tall canvas-orbit" width="580" height="400" aria-label="Bloch sphere showing the ground state"></canvas>
             <div class="viewport-foot">
               <span id="lab5-bloch-readout">At &lambda; = 0 and &Delta; = 0.10 the ground state sits on the equator</span>
-              <span>6-qubit chain: 100% accuracy (smart angle) vs. 41.7% (fixed $Z$)</span>
+              <span>6-qubit chain: 100% accuracy (adaptive) vs. 41.7% (fixed $Z$)</span>
             </div>
           </div>
 
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title">b. Energy gap (top) vs. state-rotation speed bump (bottom)</span>
+              <span class="viewport-title">b. Spectral energy gap (top) &amp; quantum metric peak (bottom)</span>
               <span class="viewport-tag orange" id="lab5-trap-badge">Avoided crossing: gap open</span>
             </div>
             <canvas id="lab5-metric-canvas" class="lab-canvas tall canvas-probe" width="580" height="400" aria-label="Energy gap and quantum metric as functions of detuning"></canvas>
             <div class="viewport-foot">
-              <span>Teal ticks: smaller steps automatically taken across the bump</span>
-              <span>Zero false alarms when the energy gap stays open</span>
+              <span>Teal ticks mark shortened continuation steps across the peak</span>
+              <span>Zero false transitions when the energy gap remains open</span>
             </div>
           </div>
         </div>
@@ -566,7 +566,7 @@
       <div class="essay-prose" id="lab6">
         <h3>Intersecting 3D quantum planes and real 156-qubit IBM Heron chip measurements</h3>
         <p>
-          In the three-knob Qi&ndash;Wu&ndash;Zhang topological insulator, quantum band topology flips whenever settings cross any of four diagonal planes in 3D. Frontier pinpoints 431 plane crossings $2.7\times$ more accurately than static point clouds while verifying all $9/9$ topological winding numbers, paired on the right of Figure&nbsp;6 with real superconducting hardware data from IBM Kingston and IBM Fez.
+          In the three-parameter Qi&ndash;Wu&ndash;Zhang topological insulator, band topology changes whenever parameters cross any of four diagonal planes in 3D. Frontier pinpoints 431 plane crossings $2.7\times$ more accurately than static point-cloud continuation while certifying all $9/9$ lattice Chern chambers, shown alongside superconducting measurements from IBM Kingston and IBM Fez (Figure&nbsp;6).
         </p>
       </div>
 
@@ -626,7 +626,7 @@
       </figure>
 
       <details class="deep-dive-drawer">
-        <summary>Compare measurement shot budgets: smart adaptive angles vs. fixed axes &amp; random shadows</summary>
+        <summary>Quantum measurement strategies across matched shot budgets</summary>
         <div class="figure-toolbar">
           <div class="pill-group" role="tablist" aria-label="Quantum model">
             <button type="button" class="pill-btn accent active" data-ms-model="cluster_ising_6q">6-qubit Cluster-Ising chain</button>
@@ -655,7 +655,7 @@
       </details>
 
       <details class="ledger-details">
-        <summary>View full hardware job log across IBM Kingston, IBM Fez, and IBM Marrakesh (150 circuits)</summary>
+        <summary>IBM Heron hardware job log (150 circuits across Kingston, Fez, and Marrakesh)</summary>
         <div class="table-scroll">
           <table class="hw-table">
             <thead>
@@ -677,10 +677,10 @@
     <!-- SECTION 5: COUNTING LOOPS & SMART SCHEDULING -->
     <section id="topology" class="essay-chapter">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">Global Shape &amp; Smart Scheduling</span>
-        <h2>Counting islands and closed loops without false bridges</h2>
+        <span class="chapter-eyebrow">Topological Invariants &amp; Multifidelity Scheduling</span>
+        <h2>Counting components and closed loops without cross-gap fusions</h2>
         <p>
-          Beyond drawing boundary curves, a scientist often wants a reliable count of how many separate islands ($\beta_0$) and closed loops ($\beta_1$) exist on the map. Standard topological tools grow discs of radius $r$ around every boundary dot and link dots whose discs overlap, which immediately fuses opposite walls across a narrow corridor! By allowing discs to link <em>only</em> when their crossing arrows point the same way, Frontier recovers the true loop count across scales while trimming away $90.5\%$ of redundant triangles with zero change to the topological barcode (Figure&nbsp;7).
+          Beyond tracing individual curves, many applications require an accurate count of connected boundary components ($\beta_0$) and closed loops ($\beta_1$). Standard topological filtrations grow balls of radius $r$ around every boundary point and connect overlapping balls, which fuses opposite walls across a narrow corridor prematurely. Restricting edges to crossings whose signed normals agree preserves the true loop count across scales while collapsing $90.5\%$ of redundant simplices with zero change to the persistence barcode (Figure&nbsp;7).
         </p>
       </div>
 
@@ -696,9 +696,9 @@
           </div>
           <div class="toolbar-group">
             <div class="pill-group" role="tablist" aria-label="Filtration method">
-              <button type="button" class="pill-btn active" data-topo-method="co_frontier">Direction-aware Frontier</button>
-              <button type="button" class="pill-btn" data-topo-method="unoriented_alpha">Standard distance-only balls</button>
-              <button type="button" class="pill-btn" data-topo-method="fixedz_metric">Fixed-$Z$ / Speed-bump baseline</button>
+              <button type="button" class="pill-btn active" data-topo-method="co_frontier">Co-oriented Frontier</button>
+              <button type="button" class="pill-btn" data-topo-method="unoriented_alpha">Unoriented distance balls</button>
+              <button type="button" class="pill-btn" data-topo-method="fixedz_metric">Fixed-$Z$ / Metric-peak baseline</button>
             </div>
             <span data-guide-target="frontier-topology"></span>
           </div>
@@ -707,7 +707,7 @@
         <div class="inline-sliders">
           <div class="topo-slider-box">
             <div class="topo-slider-label">
-              <span>Connection radius $r$</span>
+              <span>Filtration radius $r$</span>
               <span class="topo-slider-val" id="topo-r-val">r = 0.048</span>
             </div>
             <input type="range" id="topo-r-slider" min="0.015" max="0.115" step="0.002" value="0.048" aria-label="Filtration radius r">
@@ -721,11 +721,11 @@
           </div>
         </div>
 
-        <div class="visual-color-key" aria-label="Color key for Figure 7">
-          <span class="key-title">Color key:</span>
-          <span class="key-item"><span class="key-swatch teal"></span>Teal = Clean same-direction triangles &amp; recovered loop bars</span>
-          <span class="key-item"><span class="key-swatch coral"></span>Red = False cross-gap fusions under distance-only balls</span>
-          <span class="key-item"><span class="key-swatch slate"></span>Gray bars = True hidden loop lifespans</span>
+        <div class="visual-color-key" aria-label="Legend for Figure 7">
+          <span class="key-title">Legend:</span>
+          <span class="key-item"><span class="key-swatch teal"></span>Co-oriented simplices &amp; recovered loop bars</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Cross-gap fusions under distance-only balls</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Reference ground-truth loop lifespans</span>
         </div>
 
         <div class="dual-viewport">
@@ -820,7 +820,7 @@
       </figure>
 
       <details class="deep-dive-drawer">
-        <summary>Explore when coherent quantum edge search lowers discovery cost across 144 operating settings</summary>
+        <summary>Cost break-even for coherent edge search across 144 operating regimes</summary>
         <div class="figure-toolbar">
           <label class="slider-control">
             <span>Rare border share $p$</span>
@@ -874,10 +874,10 @@
     <!-- PAPER FIGURES -->
     <section id="gallery" class="essay-chapter">
       <div class="essay-prose">
-        <span class="chapter-eyebrow">Figures From the Paper</span>
-        <h2>Browse and zoom every figure with plain-English guides</h2>
+        <span class="chapter-eyebrow">Manuscript Figures</span>
+        <h2>Figures from the paper</h2>
         <p>
-          Click any figure card for full resolution, or hover and click <strong>(i) Explain figure</strong> on any card to open the split-screen zoomed visual walkthrough.
+          All twenty-one figures from the main manuscript and supplement, each accompanied by an interactive panel-by-panel breakdown.
         </p>
       </div>
       <div class="gallery-filter pill-group" role="tablist" aria-label="Figure group">
@@ -918,7 +918,7 @@
       <div class="companion-nav">
         <div class="companion-nav-text">
           <strong>Explore the Full Three-Part Series</strong>
-          Visit Part&nbsp;I (<a href="/projects/qc-prism-search/">QC PRISM Search</a>) for finding rare tipping points or Part&nbsp;II (<a href="/projects/qc-prism-atlas/">QC PRISM Atlas</a>) for full-domain mapping and fake-spike-free signal interpolation.
+          Visit Part&nbsp;I (<a href="/projects/qc-prism-search/">QC PRISM Search</a>) for rare-regime discovery or Part&nbsp;II (<a href="/projects/qc-prism-atlas/">QC PRISM Atlas</a>) for full-domain phase mapping and boundary-aware waveform interpolation.
         </div>
         <a class="resource-link" href="/projects/qc-prism-search/">&larr; Back to Part I: Search</a>
       </div>

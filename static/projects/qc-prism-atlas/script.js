@@ -594,8 +594,8 @@
     var lb = byId("a1-ledger-badge");
     if (lb) {
       lb.textContent = lab1State.ledgerOn
-        ? "Border notebook ON \u00b7 " + wit.list.length + " pinched brackets"
-        : "Border notebook OFF \u00b7 0 saved brackets";
+        ? "Witness ledger ON \u00b7 " + wit.list.length + " brackets"
+        : "Witness ledger OFF \u00b7 0 brackets";
       lb.className = "viewport-tag" + (lab1State.ledgerOn ? "" : " crimson");
     }
 
@@ -634,22 +634,22 @@
     setText(
       "a1-stat-amnesia",
       lab1State.ledgerOn
-        ? "Separate border notebook keeps pairs alive across splits"
-        : "Box splits separated opposite points: 0 saved borders!"
+        ? "Decoupled witness ledger keeps brackets intact across splits"
+        : "Spatial splits separated opposite endpoints (0 retained)"
     );
 
     setText(
       "a1-stat-width",
       lab1State.ledgerOn
         ? wit.width.toFixed(4) + " (" + wit.k + " midpoint halvings)"
-        : "Lost when boxes split"
+        : "Uncontracted across splits"
     );
 
     setText(
       "a1-callout",
       lab1State.ledgerOn
-        ? "After " + lab1State.budget + " simulations, the box tree divides space into " + boxes.length + " regions while the separate border notebook keeps " + wit.list.length + " confirmed opposite-side pairs alive across splits, pinching border width down to " + wit.width.toFixed(4) + " (" + wit.k + " halvings)."
-        : "Why standard box trees forget borders: with the separate border notebook turned off (matching all nine baseline methods), slicing a mixed box puts the resting point and the spiking point into separate child boxes, leaving 0 saved border brackets."
+        ? "After " + lab1State.budget + " evaluations, the adaptive tree partitions the domain into " + boxes.length + " boxes while the separate witness ledger retains " + wit.list.length + " confirmed opposite-regime brackets contracted to width " + wit.width.toFixed(4) + " (" + wit.k + " halvings)."
+        : "With the separate witness ledger disabled (matching all nine baseline policies), subdividing mixed boxes separates opposite-regime samples into distinct uniform child boxes, leaving zero retained boundary brackets."
     );
 
     drawLab1Dual(sys, boxes, wit);
@@ -1302,15 +1302,15 @@
         "Test position s = " + lab2State.s.toFixed(2) + " sits inside the narrow amber border bracket [" + br.sMinus.toFixed(3) + ", " + br.sPlus.toFixed(3) + "] (width " + br.width.toFixed(4) + "). Rather than blending rest and tall spikes into a fake hybrid wave, our predictor flags this point for an exact check; adding one more bisection step cuts this band in half."
       );
     } else {
-      setText("a2-stat-status", onQuiet ? "Quiet resting side" : "Oscillating side");
+      setText("a2-stat-status", onQuiet ? "Resting branch" : "Oscillating branch");
       if (statEl) statEl.className = "readout-value good";
-      setText("a2-stat-err", "Split-branch error " + rmseBr.toFixed(4) + " vs. Global GP " + rmseGlob.toFixed(4));
-      setText("a2-wave-badge", "Our error: " + rmseBr.toFixed(4) + " vs. Global GP: " + rmseGlob.toFixed(4));
+      setText("a2-stat-err", "Split-branch RMSE " + rmseBr.toFixed(4) + " vs. Global GP " + rmseGlob.toFixed(4));
+      setText("a2-wave-badge", "Split-branch RMSE: " + rmseBr.toFixed(4) + " (Global GP: " + rmseGlob.toFixed(4) + ")");
       setText(
         "a2-callout",
         onQuiet
-          ? "On the quiet resting side (s = " + lab2State.s.toFixed(2) + "), fitting our curve exclusively to quiet points keeps the predicted signal flat (error " + rmseBr.toFixed(4) + "), whereas the single global curve bends across the cliff and invents a fake ghost bump (error " + rmseGlob.toFixed(4) + ")."
-          : "On the oscillating side (s = " + lab2State.s.toFixed(2) + "), fitting a separate phase-aligned curve to the active side avoids cross-cliff drag and tracks the true pulse shape closely (error " + rmseBr.toFixed(4) + " vs. Global GP " + rmseGlob.toFixed(4) + ")."
+          ? "On the resting side (s = " + lab2State.s.toFixed(2) + "), restricting the fit to resting data keeps the predicted waveform flat (RMSE " + rmseBr.toFixed(4) + "), whereas a single global Gaussian process rings across the jump (RMSE " + rmseGlob.toFixed(4) + ")."
+          : "On the oscillating side (s = " + lab2State.s.toFixed(2) + "), fitting an independent phase-registered surrogate avoids cross-jump bias and tracks the true cycle closely (RMSE " + rmseBr.toFixed(4) + " versus Global GP " + rmseGlob.toFixed(4) + ")."
       );
     }
 
@@ -1977,8 +1977,8 @@
   var ATLAS_FIGURES = [
     {
       tag: "Figure 1",
-      title: "Two-memory mapping loop & gain-per-second timekeeper",
-      desc: "Connects control knobs, live dynamics, multi-horizon double-checks, adaptive Box Tree A, split-invariant Border Notebook W (halving width on every bisection), and the gain-per-second router.",
+      title: "Two-store mapping loop and gain-per-second scheduler",
+      desc: "Connects control parameters, live dynamics, multi-horizon corroboration, adaptive Box Tree A, split-invariant Witness Ledger W, and the gain-per-second router.",
       src: "./images/figures/primal_dual_interactome.png"
     },
     {
@@ -1989,8 +1989,8 @@
     },
     {
       tag: "Figure 3",
-      title: "Why splitting boxes forgets borders without a separate notebook",
-      desc: "Slicing a mixed box puts opposite-label points into separate uniform child boxes; storing border pairs in Notebook W preserves midpoint halving while holdouts expose interior-vs-border tradeoffs.",
+      title: "Why spatial box splits erase boundary memory without a witness ledger",
+      desc: "Subdividing a mixed box puts opposite-label points into separate uniform child boxes; keeping brackets in Witness Ledger W preserves midpoint halving while holdouts expose interior-versus-boundary trade-offs.",
       src: "./images/figures/evidence_architecture.png"
     },
     {
