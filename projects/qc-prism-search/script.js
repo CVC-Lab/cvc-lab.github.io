@@ -1,5 +1,5 @@
 /* ==========================================================================
-   QC PRISM Search — Interactive Visual Engine
+   QC PRISM Search: Interactive Visual Engine
    100% DOM-safe: createElement, textContent, replaceChildren, Canvas 2D only.
    All benchmark data verified against arXiv:2607.21995 & primary JSON outputs.
    ========================================================================== */
@@ -953,28 +953,28 @@
 
   var QPU_LEDGER = [
     {
-      proc: "IBM Kingston (Heron R2) \u2014 MaterialsSaddles Grover + ZXZ",
+      proc: "IBM Kingston (156-qubit) : Transition-State Search & Multi-Angle Readout",
       job: "dcepggdorb1c738u80j0",
       qs: "6q chain (57, 67\u201371) \u00b7 16,384 shots (7.0 s)",
-      res: "5/5 nonzero Grover circuits beat classical (0.370\u20130.635 vs. 0.125\u20130.242); ZXZ boosts separation 34.55\u00d7 over Z-only (0.4848 vs. 0.0140)."
+      res: "All 5/5 search circuits beat random guessing (0.370\u20130.635 vs. 0.125\u20130.242); multi-angle ZXZ readout separates saddle shapes 34.55\u00d7 better than Z-only."
     },
     {
-      proc: "IBM Marrakesh (Heron R2) \u2014 MaterialsSaddles Grover + ZXZ",
+      proc: "IBM Marrakesh (156-qubit) : Transition-State Search & Multi-Angle Readout",
       job: "dcepg9torb1c738u80b0",
       qs: "6q chain (42\u201347) \u00b7 16,384 shots (7.0 s)",
-      res: "5/5 nonzero Grover circuits beat classical (0.321\u20130.537 vs. 0.125\u20130.242); ZXZ boosts separation 87.93\u00d7 over Z-only (0.5061 vs. 0.0058)."
+      res: "All 5/5 search circuits beat random guessing (0.321\u20130.537 vs. 0.125\u20130.242); multi-angle ZXZ readout separates saddle shapes 87.93\u00d7 better than Z-only."
     },
     {
-      proc: "IBM Marrakesh (Heron R2) \u2014 3-Basis Z+ZXZ+ZYZ Pauli POVM",
+      proc: "IBM Marrakesh (156-qubit) : Three-Angle Quantum Saddle Readout",
       job: "dceqev0m0k8s738mtjqg",
       qs: "6q chain (42\u201347) \u00b7 14,336 shots (6.0 s)",
-      res: "3-basis separation reaches 0.4427 (34.69\u00d7 over Z-only, 1.31\u00d7 over ZXZ); readout mitigation cuts 7-observable MAE 3.5\u00d7 (0.0854 \u2192 0.0243)."
+      res: "3-angle separation reaches 0.4427 (34.69\u00d7 over Z-only); readout error cleanup cuts observable error 3.5\u00d7 (0.0854 \u2192 0.0243)."
     },
     {
-      proc: "IBM Kingston (Heron R2) \u2014 Depth-Aware FHN & H\u00e9non-Heiles Grover",
-      job: "Calibrated 7-circuit suite (Table 3)",
-      qs: "3\u20134q + XY4 DD \u00b7 1,024 shots/circuit",
-      res: "6/6 nonzero-k circuits beat classical: 0.350 (k=1), 0.544 (k=2), 0.589 (k=3) on FHN M1 (N=16); 0.803 vs. 0.375 on 3-qubit N=8."
+      proc: "IBM Kingston (156-qubit) : Shallow Neuron & Galactic Escape Grover Runs",
+      job: "Calibrated 7-circuit suite (Table 1)",
+      qs: "3\u20134q + XY4 pulses \u00b7 1,024 shots/circuit",
+      res: "All 6/6 nonzero-step circuits beat classical guessing: 0.350 (1 step), 0.544 (2 steps), 0.589 (3 steps) on 16 items; 0.803 vs. 0.375 on 8 items."
     }
   ];
 
@@ -1007,16 +1007,16 @@
 
     drawLab2Routing(t);
     if (lab2State.rightView === "morse") {
-      setText("l2-right-title", "Steric Morse-index barrier staircase (33,087 battery pathways)");
+      setText("l2-right-title", "b. Energy barrier heights across 33,087 battery pathways");
       setText("l2-right-badge", "0.76 eV \u2192 1.50 eV");
-      setText("l2-right-foot-l", "Local Hessian duality \u03bb_{-E} = d_eff \u2212 \u03bb_E broken globally by core repulsion");
-      setText("l2-right-foot-r", "k = 8 reaches 1.87 eV median forward barrier");
+      setText("l2-right-foot-l", "Atoms crowding together push multi-direction passes higher in energy");
+      setText("l2-right-foot-r", "8-direction passes reach 1.87 eV median barrier");
       drawLab2Morse();
     } else {
-      setText("l2-right-title", "Live 156-qubit IBM Kingston & Marrakesh: Grover + ZXZ POVM");
-      setText("l2-right-badge", "87.93\u00d7 / 34.55\u00d7 ZXZ gain");
-      setText("l2-right-foot-l", "Top: 5/5 nonzero-step Grover circuits beat classical on both QPUs");
-      setText("l2-right-foot-r", "Bottom: 6q saddle prototype min separation (Z vs. ZXZ vs. 3-basis)");
+      setText("l2-right-title", "b. Live 156-qubit IBM Kingston & Marrakesh chip measurements");
+      setText("l2-right-badge", "87.93\u00d7 / 34.55\u00d7 clearer separation");
+      setText("l2-right-foot-l", "Top: all 5/5 search circuits beat classical random checks on both chips");
+      setText("l2-right-foot-r", "Bottom: multi-angle readout separates pass shapes far better than Z-only");
       drawLab2Qpu();
     }
   }

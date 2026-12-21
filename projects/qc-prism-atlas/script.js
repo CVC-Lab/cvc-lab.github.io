@@ -1,5 +1,5 @@
 /* ==========================================================================
-   QC PRISM Atlas — Interactive RK4 ODE, Waveform GP & 800-Run Benchmark Engine
+   QC PRISM Atlas: Interactive RK4 ODE, Waveform GP & 800-Run Benchmark Engine
    100% DOM-safe: createElement, textContent, replaceChildren, Canvas 2D only.
    All benchmark data verified against QC PRISM Atlas (JCP / arXiv) Table 5 & 7.
    ========================================================================== */
@@ -428,8 +428,8 @@
      ========================================================================== */
   var ATLAS_SYSTEMS = {
     brusselator: {
-      title: "Dual parameter space \u0398: Brusselator (a, b)",
-      rightTitle: "Primal phase portrait (x, y) & waveform x(t)",
+      title: "Control settings: Chemical oscillator (a, b)",
+      rightTitle: "System response: Phase loop (x, y) and waveform x(t)",
       xLbl: "Feed parameter a",
       yLbl: "Rate parameter b",
       xMin: 0.5, xMax: 2.0, yMin: 0.5, yMax: 6.0,
@@ -442,8 +442,8 @@
       ]
     },
     fhn_auto: {
-      title: "Dual parameter space \u0398: Autonomous Cubic FHN (\u03b5, I)",
-      rightTitle: "Primal phase portrait (v, w) & voltage trace v(t)",
+      title: "Control settings: Resting vs. spiking neuron (\u03b5, I)",
+      rightTitle: "System response: Phase loop (v, w) and voltage v(t)",
       xLbl: "Timescale ratio \u03b5",
       yLbl: "Input current I",
       xMin: 0.05, xMax: 0.14, yMin: 0.26, yMax: 0.42,
@@ -456,8 +456,8 @@
       ]
     },
     fhn_driven: {
-      title: "Dual parameter space \u0398: Driven FHN (A, f) [12-class map]",
-      rightTitle: "Primal phase portrait (v, w) & driven voltage v(t)",
+      title: "Control settings: Periodically driven neuron (A, f)",
+      rightTitle: "System response: Driven orbit (v, w) and voltage v(t)",
       xLbl: "Forcing amplitude A",
       yLbl: "Forcing frequency f",
       xMin: 0.0, xMax: 0.05, yMin: 0.005, yMax: 0.05,
