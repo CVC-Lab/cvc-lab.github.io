@@ -7,7 +7,8 @@
               and radial focus ring
       - Right: Concise overview and panel-by-panel breakdown linked
                bidirectionally to the pins, with Prev/Next navigation
-   3. 64 figure-specific entries across Search, Atlas, and Frontier.
+   3. 67 figure-specific entries across Search, Atlas, and Frontier, with
+      live 60-FPS 3D world-space pin projection on all rotatable 3D models.
    Strict CSP 'self' compliant: createElement/Canvas only, zero inline styles.
    ========================================================================== */
 (function () {
@@ -24,12 +25,20 @@
     return Math.max(lo, Math.min(hi, v));
   }
 
+  function nearestAngle(cur, target) {
+    var twoPi = Math.PI * 2;
+    var diff = ((target - cur + Math.PI) % twoPi + twoPi) % twoPi - Math.PI;
+    return cur + diff;
+  }
+
   /* ------------------------------------------------------------------------
      1. Interactive Canvas & 3D Stage Notes (23 Entries)
      ------------------------------------------------------------------------ */
   var GUIDES = {
     /* ==================== PAGE 1: QC PRISM SEARCH ==================== */
     "search-3d-stage": {
+      live3d: "stage",
+      stageMode: "saddle",
       title: "Energy saddle landscape for atomic migration",
       hover: "A migrating ion crosses between two stable sites (blue valleys) over the lowest pass along the dividing ridge (gold saddle).",
       plain: "An ion moving through a battery crystal travels between two stable atomic arrangements by crossing the lowest energy pass on the separating ridge, called a saddle point. The height of that pass governs the migration barrier. When a fast approximate energy model distorts the ridge, it shifts the apparent pass height and introduces misleading candidates that an exact calculation must reject.",
@@ -41,6 +50,8 @@
       ]
     },
     "search-3d-hopf3d": {
+      live3d: "stage",
+      stageMode: "hopf3d",
       title: "Curved tipping surface and false-positive decoys in 3D",
       hover: "In three parameters, the onset of spiking forms a thin gold surface; even 5% false positives across the volume outnumber genuine targets.",
       plain: "Across three control parameters, a rare bifurcation threshold forms a thin curved sheet winding through space rather than a compact ball. Genuine target parameters (gold) lie along this narrow sheet. Because the surrounding unmarked volume is far larger, even a 5% false-positive rate (coral) flags dozens of decoys for every genuine hit.",
@@ -86,10 +97,10 @@
     "search-lab3": {
       title: "Fault-tolerant gate counts and wall-clock break-even",
       hover: "Left: ratio of fault-tolerant quantum runtime to classical CPU runtime (values below 1 favor quantum). Right: recursive Bennett checkpointing for reversible ODE steps.",
-      plain: "A smaller query count translates into faster wall-clock time only after accounting for the cost of executing each reversible quantum check. Evaluating an ordinary differential equation coherently requires uncomputing intermediate scratch registers cleanly, and scanning an unstructured table via serial QROM adds gates linear in pool size. Combining these costs places single-target wall-clock break-even beyond 10^16 candidates on coordinate formulas, while serial table lookup never reaches parity.",
+      plain: "A smaller query count translates into faster wall-clock time only after accounting for the cost of executing each reversible quantum check. Evaluating an ordinary differential equation coherently requires uncomputing intermediate scratch registers cleanly, and scanning an unstructured table via serial QROM adds gates linear in pool size. Combining these costs places single-target wall-clock break-even beyond 10\u00b9\u2076 candidates on coordinate formulas, while serial table lookup never reaches parity.",
       pins: [
         { x: 0.22, y: 0.50, title: "Quantum-to-classical runtime ratio", desc: "Curves above the horizontal unity line indicate that a classical CPU finishes earlier in wall-clock seconds. Coordinate-evaluated circuits cross unity only at astronomical library sizes." },
-        { x: 0.36, y: 0.30, title: "Serial QROM bottleneck", desc: "Loading an unstructured table of N items on every Grover step causes total runtime to scale as N^(3/2), so the red dashed curve turns upward and never reaches break-even." },
+        { x: 0.36, y: 0.30, title: "Serial QROM bottleneck", desc: "Loading an unstructured table of N items on every Grover step causes total runtime to scale as N\u00b7\u221aN, so the red dashed curve turns upward and never reaches break-even." },
         { x: 0.74, y: 0.42, title: "Radix-4 Bennett checkpointing", desc: "Recursive forward-and-backward uncomputation keeps logical qubit memory logarithmic, storing 16,384 time steps inside 23 state registers." },
         { x: 0.78, y: 0.78, title: "Engineering implication", desc: "Structure-aware classical solvers and pilot-guided routing remain far faster for finite tabular libraries, while coherent quantum search belongs to vast formula-defined domains." }
       ]
@@ -97,6 +108,8 @@
 
     /* ==================== PAGE 2: QC PRISM ATLAS ==================== */
     "atlas-3d-stage": {
+      live3d: "stage",
+      stageMode: "cliff",
       title: "Discontinuous amplitude cliff and witness brackets in 3D",
       hover: "Across a sharp bifurcation, resting equilibrium (blue) jumps abruptly to large oscillations (teal), causing a global smooth GP to ring unless split by gold witness brackets.",
       plain: "At a subcritical or hard-onset bifurcation, the long-time oscillation amplitude jumps abruptly from a flat resting plain (blue) to an elevated periodic plateau (teal). Fitting a single smooth Gaussian process across that vertical step forces the surface to overshoot and ring on the flat side. Anchoring witness brackets (gold) along the base of the cliff isolates each branch cleanly.",
@@ -108,6 +121,8 @@
       ]
     },
     "atlas-3d-torus": {
+      live3d: "stage",
+      stageMode: "torus",
       title: "Forced neuron phase torus: periodic locking versus chaos",
       hover: "The driven neuron's voltage, recovery variable, and periodic drive phase evolve on a 3D torus, forming either a closed phase-locked loop (teal) or a chaotic orbit (coral).",
       plain: "Because external sinusoidal forcing repeats on a circle, the state of a driven FitzHugh-Nagumo neuron lives in the product space of the two-dimensional phase plane and the drive phase angle, forming a three-dimensional torus. Inside a frequency-locked Arnold tongue, the trajectory winds cleanly and closes after a fixed integer number of drive cycles; inside a chaotic pocket, nearby trajectories diverge and fill a tangle across the torus.",
@@ -119,10 +134,10 @@
     },
     "atlas-hero": {
       title: "Critical slowing down near the Brusselator oscillation threshold",
-      hover: "Left: Brusselator parameter plane (a, b). Right: live reactant trajectory integrated in real time, revealing slow spiral decay near b = 1 + a^2.",
-      plain: "In the chemical Brusselator, the parabola b = 1 + a^2 separates steady chemical equilibrium below from sustained periodic oscillations above. Close to this boundary, the rate at which damped spirals decay approaches zero. A short integration therefore resembles a persistent oscillation unless corroborated over a longer time horizon from a perturbed starting state.",
+      hover: "Left: Brusselator parameter plane (a, b). Right: live reactant trajectory integrated in real time, revealing slow spiral decay near b = 1 + a\u00b2.",
+      plain: "In the chemical Brusselator, the parabola b = 1 + a\u00b2 separates steady chemical equilibrium below from sustained periodic oscillations above. Close to this boundary, the rate at which damped spirals decay approaches zero. A short integration therefore resembles a persistent oscillation unless corroborated over a longer time horizon from a perturbed starting state.",
       pins: [
-        { x: 0.24, y: 0.72, title: "Steady equilibrium region", desc: "Below b = 1 + a^2, reactant concentrations relax toward a stable fixed point." },
+        { x: 0.24, y: 0.72, title: "Steady equilibrium region", desc: "Below b = 1 + a\u00b2, reactant concentrations relax toward a stable fixed point." },
         { x: 0.32, y: 0.42, title: "Slow-relaxation collar", desc: "Near the Hopf parabola, relaxation time grows rapidly. Atlas labels genuinely undecided points conservatively in gray rather than guessing from a short run." },
         { x: 0.74, y: 0.48, title: "Live reactant trajectory", desc: "The right panel solves the Brusselator differential equations directly in the browser, showing either an inward spiral to equilibrium or a closed limit cycle." },
         { x: 0.78, y: 0.84, title: "Multi-horizon corroboration", desc: "A parameter label is promoted to confirmed evidence only when a standard simulation and a 4x longer shifted-start rerun agree." }
@@ -134,7 +149,7 @@
       plain: "Active space-partitioning methods refine maps by splitting boxes that contain conflicting regime labels. Yet the moment a mixed box is divided, the resting sample falls into one child box and the oscillating sample falls into the other, leaving both children apparently pure and erasing the partition's record of the transition. Maintaining a separate witness ledger outside the box tree keeps every confirmed opposite-regime pair intact and contracts each bracket geometrically by half.",
       pins: [
         { x: 0.25, y: 0.48, title: "Adaptive box partition", desc: "Rectangles divide broad parameter regions efficiently while leaving slow, uncertain boundary collars clearly marked in gray." },
-        { x: 0.36, y: 0.34, title: "Contracted witness chords", desc: "Gold segments store corroborated opposite-label pairs outside the spatial tree, shrinking in width as 2^-k across midpoint checks." },
+        { x: 0.36, y: 0.34, title: "Contracted witness chords", desc: "Gold segments store corroborated opposite-label pairs outside the spatial tree, halving in width on every corroborated midpoint check." },
         { x: 0.75, y: 0.36, title: "Phase-space portrait", desc: "The upper-right plot traces the live two-dimensional state orbit at the selected control parameter." },
         { x: 0.75, y: 0.78, title: "Time-series waveform", desc: "The lower-right trace separates flat equilibrium, simple periodic spiking, multi-period Arnold tongues, and aperiodic chaos." }
       ]
@@ -145,7 +160,7 @@
       plain: "When a dynamical system jumps discontinuously from rest to large-amplitude spiking, fitting a single smooth Gaussian process across training points on both sides induces Gibbs-like ringing on the resting side, fabricating artificial oscillations. Partitioning training samples across a narrowed witness bracket [s-, s+] allows an independent smooth fit on each branch while abstaining explicitly inside the narrow bracket, cutting 2D near-boundary waveform error by 2.44x.",
       pins: [
         { x: 0.22, y: 0.72, title: "Resting-side ringing versus split fit", desc: "Just left of the amber jump interval, the dashed red global GP bends upward while the solid teal branch GP tracks the flat zero-amplitude ground truth." },
-        { x: 0.39, y: 0.48, title: "Narrow abstention bracket", desc: "Inside [s-, s+] (width 2^-k), the predictor abstains explicitly instead of averaging incompatible resting and spiking waveforms." },
+        { x: 0.39, y: 0.48, title: "Narrow abstention bracket", desc: "Inside the narrowed bracket [s\u2212, s+], the predictor abstains explicitly instead of averaging incompatible resting and spiking waveforms." },
         { x: 0.74, y: 0.30, title: "Phase-registered cycle prediction", desc: "The upper-right plot compares the true ODE waveform (black), the global GP's artificial bump (red dashed), and our branch-restricted GP (teal)." },
         { x: 0.76, y: 0.78, title: "Two-dimensional near-boundary RMSE", desc: "Across 96 two-dimensional trials near curved borders, branch-aware Gaussian processes cut normalized waveform RMSE to 0.079 versus 0.192 for global GP and 0.252 for Jump GP." }
       ]
@@ -164,6 +179,8 @@
 
     /* ==================== PAGE 3: QC PRISM FRONTIER ==================== */
     "frontier-3d-stage": {
+      live3d: "stage",
+      stageMode: "sheets",
       title: "Co-oriented boundary surfaces across a narrow 3D corridor",
       hover: "Two nested transition walls separated by a thin gap stay distinct when crossings record signed normal orientation (teal outward, violet inward).",
       plain: "In three parameters, transition loci become curved two-dimensional surfaces. When two distinct walls run parallel across a narrow corridor, unoriented proximity graphs link points across the gap rather than along each surface. Recording the signed direction from one regime to the other on every crossing prevents opposite-facing walls from merging.",
@@ -174,6 +191,8 @@
       ]
     },
     "frontier-3d-chern": {
+      live3d: "stage",
+      stageMode: "chern",
       title: "Intersecting gap-closing planes in the 3D Qi-Wu-Zhang model",
       hover: "Four diagonal planes divide three-dimensional crystal parameter space into topological phases carrying Chern numbers +1, -1, and 0.",
       plain: "In the three-parameter Qi-Wu-Zhang topological insulator, the spectral energy gap closes along four intersecting planes. Crossing any plane alters the material's integer Chern invariant. Frontier localizes crossings along all four planes 2.7x more accurately than static point-cloud continuation, and closed Berry plaquette loops certify the topological phase on superconducting hardware.",
@@ -186,7 +205,7 @@
     "frontier-hero": {
       title: "Bautin cusp: two bifurcation curves pinching into a narrow bistable wedge",
       hover: "Left: Bautin parameter plane (b, alpha) with a narrow coexistence wedge between the Hopf line and cycle-fold parabola. Right: corresponding state-space attractors.",
-      plain: "The generalized Hopf-Bautin oscillator displays three dynamical regimes: global decay to rest, global convergence to a single outer limit cycle, and a narrow wedge between them where rest and oscillation coexist depending on initial conditions. Because the Hopf line and fold parabola meet tangentially at the origin, the corridor width narrows quadratically as b^2 / 4.",
+      plain: "The generalized Hopf-Bautin oscillator displays three dynamical regimes: global decay to rest, global convergence to a single outer limit cycle, and a narrow wedge between them where rest and oscillation coexist depending on initial conditions. Because the Hopf line and fold parabola meet tangentially at the origin, the corridor width narrows quadratically as b\u00b2 / 4.",
       pins: [
         { x: 0.24, y: 0.48, title: "Tangential bifurcation cusp", desc: "The vertical Hopf line and curved fold-of-cycles parabola meet smoothly at the origin, producing an arbitrarily thin corridor." },
         { x: 0.34, y: 0.36, title: "Bistable coexistence wedge", desc: "Boundaries on opposite sides of this sliver carry opposite crossing orientations, creating a severe stress test for unoriented boundary learners." },
@@ -262,7 +281,7 @@
       hover: "Left: 431 Frontier crossings localized across four intersecting 3D topological planes. Right: readout-mitigated results from 150 circuits on IBM Kingston and IBM Fez.",
       plain: "The left panel reconstructs four intersecting gap-closing planes in the three-parameter Qi-Wu-Zhang Chern insulator, where Frontier achieves 2.7x lower plane distance error than static point-cloud continuation while certifying all 9/9 lattice Chern chambers. The right panel reports real superconducting measurements across 150 circuits (243,712 total shots) executed on 156-qubit IBM Kingston and IBM Fez processors.",
       pins: [
-        { x: 0.25, y: 0.48, title: "Intersecting 3D topological planes", desc: "Four diagonal gap-closing surfaces partition (m, t_x, t_y) into topological phases with Chern invariants +1, -1, and 0." },
+        { x: 0.25, y: 0.48, title: "Intersecting 3D topological planes", desc: "Four diagonal gap-closing surfaces partition (m, tx, ty) into topological phases with Chern invariants +1, -1, and 0." },
         { x: 0.74, y: 0.26, title: "Contiguous physical qubit chain", desc: "Zero-SWAP linear qubit layouts paired with XY4 dynamical decoupling minimize two-qubit routing noise on the 156-qubit chips." },
         { x: 0.74, y: 0.66, title: "Mitigated hardware observables", desc: "Hardware measurements match exact predictions across 6-qubit Cluster-Ising stabilizers, 5-qubit Berry plaquettes (4/4 per chip), 1-qubit IQAE, and 4-qubit Grover search." }
       ]
@@ -308,13 +327,14 @@
       ]
     },
     "frontier-theory3d": {
+      live3d: "theory",
       title: "Interactive 3D mathematical guarantees (Propositions 7.4\u20137.10)",
-      hover: "Rotate three exact 3D models illustrating curved-chart triangulation error, Chern-band warm-start zeros, and two-radii offset homology.",
-      plain: "These three interactive scenes visualize the core hypotheses of Section 7. First, affine triangles interpolating exact vertices on a curved sheet halve height error fourfold per mesh doubling (Propositions 7.4\u20137.6). Second, on a rank-one Qi-Wu-Zhang band with Chern number +1 and gap >= 2 everywhere, any single continuous trial state hits zero occupied-band overlap at some momentum, requiring a second overlapping chart (Proposition 7.9). Third, counting only homology classes that span two offset radii r = delta and r + 2 delta recovers exact Betti numbers whenever 4 delta < reach (Proposition 7.10).",
+      hover: "Three rotatable 3D models illustrating curved-chart triangulation error, Chern-band warm-start zeros, and two-radii offset homology.",
+      plain: "These three interactive scenes visualize the core hypotheses of Section 7. First, affine triangles interpolating exact vertices on a curved sheet halve height error fourfold per mesh doubling (Propositions 7.4\u20137.6). Second, on a rank-one Qi-Wu-Zhang band with Chern number +1 and gap \u2265 2 everywhere, any single continuous trial state hits zero occupied-band overlap at some momentum, requiring a second overlapping chart (Proposition 7.9). Third, counting only homology classes that span two offset radii r = \u03b4 and r + 2\u03b4 recovers exact Betti numbers whenever 4\u03b4 < reach (Proposition 7.10).",
       pins: [
-        { x: 0.34, y: 0.45, title: "Rotatable 3D geometric model", desc: "Drag or use arrow keys to inspect the curved parabolic patch, Brillouin momentum torus, or 3D union of offset balls from any angle." },
-        { x: 0.34, y: 0.86, title: "Parameter scrubber and presets", desc: "Switch mesh density n, jump directly to the zero-overlap momentum k = (0, 0), or step between the two certified offset radii." },
-        { x: 0.78, y: 0.48, title: "Live readouts and scope limits", desc: "Tracks exact analytical quantities alongside the precise boundary conditions under which each proposition applies or refuses to certify." }
+        { x: 0.34, y: 0.45, title: "3D geometric model", desc: "Displays the curved parabolic patch, Brillouin momentum torus, or 3D union of offset balls with live rotation." },
+        { x: 0.34, y: 0.86, title: "Parameter scrubber and presets", desc: "Adjusts mesh density n, momentum cut k = (0, 0), or the two certified offset radii." },
+        { x: 0.78, y: 0.48, title: "Analytical readouts and scope limits", desc: "Tracks exact analytical quantities alongside the precise boundary conditions under which each proposition applies or refuses to certify." }
       ]
     }
   };
@@ -384,10 +404,10 @@
       ]
     },
     "oracle_resource_scaling.png": {
-      plain: "Converting abstract query counts into fault-tolerant logic gates clarifies real wall-clock scaling. In Panel A, reversible arithmetic overhead keeps classical CPUs faster until coordinate-defined libraries exceed 10^16 items, whereas serial unary QROM (red) hits a floor of 1.41 million times slower near 241,000 items and diverges upward. Panel B verifies radix-4 Bennett checkpointing, executing thousands of reversible ODE steps in logarithmic qubit memory.",
+      plain: "Converting abstract query counts into fault-tolerant logic gates clarifies real wall-clock scaling. In Panel A, reversible arithmetic overhead keeps classical CPUs faster until coordinate-defined libraries exceed 10\u00b9\u2076 items, whereas serial unary QROM (red) hits a floor of 1.41 million times slower near 241,000 items and diverges upward. Panel B verifies radix-4 Bennett checkpointing, executing thousands of reversible ODE steps in logarithmic qubit memory.",
       pins: [
-        { x: 0.26, y: 0.36, title: "Panel A: Serial QROM divergence", desc: "Scanning an unstructured N-item table inside every Grover call produces an N^(3/2) cost curve that bottoms out at 1.41 million times slower and never reaches parity." },
-        { x: 0.28, y: 0.64, title: "Panel A: Coordinate and RK4 circuits", desc: "Formula-evaluated circuits decrease smoothly as 1 / sqrt(N), crossing wall-clock parity beyond 10^16.1 to 10^18.8 candidates." },
+        { x: 0.26, y: 0.36, title: "Panel A: Serial QROM divergence", desc: "Scanning an unstructured N-item table inside every Grover call produces an N\u00b7\u221aN cost curve that bottoms out at 1.41 million times slower and never reaches parity." },
+        { x: 0.28, y: 0.64, title: "Panel A: Coordinate and RK4 circuits", desc: "Formula-evaluated circuits decrease smoothly as 1 / \u221aN, crossing wall-clock parity beyond 10\u00b9\u2076 to 10\u00b9\u2079 candidates." },
         { x: 0.74, y: 0.48, title: "Panel B: Radix-4 Bennett checkpointing", desc: "Recursive forward-and-backward uncomputation fits 4,096 steps into 20 registers and 16,384 steps into 23 registers." }
       ]
     },
@@ -400,7 +420,7 @@
       ]
     },
     "materials_saddles_topology_qpu.png": {
-      plain: "Panel A tracks incremental battery reaction-network discovery, showing that barrier-guided active search nearly doubles the count of discovered closed ion-migration loops (beta_1 = 58.9 versus 31.3) compared with uniform screening. Panel B reports live measurements on 156-qubit IBM Kingston and IBM Marrakesh chips, confirming 5/5 Grover wins over equal-query classical guessing alongside 34.6x to 87.9x stronger saddle separation under three-basis Pauli readout.",
+      plain: "Panel A tracks incremental battery reaction-network discovery, showing that barrier-guided active search nearly doubles the count of discovered closed ion-migration loops (\u03b2\u2081 = 58.9 versus 31.3) compared with uniform screening. Panel B reports live measurements on 156-qubit IBM Kingston and IBM Marrakesh chips, confirming 5/5 Grover wins over equal-query classical guessing alongside 34.6x to 87.9x stronger saddle separation under three-basis Pauli readout.",
       pins: [
         { x: 0.26, y: 0.50, title: "Panel A: Reaction-graph loop discovery", desc: "Prioritizing low-barrier transition states uncovers nearly twice as many closed transport loops within 500 evaluations as uniform sampling." },
         { x: 0.74, y: 0.30, title: "Panel B: Three-basis Pauli separation", desc: "Measuring multi-angle ZXZ stabilizers raises transition-state classification accuracy to 70.0% versus 25.1% for Z-only readout." },
@@ -428,9 +448,9 @@
       ]
     },
     "evidence_architecture.png": {
-      plain: "This four-panel figure isolates the structural principles behind Budgeted Evidence Atlas. Panel A shows the withheld Brusselator Hopf boundary. Panel B illustrates how subdividing a mixed box separates opposite-label points into uniform child boxes unless stored in Ledger W. Panel C depicts geometric 2^-k midpoint contraction, and Panel D documents multi-objective rank reversals between interior accuracy and boundary recall.",
+      plain: "This four-panel figure isolates the structural principles behind Budgeted Evidence Atlas. Panel A shows the withheld Brusselator Hopf boundary. Panel B illustrates how subdividing a mixed box separates opposite-label points into uniform child boxes unless stored in Ledger W. Panel C depicts geometric midpoint halving, and Panel D documents multi-objective rank reversals between interior accuracy and boundary recall.",
       pins: [
-        { x: 0.26, y: 0.26, title: "Panel A: Withheld Brusselator control plane", desc: "The analytic parabola b = 1 + a^2 divides damped steady states from sustained oscillations." },
+        { x: 0.26, y: 0.26, title: "Panel A: Withheld Brusselator control plane", desc: "The analytic parabola b = 1 + a\u00b2 divides damped steady states from sustained oscillations." },
         { x: 0.74, y: 0.26, title: "Panel B: Box tree versus witness ledger", desc: "Splitting a mixed box isolates opposite labels in separate child cells; storing the pair in Ledger W preserves boundary memory." },
         { x: 0.26, y: 0.74, title: "Panel C: Midpoint bisection contraction", desc: "Each corroborated midpoint evaluation halves the chord width while leaving the bracket intact whenever a midpoint stays undecided." },
         { x: 0.74, y: 0.74, title: "Panel D: Multi-objective rank reversals", desc: "Policies that minimize interior classification error can simultaneously drop to zero verified boundary recall." }
@@ -449,7 +469,7 @@
       pins: [
         { x: 0.50, y: 0.20, title: "Panels A and B: Driven Pendulum and Duffing", desc: "Resolves rotational locking, period-doubling boundaries, and chaotic pockets under periodic mechanical forcing." },
         { x: 0.50, y: 0.50, title: "Panels C and D: Driven and coupled neurons", desc: "Captures dense Arnold-tongue networks and synchronous versus out-of-phase firing in four state dimensions." },
-        { x: 0.28, y: 0.82, title: "Panel E: Withheld Brusselator transfer", desc: "Without retuning controller weights, contracted witness brackets align directly along the unseen Hopf parabola b = 1 + a^2." }
+        { x: 0.28, y: 0.82, title: "Panel E: Withheld Brusselator transfer", desc: "Without retuning controller weights, contracted witness brackets align directly along the unseen Hopf parabola b = 1 + a\u00b2." }
       ]
     },
     "sampling_sequence.png": {
@@ -466,7 +486,7 @@
       pins: [
         { x: 0.26, y: 0.26, title: "Panel A: Driven FHN versus BALPI", desc: "Budgeted Evidence retains 7 contracted brackets (median width 0.043) along Arnold-tongue walls versus 0 for BALPI." },
         { x: 0.74, y: 0.26, title: "Panel B: Driven Duffing versus Jump-GP", desc: "Focuses refinement along the transition arc (width 0.006) rather than stalling in slow chaotic regions." },
-        { x: 0.26, y: 0.74, title: "Panel C: Brusselator versus 4-qubit PQK", desc: "Pinches witness chords to width 0.016 along b = 1 + a^2 compared with 0.156 for unbracketed quantum-kernel scoring." },
+        { x: 0.26, y: 0.74, title: "Panel C: Brusselator versus 4-qubit PQK", desc: "Pinches witness chords to width 0.016 along b = 1 + a\u00b2 compared with 0.156 for unbracketed quantum-kernel scoring." },
         { x: 0.74, y: 0.74, title: "Shared regime and overlay legend", desc: "Identifies regime colors alongside corroborated queries, unresolved slow-collar stalls, and persistent witness chords." }
       ]
     },
@@ -479,10 +499,10 @@
       ]
     },
     "boundary_aware_interpolation.png": {
-      plain: "This benchmark demonstrates how witness-bracketed branch splitting eliminates artificial waveforms near abrupt transitions. Across a 2D neuron threshold (Panel A), cross-regime blending introduces an artificial voltage bump on the resting side while our branch GP stays flat (Panel B). Along the chord, selective abstention isolates the narrow bracket [s-, s+] (Panel C), cutting 2D near-boundary RMSE by 2.44x across matched budgets (Panel D).",
+      plain: "This benchmark demonstrates how witness-bracketed branch splitting eliminates spurious waveforms near abrupt transitions. Across a 2D neuron threshold (Panel A), cross-regime blending introduces an artificial voltage bump on the resting side while our branch GP stays flat (Panel B). Along the chord, selective abstention isolates the narrow bracket [s-, s+] (Panel C), cutting 2D near-boundary RMSE by 2.44x across matched budgets (Panel D).",
       pins: [
         { x: 0.26, y: 0.26, title: "Panel A: Parameter plane and witness chord", desc: "Anchors a narrowed witness bracket separating quiet resting settings (blue) from sustained spiking settings (coral)." },
-        { x: 0.74, y: 0.26, title: "Panel B: Elimination of resting-side artifacts", desc: "At a quiet query near the jump, global smoothing produces an artificial oscillation while branch-restricted GP matches the flat ground truth." },
+        { x: 0.74, y: 0.26, title: "Panel B: Elimination of resting-side artifacts", desc: "At a quiet query near the jump, global smoothing invents a spurious oscillation while branch-restricted GP matches the flat ground truth." },
         { x: 0.26, y: 0.74, title: "Panel C: Amplitude jump and abstention band", desc: "Fits independent curves on each side of [s-, s+] and abstains inside the unbisected gap rather than blurring regimes." },
         { x: 0.74, y: 0.74, title: "Panel D: 2D near-boundary error scaling", desc: "Reduces normalized collar RMSE to 0.079 at 144 evaluations versus 0.192 for Global GP and 0.252 for Jump GP." }
       ]
@@ -496,18 +516,18 @@
       ]
     },
 
-    /* ---------- FRONTIER MANUSCRIPT FIGURES (21) ---------- */
+    /* ---------- FRONTIER MANUSCRIPT FIGURES (24) ---------- */
     "fig_intro_trilogy_progression.png": {
-      plain: "Panels A to C place all three QC PRISM stages side by side, advancing from a single verified target (Search), to adaptive boxes and witness brackets (Atlas), to connected oriented boundary charts with explicit open fronts (Frontier). Panels D and E link the driven FitzHugh-Nagumo parameter map to its state-space orbits, and Panel F shows how signed crossing normals prevent false cross-gap links (0 versus 256 for GP-Straddle).",
+      plain: "Panels A to C place all three QC PRISM stages side by side, advancing from a single verified target (Search), to adaptive boxes and witness brackets (Atlas), to connected oriented boundary charts with explicit open fronts (Frontier). Panels D and E link the driven FitzHugh-Nagumo parameter map to its state-space orbits, and Panel F shows how signed crossing normals prevent false cross-gap links (0 versus 98.1 for GP-Straddle at B = 2,048).",
       pins: [
         { x: 0.18, y: 0.25, title: "Panel A: Stage 1 (Search)", desc: "Locates a single verified rare-regime setting inside a candidate library." },
         { x: 0.50, y: 0.25, title: "Panel B: Stage 2 (Atlas)", desc: "Partitions parameter space into boxes and retains isolated opposite-regime witness brackets." },
         { x: 0.82, y: 0.25, title: "Panel C: Stage 3 (Frontier)", desc: "Assembles co-oriented boundary charts, detects disconnected islands, and reports unresolved arcs as open fronts." },
-        { x: 0.82, y: 0.74, title: "Panel F: Co-oriented chart separation", desc: "Signed normal compatibility eliminates cross-gap bridging on narrow corridors (0 incorrect links versus 256 for GP-Straddle)." }
+        { x: 0.82, y: 0.74, title: "Panel F: Co-oriented chart separation", desc: "Signed normal compatibility eliminates cross-gap bridging on narrow corridors (0 incorrect links versus 98.1 for GP-Straddle at B = 2,048)." }
       ]
     },
     "physical_loci.png": {
-      plain: "Classical and quantum transition loci share sharp local geometry. In the top row (Panels A and B), the Hopf-Bautin oscillator forms a narrow bistable wedge of width b^2 / 4 alongside rest-basin probability contours and state-space separatrices. In the bottom row (Panels C and D), a three-level quantum system contrasts an exact gap-closing transition with an open-gap avoided crossing.",
+      plain: "Classical and quantum transition loci share sharp local geometry. In the top row (Panels A and B), the Hopf-Bautin oscillator forms a narrow bistable wedge of width b\u00b2 / 4 alongside rest-basin probability contours and state-space separatrices. In the bottom row (Panels C and D), a three-level quantum system contrasts an exact gap-closing transition with an open-gap avoided crossing.",
       pins: [
         { x: 0.26, y: 0.26, title: "Panel A: Bautin wedge and basin contours", desc: "Between the Hopf line and fold parabola, resting and periodic attractors coexist with smoothly varying basin fractions." },
         { x: 0.74, y: 0.26, title: "Panel B: Coexisting attractors and separatrix", desc: "An unstable dashed limit cycle separates initial conditions that decay to rest from those converging to the outer cycle." },
@@ -525,10 +545,10 @@
       ]
     },
     "quantum_geometry.png": {
-      plain: "Along a circular constant-gap contour surrounding a quantum degeneracy (Panel A), moving radially alters the energy gap with zero ground-state rotation, whereas moving tangentially rotates the quantum eigenstate rapidly with Fubini-Study metric g_ss = 1 / (4 r^2). Panel B confirms that state infidelity grows quadratically along the tangential arc while staying identically zero along the radial ray.",
+      plain: "Along a circular constant-gap contour surrounding a quantum degeneracy (Panel A), moving radially alters the energy gap with zero ground-state rotation, whereas moving tangentially rotates the quantum eigenstate rapidly with Fubini-Study arclength metric g(s, s) = 1 / (4 r\u00b2). Panel B confirms that state infidelity grows quadratically along the tangential arc while staying identically zero along the radial ray.",
       pins: [
-        { x: 0.26, y: 0.52, title: "Panel A: Anisotropic quantum metric on a gap ring", desc: "Tangential arclength yields g_ss = 1 / (4 r^2) while radial steps experience zero state rotation (g_rr = 0)." },
-        { x: 0.74, y: 0.36, title: "Panel B: Quadratic tangential infidelity", desc: "State overlap drops as s^2 / 4 along the constant-gap circle, motivating metric-regulated continuation step sizes." },
+        { x: 0.26, y: 0.52, title: "Panel A: Anisotropic quantum metric on a gap ring", desc: "Tangential arclength yields g(s, s) = 1 / (4 r\u00b2) while radial steps experience zero state rotation." },
+        { x: 0.74, y: 0.36, title: "Panel B: Quadratic tangential infidelity", desc: "State overlap drops as s\u00b2 / 4 along the constant-gap circle, motivating metric-regulated continuation step sizes." },
         { x: 0.74, y: 0.80, title: "Panel B: Zero radial infidelity", desc: "Confirms that metric magnitude governs step sensitivity without certifying whether the spectral gap actually closes." }
       ]
     },
@@ -538,13 +558,13 @@
         { x: 0.26, y: 0.28, title: "Panel A: Hausdorff geometric error", desc: "Algorithm 1 achieves the lowest median boundary error across budgets from 512 to 4,096 evaluations." },
         { x: 0.74, y: 0.28, title: "Panel B: Whole-component recall", desc: "Combining periodic global edges with tangent continuation recovers small and closely nested components reliably." },
         { x: 0.26, y: 0.74, title: "Panel C: False cross-gap connections", desc: "Co-oriented linking maintains 0.00 incorrect connections at 2,048 evaluations compared with 98.1 for GP-Straddle and 753.1 for Cell Subdivision." },
-        { x: 0.74, y: 0.74, title: "Panel D: Tolerance attainment rate", desc: "Measures the fraction of runs meeting the strict geometric error target eps_front = 0.025 as budget increases." }
+        { x: 0.74, y: 0.74, title: "Panel D: Tolerance attainment rate", desc: "Measures the fraction of runs meeting the strict geometric error target \u03b5 = 0.025 as budget increases." }
       ]
     },
     "fig_c2_classical_odes.png": {
       plain: "On continuous-time ODE benchmarks, Panel A confirms Monte Carlo convergence of Bautin basin-probability boundaries as ensemble size grows, Panel B verifies the Brusselator slow-collar width shrinking as 1 / T with integration horizon, Panel C captures temporary Lorenz preturbulent chaos reclassifying to steady equilibrium at longer horizons, and Panel D compares five-system boundary coverage at 256 evaluations.",
       pins: [
-        { x: 0.26, y: 0.28, title: "Panel A: Bautin basin-fraction convergence", desc: "Confidence interval width for rest-basin probability contours contracts at the expected 1 / sqrt(n_ic) rate." },
+        { x: 0.26, y: 0.28, title: "Panel A: Bautin basin-fraction convergence", desc: "Confidence interval width for rest-basin probability contours contracts at the expected inverse square-root rate." },
         { x: 0.74, y: 0.28, title: "Panel B: Brusselator Hopf-collar scaling", desc: "Extending integration time T shrinks the undecided Hopf strip cleanly from 0.141 down to 0.007." },
         { x: 0.26, y: 0.74, title: "Panel C: Lorenz preturbulent reclassification", desc: "Long-lived chaotic transients seen at T = 80 settle onto stable equilibria by T = 960 across rho in [21, 24]." },
         { x: 0.74, y: 0.74, title: "Panel D: Five-ODE boundary coverage", desc: "Frontier surpasses GP-Straddle and Sobol sampling at equal 256-evaluation budgets across all five dynamical systems." }
@@ -561,7 +581,7 @@
     "fig_q1_bloch_qgt_iqae.png": {
       plain: "Core Quantum Frontier subroutines scale cleanly near sharp transitions. Panel A shows iterative quantum amplitude estimation (IQAE, slope -1) requiring 62x fewer state preparations than classical shot averaging (slope -2) at precision 0.0025. Panel B shows metric-regulated continuation maintaining minimum state overlap at 0.936 versus 0.694 for uniform stepping at Delta = 0.02, and Panel C benchmarks finite-difference metric error.",
       pins: [
-        { x: 0.18, y: 0.54, title: "Panel A: Coherent IQAE query scaling", desc: "Amplitude estimation scales as 1 / epsilon rather than 1 / epsilon^2, yielding a 62x preparation savings at epsilon = 0.0025." },
+        { x: 0.18, y: 0.54, title: "Panel A: Coherent IQAE query scaling", desc: "Amplitude estimation scales as 1 / \u03b5 rather than 1 / \u03b5\u00b2, yielding a 62x preparation savings at \u03b5 = 0.0025." },
         { x: 0.50, y: 0.54, title: "Panel B: Metric-regulated step fidelity", desc: "Shortening steps across high-curvature avoided crossings keeps adjacent state overlap above 0.936 down to Delta = 0.02." },
         { x: 0.82, y: 0.54, title: "Panel C: Quantum metric estimation error", desc: "Compares finite-difference Fubini-Study metric accuracy under standard shot sampling versus coherent amplitude estimation." }
       ]
@@ -571,14 +591,14 @@
       pins: [
         { x: 0.18, y: 0.54, title: "Panel A: Noisy 4-qubit edge search", desc: "Depolarizing gate noise bounds optimal Grover depth to 1 to 2 iterations, matching measured IBM Heron data." },
         { x: 0.50, y: 0.54, title: "Panel B: Discovery failure probability", desc: "At rare marked fraction p = 0.01, unknown-count quantum search drives miss probability toward zero far earlier than classical edge screening." },
-        { x: 0.82, y: 0.54, title: "Panel C: End-to-end cost break-even", desc: "Plots total discovery cost ratio across relative step costs C_eval / C_cl to identify where coherent search pays off." }
+        { x: 0.82, y: 0.54, title: "Panel C: End-to-end cost break-even", desc: "Plots total discovery cost ratio across relative step costs to identify where coherent search pays off." }
       ]
     },
     "fig_p6_heron_hardware_wave2.png": {
       plain: "Real superconducting hardware measurements across 150 circuits (243,712 shots) on 156-qubit IBM Fez and IBM Kingston processors validate all four quantum primitives: 6-qubit Cluster-Ising stabilizers outperforming blind local Z readout (Panel A), coherent 1-qubit IQAE depth tracking (Panel B), 5-qubit topological Berry plaquettes certifying all 8/8 phases across both devices (Panel C), and 4-qubit Grover edge amplification (Panel D).",
       pins: [
-        { x: 0.26, y: 0.28, title: "Panel A: 6-qubit Cluster-Ising stabilizers", desc: "Readout-mitigated multi-qubit ZXZ stabilizers cleanly distinguish topological phases on ibm_fez where local-Z expectations remain <= 0.056." },
-        { x: 0.74, y: 0.28, title: "Panel B: 1-qubit IQAE depth tracking", desc: "Measured probabilities on ibm_fez and ibm_kingston follow the exact sin^2((2k + 1) phi) amplification curve through k = 4." },
+        { x: 0.26, y: 0.28, title: "Panel A: 6-qubit Cluster-Ising stabilizers", desc: "Readout-mitigated multi-qubit ZXZ stabilizers cleanly distinguish topological phases on ibm_fez where local-Z expectations remain \u2264 0.056." },
+        { x: 0.74, y: 0.28, title: "Panel B: 1-qubit IQAE depth tracking", desc: "Measured probabilities on ibm_fez and ibm_kingston follow the exact sin\u00b2((2k + 1)\u03c6) amplification curve through k = 4." },
         { x: 0.26, y: 0.74, title: "Panel C: 5-qubit QWZ Berry plaquettes", desc: "All four plaquettes on ibm_fez and all four on ibm_kingston (8/8 total) satisfy the phase-certification criterion." },
         { x: 0.74, y: 0.74, title: "Panel D: 4-qubit Grover edge amplification", desc: "A single Grover step amplifies marked crossing-edge detection 2.47x on ibm_kingston and 2.04x on ibm_fez." }
       ]
@@ -586,9 +606,18 @@
     "fig_h1_alg1_ablations_alg4_loso.png": {
       plain: "Component ablations and leave-one-system-out transfer tests validate Algorithms 1 and 4. Removing tangent continuation raises mean Hausdorff error 2.9x (Panel A), our cost-aware multifidelity scheduler outperforms single-fidelity and fixed baselines (Panel B), and policies trained on three physical families generalize cleanly to the unseen fourth family without retraining (Panel C).",
       pins: [
-        { x: 0.18, y: 0.54, title: "Panel A: Algorithm 1 ablations", desc: "Disabling tangent continuation increases mean boundary error from 0.028 to 0.080, confirming the central role of local curve-following." },
+        { x: 0.18, y: 0.54, title: "Panel A: Algorithm 1 ablations", desc: "Disabling tangent continuation increases mean boundary error from 0.029 to 0.084, confirming the central role of local curve-following." },
         { x: 0.50, y: 0.54, title: "Panel B: Multifidelity controller comparison", desc: "Algorithm 4 achieves the lowest combined geometric and component-recall loss across matched budgets." },
         { x: 0.82, y: 0.54, title: "Panel C: Leave-one-system-out transfer", desc: "Zero-retraining transfer matches in-family scheduling across Planar, Bautin, Quantum Chern, and driven Kerr systems." }
+      ]
+    },
+    "fig_s_lorenz_and_antiparallel.png": {
+      plain: "Four canonical failure modes motivate open-front reporting and signed co-oriented continuation. In the top row, preturbulent Lorenz trajectories at \u03c1 = 23 decay onto a steady equilibrium after long chaotic transients (Panel A), whereas sustained chaos at \u03c1 = 28 persists across all time (Panel B). In the bottom row, opposing normals prevent proximity graphs from pinching a dumbbell neck into two separate loops (Panel C), while higher-order double-beak tangencies are left honestly open rather than closed speculatively (Panel D).",
+      pins: [
+        { x: 0.26, y: 0.24, title: "Panel A: Preturbulent Lorenz decay (\u03c1 = 23)", desc: "Chaotic transients swirl for more than fifty time units before collapsing abruptly onto the steady fixed point, explaining why longer horizons revise finite-time brackets." },
+        { x: 0.74, y: 0.24, title: "Panel B: Sustained Lorenz chaos (\u03c1 = 28)", desc: "Above the critical threshold, trajectories stay aperiodic across all integration horizons." },
+        { x: 0.26, y: 0.74, title: "Panel C: Dumbbell neck with antiparallel normals", desc: "Across the pinched neck, opposite sides carry opposing signed normals (u\u2081 \u00b7 u\u2082 = \u22121), blocking proximity linking from splitting one loop into two." },
+        { x: 0.74, y: 0.74, title: "Panel D: Double-beak higher-order tangency", desc: "Where two branches share a coincident tangent, Frontier marks the unresolved apex explicitly as an open front instead of inventing a false connection." }
       ]
     },
     "discovery_difficulty.png": {
@@ -600,7 +629,7 @@
       ]
     },
     "fig_reconstruction_difficulty.png": {
-      plain: "Four analytical scaling laws quantify the difficulty of our benchmark suite: random point count for 95% discovery of a small island grows as 1 / r_2^2 (Panel A), guaranteed offset-homology recovery requires Hausdorff error below delta_gap / 8 (Panel B), the Bautin coexistence corridor narrows quadratically as b^2 / 4 (Panel C), and coherent estimation scales as 1 / z versus 1 / z^2 classically (Panel D).",
+      plain: "Four analytical scaling laws quantify the difficulty of our benchmark suite: random point count for 95% discovery of a small island grows as 1 / r\u2082\u00b2 (Panel A), guaranteed offset-homology recovery requires Hausdorff error below one-eighth of the gap (Panel B), the Bautin coexistence corridor narrows quadratically as b\u00b2 / 4 (Panel C), and coherent estimation scales as 1 / z versus 1 / z\u00b2 classically (Panel D).",
       pins: [
         { x: 0.26, y: 0.28, title: "Panel A: Island discovery sample scaling", desc: "Detecting an island of radius 0.015 with 95% probability requires more than 4,200 uniform random evaluations." },
         { x: 0.74, y: 0.28, title: "Panel B: Offset-homology separation margin", desc: "Boundary error below one-eighth of the inter-component gap guarantees exact Betti-number recovery via inclusion-map rank." },
@@ -608,22 +637,38 @@
         { x: 0.74, y: 0.74, title: "Panel D: Classical versus coherent slope scaling", desc: "Shows growing sample reduction near weak crossings when coherent amplitude estimation replaces independent shots." }
       ]
     },
+    "fig_s_offset_two_radii.png": {
+      plain: "Growing closed offset balls around a 24-point boundary sample illustrates two-radii offset-homology recovery (Proposition 7.10). At the inner radius r = 0.14 the offset union already encloses the central hole, and at the outer inclusion cut r + 2\u03b4 = 0.42 the hole remains open before filling at radius 1. Counting only homology classes persisting across that inclusion window certifies exact single-loop topology (\u03b2\u2081 = 1).",
+      pins: [
+        { x: 0.26, y: 0.56, title: "Panel A: Nested offset unions on 24 points", desc: "Offset balls at r = 0.14 and r + 2\u03b4 = 0.42 enclose the exact central hole of the unit circle without closing it prematurely." },
+        { x: 0.68, y: 0.52, title: "Panel B: Certified persistence window [0.14, 0.42]", desc: "Inside the shaded green band, the rank of the inclusion map between the two offsets equals 1, filtering out short-lived sampling artifacts." },
+        { x: 0.84, y: 0.66, title: "Panel B: Reach margin r + 3\u03b4 < 1", desc: "Because r + 3\u03b4 = 0.56 remains strictly below the unit reach, Proposition 7.10 certifies exact loop homology." }
+      ]
+    },
+    "fig_s_chern_seed_obstruction.png": {
+      plain: "On the Qi-Wu-Zhang topological insulator at mass m = \u22121 (Chern number +1), the energy gap remains open everywhere (\u0394 \u2265 2), yet a single continuous warm-start vector hits zero occupied-band overlap at momentum (0, 0) (Panel A). Along the ky = 0 momentum cut (Panel B), introducing a second orthogonal reference vector restores occupied spectral weight above 0.50 everywhere across the Brillouin zone (Proposition 7.9).",
+      pins: [
+        { x: 0.21, y: 0.56, title: "Panel A: Zero occupied weight at (0, 0)", desc: "Even with an open spectral gap everywhere, the global trial seed vanishes completely at the origin of the Brillouin torus." },
+        { x: 0.74, y: 0.68, title: "Panel B: First-seed drop along ky = 0", desc: "Occupied weight of the first continuous trial state dips smoothly to zero at kx = 0, stalling single-chart pure-state cooling." },
+        { x: 0.74, y: 0.36, title: "Panel B: Second overlapping chart covers the zero", desc: "The orthogonal second seed peaks at 1.0 right where the first seed vanishes, maintaining uniform overlap across the entire momentum loop." }
+      ]
+    },
     "fig_topology_filtrations.png": {
-      plain: "Across 360 concentric-circle point clouds, standard Alpha and Vietoris-Rips filtrations bridge across narrow gaps as soon as 2r exceeds inter-wall separation (Panel A), collapsing the Betti-1 loop count prematurely (Panel B). Co-oriented Rips preserves exact (beta_0, beta_1) = (2, 2) topology on all 96 narrow-gap clouds (Panel C) across a broad, stable interval of filtration radii (Panel D).",
+      plain: "Across 360 concentric-circle point clouds, standard Alpha and Vietoris-Rips filtrations bridge across narrow gaps as soon as 2r exceeds inter-wall separation (Panel A), collapsing the Betti-1 loop count prematurely (Panel B). Co-oriented Rips preserves exact (\u03b2\u2080, \u03b2\u2081) = (2, 2) topology on all 96 narrow-gap clouds (Panel C) across a broad, stable interval of filtration radii (Panel D).",
       pins: [
         { x: 0.26, y: 0.28, title: "Panel A: Thin annulus at r = 0.05", desc: "Unoriented Rips introduces red cross-sheet edges between opposite walls, whereas co-oriented edges remain strictly along each loop." },
         { x: 0.74, y: 0.28, title: "Panel B: Betti curves across radius", desc: "The co-oriented Betti-1 plateau holds at 2 loops well past the scale where standard Alpha and Rips merge to 1." },
-        { x: 0.26, y: 0.74, title: "Panel C: Exact recovery across gap widths", desc: "Co-oriented filtration recovers (2, 2) on 100% of narrow-gap clouds (g <= 0.08) where unoriented methods drop to 0%." },
+        { x: 0.26, y: 0.74, title: "Panel C: Exact recovery across gap widths", desc: "Co-oriented filtration recovers (2, 2) on 100% of narrow-gap clouds (g \u2264 0.08) where unoriented methods drop to 0%." },
         { x: 0.74, y: 0.74, title: "Panel D: Range of valid filtration radii", desc: "Provides a wide, forgiving radius interval over which exact topological invariants are certified." }
       ]
     },
     "fig_quantum_classical_persistent_homology.png": {
-      plain: "Four experiments link Frontier reconstructions to GUDHI persistent homology across 768 runs. Active co-oriented filtration attains 71.3% exact narrow-gap recovery while lossless flag edge collapse trims 90.5% of edges with zero barcode shift (Panel A); Quantum Frontier cuts H1 bottleneck error 4.0x on a three-loop quantum map (Panel B); persistent combinatorial Laplacians track spectral stability margins (Panel C); and dynamic zigzag updates prune artificial Lorenz transient loops (Panel D).",
+      plain: "Four experiments link Frontier reconstructions to GUDHI persistent homology across 768 runs. Active co-oriented filtration attains 71.3% exact narrow-gap recovery while lossless flag edge collapse trims 90.5% of edges with zero barcode shift (Panel A); Quantum Frontier cuts H\u2081 bottleneck error 4.0x on a three-loop quantum map (Panel B); persistent combinatorial Laplacians track spectral stability margins (Panel C); and dynamic zigzag updates prune spurious Lorenz transient loops (Panel D).",
       pins: [
-        { x: 0.26, y: 0.28, title: "Panel A: Active GUDHI filtration and edge collapse", desc: "Flag edge collapse simplifies the boundary complex by 90.5% while preserving the exact persistence diagram (d_B = 0)." },
-        { x: 0.74, y: 0.28, title: "Panel B: Quantum persistent homology (288 runs)", desc: "Quantum Frontier reduces H1 bottleneck distance to 0.0278 versus 0.1100 for classical shots with an unoriented Alpha complex." },
+        { x: 0.26, y: 0.28, title: "Panel A: Active GUDHI filtration and edge collapse", desc: "Flag edge collapse simplifies the boundary complex by 90.5% while preserving the exact persistence diagram (zero bottleneck shift)." },
+        { x: 0.74, y: 0.28, title: "Panel B: Quantum persistent homology (288 runs)", desc: "Quantum Frontier reduces H\u2081 bottleneck distance to 0.0278 versus 0.1100 for classical shots with an unoriented Alpha complex." },
         { x: 0.26, y: 0.74, title: "Panel C: Persistent combinatorial Laplacian", desc: "Harmonic zero modes match Betti numbers while the smallest positive eigenvalue quantifies structural stability." },
-        { x: 0.74, y: 0.74, title: "Panel D: Non-monotone zigzag pruning", desc: "As integration horizon extends from T = 80 to 960, overturned preturbulent brackets remove the temporary second loop (beta_1: 2 to 1)." }
+        { x: 0.74, y: 0.74, title: "Panel D: Non-monotone zigzag pruning", desc: "As integration horizon extends from T = 80 to 960, overturned preturbulent brackets remove the temporary second loop (\u03b2\u2081 drops from 2 to 1)." }
       ]
     },
     "fig_c3_gray_scott_pde.png": {
@@ -652,9 +697,9 @@
       ]
     },
     "fig_s_qwz_3d_surfaces.png": {
-      plain: "In the three-parameter Qi-Wu-Zhang Chern insulator, Frontier localizes 431 crossings across four intersecting gap-closing planes (Panel A), certifies all 9/9 topological chambers on the t_y = 1 slice using exact lattice Chern invariants (Panel B), and cuts median plane distance error 2.7x relative to static point-cloud continuation (0.0195 versus 0.0526, Panel C).",
+      plain: "In the three-parameter Qi-Wu-Zhang Chern insulator, Frontier localizes 431 crossings across four intersecting gap-closing planes (Panel A), certifies all 9/9 topological chambers on the ty = 1 slice using exact lattice Chern invariants (Panel B), and cuts median plane distance error 2.7x relative to static point-cloud continuation (0.0195 versus 0.0526, Panel C).",
       pins: [
-        { x: 0.18, y: 0.54, title: "Panel A: Four 3D gap-closing planes", desc: "Localized crossings trace all four planes m = +/- t_x +/- t_y across three crystal parameters." },
+        { x: 0.18, y: 0.54, title: "Panel A: Four 3D gap-closing planes", desc: "Localized crossings trace all four planes m = \u00b1tx \u00b1 ty across three crystal parameters." },
         { x: 0.50, y: 0.54, title: "Panel B: Certified Chern chambers", desc: "Exact Fukui-Hatsugai-Suzuki lattice calculations certify all 9/9 topological chambers (+1, -1, and 0)." },
         { x: 0.82, y: 0.54, title: "Panel C: Active Frontier versus static clouds", desc: "Active continuation improves surface localization error from 0.0526 to 0.0195 at matched evaluation budgets." }
       ]
@@ -717,7 +762,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Resolve Scene-Aware 3D Note (Mode 1 vs. Mode 2)
+     Resolve Scene-Aware 3D Note (Mode 1 vs. Mode 2 & Theory3D Scenes 0..2)
      ------------------------------------------------------------------------ */
   function resolveActiveGuide(baseId, fallbackGuide) {
     if (baseId === "search-3d-stage" || baseId === "atlas-3d-stage" || baseId === "frontier-3d-stage") {
@@ -726,6 +771,9 @@
       if (mode === "hopf3d" && GUIDES["search-3d-hopf3d"]) return GUIDES["search-3d-hopf3d"];
       if (mode === "torus" && GUIDES["atlas-3d-torus"]) return GUIDES["atlas-3d-torus"];
       if (mode === "chern" && GUIDES["frontier-3d-chern"]) return GUIDES["frontier-3d-chern"];
+    }
+    if (baseId === "frontier-theory3d" && window.QCPrismTheory3D && typeof window.QCPrismTheory3D.getActiveGuide === "function") {
+      return window.QCPrismTheory3D.getActiveGuide();
     }
     return fallbackGuide;
   }
@@ -744,7 +792,13 @@
     pinsListEl: null,
     zoomLbl: null,
     counterLbl: null,
+    hintPrimaryEl: null,
     snapshot: null,
+    livePins2d: null,
+    live3dProvider: null,
+    live3dMode: null,
+    cam3d: { yaw: -0.62, pitch: 0.44, dist: 3.85, zoom: 1.0 },
+    cam3dTarget: { yaw: -0.62, pitch: 0.44, dist: 3.85, zoom: 1.0 },
     guide: null,
     currentStop: null,
     activePin: 0,
@@ -831,7 +885,8 @@
     canvas.width = 920;
     canvas.height = 600;
     var hintRow = el("div", "inspector-stage-hint");
-    hintRow.appendChild(el("span", null, "Scroll to zoom \u00b7 Drag to pan"));
+    var hintPrimary = el("span", null, "Scroll to zoom \u00b7 Drag to pan");
+    hintRow.appendChild(hintPrimary);
     hintRow.appendChild(el("span", null, "\u2190 \u2192 Prev / Next"));
     leftStage.appendChild(canvas);
     leftStage.appendChild(hintRow);
@@ -862,24 +917,41 @@
     modalState.pinsListEl = pinsList;
     modalState.zoomLbl = zoomLbl;
     modalState.counterLbl = pillRow;
+    modalState.hintPrimaryEl = hintPrimary;
 
     btnPrev.addEventListener("click", function () { stepStop(-1); });
     btnNext.addEventListener("click", function () { stepStop(1); });
 
     btnZoomIn.addEventListener("click", function () {
-      modalState.targetZoom = clamp(modalState.targetZoom * 1.3, 1.0, 3.6);
+      if (modalState.live3dProvider) {
+        modalState.cam3dTarget.zoom = clamp(modalState.cam3dTarget.zoom * 1.22, 0.65, 2.2);
+      } else {
+        modalState.targetZoom = clamp(modalState.targetZoom * 1.3, 1.0, 3.6);
+      }
     });
     btnZoomOut.addEventListener("click", function () {
-      modalState.targetZoom = clamp(modalState.targetZoom / 1.3, 1.0, 3.6);
-      if (modalState.targetZoom <= 1.05) {
-        modalState.targetPanX = 0;
-        modalState.targetPanY = 0;
+      if (modalState.live3dProvider) {
+        modalState.cam3dTarget.zoom = clamp(modalState.cam3dTarget.zoom / 1.22, 0.65, 2.2);
+      } else {
+        modalState.targetZoom = clamp(modalState.targetZoom / 1.3, 1.0, 3.6);
+        if (modalState.targetZoom <= 1.05) {
+          modalState.targetPanX = 0;
+          modalState.targetPanY = 0;
+        }
       }
     });
     btnReset.addEventListener("click", function () {
-      modalState.targetZoom = 1.0;
-      modalState.targetPanX = 0;
-      modalState.targetPanY = 0;
+      if (modalState.live3dProvider && typeof modalState.live3dProvider.getDefaultCamera === "function") {
+        var defCam = modalState.live3dProvider.getDefaultCamera();
+        modalState.cam3dTarget.yaw = nearestAngle(modalState.cam3d.yaw, defCam.yaw);
+        modalState.cam3dTarget.pitch = defCam.pitch;
+        modalState.cam3dTarget.dist = defCam.dist || 3.85;
+        modalState.cam3dTarget.zoom = defCam.zoom || 1.0;
+      } else {
+        modalState.targetZoom = 1.0;
+        modalState.targetPanX = 0;
+        modalState.targetPanY = 0;
+      }
     });
     btnTogglePins.addEventListener("click", function () {
       modalState.showPins = !modalState.showPins;
@@ -894,7 +966,7 @@
     });
 
     window.addEventListener("keydown", function (e) {
-      if (!modalState.dialog || !modalState.dialog.open) return;
+      if (!isDialogOpen()) return;
       if (e.key === "ArrowLeft") {
         e.preventDefault();
         stepStop(-1);
@@ -906,6 +978,11 @@
 
     canvas.addEventListener("wheel", function (e) {
       e.preventDefault();
+      if (modalState.live3dProvider) {
+        var f3 = e.deltaY < 0 ? 1.1 : 0.91;
+        modalState.cam3dTarget.zoom = clamp(modalState.cam3dTarget.zoom * f3, 0.65, 2.2);
+        return;
+      }
       var factor = e.deltaY < 0 ? 1.14 : 0.88;
       modalState.targetZoom = clamp(modalState.targetZoom * factor, 1.0, 3.6);
       if (modalState.targetZoom <= 1.03) {
@@ -924,7 +1001,9 @@
           var pc = modalState.pinScreenCoords[i];
           var dx = mx - pc.x;
           var dy = my - pc.y;
-          if (dx * dx + dy * dy <= 20 * 20) {
+          var hitBadge = dx * dx + dy * dy <= 21 * 21;
+          var hitAnchor = pc.ax !== undefined && ((mx - pc.ax) * (mx - pc.ax) + (my - pc.ay) * (my - pc.ay) <= 15 * 15);
+          if (hitBadge || hitAnchor) {
             selectPin(i, true);
             return;
           }
@@ -944,8 +1023,19 @@
       if (Math.abs(dx) > 2 || Math.abs(dy) > 2) modalState.dragMoved = true;
       modalState.lastX = e.clientX;
       modalState.lastY = e.clientY;
-      modalState.targetPanX += dx;
-      modalState.targetPanY += dy;
+
+      if (modalState.live3dProvider) {
+        var isTheory = modalState.guide && modalState.guide.live3d === "theory";
+        var pMin = isTheory ? -1.48 : -0.15;
+        var pMax = isTheory ? 1.48 : 1.18;
+        modalState.cam3dTarget.yaw += dx * 0.0085;
+        modalState.cam3dTarget.pitch = clamp(modalState.cam3dTarget.pitch + dy * 0.0075, pMin, pMax);
+        modalState.cam3d.yaw = modalState.cam3dTarget.yaw;
+        modalState.cam3d.pitch = modalState.cam3dTarget.pitch;
+      } else {
+        modalState.targetPanX += dx;
+        modalState.targetPanY += dy;
+      }
     });
 
     window.addEventListener("pointerup", function () {
@@ -959,18 +1049,29 @@
     cards.forEach(function (c, i) {
       c.classList.toggle("active", i === idx);
     });
+    if (zoomToPin && modalState.live3dProvider) {
+      var pc = modalState.pinScreenCoords[idx];
+      if (pc && pc.idealYaw !== undefined && pc.idealPitch !== undefined) {
+        modalState.cam3dTarget.yaw = nearestAngle(modalState.cam3d.yaw, pc.idealYaw);
+        modalState.cam3dTarget.pitch = pc.idealPitch;
+      }
+      return;
+    }
     if (zoomToPin && modalState.guide && modalState.guide.pins && modalState.guide.pins[idx]) {
       var pin = modalState.guide.pins[idx];
+      var liveOv = modalState.livePins2d && modalState.livePins2d[idx];
+      var pxNorm = liveOv ? liveOv.x : pin.x;
+      var pyNorm = liveOv ? liveOv.y : pin.y;
       var rect = modalState.canvas.getBoundingClientRect();
       modalState.targetZoom = Math.max(modalState.targetZoom, 1.48);
-      modalState.targetPanX = (0.5 - pin.x) * rect.width * 0.72;
-      modalState.targetPanY = (0.5 - pin.y) * rect.height * 0.72;
+      modalState.targetPanX = (0.5 - pxNorm) * rect.width * 0.72;
+      modalState.targetPanY = (0.5 - pyNorm) * rect.height * 0.72;
     }
   }
 
   function captureContainerSnapshot(container) {
     var canvases = container.querySelectorAll("canvas");
-    if (canvases.length === 0) return null;
+    if (canvases.length === 0) return { canvas: null, livePins: null };
 
     var off = document.createElement("canvas");
     if (canvases.length === 1) {
@@ -981,7 +1082,7 @@
       octx.fillStyle = "#ffffff";
       octx.fillRect(0, 0, off.width, off.height);
       octx.drawImage(c0, 0, 0, off.width, off.height);
-      return off;
+      return { canvas: off, livePins: c0.__livePinCoords || null };
     }
 
     var leftC = canvases[0];
@@ -998,7 +1099,21 @@
     ctx2.fillRect(0, 0, off.width, off.height);
     ctx2.drawImage(leftC, 0, 0, w1, h1);
     ctx2.drawImage(rightC, w1 + gap, 0, w2, h2);
-    return off;
+
+    var livePins = null;
+    if (leftC.__livePinCoords && leftC.__livePinCoords.length) {
+      livePins = {};
+      for (var k = 0; k < leftC.__livePinCoords.length; k++) {
+        var lp = leftC.__livePinCoords[k];
+        if (lp) {
+          livePins[k] = {
+            x: (lp.x * w1) / off.width,
+            y: (lp.y * h1) / off.height
+          };
+        }
+      }
+    }
+    return { canvas: off, livePins: livePins };
   }
 
   function drawLoadedImgToCanvas(imgNode) {
@@ -1012,18 +1127,168 @@
     return off;
   }
 
-  function renderInspectorCanvas(now) {
-    if (!modalState.dialog || !modalState.dialog.open) return;
+  function computeBadgeLayout(anchors, w, h) {
+    var cx = w * 0.5;
+    var cy = h * 0.52;
+    var out = [];
+    for (var i = 0; i < anchors.length; i++) {
+      var a = anchors[i];
+      var ax = clamp(a.sx, 18, w - 18);
+      var ay = clamp(a.sy, 18, h - 18);
+      var dx = ax - cx;
+      var dy = ay - cy;
+      var dist = Math.hypot(dx, dy);
+      var ux = dist > 18 ? dx / dist : 0.72;
+      var uy = dist > 18 ? dy / dist : -0.70;
+      var bx = clamp(ax + ux * 34, 28, w - 28);
+      var by = clamp(ay + uy * 34, 28, h - 28);
+      out.push({
+        ax: ax,
+        ay: ay,
+        bx: bx,
+        by: by,
+        idealYaw: a.idealYaw,
+        idealPitch: a.idealPitch
+      });
+    }
+    // Gentle 4-pass pairwise separation so 3D pin badges never overlap
+    for (var pass = 0; pass < 4; pass++) {
+      for (var p = 0; p < out.length; p++) {
+        for (var q = p + 1; q < out.length; q++) {
+          var ddx = out[q].bx - out[p].bx;
+          var ddy = out[q].by - out[p].by;
+          var d = Math.hypot(ddx, ddy);
+          var minD = 42;
+          if (d < minD) {
+            var nx = d > 0.01 ? ddx / d : 1;
+            var ny = d > 0.01 ? ddy / d : 0;
+            var push = (minD - d) * 0.52;
+            out[p].bx = clamp(out[p].bx - nx * push, 28, w - 28);
+            out[p].by = clamp(out[p].by - ny * push, 28, h - 28);
+            out[q].bx = clamp(out[q].bx + nx * push, 28, w - 28);
+            out[q].by = clamp(out[q].by + ny * push, 28, h - 28);
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  function isDialogOpen() {
+    return Boolean(modalState.dialog && (modalState.dialog.open || modalState.dialog.hasAttribute("open")));
+  }
+
+  function renderInspectorFrame(now) {
+    if (!isDialogOpen()) return;
 
     var canvas = modalState.canvas;
     var ctx = modalState.ctx;
     var rect = canvas.getBoundingClientRect();
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = Math.max(320, Math.round(rect.width));
-    var h = Math.max(240, Math.round(rect.height));
+    var w = Math.max(320, Math.round(rect.width || 920));
+    var h = Math.max(240, Math.round(rect.height || 600));
     if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
+    }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = "#090d16";
+    ctx.fillRect(0, 0, w, h);
+
+    modalState.pinScreenCoords = [];
+
+    if (modalState.live3dProvider && typeof modalState.live3dProvider.renderInto === "function") {
+      if (!modalState.dragging) {
+        modalState.cam3d.yaw += (modalState.cam3dTarget.yaw - modalState.cam3d.yaw) * 0.16;
+        modalState.cam3d.pitch += (modalState.cam3dTarget.pitch - modalState.cam3d.pitch) * 0.16;
+      }
+      modalState.cam3d.zoom += (modalState.cam3dTarget.zoom - modalState.cam3d.zoom) * 0.18;
+      modalState.zoomLbl.textContent = Math.round(modalState.cam3d.zoom * 100) + "%";
+
+      var anchors = modalState.live3dProvider.renderInto(
+        ctx,
+        w,
+        h,
+        modalState.cam3d,
+        now || performance.now(),
+        modalState.activePin,
+        modalState.live3dMode
+      ) || [];
+
+      var pins3 = (modalState.guide && modalState.guide.pins) ? modalState.guide.pins : [];
+      var count = Math.min(anchors.length, pins3.length);
+      if (modalState.showPins && count > 0) {
+        var layout = computeBadgeLayout(anchors.slice(0, count), w, h);
+        var actItem = layout[modalState.activePin] || layout[0];
+        var pulse3 = 1 + 0.12 * Math.sin((now || 0) * 0.005);
+
+        // Pulsing halo ring directly on the active 3D world feature
+        ctx.beginPath();
+        ctx.arc(actItem.ax, actItem.ay, 22 * pulse3, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.90)";
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(actItem.ax, actItem.ay, 10, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(250, 204, 21, 0.25)";
+        ctx.fill();
+
+        for (var j = 0; j < layout.length; j++) {
+          var item = layout[j];
+          var isAct3 = (j === modalState.activePin);
+          modalState.pinScreenCoords.push({
+            x: item.bx,
+            y: item.by,
+            ax: item.ax,
+            ay: item.ay,
+            idealYaw: item.idealYaw,
+            idealPitch: item.idealPitch
+          });
+
+          // Tethered leader line from true 3D anchor dot to numbered badge
+          ctx.beginPath();
+          ctx.moveTo(item.ax, item.ay);
+          ctx.lineTo(item.bx, item.by);
+          ctx.strokeStyle = "rgba(15, 23, 42, 0.65)";
+          ctx.lineWidth = 4.0;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(item.ax, item.ay);
+          ctx.lineTo(item.bx, item.by);
+          ctx.strokeStyle = isAct3 ? "#facc15" : "#e2e8f0";
+          ctx.lineWidth = 2.0;
+          ctx.stroke();
+
+          // True 3D feature anchor dot
+          ctx.beginPath();
+          ctx.arc(item.ax, item.ay, isAct3 ? 5.5 : 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = isAct3 ? "#f59e0b" : "#38bdf8";
+          ctx.fill();
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+
+          // Numbered callout badge
+          ctx.beginPath();
+          ctx.arc(item.bx, item.by, isAct3 ? 16 : 13.5, 0, Math.PI * 2);
+          ctx.fillStyle = isAct3 ? "#f59e0b" : "#2563eb";
+          ctx.fill();
+          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+
+          ctx.fillStyle = isAct3 ? "#0f172a" : "#ffffff";
+          ctx.font = "700 12.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(j + 1), item.bx, item.by + 0.5);
+        }
+      }
+      ctx.restore();
+      return;
     }
 
     modalState.zoom += (modalState.targetZoom - modalState.zoom) * 0.18;
@@ -1031,14 +1296,7 @@
     modalState.panY += (modalState.targetPanY - modalState.panY) * 0.18;
     modalState.zoomLbl.textContent = Math.round(modalState.zoom * 100) + "%";
 
-    ctx.save();
-    ctx.scale(dpr, dpr);
-    ctx.fillStyle = "#090d16";
-    ctx.fillRect(0, 0, w, h);
-
     var snap = modalState.snapshot;
-    modalState.pinScreenCoords = [];
-
     if (!snap) {
       ctx.fillStyle = "#94a3b8";
       ctx.font = "600 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
@@ -1057,9 +1315,11 @@
 
       var pins = (modalState.guide && modalState.guide.pins) ? modalState.guide.pins : [];
       if (modalState.showPins && pins.length > 0) {
-        var active = pins[modalState.activePin] || pins[0];
-        var ax = drawX + active.x * drawW;
-        var ay = drawY + active.y * drawH;
+        var actIdx = modalState.activePin < pins.length ? modalState.activePin : 0;
+        var active = pins[actIdx] || pins[0];
+        var actOv = modalState.livePins2d && modalState.livePins2d[actIdx];
+        var ax = drawX + (actOv ? actOv.x : active.x) * drawW;
+        var ay = drawY + (actOv ? actOv.y : active.y) * drawH;
 
         var spotR = Math.max(75, Math.min(drawW, drawH) * 0.22);
         var grad = ctx.createRadialGradient(ax, ay, spotR * 0.35, ax, ay, Math.max(w, h));
@@ -1077,8 +1337,9 @@
         ctx.stroke();
 
         for (var i = 0; i < pins.length; i++) {
-          var px = drawX + pins[i].x * drawW;
-          var py = drawY + pins[i].y * drawH;
+          var ov = modalState.livePins2d && modalState.livePins2d[i];
+          var px = drawX + (ov ? ov.x : pins[i].x) * drawW;
+          var py = drawY + (ov ? ov.y : pins[i].y) * drawH;
           modalState.pinScreenCoords.push({ x: px, y: py });
           var isAct = (i === modalState.activePin);
 
@@ -1100,6 +1361,11 @@
     }
 
     ctx.restore();
+  }
+
+  function renderInspectorCanvas(now) {
+    if (!isDialogOpen()) return;
+    renderInspectorFrame(now);
     modalState.animId = window.requestAnimationFrame(renderInspectorCanvas);
   }
 
@@ -1119,8 +1385,31 @@
     modalState.targetPanX = 0;
     modalState.targetPanY = 0;
     modalState.snapshot = null;
+    modalState.livePins2d = null;
+    modalState.live3dProvider = null;
+    modalState.live3dMode = null;
     modalState.loadToken += 1;
     var token = modalState.loadToken;
+
+    if (guide.live3d === "stage" && window.QCPrismStage3D) {
+      modalState.live3dProvider = window.QCPrismStage3D;
+      modalState.live3dMode = guide.stageMode || window.QCPrismStage3D.getMode();
+      var initC = window.QCPrismStage3D.getCamera();
+      modalState.cam3d = { yaw: initC.yaw, pitch: initC.pitch, dist: initC.dist || 3.85, zoom: initC.zoom || 1.0 };
+      modalState.cam3dTarget = { yaw: initC.yaw, pitch: initC.pitch, dist: initC.dist || 3.85, zoom: initC.zoom || 1.0 };
+    } else if (guide.live3d === "theory" && window.QCPrismTheory3D) {
+      modalState.live3dProvider = window.QCPrismTheory3D;
+      modalState.live3dMode = null;
+      var initT = window.QCPrismTheory3D.getCamera();
+      modalState.cam3d = { yaw: initT.yaw, pitch: initT.pitch, dist: 3.85, zoom: initT.zoom || 1.0 };
+      modalState.cam3dTarget = { yaw: initT.yaw, pitch: initT.pitch, dist: 3.85, zoom: initT.zoom || 1.0 };
+    }
+
+    if (modalState.hintPrimaryEl) {
+      modalState.hintPrimaryEl.textContent = modalState.live3dProvider
+        ? "Drag to rotate 3D \u00b7 Scroll to zoom"
+        : "Scroll to zoom \u00b7 Drag to pan";
+    }
 
     if (modalState.counterLbl) {
       modalState.counterLbl.textContent = (liveIdx >= 0 && orderedStops.length > 0)
@@ -1150,17 +1439,21 @@
       modalState.pinsListEl.appendChild(card);
     });
 
-    if (guide.imgEl && guide.imgEl.complete && guide.imgEl.naturalWidth > 0) {
-      modalState.snapshot = drawLoadedImgToCanvas(guide.imgEl);
-    } else if (guide.imgSrc) {
-      var img = new Image();
-      img.onload = function () {
-        if (modalState.loadToken !== token) return;
-        modalState.snapshot = drawLoadedImgToCanvas(img);
-      };
-      img.src = guide.imgSrc;
-    } else if (sourceContainer) {
-      modalState.snapshot = captureContainerSnapshot(sourceContainer);
+    if (!modalState.live3dProvider) {
+      if (guide.imgEl && guide.imgEl.complete && guide.imgEl.naturalWidth > 0) {
+        modalState.snapshot = drawLoadedImgToCanvas(guide.imgEl);
+      } else if (guide.imgSrc) {
+        var img = new Image();
+        img.onload = function () {
+          if (modalState.loadToken !== token) return;
+          modalState.snapshot = drawLoadedImgToCanvas(img);
+        };
+        img.src = guide.imgSrc;
+      } else if (sourceContainer) {
+        var snapRes = captureContainerSnapshot(sourceContainer);
+        modalState.snapshot = snapRes.canvas;
+        modalState.livePins2d = snapRes.livePins;
+      }
     }
 
     if (typeof modalState.dialog.showModal === "function") {
@@ -1170,6 +1463,7 @@
     }
 
     if (modalState.animId) window.cancelAnimationFrame(modalState.animId);
+    renderInspectorFrame(performance.now());
     modalState.animId = window.requestAnimationFrame(renderInspectorCanvas);
   }
 
@@ -1182,6 +1476,53 @@
       modalState.dialog.removeAttribute("open");
     }
   }
+
+  window.QCPrismInspector = {
+    openGuideId: function (gid) {
+      var base = GUIDES[gid];
+      if (!base) return false;
+      var slot = document.querySelector('[data-guide-target="' + gid + '"]');
+      var container = slot ? (slot.closest("figure, .spatial-3d-stage, .deep-dive-drawer") || document.body) : document.body;
+      openInspector(resolveActiveGuide(gid, base), container, null);
+      return true;
+    },
+    setCamera3D: function (yaw, pitch, zoom) {
+      modalState.cam3d.yaw = yaw;
+      modalState.cam3dTarget.yaw = yaw;
+      modalState.cam3d.pitch = pitch;
+      modalState.cam3dTarget.pitch = pitch;
+      if (zoom !== undefined) {
+        modalState.cam3d.zoom = zoom;
+        modalState.cam3dTarget.zoom = zoom;
+      }
+      renderInspectorFrame(performance.now());
+    },
+    selectPin: function (idx, focusPin) {
+      selectPin(idx, Boolean(focusPin));
+      renderInspectorFrame(performance.now());
+    },
+    getState: function () {
+      return {
+        isLive3D: Boolean(modalState.live3dProvider),
+        live3dMode: modalState.live3dMode,
+        activePin: modalState.activePin,
+        cam3d: {
+          yaw: modalState.cam3d.yaw,
+          pitch: modalState.cam3d.pitch,
+          zoom: modalState.cam3d.zoom
+        },
+        cam3dTarget: {
+          yaw: modalState.cam3dTarget.yaw,
+          pitch: modalState.cam3dTarget.pitch,
+          zoom: modalState.cam3dTarget.zoom
+        },
+        pinScreenCoords: modalState.pinScreenCoords.slice(),
+        livePins2d: modalState.livePins2d,
+        hintText: modalState.hintPrimaryEl ? modalState.hintPrimaryEl.textContent : ""
+      };
+    },
+    close: closeInspector
+  };
 
   /* ------------------------------------------------------------------------
      Create an (i) Notes Button + Hover Summary Popover
