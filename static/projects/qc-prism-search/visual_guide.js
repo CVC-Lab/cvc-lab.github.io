@@ -306,6 +306,16 @@
         { x: 0.74, y: 0.44, title: "IBM Heron 4-qubit edge amplification", desc: "One Grover iteration boosts marked-edge detection probability 2.47x on IBM Kingston and 2.04x on IBM Fez before deeper circuit noise damps step 2." },
         { x: 0.74, y: 0.80, title: "Selective deployment boundary", desc: "Identifies the exact hardware-cost regimes where coherent search outperforms classical edge screening rather than assuming unconditional advantage." }
       ]
+    },
+    "frontier-theory3d": {
+      title: "Interactive 3D mathematical guarantees (Propositions 7.4\u20137.10)",
+      hover: "Rotate three exact 3D models illustrating curved-chart triangulation error, Chern-band warm-start zeros, and two-radii offset homology.",
+      plain: "These three interactive scenes visualize the core hypotheses of Section 7. First, affine triangles interpolating exact vertices on a curved sheet halve height error fourfold per mesh doubling (Propositions 7.4\u20137.6). Second, on a rank-one Qi-Wu-Zhang band with Chern number +1 and gap >= 2 everywhere, any single continuous trial state hits zero occupied-band overlap at some momentum, requiring a second overlapping chart (Proposition 7.9). Third, counting only homology classes that span two offset radii r = delta and r + 2 delta recovers exact Betti numbers whenever 4 delta < reach (Proposition 7.10).",
+      pins: [
+        { x: 0.34, y: 0.45, title: "Rotatable 3D geometric model", desc: "Drag or use arrow keys to inspect the curved parabolic patch, Brillouin momentum torus, or 3D union of offset balls from any angle." },
+        { x: 0.34, y: 0.86, title: "Parameter scrubber and presets", desc: "Switch mesh density n, jump directly to the zero-overlap momentum k = (0, 0), or step between the two certified offset radii." },
+        { x: 0.78, y: 0.48, title: "Live readouts and scope limits", desc: "Tracks exact analytical quantities alongside the precise boundary conditions under which each proposition applies or refuses to certify." }
+      ]
     }
   };
 
@@ -523,11 +533,11 @@
       ]
     },
     "fig_c1_planar_benchmarks.png": {
-      plain: "Across 1,792 runs spanning eight planar benchmark geometries, Classical Frontier achieves 3.5x to 3.8x lower Hausdorff error at 512 evaluations (Panel A), maintains near-complete whole-component recall across budgets (Panel B), eliminates false cross-gap links completely (0.00 versus 59 to 735 for baselines, Panel C), and leads tolerance attainment (Panel D).",
+      plain: "Across 1,792 runs spanning eight planar benchmark geometries, Classical Frontier achieves 3.5x to 3.8x lower Hausdorff error at 512 evaluations (Panel A), maintains near-complete whole-component recall across budgets (Panel B), eliminates false cross-gap links completely (0.00 versus 65 to 753 for baselines, Panel C), and leads tolerance attainment (Panel D).",
       pins: [
         { x: 0.26, y: 0.28, title: "Panel A: Hausdorff geometric error", desc: "Algorithm 1 achieves the lowest median boundary error across budgets from 512 to 4,096 evaluations." },
         { x: 0.74, y: 0.28, title: "Panel B: Whole-component recall", desc: "Combining periodic global edges with tangent continuation recovers small and closely nested components reliably." },
-        { x: 0.26, y: 0.74, title: "Panel C: False cross-gap connections", desc: "Co-oriented linking maintains 0.00 incorrect connections at 2,048 evaluations compared with 98.1 for GP-Straddle and 735.1 for Cell Subdivision." },
+        { x: 0.26, y: 0.74, title: "Panel C: False cross-gap connections", desc: "Co-oriented linking maintains 0.00 incorrect connections at 2,048 evaluations compared with 98.1 for GP-Straddle and 753.1 for Cell Subdivision." },
         { x: 0.74, y: 0.74, title: "Panel D: Tolerance attainment rate", desc: "Measures the fraction of runs meeting the strict geometric error target eps_front = 0.025 as budget increases." }
       ]
     },

@@ -32,6 +32,7 @@
         <a class="rail-link" href="#highd">High Dimensions</a>
         <a class="rail-link" href="#quantum">Quantum Phase Changes</a>
         <a class="rail-link" href="#topology">Counting Loops &amp; Islands</a>
+        <a class="rail-link" href="#theory">3D Theory</a>
         <a class="rail-link" href="#gallery">Paper Figures</a>
         <a class="rail-link" href="#citation">Code &amp; Cite</a>
       </div>
@@ -120,7 +121,7 @@
         </div>
         <div class="plain-summary-item">
           <strong>Where earlier methods break</strong>
-          <p>Unoriented point-cloud methods bridge across narrow gaps ($98$&ndash;$735$ false links), single-seed continuation misses disconnected islands, and fixed-$Z$ quantum measurements miss sideways phase order ($41.7\%$ accuracy).</p>
+          <p>Unoriented point-cloud methods bridge across narrow gaps ($65$&ndash;$753$ false links), single-seed continuation misses disconnected islands, and fixed-$Z$ quantum measurements miss sideways phase order ($41.7\%$ accuracy).</p>
         </div>
         <div class="plain-summary-item">
           <strong>What Frontier achieves</strong>
@@ -871,6 +872,78 @@
       </details>
     </section>
 
+    <!-- SECTION 6: INTERACTIVE 3D MATHEMATICAL GUARANTEES -->
+    <section id="theory" class="essay-chapter">
+      <div class="essay-prose">
+        <span class="chapter-eyebrow">Geometric &amp; Topological Guarantees in 3D</span>
+        <h2>Seeing why the guarantees hold, and where each boundary condition breaks</h2>
+        <p>
+          Three geometric ideas underpin the theory in Section&nbsp;7 of the paper: flat triangles approach a smooth curved boundary four times faster each time you halve mesh spacing, a topological Chern twist forces any single continuous quantum trial state to hit zero overlap somewhere on the Brillouin torus, and certifying a closed loop requires counting homology across two thickening radii rather than one. Rotate each 3D scene below or change its controls to see when every guarantee applies.
+        </p>
+      </div>
+
+      <figure class="essay-figure">
+        <div class="figure-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Mathematical scene:</span>
+            <div class="pill-group" role="tablist" aria-label="Interactive 3D mathematical guarantees">
+              <button type="button" class="pill-btn accent active" role="tab" aria-selected="true" data-theory-scene="0">Curved Charts (7.4&ndash;7.6)</button>
+              <button type="button" class="pill-btn accent" role="tab" aria-selected="false" data-theory-scene="1">Chern Seed Zero (7.9)</button>
+              <button type="button" class="pill-btn accent" role="tab" aria-selected="false" data-theory-scene="2">Two-Radii Loops (7.10)</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn-action btn-primary" id="theory3d-motion">Pause</button>
+            <button type="button" class="preset-btn" id="theory3d-reset">Reset</button>
+            <span data-guide-target="frontier-theory3d"></span>
+          </div>
+        </div>
+
+        <div class="theory-split-grid">
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title" id="theory3d-plotname">Curved patch with flat triangles</span>
+              <span class="viewport-tag">Drag to rotate &middot; arrow keys</span>
+            </div>
+            <div class="theory-canvas-stage">
+              <canvas id="theory3d-canvas" class="lab-canvas theory-canvas canvas-orbit" width="680" height="430" tabindex="0" aria-label="Rotatable 3D mathematical guarantee scene"></canvas>
+            </div>
+            <div class="theory-legend-bar" id="theory3d-legend"></div>
+            <div class="theory-control-strip">
+              <div class="theory-playbar">
+                <input id="theory3d-scrub" type="range" min="0" max="1000" value="230" aria-label="Scene parameter slider">
+                <span class="mono-val theory-readout-val" id="theory3d-readout">n = 4</span>
+              </div>
+              <div class="theory-tools-row" id="theory3d-options"></div>
+            </div>
+          </div>
+
+          <aside class="viewport-card theory-aside-card" aria-label="Mathematical guarantee notes">
+            <span class="theory-prop-eyebrow" id="theory3d-badge">Propositions 7.4&ndash;7.6</span>
+            <h3 class="theory-aside-title" id="theory3d-heading">Flat triangles get four times tighter each time you halve mesh spacing</h3>
+            <p class="theory-aside-summary" id="theory3d-summary"></p>
+            <div class="theory-eq-box" id="theory3d-formula"></div>
+            <div class="theory-stats-row">
+              <div class="theory-stat-cell">
+                <span class="theory-stat-label" id="theory3d-label1">Cells per axis (n)</span>
+                <strong class="theory-stat-value" id="theory3d-v1">4</strong>
+              </div>
+              <div class="theory-stat-cell">
+                <span class="theory-stat-label" id="theory3d-label2">Max height error</span>
+                <strong class="theory-stat-value" id="theory3d-v2">0.04375</strong>
+              </div>
+            </div>
+            <p class="theory-insight" id="theory3d-insight"></p>
+            <div class="theory-scope-box">
+              <strong>When this guarantee applies:</strong>
+              <span id="theory3d-scope"></span>
+            </div>
+            <p class="theory-sources" id="theory3d-sources"></p>
+          </aside>
+        </div>
+      </figure>
+    </section>
+
     <!-- PAPER FIGURES -->
     <section id="gallery" class="essay-chapter">
       <div class="essay-prose">
@@ -962,6 +1035,7 @@
   <script src="./compare.js"></script>
   <script src="./topology_lab.js"></script>
   <script src="./stage3d.js"></script>
+  <script src="./theory3d.js"></script>
   <script src="./visual_guide.js"></script>
 </body>
 </html>
