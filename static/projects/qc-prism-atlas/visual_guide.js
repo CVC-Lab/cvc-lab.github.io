@@ -479,10 +479,10 @@
       ]
     },
     "boundary_aware_interpolation.png": {
-      plain: "This benchmark demonstrates how witness-bracketed branch splitting eliminates spurious waveforms near abrupt transitions. Across a 2D neuron threshold (Panel A), cross-regime blending introduces an artificial voltage bump on the resting side while our branch GP stays flat (Panel B). Along the chord, selective abstention isolates the narrow bracket [s-, s+] (Panel C), cutting 2D near-boundary RMSE by 2.44x across matched budgets (Panel D).",
+      plain: "This benchmark demonstrates how witness-bracketed branch splitting eliminates artificial waveforms near abrupt transitions. Across a 2D neuron threshold (Panel A), cross-regime blending introduces an artificial voltage bump on the resting side while our branch GP stays flat (Panel B). Along the chord, selective abstention isolates the narrow bracket [s-, s+] (Panel C), cutting 2D near-boundary RMSE by 2.44x across matched budgets (Panel D).",
       pins: [
         { x: 0.26, y: 0.26, title: "Panel A: Parameter plane and witness chord", desc: "Anchors a narrowed witness bracket separating quiet resting settings (blue) from sustained spiking settings (coral)." },
-        { x: 0.74, y: 0.26, title: "Panel B: Elimination of resting-side artifacts", desc: "At a quiet query near the jump, global smoothing invents a spurious oscillation while branch-restricted GP matches the flat ground truth." },
+        { x: 0.74, y: 0.26, title: "Panel B: Elimination of resting-side artifacts", desc: "At a quiet query near the jump, global smoothing produces an artificial oscillation while branch-restricted GP matches the flat ground truth." },
         { x: 0.26, y: 0.74, title: "Panel C: Amplitude jump and abstention band", desc: "Fits independent curves on each side of [s-, s+] and abstains inside the unbisected gap rather than blurring regimes." },
         { x: 0.74, y: 0.74, title: "Panel D: 2D near-boundary error scaling", desc: "Reduces normalized collar RMSE to 0.079 at 144 evaluations versus 0.192 for Global GP and 0.252 for Jump GP." }
       ]
@@ -618,7 +618,7 @@
       ]
     },
     "fig_quantum_classical_persistent_homology.png": {
-      plain: "Four experiments link Frontier reconstructions to GUDHI persistent homology across 768 runs. Active co-oriented filtration attains 71.3% exact narrow-gap recovery while lossless flag edge collapse trims 90.5% of edges with zero barcode shift (Panel A); Quantum Frontier cuts H1 bottleneck error 4.0x on a three-loop quantum map (Panel B); persistent combinatorial Laplacians track spectral stability margins (Panel C); and dynamic zigzag updates prune spurious Lorenz transient loops (Panel D).",
+      plain: "Four experiments link Frontier reconstructions to GUDHI persistent homology across 768 runs. Active co-oriented filtration attains 71.3% exact narrow-gap recovery while lossless flag edge collapse trims 90.5% of edges with zero barcode shift (Panel A); Quantum Frontier cuts H1 bottleneck error 4.0x on a three-loop quantum map (Panel B); persistent combinatorial Laplacians track spectral stability margins (Panel C); and dynamic zigzag updates prune artificial Lorenz transient loops (Panel D).",
       pins: [
         { x: 0.26, y: 0.28, title: "Panel A: Active GUDHI filtration and edge collapse", desc: "Flag edge collapse simplifies the boundary complex by 90.5% while preserving the exact persistence diagram (d_B = 0)." },
         { x: 0.74, y: 0.28, title: "Panel B: Quantum persistent homology (288 runs)", desc: "Quantum Frontier reduces H1 bottleneck distance to 0.0278 versus 0.1100 for classical shots with an unoriented Alpha complex." },

@@ -40,16 +40,17 @@
     <p class="paper-venue">Journal of Computational Physics (submitted) &middot; Companion to QC PRISM Search &amp; Frontier</p>
     <h1 class="paper-title">QC PRISM Atlas: Budgeted Active Mapping of Dynamical Regimes and Transition Boundaries</h1>
     <p class="paper-subtitle-plain">
-      Mapping all dynamical regimes and transition boundaries of a nonlinear system under a tight simulation budget without losing boundary memory across box splits or introducing spurious oscillations across abrupt jumps.
+      Mapping all dynamical regimes and transition boundaries of a nonlinear system under a tight simulation budget without losing boundary memory across box splits or introducing artificial oscillations across abrupt jumps.
     </p>
 
     <div class="paper-authors">
       <span>Harsh Milind Tirhekar<sup>1</sup></span>
-      <span>Chandrajit Bajaj<sup>1,2</sup></span>
+      <span>Chandrajit Bajaj<sup>1,2,*</sup></span>
     </div>
     <p class="paper-affiliations">
       <sup>1</sup>Department of Computer Science, College of Natural Sciences, The University of Texas at Austin<br>
-      <sup>2</sup>Oden Institute for Computational Engineering and Sciences, The University of Texas at Austin
+      <sup>2</sup>Oden Institute for Computational Engineering and Sciences, The University of Texas at Austin<br>
+      <sup>*</sup>Corresponding author (<a href="mailto:bajaj@cs.utexas.edu">bajaj@cs.utexas.edu</a>)
     </p>
 
     <div class="paper-links">
@@ -100,7 +101,7 @@
         <span id="hero-atlas-right">Limit cycle &middot; Corroborated</span>
       </div>
       <figcaption class="teaser-caption">
-        <strong>Why short simulations mislead near bifurcations.</strong> Below $b = 1 + a^2$, concentrations spiral inward toward steady equilibrium; above it, they lock into a periodic chemical clock. Close to the threshold, decay slows dramatically, so a brief integration can resemble sustained oscillation unless corroborated over a longer horizon.
+        <strong>Why short simulations mislead near bifurcations.</strong> Below $b = 1 + a^2$, concentrations spiral inward toward steady equilibrium; above it, they lock into a periodic chemical clock. Close to the threshold, decay slows sharply, so a brief integration can resemble sustained oscillation unless corroborated over a longer horizon.
       </figcaption>
     </figure>
   </section>
@@ -116,7 +117,7 @@
         </div>
         <div class="plain-summary-item">
           <strong>Two mapping pitfalls</strong>
-          <p>Subdividing a mixed box places opposite behaviors into separate uniform child boxes, erasing boundary memory. Smoothing a single curve across a discontinuous transition creates spurious oscillations on the resting side.</p>
+          <p>Subdividing a mixed box places opposite behaviors into separate uniform child boxes, erasing boundary memory. Smoothing a single curve across a discontinuous transition creates artificial oscillations on the resting side.</p>
         </div>
         <div class="plain-summary-item">
           <strong>Our approach</strong>
@@ -266,7 +267,7 @@
     <section id="lab-interp" class="essay-chapter">
       <div class="essay-prose">
         <span class="chapter-eyebrow">Boundary-Aware Surrogates</span>
-        <h2>Preventing spurious oscillations across discontinuous transitions</h2>
+        <h2>Preventing artificial oscillations across discontinuous transitions</h2>
         <p>
           Surrogate models trained to predict time-series waveforms face a well-known failure mode at abrupt bifurcations. Across the neuron&rsquo;s subcritical firing onset ($I_{\mathrm{switch}} = 0.32418$), fitting a single smooth Gaussian process across both resting and spiking data induces Gibbs-like ringing on the resting side, producing artificial pulses where the true dynamics are flat.
         </p>
@@ -363,7 +364,7 @@
         </div>
 
         <figcaption class="figure-caption" id="a2-callout">
-          On the quiet side just left of the jump, a single smooth curve rings upward and invents a fake pulse, whereas keeping each side separate across $[s^-, s^+]$ keeps quiet predictions flat.
+          On the quiet side just left of the jump, a single smooth curve rings upward and produces an artificial pulse, whereas keeping each side separate across $[s^-, s^+]$ keeps quiet predictions flat.
         </figcaption>
       </figure>
     </section>
@@ -470,7 +471,7 @@
         <span class="chapter-eyebrow">Manuscript Figures</span>
         <h2>Figures from the paper</h2>
         <p>
-          All ten figures from the manuscript, each accompanied by an interactive panel-by-panel breakdown.
+          Ten key figures from the manuscript and supplementary information, each accompanied by an interactive panel-by-panel breakdown.
         </p>
       </div>
       <div class="gallery-grid" id="atlas-gallery-grid"></div>
@@ -487,7 +488,7 @@
           <button type="button" class="resource-link primary" id="copy-bib-btn">Copy BibTeX</button>
         </div>
         <p>
-          Source code, benchmark setups, numerical verifiers, and evaluation scripts reside at <a href="https://github.com/CVC-Lab/QC-PHAST-ML-AAAI" target="_blank" rel="noopener noreferrer">github.com/CVC-Lab/QC-PHAST-ML-AAAI</a>; repository access, full experimental archives, and run records can be provided by the authors upon request.
+          Source code, benchmark setups, numerical verifiers, and evaluation scripts reside at <a href="https://github.com/CVC-Lab/QC-PHAST-ML-AAAI" target="_blank" rel="noopener noreferrer">github.com/CVC-Lab/QC-PHAST-ML-AAAI</a>; repository access, full experimental archives, and run records are available from the corresponding author upon request.
         </p>
       </div>
 
@@ -501,6 +502,7 @@
 
       <div class="ack-prose" id="acknowledgments">
         <p><strong>Acknowledgments.</strong> This research was supported in part by grants and gifts from the Peter O&rsquo;Donnell Foundation, The Michael J. Fox Foundation, the Jim Holland-Backcountry Foundation, and the Michael-Connie Rasor Foundation towards curing Parkinson&rsquo;s disease. Computational analyses used resources of the Texas Advanced Computing Center (TACC) at The University of Texas at Austin. We also acknowledge access to IBM Quantum superconducting hardware (<code>ibm_fez</code>).</p>
+        <p><strong>Disclosure on AI Use.</strong> AI tools assisted with literature synthesis, methodological discussion, coding and testing, and manuscript preparation. Every mathematical proof, experimental protocol, numerical simulation, hardware execution, citation, and scientific claim was independently verified by the authors. The authors assume responsibility for all content.</p>
       </div>
 
       <div class="companion-nav">
