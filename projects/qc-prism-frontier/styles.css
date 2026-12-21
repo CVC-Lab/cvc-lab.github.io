@@ -1963,3 +1963,204 @@ input[type='range'] {
 .lab-canvas.canvas-h-640 {
   height: 640px;
 }
+
+/* Interactive 3D Mathematical Guarantees (#theory) */
+.theory-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+.theory-canvas-stage {
+  background: linear-gradient(180deg, #fafdfe 0%, #edf4f6 100%);
+  position: relative;
+}
+.lab-canvas.theory-canvas {
+  width: 100%;
+  height: 410px;
+  display: block;
+  touch-action: none;
+}
+.theory-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.1rem;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.78rem;
+  color: #334155;
+}
+.theory-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+}
+.theory-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.theory-swatch-sheet { background: #77c4ba; }
+.theory-swatch-mesh { background: #254f79; }
+.theory-swatch-error { background: #c44c28; }
+.theory-swatch-balls { background: #167f7b; }
+.theory-swatch-pts { background: #18364d; }
+.theory-ramp-swatch {
+  display: inline-block;
+  width: 96px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d05531 0%, #fdf0cc 50%, #00867e 100%);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+.theory-control-strip {
+  padding: 0.75rem 0.95rem 0.85rem;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.theory-playbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.theory-playbar input[type="range"] {
+  flex: 1;
+  min-width: 120px;
+  accent-color: #0f766e;
+}
+.theory-readout-val {
+  min-width: 4.5rem;
+  text-align: right;
+  font-weight: 700;
+  color: #0f766e;
+}
+.theory-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+  font-size: 0.82rem;
+}
+.theory-select-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #334155;
+  font-weight: 600;
+}
+.theory-select {
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 0.34rem 0.62rem;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.theory-select:hover {
+  border-color: #0f766e;
+}
+.theory-aside-card {
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.theory-prop-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0f766e;
+}
+.theory-aside-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.32;
+  color: #0f172a;
+}
+.theory-aside-summary {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: #334155;
+}
+.theory-eq-box {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #115e59;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-align: center;
+}
+.theory-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.theory-stat-cell {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.theory-stat-label {
+  display: block;
+  font-size: 0.73rem;
+  color: #475569;
+  margin-bottom: 0.18rem;
+}
+.theory-stat-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+.theory-insight {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: #0f4c5c;
+  min-height: 3.2rem;
+}
+.theory-scope-box {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 0.7rem;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: #475569;
+}
+.theory-scope-box strong {
+  color: #9a3412;
+  margin-right: 0.25rem;
+}
+.theory-sources {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+@media (max-width: 900px) {
+  .theory-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-canvas.theory-canvas {
+    height: 320px;
+  }
+}
