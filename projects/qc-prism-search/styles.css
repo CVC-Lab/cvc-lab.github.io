@@ -1864,6 +1864,89 @@ input[type='range'] {
   }
 }
 
+/* 30-Second Plain-English Summary Card & Instant Color-Key Strips */
+.plain-summary-card {
+  max-width: 56rem;
+  margin: 0 auto 2.4rem;
+  padding: 1.35rem 1.6rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%);
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #0f766e;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+.plain-summary-kicker {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #0f766e;
+  margin-bottom: 0.55rem;
+}
+.plain-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+.plain-summary-item strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #0f172a;
+  margin-bottom: 0.28rem;
+}
+.plain-summary-item p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #334155;
+}
+@media (max-width: 760px) {
+  .plain-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
+
+.visual-color-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  padding: 0.5rem 0.95rem;
+  margin: 0 0 0.75rem;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.8rem;
+  color: #334155;
+}
+.key-title {
+  font-weight: 700;
+  color: #0f172a;
+}
+.key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-weight: 500;
+}
+.key-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.key-swatch.blue { background: #2563eb; }
+.key-swatch.coral { background: #e11d48; }
+.key-swatch.gold { background: #eab308; }
+.key-swatch.teal { background: #0d9488; }
+.key-swatch.violet { background: #7c3aed; }
+.key-swatch.slate { background: #64748b; }
+.key-swatch.emerald { background: #059669; }
+.key-swatch.orange { background: #d97706; }
+
 /* Responsive CSP-compliant canvas height utilities */
 .lab-canvas.canvas-h-300 {
   height: 300px;

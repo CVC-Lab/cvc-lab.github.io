@@ -418,7 +418,7 @@
 
     setText(
       "hero-atlas-left",
-      "Brusselator (a, b) = (" + heroState.a.toFixed(2) + ", " + heroState.b.toFixed(2) + ") \u00b7 \u03c4_relax = " + sim.tau.toFixed(1)
+      "Chemical settings (a, b) = (" + heroState.a.toFixed(2) + ", " + heroState.b.toFixed(2) + ") \u00b7 settling time = " + sim.tau.toFixed(1)
     );
     setText("hero-atlas-right", sim.regime + " \u00b7 " + sim.tier);
   }
@@ -594,8 +594,8 @@
     var lb = byId("a1-ledger-badge");
     if (lb) {
       lb.textContent = lab1State.ledgerOn
-        ? "W ON \u00b7 " + wit.list.length + " persistent brackets"
-        : "W OFF \u00b7 0 persistent brackets (amnesia)";
+        ? "Border notebook ON \u00b7 " + wit.list.length + " pinched brackets"
+        : "Border notebook OFF \u00b7 0 saved brackets";
       lb.className = "viewport-tag" + (lab1State.ledgerOn ? "" : " crimson");
     }
 
@@ -605,7 +605,7 @@
       tb.className = "viewport-tag" + (sim.inCollar ? " crimson" : " orange");
     }
 
-    setText("a1-right-amp", "Live RK4 tail amplitude: " + sim.amp.toFixed(3));
+    setText("a1-right-amp", "Measured oscillation height: " + sim.amp.toFixed(3));
 
     var pLabel = lab1State.sys === "brusselator"
       ? "(a, b) = (" + lab1State.px.toFixed(2) + ", " + lab1State.py.toFixed(2) + ")"
@@ -616,40 +616,40 @@
     setText(
       "a1-stat-dist",
       lab1State.sys === "brusselator"
-        ? "Signed distance b \u2212 (1+a\u00b2) = " + (sim.hopfDist >= 0 ? "+" : "") + sim.hopfDist.toFixed(3)
+        ? "Distance from border b = 1 + a\u00b2: " + (sim.hopfDist >= 0 ? "+" : "") + sim.hopfDist.toFixed(3)
         : (lab1State.sys === "fhn_auto"
-          ? "I \u2212 I_Hopf(\u03b5) = " + (sim.hopfDist >= 0 ? "+" : "") + sim.hopfDist.toFixed(4)
-          : "Drive cycle T_f = " + sim.tau.toFixed(1))
+          ? "Distance from firing threshold: " + (sim.hopfDist >= 0 ? "+" : "") + sim.hopfDist.toFixed(4)
+          : "Forcing cycle period: " + sim.tau.toFixed(1))
     );
 
     var tauEl = byId("a1-stat-tau");
-    setText("a1-stat-tau", sim.tau > 99 ? ">100 units (slow!)" : sim.tau.toFixed(2) + " units");
+    setText("a1-stat-tau", sim.tau > 99 ? ">100 units (very slow)" : sim.tau.toFixed(2) + " units");
     if (tauEl) tauEl.className = "readout-value " + (sim.inCollar ? "bad" : "good");
-    setText("a1-stat-tier", "Tier: " + sim.tier + " \u00b7 " + sim.regime);
+    setText("a1-stat-tier", sim.tier + " \u00b7 " + sim.regime);
 
     var stEl = byId("a1-stat-stores");
     var retained = lab1State.ledgerOn ? wit.list.length : 0;
-    setText("a1-stat-stores", boxes.length + " boxes \u00b7 " + retained + " witnesses");
+    setText("a1-stat-stores", boxes.length + " boxes \u00b7 " + retained + " saved borders");
     if (stEl) stEl.className = "readout-value " + (lab1State.ledgerOn ? "good" : "bad");
     setText(
       "a1-stat-amnesia",
       lab1State.ledgerOn
-        ? "Permanent ledger W retains all pairs across splits"
-        : "Box splits separated endpoints -> 0 retained witnesses!"
+        ? "Separate border notebook keeps pairs alive across splits"
+        : "Box splits separated opposite points: 0 saved borders!"
     );
 
     setText(
       "a1-stat-width",
       lab1State.ledgerOn
-        ? wit.width.toFixed(4) + " (k = " + wit.k + " halvings)"
-        : "Uncontracted (memory lost)"
+        ? wit.width.toFixed(4) + " (" + wit.k + " midpoint halvings)"
+        : "Lost when boxes split"
     );
 
     setText(
       "a1-callout",
       lab1State.ledgerOn
-        ? "At budget t = " + lab1State.budget + ", adaptive tree A subdivides into " + boxes.length + " cells around the transition while the decoupled witness ledger W keeps " + wit.list.length + " corroborated opposite-label chords locked across the boundary and contracted to normalized width " + wit.width.toFixed(4) + " (2^-" + wit.k + ")."
-        : "Boundary amnesia demonstrated: with the permanent witness ledger W disabled (matching all 9 baselines in Table 5), subdividing mixed boxes separates opposite-regime points into single-label child cells, dropping retained persistent witnesses to 0.00."
+        ? "After " + lab1State.budget + " simulations, the box tree divides space into " + boxes.length + " regions while the separate border notebook keeps " + wit.list.length + " confirmed opposite-side pairs alive across splits, pinching border width down to " + wit.width.toFixed(4) + " (" + wit.k + " halvings)."
+        : "Why standard box trees forget borders: with the separate border notebook turned off (matching all nine baseline methods), slicing a mixed box puts the resting point and the spiking point into separate child boxes, leaving 0 saved border brackets."
     );
 
     drawLab1Dual(sys, boxes, wit);
@@ -1123,7 +1123,7 @@
     if (CHORD_CACHE[sysKey]) return CHORD_CACHE[sysKey];
     var stations = [];
     var nGrid = 51;
-    var thr = sysKey === "fhn" ? 0.30 : 0.08;
+    var thr = sysKey === "fhn" ? 1.50 : 0.12;
     for (var i = 0; i < nGrid; i++) {
       var s = i / (nGrid - 1);
       var param = sysKey === "fhn" ? (0.26 + 0.16 * s) : (1.20 + 3.40 * s);
@@ -1133,11 +1133,12 @@
       var pw = extractPhaseWaveform(sim.traj.x, thr);
       stations.push({ s: s, param: param, amp: pw.amp, wave: pw.wave, active: pw.active });
     }
-    // Locate exact true crossing sStar
-    var sStar = 0.40;
+    // Locate exact bifurcation index jStar and crossing sStar
+    var sStar = sysKey === "fhn" ? ((0.32418 - 0.26) / 0.16) : ((1.0 + 1.2 * 1.2 - 1.20) / 3.40);
+    var jStar = 21;
     for (var j = 1; j < stations.length; j++) {
       if (!stations[j - 1].active && stations[j].active) {
-        sStar = 0.5 * (stations[j - 1].s + stations[j].s);
+        jStar = j;
         break;
       }
     }
@@ -1156,6 +1157,7 @@
     var bank = {
       stations: stations,
       sStar: sStar,
+      jStar: jStar,
       tx: tx,
       tyAmp: tyAmp,
       alphaAmp: alphaAmp,
@@ -1177,15 +1179,21 @@
     return { sMinus: lo, sPlus: hi, width: hi - lo };
   }
 
+  // Branch-faithful station lookup (never blends across the bifurcation jump between jStar-1 and jStar)
   function interpStation(bank, s) {
-    var idxF = clamp(s, 0, 1) * (bank.stations.length - 1);
-    var i0 = Math.floor(idxF);
-    var i1 = Math.min(bank.stations.length - 1, i0 + 1);
-    var f = idxF - i0;
+    var n = bank.stations.length;
+    var idxF = clamp(s, 0, 1) * (n - 1);
+    var onActive = s >= bank.sStar;
+    var minIdx = onActive ? bank.jStar : 0;
+    var maxIdx = onActive ? (n - 1) : Math.max(0, bank.jStar - 1);
+    var clamped = clamp(idxF, minIdx, maxIdx);
+    var i0 = Math.floor(clamped);
+    var i1 = Math.min(maxIdx, i0 + 1);
+    var f = clamped - i0;
     var a = bank.stations[i0], b = bank.stations[i1];
     var wave = new Float64Array(32);
     for (var m = 0; m < 32; m++) wave[m] = a.wave[m] * (1 - f) + b.wave[m] * f;
-    return { amp: a.amp * (1 - f) + b.amp * f, wave: wave, active: f < 0.5 ? a.active : b.active };
+    return { amp: a.amp * (1 - f) + b.amp * f, wave: wave, active: onActive };
   }
 
   // Verified 2D Collar RMSE at B = 144 (Table 7, tab:collar-interpolation)
@@ -1199,11 +1207,49 @@
     { name: "Local Jump GP", val: 0.252, col: COL.crimson }
   ];
 
-  var lab2State = { sys: "fhn", s: 0.34, k: 5 };
+  // Fit true branch-restricted Matern-5/2 GPs on [0, sMinus] and [sPlus, 1]
+  function buildBranchGps(bank, br) {
+    var stMinus = interpStation(bank, br.sMinus);
+    var stPlus = interpStation(bank, br.sPlus);
+    var txL = [], tyAmpL = [], wavesL = [];
+    var txR = [br.sPlus], tyAmpR = [stPlus.amp], wavesR = [stPlus.wave];
+
+    for (var i = 0; i < bank.tx.length; i++) {
+      var sVal = bank.tx[i];
+      var st = interpStation(bank, sVal);
+      if (sVal < br.sMinus - 1e-6) {
+        txL.push(sVal);
+        tyAmpL.push(st.amp);
+        wavesL.push(st.wave);
+      } else if (sVal > br.sPlus + 1e-6) {
+        txR.push(sVal);
+        tyAmpR.push(st.amp);
+        wavesR.push(st.wave);
+      }
+    }
+    txL.push(br.sMinus);
+    tyAmpL.push(stMinus.amp);
+    wavesL.push(stMinus.wave);
+
+    var alphaAmpL = solveGpAlpha(txL, tyAmpL, bank.ell, 1e-4);
+    var alphaAmpR = solveGpAlpha(txR, tyAmpR, bank.ell, 1e-4);
+    var alphaWaveL = [], alphaWaveR = [];
+    for (var ph = 0; ph < 32; ph++) {
+      alphaWaveL.push(solveGpAlpha(txL, wavesL.map(function (w) { return w[ph]; }), bank.ell, 1e-4));
+      alphaWaveR.push(solveGpAlpha(txR, wavesR.map(function (w) { return w[ph]; }), bank.ell, 1e-4));
+    }
+    return {
+      txL: txL, alphaAmpL: alphaAmpL, alphaWaveL: alphaWaveL,
+      txR: txR, alphaAmpR: alphaAmpR, alphaWaveR: alphaWaveR
+    };
+  }
+
+  var lab2State = { sys: "fhn", s: 0.37, k: 5 };
 
   function renderLab2() {
     var bank = getChordBank(lab2State.sys);
     var br = computeBracket(bank.sStar, lab2State.k);
+    var branchGp = buildBranchGps(bank, br);
     var paramVal = lab2State.sys === "fhn"
       ? "I = " + (0.26 + 0.16 * lab2State.s).toFixed(4)
       : "b = " + (1.20 + 3.40 * lab2State.s).toFixed(3);
@@ -1217,18 +1263,13 @@
     var regBadge = byId("a2-region-badge");
     if (regBadge) {
       regBadge.textContent = inBracket
-        ? "Inside (s\u207b, s\u207a) \u2192 Selective Abstention"
-        : (onQuiet ? "Quiescent branch (s \u2264 s\u207b)" : "Oscillating branch (s \u2265 s\u207a)");
+        ? "Inside amber border bracket (honest abstain)"
+        : (onQuiet ? "Quiet resting side (s \u2264 s\u207b)" : "Oscillating side (s \u2265 s\u207a)");
       regBadge.className = "viewport-tag" + (inBracket ? " crimson" : (onQuiet ? "" : " orange"));
     }
 
     // Exact RK4 waveform vs Global GP vs Witness-Bracketed Branch GP
     var exact = interpStation(bank, lab2State.s);
-    var stA = bank.stations[0];
-    var stB = bank.stations[bank.stations.length - 1];
-    var stMinus = interpStation(bank, br.sMinus);
-    var stPlus = interpStation(bank, br.sPlus);
-
     var globWave = new Float64Array(32);
     var branchWave = new Float64Array(32);
     var errGlobSq = 0, errBrSq = 0;
@@ -1236,11 +1277,9 @@
     for (var m = 0; m < 32; m++) {
       globWave[m] = gpPredict(lab2State.s, bank.tx, bank.alphaWave[m], bank.ell);
       if (onQuiet) {
-        var fracL = br.sMinus > 0 ? lab2State.s / br.sMinus : 0;
-        branchWave[m] = (1 - fracL) * stA.wave[m] + fracL * stMinus.wave[m];
+        branchWave[m] = gpPredict(lab2State.s, branchGp.txL, branchGp.alphaWaveL[m], bank.ell);
       } else if (!inBracket) {
-        var fracR = br.sPlus < 1 ? (lab2State.s - br.sPlus) / (1 - br.sPlus) : 1;
-        branchWave[m] = (1 - fracR) * stPlus.wave[m] + fracR * stB.wave[m];
+        branchWave[m] = gpPredict(lab2State.s, branchGp.txR, branchGp.alphaWaveR[m], bank.ell);
       }
       var dg = (globWave[m] - exact.wave[m]) / bank.scale;
       errGlobSq += dg * dg;
@@ -1254,32 +1293,32 @@
 
     var statEl = byId("a2-stat-status");
     if (inBracket) {
-      setText("a2-stat-status", "Abstain (honest \u22a5)");
+      setText("a2-stat-status", "Honest abstain");
       if (statEl) statEl.className = "readout-value warn";
-      setText("a2-stat-err", "Global GP blurs jump (norm. RMSE " + rmseGlob.toFixed(3) + ")");
-      setText("a2-wave-badge", "Selective abstention inside [" + br.sMinus.toFixed(3) + ", " + br.sPlus.toFixed(3) + "]");
+      setText("a2-stat-err", "Global smooth curve blurs jump (error " + rmseGlob.toFixed(3) + ")");
+      setText("a2-wave-badge", "Honest abstention inside [" + br.sMinus.toFixed(3) + ", " + br.sPlus.toFixed(3) + "]");
       setText(
         "a2-callout",
-        "Query s = " + lab2State.s.toFixed(2) + " lies inside the narrowed unresolved bracket [" + br.sMinus.toFixed(3) + ", " + br.sPlus.toFixed(3) + "] of width 2^-" + lab2State.k + " = " + br.width.toFixed(4) + ". Rather than fabricating an impossible hybrid waveform like Global GP, Eq. (21) abstains explicitly; raising k_step halves the abstention collar immediately."
+        "Test position s = " + lab2State.s.toFixed(2) + " sits inside the narrow amber border bracket [" + br.sMinus.toFixed(3) + ", " + br.sPlus.toFixed(3) + "] (width " + br.width.toFixed(4) + "). Rather than blending rest and tall spikes into a fake hybrid wave, our predictor flags this point for an exact check; adding one more bisection step cuts this band in half."
       );
     } else {
-      setText("a2-stat-status", onQuiet ? "Quiescent branch" : "Oscillating branch");
+      setText("a2-stat-status", onQuiet ? "Quiet resting side" : "Oscillating side");
       if (statEl) statEl.className = "readout-value good";
-      setText("a2-stat-err", "Branch RMSE " + rmseBr.toFixed(4) + " vs. Global GP " + rmseGlob.toFixed(4));
-      setText("a2-wave-badge", "Branch RMSE " + rmseBr.toFixed(4) + " vs. Global GP " + rmseGlob.toFixed(4));
+      setText("a2-stat-err", "Split-branch error " + rmseBr.toFixed(4) + " vs. Global GP " + rmseGlob.toFixed(4));
+      setText("a2-wave-badge", "Our error: " + rmseBr.toFixed(4) + " vs. Global GP: " + rmseGlob.toFixed(4));
       setText(
         "a2-callout",
         onQuiet
-          ? "On the resting side (s \u2264 " + br.sMinus.toFixed(3) + "), Witness-Bracketed Branch interpolation blends only resting endpoints (norm. RMSE " + rmseBr.toFixed(4) + "), eliminating the spurious spike ringing produced by the global smooth GP (RMSE " + rmseGlob.toFixed(4) + ")."
-          : "On the oscillating side (s \u2265 " + br.sPlus.toFixed(3) + "), phase-registered branch interpolation aligns upward midpoint crossings before blending (norm. RMSE " + rmseBr.toFixed(4) + " vs. Global GP " + rmseGlob.toFixed(4) + ")."
+          ? "On the quiet resting side (s = " + lab2State.s.toFixed(2) + "), fitting our curve exclusively to quiet points keeps the predicted signal flat (error " + rmseBr.toFixed(4) + "), whereas the single global curve bends across the cliff and invents a fake ghost bump (error " + rmseGlob.toFixed(4) + ")."
+          : "On the oscillating side (s = " + lab2State.s.toFixed(2) + "), fitting a separate phase-aligned curve to the active side avoids cross-cliff drag and tracks the true pulse shape closely (error " + rmseBr.toFixed(4) + " vs. Global GP " + rmseGlob.toFixed(4) + ")."
       );
     }
 
-    drawLab2Amplitude(bank, br);
+    drawLab2Amplitude(bank, br, branchGp);
     drawLab2WaveAndCollar(exact.wave, globWave, branchWave, inBracket, bank.scale);
   }
 
-  function drawLab2Amplitude(bank, br) {
+  function drawLab2Amplitude(bank, br, branchGp) {
     var info = setupCanvas(byId("atlas-interp-amp-canvas"));
     if (!info) return;
     var ctx = info.ctx, w = info.w, h = info.h;
@@ -1355,13 +1394,24 @@
     });
     ctx.stroke();
 
-    // 4. Witness-Bracketed Branch legs (teal solid, leaving (s-, s+) open!)
-    var stM = interpStation(bank, br.sMinus);
-    var stP = interpStation(bank, br.sPlus);
+    // 4. Witness-Bracketed Branch GP legs (teal solid curves, leaving (s-, s+) open!)
     ctx.strokeStyle = COL.teal;
     ctx.lineWidth = 3.0;
-    ctx.beginPath(); ctx.moveTo(mx(0), my(amp0)); ctx.lineTo(mx(br.sMinus), my(stM.amp)); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(mx(br.sPlus), my(stP.amp)); ctx.lineTo(mx(1), my(amp1)); ctx.stroke();
+    ctx.beginPath();
+    for (var il = 0; il <= 40; il++) {
+      var sl = (br.sMinus * il) / 40;
+      var al = gpPredict(sl, branchGp.txL, branchGp.alphaAmpL, bank.ell);
+      if (il === 0) ctx.moveTo(mx(sl), my(al)); else ctx.lineTo(mx(sl), my(al));
+    }
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (var ir = 0; ir <= 40; ir++) {
+      var sr = br.sPlus + ((1 - br.sPlus) * ir) / 40;
+      var ar = gpPredict(sr, branchGp.txR, branchGp.alphaAmpR, bank.ell);
+      if (ir === 0) ctx.moveTo(mx(sr), my(ar)); else ctx.lineTo(mx(sr), my(ar));
+    }
+    ctx.stroke();
 
     // Active query scanline
     var qx = mx(lab2State.s);
@@ -1469,7 +1519,7 @@
       ctx.fillStyle = "#9a3412";
       ctx.font = fontSans(10.5, "700");
       ctx.textAlign = "center";
-      ctx.fillText("ABSTAIN: s inside narrow transition bracket (s\u207b, s\u207a) \u2014 refuses to blur regimes", padL + pw / 2, topT + 30);
+      ctx.fillText("ABSTAIN: s sits inside narrow border bracket (s\u207b, s\u207a), refuses to blend regimes", padL + pw / 2, topT + 30);
       ctx.textAlign = "start";
     }
 
@@ -1511,7 +1561,9 @@
         document.querySelectorAll("[data-interp-sys]").forEach(function (b) { b.classList.remove("active"); });
         btn.classList.add("active");
         lab2State.sys = btn.getAttribute("data-interp-sys");
-        lab2State.s = lab2State.sys === "fhn" ? 0.34 : 0.31;
+        var b0 = getChordBank(lab2State.sys);
+        var br0 = computeBracket(b0.sStar, lab2State.k);
+        lab2State.s = Math.max(0.05, Math.round((br0.sMinus - 0.01) * 100) / 100);
         byId("a2-s-slider").value = String(Math.round(lab2State.s * 100));
         renderLab2();
       });
@@ -1520,10 +1572,13 @@
     document.querySelectorAll("[data-interp-jump]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var bank = getChordBank(lab2State.sys);
+        var br = computeBracket(bank.sStar, lab2State.k);
         var mode = btn.getAttribute("data-interp-jump");
         var targetS = mode === "quiet"
-          ? Math.max(0.05, bank.sStar - 0.06)
-          : (mode === "collar" ? bank.sStar : Math.min(0.95, bank.sStar + 0.14));
+          ? Math.max(0.05, Math.round((br.sMinus - 0.01) * 100) / 100)
+          : (mode === "collar"
+            ? Number((0.5 * (br.sMinus + br.sPlus)).toFixed(2))
+            : Math.min(0.95, Math.round((br.sPlus + 0.03) * 100) / 100));
         lab2State.s = targetS;
         byId("a2-s-slider").value = String(Math.round(targetS * 100));
         renderLab2();
@@ -1922,20 +1977,20 @@
   var ATLAS_FIGURES = [
     {
       tag: "Figure 1",
-      title: "Primal-dual mechanism interactome & two-store active loop",
-      desc: "Connects dual parameter controls, primal dynamics, indirect measurements, adaptive box tree A, split-invariant witness ledger W (h_{w_k} = 2^-k h_0), and the gain-per-second router.",
+      title: "Two-memory mapping loop & gain-per-second timekeeper",
+      desc: "Connects control knobs, live dynamics, multi-horizon double-checks, adaptive Box Tree A, split-invariant Border Notebook W (halving width on every bisection), and the gain-per-second router.",
       src: "./images/figures/primal_dual_interactome.png"
     },
     {
       tag: "Figure 2",
-      title: "Driven FitzHugh-Nagumo 12-class corroborated phase map",
-      desc: "64x64 corroborated lattice (12,288 runs) resolving rest, Period 1 to 10 Arnold tongues, verified narrow chaos pockets (Pin 4), and slow-relaxation unresolved borders (10.6%).",
+      title: "Driven FitzHugh-Nagumo 12-rhythm corroborated map",
+      desc: "64x64 corroborated grid (12,288 simulations) resolving quiet rest, Period 1 to 10 Arnold tongues, verified narrow chaos pockets, and slow-settling undecided borders (10.6%).",
       src: "./images/figures/linked_parameter_map.png"
     },
     {
       tag: "Figure 3",
-      title: "Evidence architecture: why box splits lose boundary memory",
-      desc: "Bisecting a mixed box separates opposite-label points into single-label children; keeping witness brackets in W preserves geometric 2^-k contraction while holdouts expose multi-objective rank reversals.",
+      title: "Why splitting boxes forgets borders without a separate notebook",
+      desc: "Slicing a mixed box puts opposite-label points into separate uniform child boxes; storing border pairs in Notebook W preserves midpoint halving while holdouts expose interior-vs-border tradeoffs.",
       src: "./images/figures/evidence_architecture.png"
     },
     {

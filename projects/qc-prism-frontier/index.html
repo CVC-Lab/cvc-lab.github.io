@@ -111,6 +111,24 @@
 
   <main class="essay-main">
 
+    <aside class="plain-summary-card" aria-label="30-second plain-English summary">
+      <span class="plain-summary-kicker">In Plain English &middot; The Story in 30 Seconds</span>
+      <div class="plain-summary-grid">
+        <div class="plain-summary-item">
+          <strong>1. The everyday problem</strong>
+          <p>Tracing smooth, connected curves and 3D surfaces where classical or quantum systems switch behavior, even when boundaries form narrow corridors, tiny islands, or hide inside 50 control knobs.</p>
+        </div>
+        <div class="plain-summary-item">
+          <strong>2. Why earlier tools break</strong>
+          <p>Point-cloud learners forget which direction a border faces, gluing nearby walls together across narrow gaps ($98$&ndash;$735$ false links), while fixed-angle quantum shots miss sideways phase changes ($41.7\%$ accuracy).</p>
+        </div>
+        <div class="plain-summary-item">
+          <strong>3. What Frontier achieves</strong>
+          <p>Linking only same-direction crossings eliminates cross-gap bridges ($0.00$ false links), recovers exact loop topology across all 96 narrow-gap tests, sharpens 50-knob active subspaces, and certifies quantum transitions across 150 IBM Heron circuits.</p>
+        </div>
+      </div>
+    </aside>
+
     <!-- HOW THE THREE STUDIES CONNECT -->
     <section id="trilogy" class="essay-chapter">
       <div class="essay-prose" id="abstract">
@@ -247,6 +265,13 @@
           </div>
         </div>
 
+        <div class="visual-color-key" aria-label="Color key for Figure 3">
+          <span class="key-title">Color key:</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Gray dashed = True hidden boundary loops</span>
+          <span class="key-item"><span class="key-swatch teal"></span>Teal &amp; Violet = Separate walls kept distinct by arrow direction</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Red lines = False cross-gap bridges gluing two walls together</span>
+        </div>
+
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
@@ -298,6 +323,7 @@
             <button type="button" class="pill-btn active" data-lab3-view="frontier">Frontier only</button>
             <button type="button" class="pill-btn" data-lab3-view="compare">Overlay GP-Straddle errors</button>
           </div>
+          <span data-guide-target="frontier-replay"></span>
         </div>
 
         <div class="wide-viewport">
@@ -503,6 +529,13 @@
           </div>
         </div>
 
+        <div class="visual-color-key" aria-label="Color key for Figure 5">
+          <span class="key-title">Color key:</span>
+          <span class="key-item"><span class="key-swatch blue"></span>Blue arrow = Quantum ground state on Bloch sphere</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Top curve = Energy gap (closes to 0 only at a true crossing)</span>
+          <span class="key-item"><span class="key-swatch orange"></span>Bottom peak = State-rotation speed bump (shrinks teal step ticks)</span>
+        </div>
+
         <div class="dual-viewport">
           <div class="viewport-card">
             <div class="viewport-head">
@@ -604,6 +637,7 @@
             <button type="button" class="pill-btn" data-ms-shots="512">512 shots</button>
             <button type="button" class="pill-btn active" data-ms-shots="2048">2048 shots</button>
           </div>
+          <span data-guide-target="frontier-measure"></span>
         </div>
         <div class="single-viewport">
           <div class="viewport-card">
@@ -685,6 +719,13 @@
             </div>
             <input type="range" id="topo-gap-slider" min="0.015" max="0.120" step="0.003" value="0.024" aria-label="Inter-sheet gap or horizon tier">
           </div>
+        </div>
+
+        <div class="visual-color-key" aria-label="Color key for Figure 7">
+          <span class="key-title">Color key:</span>
+          <span class="key-item"><span class="key-swatch teal"></span>Teal = Clean same-direction triangles &amp; recovered loop bars</span>
+          <span class="key-item"><span class="key-swatch coral"></span>Red = False cross-gap fusions under distance-only balls</span>
+          <span class="key-item"><span class="key-swatch slate"></span>Gray bars = True hidden loop lifespans</span>
         </div>
 
         <div class="dual-viewport">
@@ -801,6 +842,7 @@
             <input type="range" id="be-ratio-slider" min="0" max="3" step="1" value="0">
             <span class="mono-val" id="be-ratio-val">1</span>
           </label>
+          <span data-guide-target="frontier-breakeven"></span>
         </div>
         <div class="dual-viewport">
           <div class="viewport-card">

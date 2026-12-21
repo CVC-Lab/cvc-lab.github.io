@@ -42,6 +42,16 @@
     return Math.round(n).toLocaleString("en-US");
   }
 
+  var SUP_MAP = {
+    "0": "\u2070", "1": "\u00b9", "2": "\u00b2", "3": "\u00b3", "4": "\u2074",
+    "5": "\u2075", "6": "\u2076", "7": "\u2077", "8": "\u2078", "9": "\u2079",
+    "-": "\u207b", "+": "\u207a", ".": "\u00b7"
+  };
+
+  function toSup(s) {
+    return String(s).split("").map(function (c) { return SUP_MAP[c] || c; }).join("");
+  }
+
   function fmtSci(x, digits) {
     var d = digits === undefined ? 2 : digits;
     if (!isFinite(x) || x <= 0) return "0";
@@ -52,7 +62,7 @@
     }
     var exp = Math.floor(Math.log10(x));
     var mant = x / Math.pow(10, exp);
-    return mant.toFixed(d) + "\u00d710^" + exp;
+    return mant.toFixed(d) + "\u00d710" + toSup(exp);
   }
 
   function fmtTimeSec(s) {
@@ -370,7 +380,7 @@
     );
     setText(
       "hero-probe-right",
-      "Score s(\u03b8) = " + cur.score.toFixed(4) + " \u00b7 " + (isMarked ? "Marked hit O_\u03c4 = 1" : "Unmarked O_\u03c4 = 0")
+      "Distance from tipping = " + cur.score.toFixed(4) + " \u00b7 " + (isMarked ? "Rare target hit! (YES)" : "Ordinary point (no)")
     );
   }
 
@@ -452,10 +462,10 @@
     setText(
       "l1-scaling-badge",
       st.etaFp === 0
-        ? "BBHT beats random by " + ratioExact.toFixed(1) + "\u00d7"
+        ? "Quantum search: " + ratioExact.toFixed(1) + "\u00d7 fewer checks"
         : (ratioNoisy >= 1
-          ? "Noisy BBHT leads by " + ratioNoisy.toFixed(2) + "\u00d7"
-          : "Classical beats noisy BBHT (" + ratioNoisy.toFixed(2) + "\u00d7)")
+          ? "Noisy quantum still leads by " + ratioNoisy.toFixed(2) + "\u00d7"
+          : "Random guessing beats noisy quantum (" + ratioNoisy.toFixed(2) + "\u00d7)")
     );
     var badgeEl = byId("l1-scaling-badge");
     if (badgeEl) {
@@ -464,17 +474,17 @@
 
     setText(
       "l1-purity-badge",
-      "\u03c7 = " + (pur.chi * 100).toFixed(1) + "% (\u03b7_fp / p = " + noiseRatio.toFixed(2) + ")"
+      "True-hit share: " + (pur.chi * 100).toFixed(1) + "% (false alarms / rarity = " + noiseRatio.toFixed(2) + ")"
     );
 
     setText("l1-stat-queries", fmtSci(qRand, 1) + " vs. " + fmtSci(qBbht, 1));
-    setText("l1-stat-zalka", "Zalka early-restart: " + fmtSci(qZalka, 1) + " (12.14% below \u03c0/4)");
+    setText("l1-stat-zalka", "Early-restart quantum: " + fmtSci(qZalka, 1) + " checks");
 
     var noisyEl = byId("l1-stat-noisy");
-    setText("l1-stat-noisy", fmtSci(pur.qNoisy, 1) + " queries");
+    setText("l1-stat-noisy", fmtSci(pur.qNoisy, 1) + " checks");
     if (noisyEl) noisyEl.className = "readout-value " + (pur.qNoisy < qRand ? "good" : "bad");
     var wasted = pur.chi > 0 ? Math.max(0, 1 / pur.chi - 1) : Infinity;
-    setText("l1-stat-restarts", wasted.toFixed(1) + " false-positive verifications per true hit");
+    setText("l1-stat-restarts", wasted.toFixed(1) + " wasted false-alarm checks per real hit");
 
     var purEl = byId("l1-stat-purity");
     setText("l1-stat-purity", (pur.chi * 100).toFixed(2) + "%");
@@ -482,20 +492,20 @@
     setText(
       "l1-stat-verdict",
       pur.chi >= 0.5
-        ? "Majority purity holds (\u03b7_fp < p)"
+        ? "Clean regime: true hits outnumber false alarms"
         : "Cliff crossed: false alarms outnumber true hits"
     );
 
     var missEl = byId("l1-stat-miss");
     setText("l1-stat-miss", (missProb * 100).toFixed(1) + "% miss");
     if (missEl) missEl.className = "readout-value " + (missProb <= 0.1 ? "good" : (missProb <= 0.5 ? "warn" : "bad"));
-    setText("l1-stat-n90", "90% tail capture requires n = " + fmtInt(n90) + " pilot draws");
+    setText("l1-stat-n90", "90% chance of seeing 1 hit needs " + fmtInt(n90) + " test draws");
 
     setText(
       "l1-callout",
       st.etaFp === 0
-        ? "With an exact oracle (\u03b7_fp = 0) at rarity p = " + st.pEff.toFixed(4) + ", unknown-M BBHT reduces unguided random search from " + fmtSci(qRand, 1) + " to " + fmtSci(qBbht, 1) + " queries (" + ratioExact.toFixed(1) + "\u00d7), while a " + fmtInt(st.nPilot) + "-point calibration pilot misses the tail " + (missProb * 100).toFixed(1) + "% of the time."
-        : "At \u03b7_fp = " + (st.etaFp * 100).toFixed(2) + "% and rarity p = " + st.pEff.toFixed(4) + " (\u03b7_fp/p = " + noiseRatio.toFixed(1) + "), posterior purity drops to " + (pur.chi * 100).toFixed(2) + "%. Amplifying flagged points forces ~" + wasted.toFixed(1) + " discarded verifications per true hit, inflating BBHT to " + fmtSci(pur.qNoisy, 1) + " queries (" + (pur.qNoisy > qRand ? "slower than unguided random!" : "still below unguided random.") + ")"
+        ? "With zero false alarms at rarity " + (st.pEff * 100).toFixed(2) + "%, unknown-count quantum search cuts random checking from " + fmtSci(qRand, 1) + " down to " + fmtSci(qBbht, 1) + " checks (" + ratioExact.toFixed(1) + "\u00d7 fewer), whereas a small " + fmtInt(st.nPilot) + "-point upfront sample misses this rare target " + (missProb * 100).toFixed(1) + "% of the time."
+        : "With " + (st.etaFp * 100).toFixed(2) + "% false alarms against a " + (st.pEff * 100).toFixed(2) + "% rare target (" + noiseRatio.toFixed(1) + "\u00d7 more decoys than real hits), only " + (pur.chi * 100).toFixed(2) + "% of flagged items are genuine. Quantum search must verify and discard ~" + wasted.toFixed(1) + " decoys per real hit, climbing to " + fmtSci(pur.qNoisy, 1) + " checks (" + (pur.qNoisy > qRand ? "slower than blind random guessing!" : "still slightly below blind random guessing.") + ")"
     );
 
     drawLab1Scaling(st, qRand, qBbht, qZalka, pur);
@@ -621,10 +631,10 @@
 
     // Legend
     var items = [
-      [COL.slate, "Classical random (N+1)/(M+1)"],
-      [COL.blue, "Exact BBHT O(1/\u221ap)"],
-      [COL.emerald, "Zalka early-restart 0.690\u221a(N/M)"],
-      [COL.crimson, "Noisy BBHT (current \u03b7_fp, \u03b7_fn)"]
+      [COL.slate, "Blind random guessing"],
+      [COL.blue, "Quantum search (zero false alarms)"],
+      [COL.emerald, "Early-restart quantum search"],
+      [COL.crimson, "Quantum search with false alarms"]
     ];
     ctx.fillStyle = "rgba(255,255,255,0.92)";
     ctx.fillRect(padL + 8, padT + 6, 208, 70);
@@ -655,7 +665,7 @@
     // --- TOP SUBPLOT: Purity chi vs log10(eta_fp / p) in [-2, 2] ---
     ctx.fillStyle = COL.text;
     ctx.font = fontSans(11, "700");
-    ctx.fillText("Static purity \u03c7 vs. noise-to-rarity ratio \u03b7_fp / p", padL, topT - 9);
+    ctx.fillText("True-hit share among flagged items vs. false-alarm ratio", padL, topT - 9);
 
     function tx(logR) { return padL + ((clamp(logR, -2, 2) + 2) / 4) * pw; }
     function ty(chi) { return topT + (1 - clamp(chi, 0, 1)) * topH; }
@@ -821,14 +831,14 @@
      ========================================================================== */
   var SADDLES_TASKS = {
     T1: {
-      title: "T1: Battery fast-ion migration (k = 1, 33,087 triplets)",
+      title: "a. Battery ion-hopping pathways (33,087 pathways)",
       rhoS: 0.987,
       rhoNN: 0.452,
       q1Miss: 0.0,
-      routeDecision: "GP-LCB",
+      routeDecision: "Surrogate search",
       routeClass: "good",
       routeAcc: "92.2%",
-      summary: "Smooth UMA-aligned migration barriers (\u03c1_s = 0.987, 0.0% top-quartile misses). The 24-query blind pilot confirms proxy alignment and keeps search on classical GP-LCB (34.1 queries, 100% solve), beating Uniform by 5.4\u00d7 without touching a quantum circuit.",
+      summary: "On battery pathways, the fast AI energy guesser lines up closely with reality (rank agreement 0.987, 0% misses in the best quarter). Our 24 upfront test checks spot that alignment and stay with fast classical surrogate search (34.1 checks, 100% solved), beating random guessing by 5.4\u00d7 without needing a quantum circuit.",
       policies: [
         { name: "Exact-verifier BBHT", q: 23.9, solve: 100, role: "ref" },
         { name: "Blind router (BBHT)", q: 34.1, solve: 100, role: "ours" },
@@ -843,14 +853,14 @@
       ]
     },
     T2: {
-      title: "T2: Oxide-surface catalysis (k = 1, 12,456 triplets)",
+      title: "a. Catalyst surface reactions (12,456 pathways)",
       rhoS: 0.937,
       rhoNN: 0.669,
       q1Miss: 0.0,
-      routeDecision: "GP-LCB",
+      routeDecision: "Surrogate search",
       routeClass: "good",
       routeAcc: "100.0%",
-      summary: "Aligned OC22 oxide catalysis barriers (\u03c1_s = 0.937, \u03c1_NN = 0.669). The blind router matches GP-LCB on 100% of non-pilot pools (74.0 queries, 99% solve), cutting queries 2.8\u00d7 vs. Sobol (204.1) while avoiding noisy-proxy BBHT collapse (223.6, 63%).",
+      summary: "On oxide catalyst surfaces, the fast energy guesser also tracks true barriers smoothly (rank agreement 0.937). All 100% of our 24-sample test checks choose classical surrogate search (74.0 checks, 99% solved), using 2.8\u00d7 fewer checks than uniform Sobol grids while avoiding unverified noisy quantum search (223.6 checks, 63% solved).",
       policies: [
         { name: "Exact-verifier BBHT", q: 23.1, solve: 100, role: "ref" },
         { name: "Blind router (BBHT)", q: 74.0, solve: 99, role: "ours" },
@@ -865,14 +875,14 @@
       ]
     },
     T3: {
-      title: "T3: UMA-to-DFT mismatch (10,073 DFT pathways, 187 meV MAE)",
+      title: "a. Where fast AI guesses disagree with quantum chemistry (10,073 pathways)",
       rhoS: 0.633,
       rhoNN: 0.876,
       q1Miss: 13.4,
-      routeDecision: "Exact BBHT",
+      routeDecision: "Exact quantum search",
       routeClass: "warn",
       routeAcc: "76.7%",
-      summary: "Real 187 meV UMA-to-DFT barrier discrepancies drop pilot alignment to \u03c1_s = 0.633 with 13.4% top-quartile misses. Crossing this routing boundary, our BBHT-enabled router solves 100% of pools in 70.6 queries, cutting unrouted GP-LCB (167.0, 87%) by 2.4\u00d7 and avoiding noisy-proxy BBHT (219.1, 63%).",
+      summary: "Real 187 meV errors between the fast AI guesser and full quantum-chemistry calculations drop rank agreement to 0.633. Catching that drop in just 24 test checks, our router switches to exact-check quantum search and solves 100% of pools in 70.6 checks, 2.4\u00d7 fewer than trusting the surrogate blindly (167.0 checks, 87% solved).",
       policies: [
         { name: "Exact-verifier BBHT", q: 21.9, solve: 100, role: "ref" },
         { name: "Blind router (BBHT)", q: 70.6, solve: 100, role: "ours" },
@@ -887,14 +897,14 @@
       ]
     },
     T4: {
-      title: "T4: Second-order Morse saddles (k = 2, multi-pathway branching)",
+      title: "a. Multi-direction energy passes (second-order saddles)",
       rhoS: 0.239,
       rhoNN: 0.422,
       q1Miss: 83.4,
-      routeDecision: "Exact BBHT",
+      routeDecision: "Exact quantum search",
       routeClass: "warn",
       routeAcc: "100.0%",
-      summary: "Higher-index k = 2 saddles organize competing multi-pathway surfaces where index-1 energy proxies fail (\u03c1_s = 0.239, 83.4% Q1 misses). The blind router hits 100.0% non-pilot accuracy, switching cleanly to exact BBHT (47.7 queries, 100% solve) while GP-LCB needs 137.0 (87%) and noisy-proxy BBHT collapses to 0% solve.",
+      summary: "Passes with two downhill directions organize branching reaction routes where standard single-pass guessers fail badly (rank agreement 0.239). Our 24-sample check spots the failure 100% of the time and switches to exact-check quantum search (47.7 checks, 100% solved), whereas noisy-shortcut quantum search solves 0%.",
       policies: [
         { name: "Exact-verifier BBHT", q: 22.7, solve: 100, role: "ref" },
         { name: "Blind router (BBHT)", q: 47.7, solve: 100, role: "ours" },
@@ -909,14 +919,14 @@
       ]
     },
     T5: {
-      title: "T5: Extended flat catalysis ridges (|\u03bb_2| \u2264 0.020, 14\u00d7 flatter)",
+      title: "a. Wide flat energy ridges (14\u00d7 flatter crests)",
       rhoS: 0.161,
       rhoNN: 0.644,
       q1Miss: 83.0,
-      routeDecision: "Exact BBHT",
+      routeDecision: "Exact quantum search",
       routeClass: "warn",
       routeAcc: "100.0%",
-      summary: "Extended flat catalytic ridges are 14\u00d7 flatter across the dividing crest (|\u03bb_2|/|\u03bb_1| = 0.0121 vs. 0.1725) and mislead smooth GP surrogates (\u03c1_s = 0.161). Blind routing hits 100.0% accuracy: 41.9 queries (100% solve) with BBHT (4.1\u00d7 fewer than GP-LCB at 172.9, 79%) or 82.0 (93%) via Sobol classical fallback.",
+      summary: "Wide flat energy ridges are 14\u00d7 flatter across the crest than ordinary passes and confuse smooth curve-fitting (rank agreement 0.161). Our 24 test checks switch with 100% accuracy to exact-check quantum search (41.9 checks, 4.1\u00d7 fewer than surrogate search at 172.9) or clean Sobol fallback on a classical computer (82.0 checks).",
       policies: [
         { name: "Exact-verifier BBHT", q: 22.9, solve: 100, role: "ref" },
         { name: "Blind router (BBHT)", q: 41.9, solve: 100, role: "ours" },
@@ -985,14 +995,14 @@
     setText("l2-left-title", t.title);
     var rb = byId("l2-route-badge");
     if (rb) {
-      rb.textContent = "Blind route: " + t.routeDecision;
-      rb.className = "viewport-tag" + (t.routeDecision === "Exact BBHT" ? " orange" : "");
+      rb.textContent = "Chosen tool: " + t.routeDecision;
+      rb.className = "viewport-tag" + (t.routeDecision.indexOf("quantum") >= 0 ? " orange" : "");
     }
 
     var rhoEl = byId("l2-stat-rho");
     setText("l2-stat-rho", t.rhoS.toFixed(3));
     if (rhoEl) rhoEl.className = "readout-value " + (t.rhoS >= 0.8 ? "good" : (t.rhoS >= 0.5 ? "warn" : "bad"));
-    setText("l2-stat-q1", "Top-quartile miss rate: " + t.q1Miss.toFixed(1) + "% \u00b7 \u03c1_NN = " + t.rhoNN.toFixed(3));
+    setText("l2-stat-q1", "Best-quarter misses: " + t.q1Miss.toFixed(1) + "% \u00b7 neighbor smoothness: " + t.rhoNN.toFixed(3));
 
     var decEl = byId("l2-stat-decision");
     setText("l2-stat-decision", t.routeDecision + " (" + t.routeAcc + ")");
@@ -1001,8 +1011,8 @@
     var ours = t.policies.find(function (p) { return p.role === "ours"; });
     var gp = t.policies.find(function (p) { return p.role === "gp"; });
     var noisy = t.policies.find(function (p) { return p.role === "noisy"; });
-    setText("l2-stat-gain", ours.q.toFixed(1) + " vs. " + gp.q.toFixed(1) + " queries");
-    setText("l2-stat-solve", ours.solve + "% solve vs. " + gp.solve + "% GP-LCB (Noisy BBHT: " + noisy.q.toFixed(1) + ", " + noisy.solve + "%)");
+    setText("l2-stat-gain", ours.q.toFixed(1) + " vs. " + gp.q.toFixed(1) + " checks");
+    setText("l2-stat-solve", ours.solve + "% solved vs. " + gp.solve + "% surrogate (unverified quantum: " + noisy.solve + "%)");
     setText("l2-callout", t.summary);
 
     drawLab2Routing(t);
@@ -1332,7 +1342,7 @@
      ========================================================================== */
   var FT_ARCHS = {
     m3_coord: {
-      name: "M3 algebraic, coordinate (32-bit Q4.28)",
+      name: "Compact algebraic formula (32-bit reversible math)",
       qubits: 400,
       tempAnd: 481792,
       tBase: 1927168,
@@ -1340,10 +1350,10 @@
       qromPerItem: 0,
       color: COL.blue,
       unifBbht4096: 9.8,
-      note: "32-bit Q4.28 piecewise cubic-root solver (0 label flips above 24 bits across 24,576 checks)."
+      note: "Directly evaluates the stability formula in 32-bit fixed-point arithmetic without any memory lookup table."
     },
     rk4_2d: {
-      name: "2D RK4 kernel (K = 4,000, 32-bit, n = 6)",
+      name: "2D differential equation trajectory (4,000 time steps)",
       qubits: 1550,
       tempAnd: 4.5e9,
       tBase: 1.8e10,
@@ -1351,10 +1361,10 @@
       qromPerItem: 0,
       color: COL.teal,
       unifBbht4096: 18.0,
-      note: "Padded to K=4,096 (n=6): 134,456 merged Bennett steps across 20 logical state registers."
+      note: "Uses recursive forward-and-backward scratchpad erasing to fit 4,096 steps into just 20 state registers."
     },
     m4_4d: {
-      name: "M4 4D chaos (K = 16,030, 64-bit Q8.56, n = 7)",
+      name: "4D chaotic neuron trajectory (16,030 time steps)",
       qubits: 11540,
       tempAnd: 4.05e11,
       tBase: 1.62e12,
@@ -1363,10 +1373,10 @@
       qromPerItem: 0,
       color: COL.utOrange,
       unifBbht4096: 18.0,
-      note: "64-bit Q8.56 4D state+tangent Lyapunov verifier: 941,192 merged Bennett steps across 23 registers."
+      note: "Tracks 64-bit chaos growth across 941,192 forward-and-backward steps using only 23 memory registers."
     },
     m3_qrom: {
-      name: "M3 algebraic + serial unary QROM (32-bit)",
+      name: "Formula plus sequential table lookup",
       qubits: 476,
       tempAnd: 489980,
       tBase: 1927168,
@@ -1374,7 +1384,7 @@
       qromPerItem: 8, // 8*(N - 2) T-gates per oracle call
       color: COL.crimson,
       unifBbht4096: 9.8,
-      note: "Adds 8(N-2) serial unary QROM T-gates per call -> Theta(N^{3/2}) total cost with NO break-even."
+      note: "Scanning an unstructured list of N items on every quantum step makes total runtime grow faster than classical search."
     }
   };
 
@@ -1420,36 +1430,35 @@
     setText("l3-cores-val", fp.cores + (fp.cores === 1 ? " core" : " cores"));
     setText("l3-m4cpu-val", fp.useAdaptiveM4 ? "2.8 ms adaptive DOP853" : "62.5 ms fixed RK4");
 
-    setText("l3-stat-gates", fmtInt(a.qubits) + " qubits \u00b7 " + fmtSci(t4096, 2) + " T");
-    setText("l3-stat-and", fmtSci(a.tempAnd, 2) + " temp-AND gates (at N = 4,096)");
+    setText("l3-stat-gates", fmtInt(a.qubits) + " qubits \u00b7 " + fmtSci(t4096, 2) + " T-gates");
+    setText("l3-stat-and", fmtSci(a.tempAnd, 2) + " reversible AND gates (at N = 4,096)");
     setText("l3-stat-times", fmtTimeSec(mu4096) + " vs. " + fmtTimeSec(cSec));
-    setText("l3-stat-ratio", "Per-call slowdown \u03bc/c = " + fmtSci(muOverC, 2) + "\u00d7");
+    setText("l3-stat-ratio", "Each quantum check takes " + fmtSci(muOverC, 2) + "\u00d7 longer");
 
     var nStarEl = byId("l3-stat-nstar");
     if (a.qromPerItem > 0) {
-      // Minimum ratio of (4.5 * (tBase + 8*N) * clock / cSec * parMult) / sqrt(N) occurs at N_min = tBase / 8 = 240,896
       var nMin = a.tBase / a.qromPerItem;
       var minRatio = wallClockRatio(lab3State.arch, nMin, fp);
-      setText("l3-crossover-badge", "No break-even (min " + fmtSci(minRatio, 2) + "\u00d7)");
-      setText("l3-stat-nstar", "None (\u221e)");
-      setText("l3-stat-parnote", "Floor " + fmtSci(minRatio, 2) + "\u00d7 near N \u2248 2.41\u00d710^5, then climbs as \u221aN");
+      setText("l3-crossover-badge", "Never catches up (best: " + fmtSci(minRatio, 2) + "\u00d7 slower)");
+      setText("l3-stat-nstar", "Never (\u221e)");
+      setText("l3-stat-parnote", "Closest near 241,000 items, then falls further behind");
       setText(
         "l3-callout",
-        "Serial unary QROM adds 8(N \u2212 2) T-gates to every oracle call, turning total runtime into \u0398(N^{3/2}) vs. \u0398(N) classically. Even at its minimum near N \u2248 2.41\u00d710^5, the quantum wall-clock ratio stays " + fmtSci(minRatio, 2) + "\u00d7 slower and diverges upward without ever crossing parity."
+        "Scanning an unstructured table of N items inside every quantum step adds 8(N \u2212 2) extra logic gates per step, making total quantum time grow faster than checking every item on a regular CPU. Even at its best point (~241,000 items), it stays " + fmtSci(minRatio, 2) + "\u00d7 slower in real seconds and never crosses break-even."
       );
     } else {
       var log10NStar = 2 * Math.log10(4.5 * muOverC * parMult);
-      setText("l3-crossover-badge", "log10(N*) = " + log10NStar.toFixed(1));
-      setText("l3-stat-nstar", log10NStar.toFixed(1) + "  (10^" + log10NStar.toFixed(1) + ")");
+      setText("l3-crossover-badge", "Break-even size: ~10" + toSup(log10NStar.toFixed(1)) + " items");
+      setText("l3-stat-nstar", "~10" + toSup(log10NStar.toFixed(1)) + " items");
       setText(
         "l3-stat-parnote",
         lab3State.par === "single_qpu"
-          ? (fp.cores === 1 ? "Single-core parity; P cores shift N* by P^2" : fp.cores + " cores shift N* up by +" + (2 * Math.log10(fp.cores)).toFixed(2) + " decades (P^2)")
-          : (fp.cores === 1 ? "Zalka bound: P QPUs gain only \u221aP vs. P CPUs" : "Zalka \u221aP limit still shifts N* up by +" + Math.log10(fp.cores).toFixed(2) + " decades (\u00d7P)")
+          ? (fp.cores === 1 ? "1-core CPU baseline; P cores multiply break-even by P\u00b2" : fp.cores + " parallel CPU cores push break-even up by +" + (2 * Math.log10(fp.cores)).toFixed(2) + " orders of magnitude")
+          : (fp.cores === 1 ? "Splitting across P quantum chips gains only \u221aP" : fp.cores + " quantum chips vs. " + fp.cores + " CPU cores still shifts break-even up by +" + Math.log10(fp.cores).toFixed(2) + " orders of magnitude")
       );
       setText(
         "l3-callout",
-        a.name + ": one coherent oracle call takes " + fmtTimeSec(mu4096) + " at a " + fmtTimeSec(fp.clockSec) + " T-gate clock vs. " + fmtTimeSec(cSec) + " on CPU (\u03bc/c = " + fmtSci(muOverC, 2) + "\u00d7). " + a.note + " Single-target parity sits at log10(N*) = " + log10NStar.toFixed(1) + "."
+        a.name + ": one reversible quantum check takes " + fmtTimeSec(mu4096) + " (at a " + fmtTimeSec(fp.clockSec) + " gate clock) versus " + fmtTimeSec(cSec) + " on a classical CPU (" + fmtSci(muOverC, 2) + "\u00d7 slower per check). " + a.note + " Real wall-clock break-even requires roughly 10" + toSup(log10NStar.toFixed(1)) + " candidates."
       );
     }
     if (nStarEl) nStarEl.className = "readout-value bad";
@@ -1742,8 +1751,8 @@
     },
     {
       tag: "Figure 8",
-      title: "Fault-tolerant reversible ODE & QROM resource scaling",
-      desc: "Reversible gate costs place coordinate single-target parity at N* = 10^16.1 to 10^18.8, while serial unary QROM hits a floor of 1.41e6 near N = 2.41e5 and diverges as sqrt(N).",
+      title: "Reversible quantum logic-gate & memory-lookup clock scaling",
+      desc: "Counting reversible logic gates places single-target wall-clock break-even beyond 10\u00b9\u2076 candidates, while sequential table lookup stays over 1.41 million times slower near 241,000 items and never catches up.",
       src: "./images/figures/oracle_resource_scaling.png"
     },
     {
