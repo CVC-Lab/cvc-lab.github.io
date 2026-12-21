@@ -58,7 +58,7 @@
       heading: "Why one quantum trial state always hits zero overlap on a Chern band",
       summary:
         "Even when the energy gap stays wide open everywhere (\u0394 \u2265 2), a nonzero Chern twist forces any single continuous trial vector to become orthogonal to the occupied band at some momentum. Switching to a second overlapping chart covers the blind spot.",
-      formula: "p\u2080 = (1 \u2212 d\u0302_z) / 2   \u00b7   max(p\u2080, p\u2081) \u2265 0.50",
+      formula: "p\u2080 = (1 \u2212 d\u0302z) / 2   \u00b7   max(p\u2080, p\u2081) \u2265 0.50",
       label1: "First seed overlap p\u2080",
       label2: "Second seed overlap p\u2081",
       scope:
@@ -71,7 +71,7 @@
     },
     {
       badge: "Proposition 7.10",
-      plotName: "Unit circle in 3D \u00b7 union of closed offset balls (\u03c4_Y = 1)",
+      plotName: "Unit circle in 3D \u00b7 union of closed offset balls (reach \u03c4 = 1)",
       heading: "Why certifying a closed loop takes two thickening radii",
       summary:
         "Grow balls of radius \u03c1 around N boundary samples. A single radius can still show short-lived noise loops, whereas counting only homology classes that survive from r = \u03b4 to r + 2\u03b4 guarantees the exact loop count whenever 4\u03b4 < 1.",
@@ -79,7 +79,7 @@
       label1: "Sample error bound \u03b4",
       label2: "Detected loops \u03b2\u2081",
       scope:
-        "Tests the inclusion map from X^r to X^(r + 2\u03b4) in the same scaled Euclidean metric. When sampling is too coarse (4\u03b4 \u2265 1, such as N = 8), the certificate declines to claim loop recovery.",
+        "Tests the inclusion map between the r and r + 2\u03b4 offsets in the same scaled Euclidean metric. When sampling is too coarse (4\u03b4 \u2265 1, such as N = 8), the certificate declines to claim loop recovery.",
       sources: "Federer (1959), Chazal & Lieutier (2007), Chazal & Oudot (2008) \u00b7 Section SM6.4",
       legendItems: [
         { swatch: "theory-swatch-balls", label: "Thickened offset union" },
@@ -161,7 +161,7 @@
         legendSlot.appendChild(makeEl("span", "theory-legend-item", "0"));
         legendSlot.appendChild(makeEl("span", "theory-ramp-swatch"));
         legendSlot.appendChild(
-          makeEl("span", "theory-legend-item", "1 Occupied overlap \u00b7 Ring marker traces k_y = 0")
+          makeEl("span", "theory-legend-item", "1 Occupied overlap \u00b7 Ring marker traces ky = 0")
         );
         return;
       }
@@ -519,9 +519,9 @@
       setText("theory3d-v2", p1.toFixed(3));
       setText(
         "theory3d-insight",
-        "At k_x = " +
+        "At kx = " +
           (kx / PI).toFixed(2) +
-          "\u03c0 and k_y = 0, the spectral gap is still \u0394 = 2. " +
+          "\u03c0 and ky = 0, the spectral gap is still \u0394 = 2. " +
           (p0 < 0.005
             ? "Here |0\u27e9 has essentially zero occupied weight, so pure-state cooling stalls; switch to the second chart |1\u27e9."
             : "The stronger chart seed is " +
@@ -715,6 +715,264 @@
       else if (e.key === "ArrowDown") state.el = max(-1.55, state.el - 0.12);
       state.dirty = true;
     });
+
+    function drawInspectorScene(targetCtx, w, h, camObj) {
+      var az = camObj.yaw;
+      var elAng = min(1.55, max(-1.55, camObj.pitch));
+      var zoom = min(2.2, max(0.65, camObj.zoom || 1.0));
+      var cx = w * 0.5;
+      var cy = h * 0.51;
+
+      var bg = targetCtx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "#f8fcfd");
+      bg.addColorStop(1, "#eaf2f5");
+      targetCtx.fillStyle = bg;
+      targetCtx.fillRect(0, 0, w, h);
+
+      function p3(x, y, z, sc) {
+        var a = x * cos(az) - y * sin(az);
+        var b = x * sin(az) + y * cos(az);
+        return [
+          cx + sc * a,
+          cy - sc * (b * sin(elAng) + z * cos(elAng)),
+          sc * (-b * cos(elAng) + z * sin(elAng))
+        ];
+      }
+
+      function poly(pts, fill, stroke, lw) {
+        targetCtx.beginPath();
+        for (var i = 0; i < pts.length; i += 1) {
+          if (i === 0) targetCtx.moveTo(pts[i][0], pts[i][1]);
+          else targetCtx.lineTo(pts[i][0], pts[i][1]);
+        }
+        if (fill) {
+          targetCtx.closePath();
+          targetCtx.fillStyle = fill;
+          targetCtx.fill();
+        }
+        if (stroke) {
+          targetCtx.lineWidth = lw || 1;
+          targetCtx.strokeStyle = stroke;
+          targetCtx.stroke();
+        }
+      }
+
+      function dot(pt, rad, fill, outline) {
+        targetCtx.beginPath();
+        targetCtx.arc(pt[0], pt[1], rad, 0, TAU);
+        targetCtx.fillStyle = fill;
+        targetCtx.fill();
+        if (outline) {
+          targetCtx.lineWidth = 1.6;
+          targetCtx.strokeStyle = outline;
+          targetCtx.stroke();
+        }
+      }
+
+      if (state.scene === 0) {
+        var seq = [2, 3, 4, 6, 8, 12, 16, 12, 8, 6, 4, 3];
+        var n = state.customN || seq[min(11, Math.floor(12 * state.t))];
+        var sc0 = min(0.28 * w, 0.34 * h) * zoom;
+        var surf0 = function (x, y) { return p3(x, y, 0.35 * (x * x + y * y) - 0.29, sc0); };
+        var cells0 = [];
+        var grid = 28;
+        var step = 2 / grid;
+        var i0, j0, x0, y0, v0;
+        for (i0 = 0; i0 < grid; i0 += 1) {
+          for (j0 = 0; j0 < grid; j0 += 1) {
+            x0 = -1 + i0 * step;
+            y0 = -1 + j0 * step;
+            v0 = [surf0(x0, y0), surf0(x0 + step, y0), surf0(x0 + step, y0 + step), surf0(x0, y0 + step)];
+            cells0.push([v0, v0[0][2] + v0[1][2] + v0[2][2] + v0[3][2], 0.5 + 0.25 * (x0 + y0)]);
+          }
+        }
+        cells0.sort(function (a, b) { return a[1] - b[1]; });
+        for (i0 = 0; i0 < cells0.length; i0 += 1) {
+          var c0 = cells0[i0][2];
+          var col0 = "rgb(" + Math.round(135 + 53 * c0) + "," + Math.round(202 + 23 * c0) + "," + Math.round(197 + 22 * c0) + ")";
+          poly(cells0[i0][0], col0, col0, 0.7);
+        }
+        var h0 = 2 / n;
+        for (i0 = 0; i0 < n; i0 += 1) {
+          for (j0 = 0; j0 < n; j0 += 1) {
+            x0 = -1 + i0 * h0;
+            y0 = -1 + j0 * h0;
+            var pa = surf0(x0, y0);
+            var pb = surf0(x0 + h0, y0);
+            var pc = surf0(x0 + h0, y0 + h0);
+            var pd = surf0(x0, y0 + h0);
+            poly([pa, pb, pc, pd, pa, pc], null, "rgba(37, 79, 121, 0.75)", 1.15);
+            dot(pa, 2.0, "#193456");
+          }
+        }
+        var idxMid = Math.floor((n - 1) / 2);
+        var xm = -1 + (idxMid + 0.5) * h0;
+        var ym = xm;
+        var errH = 0.7 / (n * n);
+        var topPt = p3(xm, ym, 0.35 * (xm * xm + ym * ym) - 0.29 + errH, sc0);
+        var botPt = surf0(xm, ym);
+        poly([botPt, topPt], null, "#c44c28", 4.0);
+        dot(botPt, 4.2, "#c44c28", "#ffffff");
+        dot(topPt, 3.4, "#ed8661");
+
+        var orig = surf0(0, 0);
+        var normTip = p3(0, 0, 0.63, sc0);
+        poly([orig, normTip], null, "#006962", 2.5);
+        dot(normTip, 4.2, "#006962");
+        targetCtx.fillStyle = "#006962";
+        targetCtx.font = "700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        targetCtx.textAlign = "left";
+        targetCtx.textBaseline = "alphabetic";
+        targetCtx.fillText("n*", normTip[0] + 7, normTip[1] - 3);
+
+        var sheetPt = surf0(0.68, -0.58);
+        var errMid = [(botPt[0] + topPt[0]) * 0.5, (botPt[1] + topPt[1]) * 0.5, botPt[2]];
+        return [
+          { sx: sheetPt[0], sy: sheetPt[1], depth: sheetPt[2], idealYaw: 0.62, idealPitch: 0.44 },
+          { sx: errMid[0], sy: errMid[1], depth: errMid[2], idealYaw: 0.08, idealPitch: 0.14 },
+          { sx: normTip[0], sy: normTip[1], depth: normTip[2], idealYaw: 0.85, idealPitch: 0.42 }
+        ];
+      }
+
+      if (state.scene === 1) {
+        var sc1 = min(0.23 * w, 0.23 * h) * zoom;
+        var uSteps = 56;
+        var vSteps = 32;
+        var tPt = function (iu, iv) {
+          var a = (TAU * iu) / uSteps;
+          var b = (TAU * iv) / vSteps;
+          var rad = 1.25 + 0.5 * cos(b);
+          var dz = -1 + cos(a) + cos(b);
+          var q = 0.5 * (1 - dz / sqrt(sin(a) * sin(a) + sin(b) * sin(b) + dz * dz));
+          var pt = p3(rad * sin(a), -rad * cos(a), 0.5 * sin(b), sc1);
+          var val = state.seedMode === "0" ? q : state.seedMode === "1" ? 1 - q : max(q, 1 - q);
+          return [pt[0], pt[1], pt[2], val];
+        };
+        var rows1 = [];
+        var i1, j1;
+        for (i1 = 0; i1 <= uSteps; i1 += 1) {
+          var rw = [];
+          for (j1 = 0; j1 <= vSteps; j1 += 1) rw.push(tPt(i1, j1));
+          rows1.push(rw);
+        }
+        var cells1 = [];
+        for (i1 = 0; i1 < uSteps; i1 += 1) {
+          for (j1 = 0; j1 < vSteps; j1 += 1) {
+            var qPts = [rows1[i1][j1], rows1[i1 + 1][j1], rows1[i1 + 1][j1 + 1], rows1[i1][j1 + 1]];
+            var dep = qPts[0][2] + qPts[1][2] + qPts[2][2] + qPts[3][2];
+            var avgP = (qPts[0][3] + qPts[1][3] + qPts[2][3] + qPts[3][3]) * 0.25;
+            cells1.push([qPts, dep, avgP, i1, j1]);
+          }
+        }
+        cells1.sort(function (a, b) { return a[1] - b[1]; });
+        for (i1 = 0; i1 < cells1.length; i1 += 1) {
+          var fCol = overlapColor(cells1[i1][2]);
+          poly(cells1[i1][0], fCol, fCol, 0.85);
+        }
+        var kx = (2 * state.t - 1) * PI;
+        var mkPt = p3(1.75 * sin(kx), -1.75 * cos(kx), 0, sc1);
+        dot(mkPt, 7.0, "#ffffff", "#152e44");
+        dot(mkPt, 3.2, "#152e44");
+
+        var zeroPt = p3(0, -1.75, 0, sc1);
+        var highPt = p3(0, 1.75, 0, sc1);
+        return [
+          { sx: zeroPt[0], sy: zeroPt[1], depth: zeroPt[2], idealYaw: 0.0, idealPitch: 0.72 },
+          { sx: highPt[0], sy: highPt[1], depth: highPt[2], idealYaw: 0.55, idealPitch: 0.68 },
+          { sx: mkPt[0], sy: mkPt[1], depth: mkPt[2], idealYaw: -0.35, idealPitch: 0.64 }
+        ];
+      }
+
+      // Scene 2: Two-radii offset balls around unit circle in 3D
+      var r2 = max(0.08, 1.2 * state.t);
+      var sc2 = (min(0.40 * w, 0.36 * h) / max(1.45, 1 + r2)) * zoom;
+      var radPx = max(6, r2 * sc2);
+      var balls = [];
+      for (var jb = 0; jb < state.sampleCount; jb += 1) {
+        var angB = (jb * TAU) / state.sampleCount;
+        var ptB = p3(cos(angB), sin(angB), 0, sc2);
+        balls.push({ pt: ptB, idx: jb });
+      }
+      var sortedBalls = balls.slice().sort(function (a, b) { return a.pt[2] - b.pt[2]; });
+      for (var sb = 0; sb < sortedBalls.length; sb += 1) {
+        var bp = sortedBalls[sb].pt;
+        var gB = targetCtx.createRadialGradient(
+          bp[0] - radPx * 0.28, bp[1] - radPx * 0.28, radPx * 0.1,
+          bp[0], bp[1], radPx
+        );
+        gB.addColorStop(0, "rgba(63, 187, 177, 0.92)");
+        gB.addColorStop(0.68, "rgba(22, 127, 123, 0.88)");
+        gB.addColorStop(1, "rgba(24, 55, 67, 0.92)");
+        targetCtx.beginPath();
+        targetCtx.arc(bp[0], bp[1], radPx, 0, TAU);
+        targetCtx.fillStyle = gB;
+        targetCtx.fill();
+      }
+      for (var kb = 0; kb < balls.length; kb += 1) {
+        dot(balls[kb].pt, 3.0, "#18364d", "#e4f5ef");
+      }
+      var holePt = p3(0, 0, 0, sc2);
+      var samplePt = balls[0].pt;
+      var ballPt = balls[Math.floor(state.sampleCount / 3)].pt;
+      return [
+        { sx: samplePt[0], sy: samplePt[1], depth: samplePt[2], idealYaw: 0.22, idealPitch: 0.85 },
+        { sx: ballPt[0], sy: ballPt[1], depth: ballPt[2], idealYaw: 0.65, idealPitch: 0.72 },
+        { sx: holePt[0], sy: holePt[1], depth: holePt[2], idealYaw: 0.15, idealPitch: 1.02 }
+      ];
+    }
+
+    var SCENE_INSPECTOR_GUIDES = [
+      {
+        title: "Curved boundary patch and affine triangulation (Propositions 7.4\u20137.6)",
+        hover: "Smooth curved boundary sheet approximated by flat triangles through exact vertices; halving mesh spacing cuts max error fourfold.",
+        plain: "Smooth transition boundaries curve gently in parameter space, whereas reconstructed meshes connect exact crossing vertices with flat simplices. Halving edge length n -> 2n divides the worst vertical mismatch (coral bar) by four while converging linearly in normal orientation (teal arrow n*).",
+        live3d: "theory",
+        pins: [
+          { x: 0.62, y: 0.44, title: "Smooth curved boundary sheet", desc: "Teal quadratic surface z = 0.35(x\u00b2 + y\u00b2) representing a smooth transition manifold patch with bounded second derivatives." },
+          { x: 0.48, y: 0.50, title: "Worst vertical mismatch", desc: "Coral vertical segment tracks max |\u0394z| = 0.70 / n\u00b2 inside the cell, shrinking fourfold every time mesh resolution doubles." },
+          { x: 0.50, y: 0.28, title: "Exact unit normal n*", desc: "Teal normal arrow anchors the local tangent plane recovered by co-oriented local PCA (Proposition 7.4)." }
+        ]
+      },
+      {
+        title: "Topological warm-start obstruction on a Chern band (Proposition 7.9)",
+        hover: "On a rank-one Chern band with C = +1, any single continuous trial state loses occupied overlap somewhere on the Brillouin torus.",
+        plain: "Even when the spectral gap remains open everywhere (\u0394 \u2265 2), a nonzero Chern number prevents any single continuous reference vector from staying non-orthogonal to the occupied band across the entire Brillouin torus. Where the first seed hits zero overlap at k = (0, 0) (coral zone), a second overlapping chart restores occupied weight above 0.50.",
+        live3d: "theory",
+        pins: [
+          { x: 0.50, y: 0.72, title: "Zero-overlap obstruction at k = (0, 0)", desc: "Deep coral zone where the first continuous seed |0\u27e9 becomes orthogonal to the occupied state (p\u2080 = 0), stalling single-seed cooling." },
+          { x: 0.50, y: 0.28, title: "High-overlap region", desc: "Teal side of the momentum torus where the first trial seed maintains near-unit occupied weight." },
+          { x: 0.52, y: 0.50, title: "Tracked momentum cut (ky = 0)", desc: "Ring marker sweeps along ky = 0 across the torus, contrasting first-seed weight p\u2080 against second-chart weight p\u2081." }
+        ]
+      },
+      {
+        title: "Two-radii offset-homology recovery (Proposition 7.10)",
+        hover: "Counting homology classes that persist from offset radius r = \u03b4 to r + 2\u03b4 certifies the exact loop count whenever 4\u03b4 < reach.",
+        plain: "Growing balls around sampled boundary points creates a thickened offset union in 3D. A single offset radius can still contain transient sampling artifacts, whereas evaluating the rank of the inclusion map between radius r = \u03b4 and radius r + 2\u03b4 certifies exact Betti numbers whenever 4\u03b4 is strictly smaller than the manifold reach.",
+        live3d: "theory",
+        pins: [
+          { x: 0.72, y: 0.50, title: "Sampled boundary vertices", desc: "Dark points spaced along the unit circle with Hausdorff sample bound \u03b4 = 2 sin(\u03c0 / 2N)." },
+          { x: 0.34, y: 0.36, title: "Thickened offset union", desc: "Closed balls of radius \u03c1 merge into an unbroken ring once \u03c1 reaches sin(\u03c0 / N) and remain hollow until \u03c1 = 1." },
+          { x: 0.50, y: 0.50, title: "Certified central hole (\u03b2\u2081 = 1)", desc: "Because the central loop survives cleanly across both inclusion cuts [r, r + 2\u03b4], Proposition 7.10 certifies \u03b2\u2081 = 1." }
+        ]
+      }
+    ];
+
+    window.QCPrismTheory3D = {
+      getScene: function () { return state.scene; },
+      getCamera: function () {
+        return { yaw: state.az, pitch: state.el, dist: 3.85, zoom: 1.0 };
+      },
+      getDefaultCamera: function () {
+        var sp = SCENES[state.scene] || SCENES[0];
+        return { yaw: sp.initAz, pitch: sp.initEl, dist: 3.85, zoom: 1.0 };
+      },
+      getActiveGuide: function () {
+        return SCENE_INSPECTOR_GUIDES[state.scene] || SCENE_INSPECTOR_GUIDES[0];
+      },
+      renderInto: function (targetCtx, w, h, camObj) {
+        return drawInspectorScene(targetCtx, w, h, camObj);
+      }
+    };
 
     window.addEventListener("resize", resizeCanvas);
     if (typeof window.ResizeObserver === "function") {

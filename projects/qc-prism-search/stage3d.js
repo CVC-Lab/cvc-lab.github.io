@@ -433,7 +433,7 @@
      ======================================================================== */
   function renderFrontierScene(ctx, cam, vp, state, t) {
     if (state.mode === "chern") {
-      draw3DAxesBox(ctx, cam, vp, { x: "Hopping t_x", z: "Hopping t_y", y: "Mass m" });
+      draw3DAxesBox(ctx, cam, vp, { x: "Hopping tx", z: "Hopping ty", y: "Mass m" });
       var quads = [];
       var signs = [[1, 1, "rgba(45, 212, 191, 0.28)"], [1, -1, "rgba(56, 189, 248, 0.26)"], [-1, 1, "rgba(251, 191, 36, 0.24)"], [-1, -1, "rgba(167, 139, 250, 0.25)"]];
       var G = 10;
@@ -501,7 +501,7 @@
       ctx.restore();
     } else {
       // Mode 'sheets': 3D Narrow-Gap Concentric Transition Walls + Co-Oriented Normals
-      draw3DAxesBox(ctx, cam, vp, { x: "Parameter \u03b8_1", z: "Parameter \u03b8_2", y: "Parameter \u03b8_3" });
+      draw3DAxesBox(ctx, cam, vp, { x: "Parameter \u03b8\u2081", z: "Parameter \u03b8\u2082", y: "Parameter \u03b8\u2083" });
       var quadsS = [];
       var NA = 28;
       var NH = 8;
@@ -573,6 +573,112 @@
       }
       ctx.restore();
     }
+  }
+
+  /* ========================================================================
+     EXACT 3D WORLD-SPACE ANCHOR POINTS FOR EVERY STAGE MODE
+     Projected live through the active camera so inspector pins stay locked
+     to their true 3D features at every rotation angle and zoom level.
+     ======================================================================== */
+  function get3DPinAnchors(mode, t) {
+    if (mode === "saddle") {
+      var phase = (t * 0.36) % 1;
+      var ionU = -0.88 + 1.76 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));
+      var ionE = evalSaddleEnergy(ionU, 0) * 0.78 + 0.05;
+      var ridgeE = clamp(evalSaddleEnergy(0, 0.85), -0.65, 1.15) * 0.78;
+      return [
+        { wx: -0.85, wy: evalSaddleEnergy(-0.85, 0) * 0.78, wz: 0.0, idealYaw: -0.58, idealPitch: 0.46 },
+        { wx: 0.0, wy: evalSaddleEnergy(0, 0) * 0.78 + 0.04, wz: 0.0, idealYaw: -0.62, idealPitch: 0.44 },
+        { wx: 0.0, wy: ridgeE, wz: 0.85, idealYaw: -0.96, idealPitch: 0.50 },
+        { wx: ionU, wy: ionE, wz: 0.0, idealYaw: -0.45, idealPitch: 0.42, showOverlay: true }
+      ];
+    }
+    if (mode === "hopf3d") {
+      var shY = 0.48 * Math.sin(1.35 * 0.15 + 0.6 * 0.12 * 0.12) - 0.22 * 0.15 * 0.12;
+      var mUn = 10;
+      var unX = Math.sin(mUn * 12.9898) * 1.15;
+      var unZ = Math.cos(mUn * 78.233) * 1.15;
+      var unY = ((mUn * 0.6180339) % 1) * 1.5 - 0.75;
+      var mFp = 2;
+      var fpX = Math.sin(mFp * 12.9898) * 1.15;
+      var fpZ = Math.cos(mFp * 78.233) * 1.15;
+      var fpY = ((mFp * 0.6180339) % 1) * 1.5 - 0.75;
+      return [
+        { wx: 0.15, wy: shY, wz: 0.12, idealYaw: -0.55, idealPitch: 0.44 },
+        { wx: unX, wy: unY, wz: unZ, idealYaw: -0.24, idealPitch: 0.36 },
+        { wx: fpX, wy: fpY, wz: fpZ, idealYaw: -0.88, idealPitch: 0.44, showOverlay: true }
+      ];
+    }
+    if (mode === "cliff") {
+      var zOsc = -0.25;
+      var bxOsc = -0.12 + 0.28 * zOsc * zOsc - 0.14 * zOsc;
+      var yOsc = 0.58 + 0.12 * Math.sqrt(Math.max(0, 0.74 - bxOsc));
+      var sRing = -0.16;
+      var sigRing = 1 / (1 + Math.exp(-7.0 * sRing));
+      var ringWave = -0.18 * Math.sin(14.0 * sRing) * Math.exp(-5.0 * sRing * sRing);
+      var yRing = -0.58 + 1.22 * sigRing + ringWave;
+      return [
+        { wx: -0.82, wy: -0.58, wz: 0.35, idealYaw: -0.58, idealPitch: 0.46 },
+        { wx: -0.12, wy: 0.02, wz: 0.0, idealYaw: -0.45, idealPitch: 0.42 },
+        { wx: 0.74, wy: yOsc, wz: zOsc, idealYaw: -0.78, idealPitch: 0.48 },
+        { wx: -0.28, wy: yRing, wz: 0.0, idealYaw: -0.32, idealPitch: 0.34, showOverlay: true }
+      ];
+    }
+    if (mode === "torus") {
+      var Rmaj = 0.88;
+      var Rmin = 0.34;
+      var phiLock = 1.05;
+      var thLock = phiLock / 3 + t * 0.45;
+      var rLock = Rmin * 1.03;
+      var phiCh = 3.6;
+      var thCh = phiCh * 0.417 + 0.55 * Math.sin(phiCh * 1.73 + t * 0.7);
+      var rCh = Rmin * (1.02 + 0.26 * Math.cos(phiCh * 2.31));
+      return [
+        { wx: 0.0, wy: Rmin, wz: -Rmaj, idealYaw: -0.62, idealPitch: 0.52 },
+        {
+          wx: (Rmaj + rLock * Math.cos(thLock)) * Math.cos(phiLock),
+          wy: rLock * Math.sin(thLock),
+          wz: (Rmaj + rLock * Math.cos(thLock)) * Math.sin(phiLock),
+          idealYaw: -0.48,
+          idealPitch: 0.44,
+          forceOverlayOff: true
+        },
+        {
+          wx: (Rmaj + rCh * Math.cos(thCh)) * Math.cos(phiCh),
+          wy: rCh * Math.sin(thCh),
+          wz: (Rmaj + rCh * Math.cos(thCh)) * Math.sin(phiCh),
+          idealYaw: -0.95,
+          idealPitch: 0.46,
+          showOverlay: true
+        }
+      ];
+    }
+    if (mode === "sheets") {
+      var aWall = 0.65;
+      var yWall = 0.24;
+      var rWall = 0.92 + 0.06 * Math.cos(3 * aWall + yWall * 2);
+      var angNorm = (4 / 16) * Math.PI * 2 + t * 0.12;
+      var angGap = t * 0.12;
+      return [
+        { wx: rWall * Math.cos(aWall), wy: yWall, wz: rWall * Math.sin(aWall), idealYaw: -0.56, idealPitch: 0.42 },
+        { wx: 1.08 * Math.cos(angNorm), wy: 0.12, wz: 1.08 * Math.sin(angNorm), idealYaw: -0.84, idealPitch: 0.46, forceOverlayOff: true },
+        { wx: 0.81 * Math.cos(angGap), wy: 0.12, wz: 0.81 * Math.sin(angGap), idealYaw: -0.32, idealPitch: 0.54, showOverlay: true }
+      ];
+    }
+    // Mode 'chern': 3D Qi-Wu-Zhang gap-closing planes, crossings, and Berry plaquette loop
+    var txPlane = 0.82;
+    var tyPlane = 0.26;
+    var mPlane = clamp((txPlane - tyPlane) * 0.52, -0.85, 0.85);
+    var kDot = 12;
+    var txDot = 0.15 + ((kDot * 0.37) % 0.95);
+    var tyDot = 0.15 + ((kDot * 0.61) % 0.95);
+    var mDot = clamp((txDot + tyDot) * 0.52, -0.82, 0.82);
+    var berryY = 0.42 + 0.04 * Math.sin(t * 2 + 1);
+    return [
+      { wx: txPlane - 0.55, wy: mPlane, wz: tyPlane - 0.55, idealYaw: -0.68, idealPitch: 0.44 },
+      { wx: txDot - 0.55, wy: mDot, wz: tyDot - 0.55, idealYaw: -0.42, idealPitch: 0.40 },
+      { wx: 0.22, wy: berryY, wz: -0.18, idealYaw: -0.62, idealPitch: 0.54, showOverlay: true }
+    ];
   }
 
   function initSpatial3DStage() {
@@ -705,6 +811,114 @@
     }
 
     var start = performance.now();
+
+    function drawBackground(targetCtx, w, h) {
+      var bg = targetCtx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.5, w * 0.65);
+      bg.addColorStop(0, "#132038");
+      bg.addColorStop(1, "#070b14");
+      targetCtx.fillStyle = bg;
+      targetCtx.fillRect(0, 0, w, h);
+    }
+
+    function drawLegendStrip(targetCtx, w, mode) {
+      var activeMeta = SCENE_META[mode];
+      if (!activeMeta || !activeMeta.legend || w < 420) return;
+      var leg = activeMeta.legend;
+      var ly0 = 14;
+      targetCtx.font = "600 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      targetCtx.textAlign = "left";
+      targetCtx.textBaseline = "alphabetic";
+      for (var li = 0; li < leg.length; li++) {
+        var lblTxt = leg[li][1];
+        var boxW = targetCtx.measureText(lblTxt).width + 30;
+        var by = ly0 + li * 24;
+        targetCtx.fillStyle = "rgba(15, 23, 42, 0.78)";
+        targetCtx.fillRect(14, by, boxW, 20);
+        targetCtx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+        targetCtx.lineWidth = 1;
+        targetCtx.strokeRect(14, by, boxW, 20);
+        targetCtx.beginPath();
+        targetCtx.arc(24, by + 10, 4.5, 0, Math.PI * 2);
+        targetCtx.fillStyle = leg[li][0];
+        targetCtx.fill();
+        targetCtx.fillStyle = "#e2e8f0";
+        targetCtx.fillText(lblTxt, 34, by + 14);
+      }
+    }
+
+    function getRendererForMode(mode) {
+      if (mode === "saddle" || mode === "hopf3d") return renderSearchScene;
+      if (mode === "cliff" || mode === "torus") return renderAtlasScene;
+      return renderFrontierScene;
+    }
+
+    window.QCPrismStage3D = {
+      getPageKind: function () {
+        return pageKind;
+      },
+      getMode: function () {
+        return state.mode;
+      },
+      getCamera: function () {
+        return {
+          yaw: cam.yaw,
+          pitch: cam.pitch,
+          dist: cam.dist,
+          zoom: cam.zoom
+        };
+      },
+      getDefaultCamera: function () {
+        return { yaw: -0.62, pitch: 0.44, dist: 3.85, zoom: 1.0 };
+      },
+      getPinTargets: function (mode) {
+        var useMode = mode || state.mode;
+        return get3DPinAnchors(useMode, 0).map(function (a) {
+          return { idealYaw: a.idealYaw, idealPitch: a.idealPitch };
+        });
+      },
+      renderInto: function (targetCtx, w, h, camObj, nowMs, activePinIdx, explicitMode) {
+        var useMode = explicitMode || state.mode;
+        var tSec = ((nowMs || performance.now()) - start) * 0.001;
+        var anchors = get3DPinAnchors(useMode, tSec);
+        var activeAnchor = anchors[activePinIdx] || null;
+        var effOverlay = state.overlay;
+        if (useMode === "chern" || useMode === "hopf3d") {
+          effOverlay = true;
+        }
+        if (activeAnchor && activeAnchor.showOverlay) effOverlay = true;
+        if (activeAnchor && activeAnchor.forceOverlayOff) effOverlay = false;
+
+        var renderCam = {
+          yaw: camObj.yaw,
+          pitch: clamp(camObj.pitch, -0.15, 1.18),
+          dist: camObj.dist || 3.85,
+          zoom: clamp(camObj.zoom || 1.0, 0.65, 2.2),
+          eyeOffset: 0
+        };
+        var vp = {
+          cx: w * 0.5,
+          cy: h * 0.53,
+          fov: Math.min(w, h) * 0.88
+        };
+
+        drawBackground(targetCtx, w, h);
+        var renderer = getRendererForMode(useMode);
+        renderer(targetCtx, renderCam, vp, { mode: useMode, overlay: effOverlay, stereo: false }, tSec);
+        drawLegendStrip(targetCtx, w, useMode);
+
+        return anchors.map(function (a) {
+          var p = projectPoint(a.wx, a.wy, a.wz, renderCam, vp);
+          return {
+            sx: p.sx,
+            sy: p.sy,
+            depth: p.depth,
+            idealYaw: a.idealYaw,
+            idealPitch: a.idealPitch
+          };
+        });
+      }
+    };
+
     function renderFrame(now) {
       if (visible && !document.hidden) {
         var t = (now - start) * 0.001;
@@ -723,12 +937,7 @@
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, w, h);
 
-        // Deep spatial background grid glow
-        var bg = ctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.5, w * 0.65);
-        bg.addColorStop(0, "#132038");
-        bg.addColorStop(1, "#070b14");
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, h);
+        drawBackground(ctx, w, h);
 
         var renderer = pageKind === "search" ? renderSearchScene
           : (pageKind === "atlas" ? renderAtlasScene : renderFrontierScene);
@@ -770,28 +979,8 @@
           cam.eyeOffset = 0;
         }
 
-        // Draw crisp on-canvas 3D legend strip in top-left corner
-        var activeMeta = SCENE_META[state.mode];
-        if (activeMeta && activeMeta.legend && !state.stereo && w >= 480) {
-          var leg = activeMeta.legend;
-          var ly0 = 14;
-          ctx.font = "600 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-          for (var li = 0; li < leg.length; li++) {
-            var lblTxt = leg[li][1];
-            var boxW = ctx.measureText(lblTxt).width + 30;
-            var by = ly0 + li * 24;
-            ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
-            ctx.fillRect(14, by, boxW, 20);
-            ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
-            ctx.lineWidth = 1;
-            ctx.strokeRect(14, by, boxW, 20);
-            ctx.beginPath();
-            ctx.arc(24, by + 10, 4.5, 0, Math.PI * 2);
-            ctx.fillStyle = leg[li][0];
-            ctx.fill();
-            ctx.fillStyle = "#e2e8f0";
-            ctx.fillText(lblTxt, 34, by + 14);
-          }
+        if (!state.stereo && w >= 480) {
+          drawLegendStrip(ctx, w, state.mode);
         }
         ctx.restore();
       }

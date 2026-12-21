@@ -1263,7 +1263,7 @@
     var regBadge = byId("a2-region-badge");
     if (regBadge) {
       regBadge.textContent = inBracket
-        ? "Inside amber border bracket (honest abstain)"
+        ? "Inside amber border bracket (selective abstention)"
         : (onQuiet ? "Quiet resting side (s \u2264 s\u207b)" : "Oscillating side (s \u2265 s\u207a)");
       regBadge.className = "viewport-tag" + (inBracket ? " crimson" : (onQuiet ? "" : " orange"));
     }
@@ -1293,13 +1293,13 @@
 
     var statEl = byId("a2-stat-status");
     if (inBracket) {
-      setText("a2-stat-status", "Honest abstain");
+      setText("a2-stat-status", "Selective abstention");
       if (statEl) statEl.className = "readout-value warn";
       setText("a2-stat-err", "Global smooth curve blurs jump (error " + rmseGlob.toFixed(3) + ")");
-      setText("a2-wave-badge", "Honest abstention inside [" + br.sMinus.toFixed(3) + ", " + br.sPlus.toFixed(3) + "]");
+      setText("a2-wave-badge", "Selective abstention inside [" + br.sMinus.toFixed(3) + ", " + br.sPlus.toFixed(3) + "]");
       setText(
         "a2-callout",
-        "Test position s = " + lab2State.s.toFixed(2) + " sits inside the narrow amber border bracket [" + br.sMinus.toFixed(3) + ", " + br.sPlus.toFixed(3) + "] (width " + br.width.toFixed(4) + "). Rather than blending rest and tall spikes into a fake hybrid wave, our predictor flags this point for an exact check; adding one more bisection step cuts this band in half."
+        "Test position s = " + lab2State.s.toFixed(2) + " sits inside the narrow amber border bracket [" + br.sMinus.toFixed(3) + ", " + br.sPlus.toFixed(3) + "] (width " + br.width.toFixed(4) + "). Rather than blending rest and tall spikes into an artificial hybrid wave, our predictor flags this point for an exact check; adding one more bisection step cuts this band in half."
       );
     } else {
       setText("a2-stat-status", onQuiet ? "Resting branch" : "Oscillating branch");
@@ -2019,7 +2019,7 @@
     },
     {
       tag: "Figure 8",
-      title: "800-run ten-policy quantitative benchmark (Table 5)",
+      title: "800-run ten-policy quantitative benchmark (JCP Table 3 / arXiv Table 5)",
       desc: "Budgeted Evidence leads verified boundary recall (0.177, 2.2x Tree-LSE), halves median bracket width (0.064), and is the sole policy with nonzero persistent witnesses (3.19).",
       src: "./images/figures/r2_phase_map_metrics.png"
     },

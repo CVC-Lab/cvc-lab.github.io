@@ -519,7 +519,7 @@
         {
           lbl: "Narrow Arnold tongue tip",
           fn: function () { lab1.fhnU0 = 0.62; lab1.fhnU1 = 0.64; computeFHNOrbit(lab1.fhnU0, lab1.fhnU1); },
-          note: "At narrow high-frequency tongue tips (c = 0.031, f = 0.034), quasiperiodic tori and locked tongues sit closer than coarse grid steps. Frontier traces the resolved walls and marks undecided tongue tips as open fronts in U (Supp. Figure SM16B)."
+          note: "At narrow high-frequency tongue tips (c = 0.031, f = 0.034), quasiperiodic tori and locked tongues sit closer than coarse grid steps. Frontier traces the resolved walls and marks undecided tongue tips as open fronts in U (Supp. Figure SM23B)."
         },
         {
           lbl: "Chaotic bursting",
@@ -542,7 +542,7 @@
         {
           lbl: "Deep bistable basin",
           fn: function () { lab1.bauB = 0.95; lab1.bauAlpha = -0.11; seedBautinParticles(); },
-          note: "At (b = 0.95, \u03b1 = \u22120.11), ensemble trajectories resolve smooth rest-basin probability contours \u03c0_rest = 0.10 and 0.25 with O(n_ic\u22121/2) binomial precision (Figure 2A, Figure 6A)."
+          note: "At (b = 0.95, \u03b1 = \u22120.11), ensemble trajectories resolve smooth rest-basin probability contours (\u03c0 = 0.10 and 0.25) with inverse square-root Monte Carlo precision (Figure 2A, Figure 6A)."
         },
         {
           lbl: "Global limit cycle",
@@ -555,12 +555,12 @@
         {
           lbl: "Isolated mitosis spots",
           fn: function () { lab1.gsF = 0.029; lab1.gsK = 0.061; seedGrayScott(); },
-          note: "Self-dividing Turing spots (F = 0.029, k = 0.061) form a disconnected island separated from labyrinth stripes. Single-seed pattern continuation misses off-branch pockets, whereas periodic global edge discovery seeds them (Supp. Figure SM9)."
+          note: "Self-dividing Turing spots (F = 0.029, k = 0.061) form a disconnected island separated from labyrinth stripes. Single-seed pattern continuation misses off-branch pockets, whereas periodic global edge discovery seeds them (Supp. Figure SM16)."
         },
         {
           lbl: "Coral labyrinth",
           fn: function () { lab1.gsF = 0.054; lab1.gsK = 0.062; seedGrayScott(); },
-          note: "At (F = 0.054, k = 0.062), reaction-diffusion fronts fold into space-filling coral labyrinths. Multifidelity Algorithm 4 screens coarse grids first and refines fine PDE meshes only inside active brackets, reaching d_H = 0.307 vs. 0.371 for Sobol."
+          note: "At (F = 0.054, k = 0.062), reaction-diffusion fronts fold into space-filling coral labyrinths. Multifidelity Algorithm 4 screens coarse grids first and refines fine PDE meshes only inside active brackets, reaching Hausdorff error 0.307 vs. 0.371 for Sobol."
         },
         {
           lbl: "Worms and stripes",
@@ -1626,6 +1626,15 @@
 
     drawTriad(ctx, lab4.yaw, lab4.pitch, 40, h - 46);
 
+    // Export live projected 3D anchor coordinate for Inspector pins
+    var lab4Canvas = byId("lab4-subspace-canvas");
+    if (lab4Canvas) {
+      var pGradTip = project3D(0.56 * 1.18, 0, 0.42 * 1.18, lab4.yaw, lab4.pitch, cx, cy, sc);
+      lab4Canvas.__livePinCoords = [
+        { x: clamp(pGradTip.sx / w, 0.08, 0.92), y: clamp(pGradTip.sy / h, 0.08, 0.92) }
+      ];
+    }
+
     // Right: Verified E4B high-d nuisance curves (d = 10, 32, 50)
     var nctx = nInfo.ctx, nw = nInfo.w, nh = nInfo.h;
     nctx.fillStyle = COL.bg;
@@ -1813,6 +1822,14 @@
     ctx.beginPath(); ctx.arc(pVec.sx, pVec.sy, 6, 0, Math.PI * 2);
     ctx.fillStyle = COL.amber; ctx.fill();
     drawTriad(ctx, lab5.yaw, lab5.pitch, 36, 40);
+
+    // Export live projected 3D Bloch ground-state vector tip for Inspector pins
+    var lab5Canvas = byId("lab5-bloch-canvas");
+    if (lab5Canvas) {
+      lab5Canvas.__livePinCoords = [
+        { x: clamp(pVec.sx / w, 0.08, 0.92), y: clamp(pVec.sy / h, 0.08, 0.72) }
+      ];
+    }
 
     // Bottom 26%: Live Born outcome probability bars under selected measurement basis
     var pUp = lab5.basis === "zblind" ? 0.5 * (1 + rz) : 0.5 * (1 + rx);
@@ -2052,6 +2069,16 @@
 
     drawTriad(ctx, lab6.yaw, lab6.pitch, 40, h - 46);
 
+    // Export live projected 3D QWZ gap-closing plane anchor for Inspector pins
+    var lab6Canvas = byId("lab6-qwz-canvas");
+    if (lab6Canvas) {
+      var nAnchor = norm3(0.95, lab6.tySlice, 0.95 - lab6.tySlice);
+      var pAnchor = project3D(nAnchor.x, nAnchor.y, nAnchor.z, lab6.yaw, lab6.pitch, cx, cy, sc);
+      lab6Canvas.__livePinCoords = [
+        { x: clamp(pAnchor.sx / w, 0.08, 0.62), y: clamp(pAnchor.sy / h, 0.10, 0.90) }
+      ];
+    }
+
     // Right inset on Left Canvas: Live 2D (m, tx) Chern phase slice at ty = lab6.tySlice
     var ix0 = w * 0.67, iy0 = 34, iw = w * 0.29, ih = h - 72;
     ctx.fillStyle = "#f8fafc";
@@ -2074,7 +2101,7 @@
     ctx.strokeRect(ix0, iy0, iw, ih);
     ctx.fillStyle = COL.text;
     ctx.font = "600 11px " + getComputedStyle(document.body).fontFamily;
-    ctx.fillText("Slice t_y = " + ty.toFixed(2), ix0 + 2, iy0 - 8);
+    ctx.fillText("Slice ty = " + ty.toFixed(2), ix0 + 2, iy0 - 8);
     ctx.fillStyle = "#991b1b"; ctx.fillText("C=+1", ix0 + 10, iy0 + ih * 0.45);
     ctx.fillStyle = "#075985"; ctx.fillText("C=-1", ix0 + iw - 38, iy0 + ih * 0.45);
     ctx.fillStyle = COL.muted; ctx.fillText("C=0", ix0 + iw * 0.40, iy0 + ih - 12);
@@ -2155,7 +2182,7 @@
         hctx.fillText(label, px0 + 32 + (rn.i + (rn.n - 1) / 2) * slotC, py0 + phPlot + 15);
       });
       hctx.textAlign = "start";
-      heronLegend(hctx, px0, py0, [[COL.teal, "Mitigated stabilizer m_K (100% phase ID)"], [COL.coral, "Local-Z magnetization (\u2264 0.056, blind)"]]);
+      heronLegend(hctx, px0, py0, [[COL.teal, "Mitigated stabilizer mK (100% phase ID)"], [COL.coral, "Local-Z magnetization (\u2264 0.056, blind)"]]);
     } else if (lab6.exp === "berry") {
       setText("lab6-hw-title", "IBM Heron 156-Qubit Chip: 5-Qubit Topological Phase Loops (4 of 4 Certified)");
       var rowsB = suite.berry_5q;
@@ -2244,7 +2271,7 @@
     {
       group: "main", tag: "Main Figure 4",
       title: "Quantum metric near avoided and exact crossings",
-      desc: "The Fubini-Study metric g_ss = 1/(4 r^2) along arclength, the quadratic infidelity it predicts, and why a metric peak alone does not certify a transition.",
+      desc: "The Fubini-Study arclength metric g(s, s) = 1 / (4 r\u00b2), the quadratic infidelity it predicts, and why a metric peak alone does not certify a transition.",
       src: "./images/figures/quantum_geometry.png"
     },
     {
@@ -2268,7 +2295,7 @@
     {
       group: "main", tag: "Main Figure 8",
       title: "Crossing localization and metric-regulated steps",
-      desc: "Iterative amplitude estimation uses 62 times fewer preparations at epsilon = 0.0025, and metric-regulated stepping keeps minimum overlap at 0.936 against 0.694 for uniform steps at Delta = 0.02.",
+      desc: "Iterative amplitude estimation uses 62 times fewer preparations at \u03b5 = 0.0025, and metric-regulated stepping keeps minimum overlap at 0.936 against 0.694 for uniform steps at \u0394 = 0.02.",
       src: "./images/figures/fig_q1_bloch_qgt_iqae.png"
     },
     {
@@ -2286,65 +2313,83 @@
     {
       group: "main", tag: "Main Figure 11",
       title: "Algorithm 1 ablations and Algorithm 4 transfer",
-      desc: "Removing tangent continuation raises mean d_H by 2.9 times, and a policy fitted on three families transfers to the fourth without retraining.",
+      desc: "Removing tangent continuation raises mean Hausdorff error 2.9 times (0.029 to 0.084), and a policy fitted on three families transfers to the fourth without retraining.",
       src: "./images/figures/fig_h1_alg1_ablations_alg4_loso.png"
     },
     {
       group: "supp", tag: "Supp. Figure SM1",
+      title: "Lorenz preturbulence, antiparallel necks, and double-beak tangency",
+      desc: "Preturbulent Lorenz trajectories that decay after long transients versus sustained chaos, paired with antiparallel dumbbell necks and higher-order double-beak tangencies left honestly open.",
+      src: "./images/figures/fig_s_lorenz_and_antiparallel.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM2",
       title: "Two benchmark geometries behind the difficulty analysis",
       desc: "A rare component covering 0.64% of the domain, and two boundaries separated by a gap of width 0.05 with opposite crossing directions.",
       src: "./images/figures/discovery_difficulty.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM2",
+      group: "supp", tag: "Supp. Figure SM3",
       title: "Why reconstruction gets harder: rarity, gap width, resolution",
       desc: "Analytical scalings for component discovery, the offset-homology tolerance, the Bautin collar, and Hopf-collar decay.",
       src: "./images/figures/fig_reconstruction_difficulty.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM11",
+      group: "supp", tag: "Supp. Figure SM12",
+      title: "Two-radii offset-homology recovery on a sampled loop",
+      desc: "Offset balls grown around a 24-point loop sample show why the inclusion map between radius r = 0.14 and r + 2\u03b4 = 0.42 certifies exact single-hole homology (Proposition 7.10).",
+      src: "./images/figures/fig_s_offset_two_radii.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM13",
+      title: "Topological warm-start obstruction on a rank-one Chern band",
+      desc: "On the Qi-Wu-Zhang band with Chern number +1, any single continuous warm-start seed hits zero occupied weight at momentum (0, 0), whereas a second overlapping chart restores full coverage (Proposition 7.9).",
+      src: "./images/figures/fig_s_chern_seed_obstruction.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM14",
       title: "Co-oriented vs. proximity persistent homology across narrow gaps",
-      desc: "Across 360 concentric-circle clouds, co-oriented Rips recovers (beta_0, beta_1) = (2, 2) on all 96 narrow-gap clouds (g <= 0.08) where ordinary Alpha and Vietoris-Rips merge the two loops.",
+      desc: "Across 360 concentric-circle clouds, co-oriented Rips recovers (\u03b2\u2080, \u03b2\u2081) = (2, 2) on all 96 narrow-gap clouds (g \u2264 0.08) where ordinary Alpha and Vietoris-Rips merge the two loops.",
       src: "./images/figures/fig_topology_filtrations.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM12",
+      group: "supp", tag: "Supp. Figure SM15",
       title: "Active, quantum, and multifidelity persistent homology (768 runs)",
-      desc: "Active GUDHI filtration and 90.5% lossless flag edge collapse, Quantum Frontier 4.0x lower H_1 bottleneck distance d_B, persistent combinatorial Laplacian spectra, and non-monotone zigzag transient pruning.",
+      desc: "Active GUDHI filtration and 90.5% lossless flag edge collapse, Quantum Frontier 4.0x lower H\u2081 bottleneck distance, persistent combinatorial Laplacian spectra, and non-monotone zigzag transient pruning.",
       src: "./images/figures/fig_quantum_classical_persistent_homology.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM9",
+      group: "supp", tag: "Supp. Figure SM16",
       title: "Two-dimensional Gray-Scott pattern map",
       desc: "Pattern morphologies over feed and kill rates, convergence checks, and multifidelity acquisition at equal cost.",
       src: "./images/figures/fig_c3_gray_scott_pde.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM14",
+      group: "supp", tag: "Supp. Figure SM21",
       title: "Driven-dissipative Kerr resonator",
       desc: "Low-photon and high-photon branches of the bistable resonator, and the Liouvillian gap that sets metastable lifetimes.",
       src: "./images/figures/fig_d1_driven_dissipative_kerr.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM16",
+      group: "supp", tag: "Supp. Figure SM23",
       title: "Driven FitzHugh-Nagumo transition network",
       desc: "Algorithm 1 crossings in query order, narrow Arnold tongues, open fronts, and four integrated phase portraits.",
       src: "./images/figures/fig_s_driven_fhn_network.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM17",
+      group: "supp", tag: "Supp. Figure SM24",
       title: "Qi-Wu-Zhang gap-closing planes in three parameters",
       desc: "431 crossings with median plane distance 0.0195 against 0.0526 for static point-cloud continuation, and 9 of 9 exact lattice Chern checks.",
       src: "./images/figures/fig_s_qwz_3d_surfaces.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM18",
+      group: "supp", tag: "Supp. Figure SM25",
       title: "Edge scoring, splitting, Fisher selection, and metric controls",
       desc: "Sheppard's orthant identity for correlated edge scores, multi-regime splitting, Fisher sign accuracy, and the energy gap stacked against the metric.",
       src: "./images/figures/fig_s_edge_risk_and_controls.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM19",
+      group: "supp", tag: "Supp. Figure SM26",
       title: "Narrow-gap ladder, d up to 50 perturbation, open fronts",
       desc: "Incorrect links across shrinking gaps, rank-one orthogonal perturbations up to d = 50, the static point-cloud comparison, and the decay of open fronts.",
       src: "./images/figures/fig_s_complexity_ladder_and_baselines.png"
