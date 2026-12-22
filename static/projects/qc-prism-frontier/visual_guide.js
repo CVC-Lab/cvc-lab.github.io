@@ -7,8 +7,9 @@
               and radial focus ring
       - Right: Concise overview and panel-by-panel breakdown linked
                bidirectionally to the pins, with Prev/Next navigation
-   3. 67 figure-specific entries across Search, Atlas, and Frontier, with
-      live 60-FPS 3D world-space pin projection on all rotatable 3D models.
+   3. Figure-specific entries across Search, Atlas, Frontier, and the
+      concept guide, with live 60-FPS 3D world-space pin projection on all
+      rotatable 3D models.
    Strict CSP 'self' compliant: createElement/Canvas only, zero inline styles.
    ========================================================================== */
 (function () {
@@ -516,7 +517,24 @@
       ]
     },
 
-    /* ---------- FRONTIER MANUSCRIPT FIGURES (24) ---------- */
+    /* ---------- FRONTIER MANUSCRIPT FIGURES (26) + CONCEPT GUIDE (10) ---------- */
+    "fig_intro_trilogy_ladder.png": {
+      plain: "Panels A through C place all three stages of QC PRISM on the same parameter landscape. Search verifies a single rare parameter inside a target pocket (Panel A), Atlas splits the domain into boxes and retains isolated opposite-regime brackets (Panel B), and Frontier links co-oriented crossings into connected boundary charts while marking sparse gaps openly as open fronts (Panel C).",
+      pins: [
+        { x: 0.18, y: 0.54, title: "Panel A: Stage 1 (Search)", desc: "Locates a single verified rare-regime setting inside a candidate library." },
+        { x: 0.50, y: 0.54, title: "Panel B: Stage 2 (Atlas)", desc: "Partitions parameter space into boxes and retains isolated opposite-regime witness brackets." },
+        { x: 0.82, y: 0.54, title: "Panel C: Stage 3 (Frontier)", desc: "Assembles co-oriented boundary charts, uncovers disconnected islands, and marks unresolved arcs as open fronts." }
+      ]
+    },
+    "fig_intro_dual_and_cooriented.png": {
+      plain: "Transitions live in parameter space (Panel A) yet are observed only by integrating the physical system in state space (Panel B). Zooming into a narrow quasiperiodic locking ribbon (Panel C) shows why opposite corridor walls carry opposing signed crossing chords, allowing co-oriented linking to eliminate false cross-gap edges completely (0.00 versus 98.1 for GP-Straddle at B = 2,048, Panel D).",
+      pins: [
+        { x: 0.26, y: 0.28, title: "Panel A: Driven FitzHugh-Nagumo parameter plane", desc: "Localized Frontier crossings trace the five dynamical regimes across forcing amplitude and frequency." },
+        { x: 0.76, y: 0.28, title: "Panel B: Four integrated state-space orbits", desc: "Shows subthreshold response, 1:1 phase locking, quasiperiodic torus motion, and chaotic trajectories at markers 1 to 4." },
+        { x: 0.26, y: 0.74, title: "Panel C: Close-up of a narrow locking ribbon", desc: "Opposite walls of the thin quasiperiodic tongue carry opposing signed crossing chords (u\u1d62 \u00b7 u\u2c7c < 0)." },
+        { x: 0.76, y: 0.74, title: "Panel D: Co-oriented chart separation", desc: "Requiring aligned crossing chords keeps narrow walls separate (0.00 false links versus 98.1 for GP-Straddle at B = 2,048)." }
+      ]
+    },
     "fig_intro_trilogy_progression.png": {
       plain: "Panels A to C place all three QC PRISM stages side by side, advancing from a single verified target (Search), to adaptive boxes and witness brackets (Atlas), to connected oriented boundary charts with explicit open fronts (Frontier). Panels D and E link the driven FitzHugh-Nagumo parameter map to its state-space orbits, and Panel F shows how signed crossing normals prevent false cross-gap links (0 versus 98.1 for GP-Straddle at B = 2,048).",
       pins: [
@@ -573,25 +591,25 @@
     "fig_c4_3d_and_highd.png": {
       plain: "When a two-dimensional boundary is embedded inside rotated high-dimensional spaces up to d = 32, active-subspace projection from pilot gradients cuts projected Hausdorff error 20x relative to unprojected Sobol sampling at d = 10 (0.0116 versus 0.2369, Panel A), maintains 100% boundary precision under random rotations at d = 32 (Panel B), and accurately recovers the hidden active plane (Panel C).",
       pins: [
-        { x: 0.18, y: 0.54, title: "Panel A: Projected Hausdorff error", desc: "Gradient-covariance projection tracks the oracle subspace closely while unprojected sampling degrades rapidly with ambient dimension d." },
-        { x: 0.50, y: 0.54, title: "Panel B: Precision under Haar rotations", desc: "Confirmed bisected crossings maintain 100% precision up to d = 32 regardless of coordinate rotation." },
-        { x: 0.82, y: 0.54, title: "Panel C: Active-subspace estimation error", desc: "Gradient covariance isolates the hidden 2D active plane far more accurately than finite-difference or chord-PCA estimates." }
+        { x: 0.26, y: 0.28, title: "Panel A: Projected Hausdorff error", desc: "Gradient-covariance projection tracks the oracle subspace closely while unprojected sampling degrades rapidly with ambient dimension d." },
+        { x: 0.74, y: 0.28, title: "Panel B: Precision under Haar rotations", desc: "Confirmed bisected crossings maintain 100% precision up to d = 32 regardless of coordinate rotation." },
+        { x: 0.50, y: 0.74, title: "Panel C: Active-subspace estimation error", desc: "Gradient covariance isolates the hidden 2D active plane far more accurately than finite-difference or chord-PCA estimates." }
       ]
     },
     "fig_q1_bloch_qgt_iqae.png": {
       plain: "Core Quantum Frontier subroutines scale cleanly near sharp transitions. Panel A shows iterative quantum amplitude estimation (IQAE, slope -1) requiring 62x fewer state preparations than classical shot averaging (slope -2) at precision 0.0025. Panel B shows metric-regulated continuation maintaining minimum state overlap at 0.936 versus 0.694 for uniform stepping at Delta = 0.02, and Panel C benchmarks finite-difference metric error.",
       pins: [
-        { x: 0.18, y: 0.54, title: "Panel A: Coherent IQAE query scaling", desc: "Amplitude estimation scales as 1 / \u03b5 rather than 1 / \u03b5\u00b2, yielding a 62x preparation savings at \u03b5 = 0.0025." },
-        { x: 0.50, y: 0.54, title: "Panel B: Metric-regulated step fidelity", desc: "Shortening steps across high-curvature avoided crossings keeps adjacent state overlap above 0.936 down to Delta = 0.02." },
-        { x: 0.82, y: 0.54, title: "Panel C: Quantum metric estimation error", desc: "Compares finite-difference Fubini-Study metric accuracy under standard shot sampling versus coherent amplitude estimation." }
+        { x: 0.26, y: 0.28, title: "Panel A: Coherent IQAE query scaling", desc: "Amplitude estimation scales as 1 / \u03b5 rather than 1 / \u03b5\u00b2, yielding a 62x preparation savings at \u03b5 = 0.0025." },
+        { x: 0.74, y: 0.28, title: "Panel B: Metric-regulated step fidelity", desc: "Shortening steps across high-curvature avoided crossings keeps adjacent state overlap above 0.936 down to Delta = 0.02." },
+        { x: 0.50, y: 0.74, title: "Panel C: Quantum metric estimation error", desc: "Compares finite-difference Fubini-Study metric accuracy under standard shot sampling versus coherent amplitude estimation." }
       ]
     },
     "fig_d2_alg2_discovery_breakeven.png": {
       plain: "This analysis characterizes coherent quantum edge search (Algorithm 2) under realistic superconducting noise. Panel A aligns modeled 4-qubit Grover amplification curves with IBM Heron measurements. Panel B compares island-miss probabilities against classical edge screening as target rarity shrinks, and Panel C maps total quantum-to-classical cost across relative per-step execution costs.",
       pins: [
-        { x: 0.18, y: 0.54, title: "Panel A: Noisy 4-qubit edge search", desc: "Depolarizing gate noise bounds optimal Grover depth to 1 to 2 iterations, matching measured IBM Heron data." },
-        { x: 0.50, y: 0.54, title: "Panel B: Discovery failure probability", desc: "At rare marked fraction p = 0.01, unknown-count quantum search drives miss probability toward zero far earlier than classical edge screening." },
-        { x: 0.82, y: 0.54, title: "Panel C: End-to-end cost break-even", desc: "Plots total discovery cost ratio across relative step costs to identify where coherent search pays off." }
+        { x: 0.26, y: 0.28, title: "Panel A: Noisy 4-qubit edge search", desc: "Depolarizing gate noise bounds optimal Grover depth to 1 to 2 iterations, matching measured IBM Heron data." },
+        { x: 0.74, y: 0.28, title: "Panel B: Discovery failure probability", desc: "At rare marked fraction p = 0.01, unknown-count quantum search drives miss probability toward zero far earlier than classical edge screening." },
+        { x: 0.50, y: 0.74, title: "Panel C: End-to-end cost break-even", desc: "Plots total discovery cost ratio across relative step costs to identify where coherent search pays off." }
       ]
     },
     "fig_p6_heron_hardware_wave2.png": {
@@ -606,9 +624,9 @@
     "fig_h1_alg1_ablations_alg4_loso.png": {
       plain: "Component ablations and leave-one-system-out transfer tests validate Algorithms 1 and 4. Removing tangent continuation raises mean Hausdorff error 2.9x (Panel A), our cost-aware multifidelity scheduler outperforms single-fidelity and fixed baselines (Panel B), and policies trained on three physical families generalize cleanly to the unseen fourth family without retraining (Panel C).",
       pins: [
-        { x: 0.18, y: 0.54, title: "Panel A: Algorithm 1 ablations", desc: "Disabling tangent continuation increases mean boundary error from 0.029 to 0.084, confirming the central role of local curve-following." },
-        { x: 0.50, y: 0.54, title: "Panel B: Multifidelity controller comparison", desc: "Algorithm 4 achieves the lowest combined geometric and component-recall loss across matched budgets." },
-        { x: 0.82, y: 0.54, title: "Panel C: Leave-one-system-out transfer", desc: "Zero-retraining transfer matches in-family scheduling across Planar, Bautin, Quantum Chern, and driven Kerr systems." }
+        { x: 0.26, y: 0.28, title: "Panel A: Algorithm 1 ablations", desc: "Disabling tangent continuation increases mean boundary error from 0.029 to 0.084, confirming the central role of local curve-following." },
+        { x: 0.74, y: 0.28, title: "Panel B: Multifidelity controller comparison", desc: "Algorithm 4 achieves the lowest combined geometric and component-recall loss across matched budgets." },
+        { x: 0.50, y: 0.74, title: "Panel C: Leave-one-system-out transfer", desc: "Zero-retraining transfer matches in-family scheduling across Planar, Bautin, Quantum Chern, and driven Kerr systems." }
       ]
     },
     "fig_s_lorenz_and_antiparallel.png": {
@@ -638,19 +656,31 @@
       ]
     },
     "fig_s_offset_two_radii.png": {
-      plain: "Growing closed offset balls around a 24-point boundary sample illustrates two-radii offset-homology recovery (Proposition 7.10). At the inner radius r = 0.14 the offset union already encloses the central hole, and at the outer inclusion cut r + 2\u03b4 = 0.42 the hole remains open before filling at radius 1. Counting only homology classes persisting across that inclusion window certifies exact single-loop topology (\u03b2\u2081 = 1).",
+      plain: "The top row illustrates Proposition 7.10 on 24 unit-circle samples: offset balls at r = 0.14 and r + 2\u03b4 = 0.42 preserve the central hole (Panel A), and the rank of the inclusion map across [r, r + 2\u03b4] filters out short noise bars to recover the exact loop (\u03b2\u2081 = 1, Panel B). The bottom row shows a thin annulus where ordinary Vietoris-Rips bridges the gap to give (\u03b2\u2080, \u03b2\u2081) = (1, 1) (Panel C), while co-oriented Rips (u\u1d62 \u00b7 u\u2c7c > 0.15) keeps both loops cleanly separated with exact (\u03b2\u2080, \u03b2\u2081) = (2, 2) (Panel D).",
       pins: [
-        { x: 0.26, y: 0.56, title: "Panel A: Nested offset unions on 24 points", desc: "Offset balls at r = 0.14 and r + 2\u03b4 = 0.42 enclose the exact central hole of the unit circle without closing it prematurely." },
-        { x: 0.68, y: 0.52, title: "Panel B: Certified persistence window [0.14, 0.42]", desc: "Inside the shaded green band, the rank of the inclusion map between the two offsets equals 1, filtering out short-lived sampling artifacts." },
-        { x: 0.84, y: 0.66, title: "Panel B: Reach margin r + 3\u03b4 < 1", desc: "Because r + 3\u03b4 = 0.56 remains strictly below the unit reach, Proposition 7.10 certifies exact loop homology." }
+        { x: 0.24, y: 0.26, title: "Panel A: Nested Euclidean offsets", desc: "Offset balls at r = 0.14 and r + 2\u03b4 = 0.42 enclose the exact central hole of the unit circle without closing it prematurely." },
+        { x: 0.72, y: 0.26, title: "Panel B: H\u2081 barcode and inclusion rank", desc: "Counting only classes persisting from r to r + 2\u03b4 discards short sampling bars and certifies dim im[H\u2081(X^r) \u2192 H\u2081(X^{r+2\u03b4})] = 1." },
+        { x: 0.24, y: 0.74, title: "Panel C: Ordinary Rips gap bridging", desc: "At diameter 2r = 0.45, standard unoriented Rips links points across the narrow corridor and collapses two loops into one." },
+        { x: 0.74, y: 0.74, title: "Panel D: Co-oriented Rips separation", desc: "Filtering edges by aligned crossing normals (u\u1d62 \u00b7 u\u2c7c > 0.15) eliminates cross-gap links and recovers (\u03b2\u2080, \u03b2\u2081) = (2, 2)." }
       ]
     },
     "fig_s_chern_seed_obstruction.png": {
-      plain: "On the Qi-Wu-Zhang topological insulator at mass m = \u22121 (Chern number +1), the energy gap remains open everywhere (\u0394 \u2265 2), yet a single continuous warm-start vector hits zero occupied-band overlap at momentum (0, 0) (Panel A). Along the ky = 0 momentum cut (Panel B), introducing a second orthogonal reference vector restores occupied spectral weight above 0.50 everywhere across the Brillouin zone (Proposition 7.9).",
+      plain: "On the Qi-Wu-Zhang topological insulator at mass m = \u22121 (Chern number +1), the energy gap remains at least 2 everywhere on the Brillouin torus, yet seed |0\u27e9 hits exact zero occupied weight at (0, 0) (Panel A) while seed |1\u27e9 peaks at 1.0 there (Panel B). Along the ky = 0 slice (Panel C), switching charts where o\u2081 = o\u2082 = 0.5 keeps occupied overlap at or above 1/2 everywhere, realized by two overlapping charts on the torus (Panel D, Proposition 7.9).",
       pins: [
-        { x: 0.21, y: 0.56, title: "Panel A: Zero occupied weight at (0, 0)", desc: "Even with an open spectral gap everywhere, the global trial seed vanishes completely at the origin of the Brillouin torus." },
-        { x: 0.74, y: 0.68, title: "Panel B: First-seed drop along ky = 0", desc: "Occupied weight of the first continuous trial state dips smoothly to zero at kx = 0, stalling single-chart pure-state cooling." },
-        { x: 0.74, y: 0.36, title: "Panel B: Second overlapping chart covers the zero", desc: "The orthogonal second seed peaks at 1.0 right where the first seed vanishes, maintaining uniform overlap across the entire momentum loop." }
+        { x: 0.30, y: 0.26, title: "Panel A: Seed |0\u27e9 vanishes at (0, 0)", desc: "Even with a uniform gap \u0394 \u2265 2, a single continuous trial state stalls at the momentum origin where o\u2081(0, 0) = 0." },
+        { x: 0.72, y: 0.26, title: "Panel B: Complementary seed |1\u27e9", desc: "The orthogonal reference vector attains exact overlap o\u2082(0, 0) = 1 right where the first seed fails." },
+        { x: 0.26, y: 0.74, title: "Panel C: Chart switching along ky = 0", desc: "Switching between seeds at o\u2081 = o\u2082 = 0.5 maintains max{o\u2081, o\u2082} \u2265 1/2 across the entire momentum loop." },
+        { x: 0.72, y: 0.74, title: "Panel D: Two-chart cover on the torus", desc: "Charts U\u2081 and U\u2082 share a green overlap band (o\u2081, o\u2082 \u2265 0.35) where pure-state continuation hands off smoothly without hitting a zero." }
+      ]
+    },
+    "fig_five_transition_classes.png": {
+      plain: "Physical transitions fall into five recurring geometries, each calling for its own localization rule: transverse signed scores use sign bisection (Panel A), multi-regime junctions retain every intervening regime along split chords (Panel B), multistable corridors track binomial confidence brackets on basin probabilities (Panel C), nonseparating spectral touches track gap and eigenstate overlap directly (Panel D), and topological phase transitions combine gap closure with gauge-invariant Berry plaquettes (Panel E).",
+      pins: [
+        { x: 0.18, y: 0.26, title: "Panel A: Transverse signed score", desc: "A smooth score changes sign across g = 0 with nonzero gradient, so standard bisection halves bracket width at every check." },
+        { x: 0.50, y: 0.26, title: "Panel B: Multi-regime junction", desc: "Where three or more regimes meet at a codimension-2 point, splitting chords preserves every intermediate regime." },
+        { x: 0.82, y: 0.26, title: "Panel C: Multistable basin contour", desc: "Coexisting attractors make the boundary a probabilistic contour \u03c0_rest = p*, localized via binomial confidence intervals." },
+        { x: 0.26, y: 0.74, title: "Panel D: Nonseparating spectral touch", desc: "A nonnegative energy gap touches zero without flipping sign, requiring direct gap and overlap tracking instead of sign bisection." },
+        { x: 0.76, y: 0.74, title: "Panel E: Topological phase jump", desc: "Distinct integer Chern invariants are separated by a gap closure and certified around closed Berry plaquette loops." }
       ]
     },
     "fig_topology_filtrations.png": {
@@ -720,6 +750,80 @@
         { x: 0.74, y: 0.28, title: "Panel B: Orthogonal perturbations up to d = 50", desc: "Tracks median projected Hausdorff error as perpendicular perturbation strength increases from 0 to 0.80 across d = 10, 32, and 50." },
         { x: 0.26, y: 0.74, title: "Panel C: Active Frontier versus static PCC", desc: "Active bracket refinement yields 4.3x sharper geometric accuracy than static point-cloud continuation across budgets." },
         { x: 0.74, y: 0.74, title: "Panel D: Open-front decay", desc: "The count of unresolved open fronts drops to zero right as both loops of the thin annulus close completely." }
+      ]
+    },
+
+    /* ---------- VERIFIED CONCEPT GUIDE PLATES (10) ---------- */
+    "01_bistability_basin_probabilities.jpg": {
+      plain: "Inside a multistable regime, two qualitatively different attractors coexist at the same parameter setting. An unstable inner limit cycle acts as a separatrix in state space, dividing initial conditions that relax to rest from those drawn to the outer oscillation, so the boundary is naturally defined by a smooth basin-probability contour.",
+      pins: [
+        { x: 0.28, y: 0.52, title: "Multistable parameter wedge", desc: "Parameter settings inside the bistable region admit both resting and oscillating long-time outcomes." },
+        { x: 0.72, y: 0.52, title: "State-space separatrix", desc: "The unstable intermediate cycle partitions initial conditions into two competing basins of attraction." }
+      ]
+    },
+    "02_cooriented_crossing_chords.jpg": {
+      plain: "When two transition walls run parallel across a narrow corridor, nearest-neighbor distance links opposite walls together. Recording the signed crossing vector from regime A to regime B gives opposing walls a negative dot product (u\u1d62 \u00b7 u\u2c7c < 0), keeping local neighborhoods and chart links strictly on the same sheet.",
+      pins: [
+        { x: 0.28, y: 0.52, title: "Unoriented distance linking", desc: "Proximity alone bridges points across the thin corridor whenever along-wall spacing exceeds the gap width." },
+        { x: 0.72, y: 0.52, title: "Co-oriented chord filter", desc: "Comparing signed crossing directions separates the two walls cleanly before local tangent fitting or chart assembly." }
+      ]
+    },
+    "03_predictor_corrector_continuation.jpg": {
+      plain: "Classical Frontier advances along each sheet by local predictor-corrector steps. From an existing crossing, it estimates the local tangent direction, steps forward, opens a short perpendicular bracket across the boundary, bisects to the new crossing, and leaves unfinished tips marked as open fronts.",
+      pins: [
+        { x: 0.24, y: 0.52, title: "Tangent prediction", desc: "Local co-oriented neighbors estimate the boundary tangent along which the next candidate point is projected." },
+        { x: 0.54, y: 0.52, title: "Transverse bracket and bisection", desc: "A short normal chord straddles the sheet and contracts by half at every midpoint evaluation." },
+        { x: 0.80, y: 0.52, title: "Chart extension and open fronts", desc: "Accepted crossings join the local chart while unexplored endpoints stay explicitly open." }
+      ]
+    },
+    "04_active_subspaces.jpg": {
+      plain: "In ten to fifty ambient parameters, dense sampling becomes impractical, yet many physical transitions depend strongly on only a few linear combinations of controls. Pilot score gradients form a covariance matrix whose top eigenvectors capture that low-dimensional active subspace so continuation can run inside reduced coordinates.",
+      pins: [
+        { x: 0.28, y: 0.52, title: "Rotated high-dimensional domain", desc: "Transition sensitivity varies sharply across a tilted low-dimensional plane embedded in many ambient parameters." },
+        { x: 0.72, y: 0.52, title: "Active-subspace projection", desc: "Leading eigenvectors of the gradient covariance isolate the active coordinates for low-dimensional continuation." }
+      ]
+    },
+    "05_local_charts_and_nerve.jpg": {
+      plain: "Each local chart triangulates its crossings in tangent coordinates and lifts them back to parameter space. When assembling global topology from overlapping charts, a pairwise adjacency graph can leave an empty triangle (\u03b2\u2081 = 1) where three charts actually share a common triple overlap, whereas the nerve fills a 2-simplex (\u03b2\u2081 = 0) and captures the true topology.",
+      pins: [
+        { x: 0.20, y: 0.52, title: "Overlapping local charts", desc: "Three local manifold patches cover a common interior region with a nonempty triple intersection." },
+        { x: 0.50, y: 0.52, title: "Pairwise adjacency graph", desc: "Recording only pairwise overlaps creates a hollow triangle that misreports an artificial loop." },
+        { x: 0.80, y: 0.52, title: "Nerve simplicial complex", desc: "Including the 2-simplex for the triple overlap fills the triangle and preserves the exact Betti numbers." }
+      ]
+    },
+    "06_two_radii_offset_homology.jpg": {
+      plain: "Point-cloud sampling noise creates short-lived loops in a single fixed-radius complex. Under positive geometric reach, comparing two nested offset radii r and r + 2\u03b4 via their inclusion map eliminates every noise feature shorter than 2\u03b4 and recovers the exact homology of the underlying manifold.",
+      pins: [
+        { x: 0.28, y: 0.52, title: "Nested offset balls", desc: "Growing closed balls from inner radius r to outer radius r + 2\u03b4 surrounds the true manifold while leaving genuine holes open." },
+        { x: 0.72, y: 0.52, title: "Inclusion-map persistence cut", desc: "Only homology classes alive across the entire window [r, r + 2\u03b4] survive, certifying true global loops." }
+      ]
+    },
+    "07_adaptive_quantum_measurement.jpg": {
+      plain: "A fixed measurement axis can miss a quantum transition entirely: states |+\u27e9 and |\u2212\u27e9 produce identical 50/50 statistics in the Z basis yet separate cleanly in X. Quantum Frontier selects the measurement axis maximizing normal-projected classical Fisher information across the bracket.",
+      pins: [
+        { x: 0.28, y: 0.52, title: "Blind fixed-basis readout", desc: "Measuring along Z projects orthogonal equatorial states onto identical outcome probabilities." },
+        { x: 0.72, y: 0.52, title: "Fisher-selected measurement", desc: "Rotating to the highest-Fisher basis maximizes signal per shot across the transition." }
+      ]
+    },
+    "08_fubini_study_metric.jpg": {
+      plain: "Scaling a Hamiltonian radially changes energy eigenvalues without rotating the ground state, whereas changing direction rotates the eigenstate along the Bloch sphere. Because continuation fidelity depends on state overlap, Algorithm 3 shortens its step wherever the measured Fubini-Study metric is large.",
+      pins: [
+        { x: 0.28, y: 0.52, title: "Radial scaling versus angular rotation", desc: "Purely radial motion leaves the ground-state ray invariant, while transverse motion rotates the state vector." },
+        { x: 0.72, y: 0.52, title: "Metric-regulated continuation stride", desc: "Larger Fubini-Study curvature automatically triggers smaller steps to maintain high overlap between consecutive states." }
+      ]
+    },
+    "09_metric_versus_gap.jpg": {
+      plain: "A sharp peak in the Fubini-Study metric signals rapid eigenstate rotation, not necessarily a closing spectral gap. Near an avoided crossing the gap stays strictly positive while the metric spikes; at an exact crossing the gap vanishes while the metric vanishes away from the degeneracy. Quantum Frontier therefore uses the metric for step control and direct observables to test gap closure.",
+      pins: [
+        { x: 0.28, y: 0.52, title: "Avoided crossing: open gap, tall metric", desc: "Rapid state rotation produces a prominent metric peak even though no ground-state phase transition occurs." },
+        { x: 0.72, y: 0.52, title: "Exact crossing: vanishing gap", desc: "The energy gap closes to zero while the metric stays identically zero away from the degeneracy point." }
+      ]
+    },
+    "10_global_hausdorff_accuracy.jpg": {
+      plain: "The global Hausdorff accuracy of a piecewise-linear chart reconstruction combines three sources: vertex bracket error e, sample spacing along the sheet, and quadratic curvature sag. Choosing the local PCA neighborhood radius balances curvature bias against bracket noise near the optimal scale h \u2248 \u221a(e / K).",
+      pins: [
+        { x: 0.28, y: 0.52, title: "Three-term Hausdorff bound", desc: "Vertex localization error, mesh fill distance, and local curvature sag together bound surface reconstruction accuracy." },
+        { x: 0.72, y: 0.52, title: "Local PCA bandwidth balance", desc: "Too small a neighborhood amplifies vertex noise while too large a neighborhood curves away from the tangent plane." }
       ]
     }
   };

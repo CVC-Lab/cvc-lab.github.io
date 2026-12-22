@@ -2252,66 +2252,72 @@
   var GALLERY_ITEMS = [
     {
       group: "main", tag: "Main Figure 1",
-      title: "Search, Atlas, and Frontier on a driven neuron",
-      desc: "The three QC PRISM stages side by side, with the driven FitzHugh-Nagumo parameter space, its state-space orbits, and how signed chords separate close sheets.",
-      src: "./images/figures/fig_intro_trilogy_progression.png"
+      title: "From rare-regime search to manifold continuation",
+      desc: "The three stages of QC PRISM side by side: finding one verified seed in Search, isolating box witnesses in Atlas, and linking co-oriented charts with explicit open fronts in Frontier.",
+      src: "./images/figures/fig_intro_trilogy_ladder.png"
     },
     {
       group: "main", tag: "Main Figure 2",
+      title: "Driven FitzHugh-Nagumo regimes, orbits, and co-oriented walls",
+      desc: "The five-regime parameter plane paired with four integrated state-space orbits, a close-up of a narrow quasiperiodic ribbon, and how signed crossing chords stop proximity graphs from bridging across thin gaps.",
+      src: "./images/figures/fig_intro_dual_and_cooriented.png"
+    },
+    {
+      group: "main", tag: "Main Figure 3",
       title: "Bautin basins and three-level quantum crossings",
       desc: "The Hopf-Bautin bistable wedge with rest-basin contours and phase portraits, next to an exact crossing and an avoided crossing in a three-level system.",
       src: "./images/figures/physical_loci.png"
     },
     {
-      group: "main", tag: "Main Figure 3",
+      group: "main", tag: "Main Figure 4",
       title: "The four stages of Classical Frontier",
       desc: "Global edge discovery, bracket contraction by bisection, one predictor-corrector step, and co-oriented chart assembly with an open front.",
       src: "./images/figures/classical_geometry.png"
     },
     {
-      group: "main", tag: "Main Figure 4",
+      group: "main", tag: "Main Figure 5",
       title: "Quantum metric near avoided and exact crossings",
       desc: "The Fubini-Study arclength metric g(s, s) = 1 / (4 r\u00b2), the quadratic infidelity it predicts, and why a metric peak alone does not certify a transition.",
       src: "./images/figures/quantum_geometry.png"
     },
     {
-      group: "main", tag: "Main Figure 5",
+      group: "main", tag: "Main Figure 6",
       title: "Planar benchmarks and cross-gap links",
       desc: "Across 1,792 runs on eight geometries, Algorithm 1 gives 3.5 to 3.8 times lower Hausdorff error at B = 512 and no incorrect cross-gap links at B = 2048.",
       src: "./images/figures/fig_c1_planar_benchmarks.png"
     },
     {
-      group: "main", tag: "Main Figure 6",
+      group: "main", tag: "Main Figure 7",
       title: "Classical ODE collars and preturbulent reclassification",
       desc: "Bautin basin-probability scaling, the Brusselator Hopf collar shrinking with the integration horizon, and Lorenz-63 reclassifications at longer horizons.",
       src: "./images/figures/fig_c2_classical_odes.png"
     },
     {
-      group: "main", tag: "Main Figure 7",
+      group: "main", tag: "Main Figure 8",
       title: "Active subspaces in rotated high-dimensional domains",
       desc: "At d = 10 the median projected Hausdorff distance is 0.0116 with the gradient-covariance projection and 0.2369 for full-dimensional Sobol; boundary precision stays at 1.0 at d = 32.",
       src: "./images/figures/fig_c4_3d_and_highd.png"
     },
     {
-      group: "main", tag: "Main Figure 8",
+      group: "main", tag: "Main Figure 9",
       title: "Crossing localization and metric-regulated steps",
       desc: "Iterative amplitude estimation uses 62 times fewer preparations at \u03b5 = 0.0025, and metric-regulated stepping keeps minimum overlap at 0.936 against 0.694 for uniform steps at \u0394 = 0.02.",
       src: "./images/figures/fig_q1_bloch_qgt_iqae.png"
     },
     {
-      group: "main", tag: "Main Figure 9",
+      group: "main", tag: "Main Figure 10",
       title: "Four-qubit coherent edge search and break-even map",
       desc: "Grover amplification of a marked edge under the Heron noise model, and the modeled cost ratio of coherent search to classical screening.",
       src: "./images/figures/fig_d2_alg2_discovery_breakeven.png"
     },
     {
-      group: "main", tag: "Main Figure 10",
+      group: "main", tag: "Main Figure 11",
       title: "Measurements on IBM Heron processors",
       desc: "Six-qubit Cluster-Ising stabilizers, one-qubit IQAE, five-qubit Berry plaquettes (8 of 8 certified), and four-qubit Grover edge search.",
       src: "./images/figures/fig_p6_heron_hardware_wave2.png"
     },
     {
-      group: "main", tag: "Main Figure 11",
+      group: "main", tag: "Main Figure 12",
       title: "Algorithm 1 ablations and Algorithm 4 transfer",
       desc: "Removing tangent continuation raises mean Hausdorff error 2.9 times (0.029 to 0.084), and a policy fitted on three families transfers to the fourth without retraining.",
       src: "./images/figures/fig_h1_alg1_ablations_alg4_loso.png"
@@ -2336,14 +2342,14 @@
     },
     {
       group: "supp", tag: "Supp. Figure SM12",
-      title: "Two-radii offset-homology recovery on a sampled loop",
-      desc: "Offset balls grown around a 24-point loop sample show why the inclusion map between radius r = 0.14 and r + 2\u03b4 = 0.42 certifies exact single-hole homology (Proposition 7.10).",
+      title: "Two-radii offset homology and co-oriented Rips separation",
+      desc: "Offset balls at r = 0.14 and r + 2\u03b4 = 0.42 recover exact loop homology via the inclusion map (Proposition 7.10), while co-oriented Rips keeps both circles of a thin annulus separate where ordinary Rips merges them.",
       src: "./images/figures/fig_s_offset_two_radii.png"
     },
     {
       group: "supp", tag: "Supp. Figure SM13",
       title: "Topological warm-start obstruction on a rank-one Chern band",
-      desc: "On the Qi-Wu-Zhang band with Chern number +1, any single continuous warm-start seed hits zero occupied weight at momentum (0, 0), whereas a second overlapping chart restores full coverage (Proposition 7.9).",
+      desc: "Exact Qi-Wu-Zhang (m = -1, C = +1) occupied weights for seeds |0\u27e9 and |1\u27e9, showing the exact zero at (0, 0) and how switching charts inside the overlap collar keeps overlap at or above 1/2 everywhere (Proposition 7.9).",
       src: "./images/figures/fig_s_chern_seed_obstruction.png"
     },
     {
@@ -2372,27 +2378,93 @@
     },
     {
       group: "supp", tag: "Supp. Figure SM23",
+      title: "Five physical transition classes and their localization primitives",
+      desc: "Transverse signed scores, multi-regime junctions, multistable basin contours, nonseparating spectral touches, and topological Chern jumps paired directly with the localization rule each geometry requires.",
+      src: "./images/figures/fig_five_transition_classes.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM24",
       title: "Driven FitzHugh-Nagumo transition network",
       desc: "Algorithm 1 crossings in query order, narrow Arnold tongues, open fronts, and four integrated phase portraits.",
       src: "./images/figures/fig_s_driven_fhn_network.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM24",
+      group: "supp", tag: "Supp. Figure SM25",
       title: "Qi-Wu-Zhang gap-closing planes in three parameters",
       desc: "431 crossings with median plane distance 0.0195 against 0.0526 for static point-cloud continuation, and 9 of 9 exact lattice Chern checks.",
       src: "./images/figures/fig_s_qwz_3d_surfaces.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM25",
+      group: "supp", tag: "Supp. Figure SM26",
       title: "Edge scoring, splitting, Fisher selection, and metric controls",
       desc: "Sheppard's orthant identity for correlated edge scores, multi-regime splitting, Fisher sign accuracy, and the energy gap stacked against the metric.",
       src: "./images/figures/fig_s_edge_risk_and_controls.png"
     },
     {
-      group: "supp", tag: "Supp. Figure SM26",
+      group: "supp", tag: "Supp. Figure SM27",
       title: "Narrow-gap ladder, d up to 50 perturbation, open fronts",
       desc: "Incorrect links across shrinking gaps, rank-one orthogonal perturbations up to d = 50, the static point-cloud comparison, and the decay of open fronts.",
       src: "./images/figures/fig_s_complexity_ladder_and_baselines.png"
+    },
+    {
+      group: "concepts", tag: "Concept 1",
+      title: "Bistability and basin probabilities",
+      desc: "Inside a multistable region, an unstable inner cycle separates initial states that relax to rest from those drawn to an outer oscillation, turning the boundary into a smooth basin-probability contour.",
+      src: "./images/concepts/01_bistability_basin_probabilities.jpg"
+    },
+    {
+      group: "concepts", tag: "Concept 2",
+      title: "Co-oriented crossing chords across thin gaps",
+      desc: "Opposite walls of a narrow corridor carry antiparallel crossing normals (u\u1d62 \u00b7 u\u2c7c < 0). Requiring aligned chords before linking points keeps both sheets separate for local PCA and chart assembly.",
+      src: "./images/concepts/02_cooriented_crossing_chords.jpg"
+    },
+    {
+      group: "concepts", tag: "Concept 3",
+      title: "Predictor-corrector chart continuation",
+      desc: "From a localized crossing, Algorithm 1 steps along the estimated tangent plane, places a short transverse bracket across the sheet, bisects to the next crossing, and extends overlapping charts up to open fronts.",
+      src: "./images/concepts/03_predictor_corrector_continuation.jpg"
+    },
+    {
+      group: "concepts", tag: "Concept 4",
+      title: "Active subspaces in high-dimensional parameter spaces",
+      desc: "When transition sensitivity varies strongly along only a few linear combinations of parameters, leading eigenvectors of the gradient covariance isolate that active subspace so continuation runs in reduced coordinates.",
+      src: "./images/concepts/04_active_subspaces.jpg"
+    },
+    {
+      group: "concepts", tag: "Concept 5",
+      title: "Local manifold charts, adjacency graphs, and the nerve",
+      desc: "Each chart triangulates projected crossings and lifts them back to the manifold. Where three charts share a triple overlap, the pairwise adjacency graph shows an empty triangle (\u03b2\u2081 = 1) whereas the nerve fills a 2-simplex (\u03b2\u2081 = 0).",
+      src: "./images/concepts/05_local_charts_and_nerve.jpg"
+    },
+    {
+      group: "concepts", tag: "Concept 6",
+      title: "Persistent homology from two offset radii",
+      desc: "Under positive geometric reach, counting only homology classes that survive from radius r to r + 2\u03b4 removes short sampling noise bars and recovers the exact Betti numbers of the true manifold.",
+      src: "./images/concepts/06_two_radii_offset_homology.jpg"
+    },
+    {
+      group: "concepts", tag: "Concept 7",
+      title: "Adaptive quantum measurement basis selection",
+      desc: "Orthogonal quantum states such as |+\u27e9 and |\u2212\u27e9 look identical in the Z basis yet separate completely in X. Normal-projected classical Fisher information picks the basis with the highest sensitivity per shot across the boundary.",
+      src: "./images/concepts/07_adaptive_quantum_measurement.jpg"
+    },
+    {
+      group: "concepts", tag: "Concept 8",
+      title: "Fubini-Study geometry regulates continuation steps",
+      desc: "Scaling a Hamiltonian radially leaves its eigenstates unchanged, whereas rotating its direction turns the state on the Bloch sphere. Algorithm 3 shrinks step length where the measured Fubini-Study metric is large.",
+      src: "./images/concepts/08_fubini_study_metric.jpg"
+    },
+    {
+      group: "concepts", tag: "Concept 9",
+      title: "Why quantum geometry is not a gap detector",
+      desc: "At an avoided crossing the energy gap stays strictly open while the quantum metric peaks sharply; at an exact crossing the gap vanishes while the metric stays zero away from the degeneracy. Metric controls stride while observables test gap closure.",
+      src: "./images/concepts/09_metric_versus_gap.jpg"
+    },
+    {
+      group: "concepts", tag: "Concept 10",
+      title: "Global Hausdorff accuracy and the PCA bandwidth balance",
+      desc: "Triangulation error balances three geometric terms: vertex bracket uncertainty e, sample fill distance, and quadratic curvature sag. Local tangent error similarly trades curvature bias against bracket noise at h \u2248 \u221a(e/K).",
+      src: "./images/concepts/10_global_hausdorff_accuracy.jpg"
     }
   ];
 
