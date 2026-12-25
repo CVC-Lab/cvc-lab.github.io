@@ -2048,11 +2048,11 @@
     var usePcc = lab6.cloud === "pcc" && DATA.qwz_3d_pcc && DATA.qwz_3d_pcc.points;
     var pts3 = usePcc ? DATA.qwz_3d_pcc.points : DATA.qwz_3d.points;
     if (usePcc) {
-      var pe = DATA.qwz_3d.metrics ? DATA.qwz_3d.metrics.pcc_plane_err : 0.0526;
+      var pe = DATA.qwz_3d.metrics ? DATA.qwz_3d.metrics.pcc_plane_err : 0.0540;
       setText("lab6-cloud-tag", "Static point cloud");
       setText("lab6-cloud-foot", pts3.length + " static-cloud points, median plane error " + pe.toFixed(4));
     } else {
-      var ae = DATA.qwz_3d.metrics ? DATA.qwz_3d.metrics.alg1_plane_err : 0.0195;
+      var ae = DATA.qwz_3d.metrics ? DATA.qwz_3d.metrics.alg1_plane_err : 0.0134;
       setText("lab6-cloud-tag", "Frontier crossings");
       setText("lab6-cloud-foot", pts3.length + " Frontier crossings, median plane error " + ae.toFixed(4));
     }
@@ -2295,13 +2295,13 @@
     {
       group: "main", tag: "Main Figure 8",
       title: "Active subspaces in rotated high-dimensional domains",
-      desc: "At d = 10 the median projected Hausdorff distance is 0.0116 with the gradient-covariance projection and 0.2369 for full-dimensional Sobol; boundary precision stays at 1.0 at d = 32.",
+      desc: "At d = 10 the median projected Hausdorff distance is 0.0100 with the gradient-covariance projection and 0.2471 for full-dimensional Sobol (24.7x tighter); boundary precision stays 1.000 at d = 10 and 0.999 at d = 32.",
       src: "./images/figures/fig_c4_3d_and_highd.png"
     },
     {
       group: "main", tag: "Main Figure 9",
       title: "Crossing localization and metric-regulated steps",
-      desc: "Iterative amplitude estimation uses 62 times fewer preparations at \u03b5 = 0.0025, and metric-regulated stepping keeps minimum overlap at 0.936 against 0.694 for uniform steps at \u0394 = 0.02.",
+      desc: "Iterative amplitude estimation attains 100% tolerance coverage across all targets with 34 times fewer preparations at \u03b5 = 0.0025 (log-log slope -1.044 vs. -1.990), and metric-regulated stepping keeps minimum overlap at 0.936 against 0.694 at \u0394 = 0.02.",
       src: "./images/figures/fig_q1_bloch_qgt_iqae.png"
     },
     {
@@ -2319,7 +2319,7 @@
     {
       group: "main", tag: "Main Figure 12",
       title: "Algorithm 1 ablations and Algorithm 4 transfer",
-      desc: "Removing tangent continuation raises mean Hausdorff error 2.9 times (0.029 to 0.084), and a policy fitted on three families transfers to the fourth without retraining.",
+      desc: "Removing tangent continuation raises mean Hausdorff error 2.9 times (0.029 to 0.084); across 768 multifidelity episodes, strict frozen zero-shot LOSO beats Sobol overall while warm-prior online MAP adaptation recovers Kerr shift and leads component recall (0.371).",
       src: "./images/figures/fig_h1_alg1_ablations_alg4_loso.png"
     },
     {
@@ -2360,12 +2360,24 @@
     },
     {
       group: "supp", tag: "Supp. Figure SM15",
-      title: "Active, quantum, and multifidelity persistent homology (768 runs)",
-      desc: "Active GUDHI filtration and 90.5% lossless flag edge collapse, Quantum Frontier 4.0x lower H\u2081 bottleneck distance, persistent combinatorial Laplacian spectra, and non-monotone zigzag transient pruning.",
+      title: "Active, 6-qubit Cluster-Ising, and Lorenz-63 persistent homology (672 runs)",
+      desc: "Active co-oriented filtrations with 90.5% lossless flag edge collapse (71.9% exact recovery), physical 6-qubit Cluster-Ising SPT loops (100% exact recovery vs. 0% fixed-Z), persistent Hodge Laplacian spectra, and exact F\u2082 Lorenz-63 zigzag persistence.",
       src: "./images/figures/fig_quantum_classical_persistent_homology.png"
     },
     {
       group: "supp", tag: "Supp. Figure SM16",
+      title: "Coupled Hamiltonian mode collision and physics-informed edge discovery",
+      desc: "Complex-quartet instability strip |u| < 2c, resonance-guided edge mixtures with uniform floor \u03b7 = 0.25 (+4.9x hit rate at c = 0.002), and finite-horizon modal amplification scaling.",
+      src: "./images/figures/fig_phase_space_instability.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM17",
+      title: "Forced Duffing variational trajectory response and 576 closed-loop runs",
+      desc: "Finite-time trajectory response metric G_T(x) cutting single-step Duffing overshoots from 55/128 to 5/128, and 576 closed-loop boundary continuation runs reducing overshoot rate by 44.6% and raising rebracketing by 20.6%.",
+      src: "./images/figures/fig_phase_space_response.png"
+    },
+    {
+      group: "supp", tag: "Supp. Figure SM18",
       title: "Two-dimensional Gray-Scott pattern map",
       desc: "Pattern morphologies over feed and kill rates, convergence checks, and multifidelity acquisition at equal cost.",
       src: "./images/figures/fig_c3_gray_scott_pde.png"
@@ -2391,7 +2403,7 @@
     {
       group: "supp", tag: "Supp. Figure SM25",
       title: "Qi-Wu-Zhang gap-closing planes in three parameters",
-      desc: "431 crossings with median plane distance 0.0195 against 0.0526 for static point-cloud continuation, and 9 of 9 exact lattice Chern checks.",
+      desc: "431 crossings evaluated via FHS Chern plaquettes with median plane distance 0.0134 against 0.0540 for static point-cloud continuation (4.0x tighter), and 9 of 9 exact lattice Chern checks.",
       src: "./images/figures/fig_s_qwz_3d_surfaces.png"
     },
     {

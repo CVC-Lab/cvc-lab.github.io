@@ -121,7 +121,7 @@
         </div>
         <div class="plain-summary-item">
           <strong>Where earlier methods break</strong>
-          <p>Unoriented point-cloud methods bridge across narrow gaps ($65$&ndash;$753$ false links), single-seed continuation misses disconnected islands, and fixed-$Z$ quantum measurements miss sideways phase order ($41.7\%$ accuracy).</p>
+          <p>Unoriented point-cloud methods bridge across narrow gaps ($65$&ndash;$753$ false links), single-seed continuation misses disconnected islands, and fixed-$Z$ quantum measurements miss sideways phase order ($43.8\%$ accuracy).</p>
         </div>
         <div class="plain-summary-item">
           <strong>What Frontier achieves</strong>
@@ -426,7 +426,7 @@
                 <td>Fixed-angle quantum shots &amp; metric peaks</td>
                 <td>Repeated quantum state preparations</td>
                 <td>Blind to phases along other axes; fires false alarms at open avoided crossings</td>
-                <td>41.7% fixed-$Z$ sign accuracy vs. 100% with adaptive angles</td>
+                <td>43.8% fixed-$Z$ sign accuracy vs. 100% with adaptive angles</td>
               </tr>
             </tbody>
           </table>
@@ -440,7 +440,7 @@
         <span class="chapter-eyebrow">High-Dimensional Systems</span>
         <h2>Uncovering low-dimensional boundaries inside fifty parameters</h2>
         <p>
-          Grid-based sampling becomes intractable across 10, 32, or 50 parameters, yet physical transitions often vary primarily along a few combined directions. Frontier estimates those active directions from local pilot gradients and runs continuation inside the projected active subspace, reducing median boundary error $20\times$ relative to full-space sampling at $d = 10$ while degrading gracefully under orthogonal curvature up to $d = 50$.
+          Grid-based sampling becomes intractable across 10, 32, or 50 parameters, yet physical transitions often vary primarily along a few combined directions. Frontier estimates those active directions from local pilot gradients and runs continuation inside the projected active subspace, reducing median boundary error $24.7\times$ relative to full-space sampling at $d = 10$ while degrading gracefully under orthogonal curvature up to $d = 50$.
         </p>
       </div>
 
@@ -546,7 +546,7 @@
             <canvas id="lab5-bloch-canvas" class="lab-canvas tall canvas-orbit" width="580" height="400" aria-label="Bloch sphere showing the ground state"></canvas>
             <div class="viewport-foot">
               <span id="lab5-bloch-readout">At &lambda; = 0 and &Delta; = 0.10 the ground state sits on the equator</span>
-              <span>6-qubit chain: 100% accuracy (adaptive) vs. 41.7% (fixed $Z$)</span>
+              <span>6-qubit chain: 100% accuracy (adaptive) vs. 43.8% (fixed $Z$)</span>
             </div>
           </div>
 
@@ -567,7 +567,7 @@
       <div class="essay-prose" id="lab6">
         <h3>Intersecting 3D quantum planes and real 156-qubit IBM Heron chip measurements</h3>
         <p>
-          In the three-parameter Qi&ndash;Wu&ndash;Zhang topological insulator, band topology changes whenever parameters cross any of four diagonal planes in 3D. Frontier pinpoints 431 plane crossings $2.7\times$ more accurately than static point-cloud continuation while certifying all $9/9$ lattice Chern chambers, shown alongside superconducting measurements from IBM Kingston and IBM Fez (Figure&nbsp;6).
+          In the three-parameter Qi&ndash;Wu&ndash;Zhang topological insulator, band topology changes whenever parameters cross any of four diagonal planes in 3D. Frontier pinpoints 431 plane crossings $4.0\times$ more accurately than static point-cloud continuation while certifying all $9/9$ lattice Chern chambers, shown alongside superconducting measurements from IBM Kingston and IBM Fez (Figure&nbsp;6).
         </p>
       </div>
 
@@ -607,7 +607,7 @@
             </div>
             <canvas id="lab6-qwz-canvas" class="lab-canvas tall canvas-orbit" width="580" height="400" aria-label="Four gap-closing planes of the Qi-Wu-Zhang model with the crossings found"></canvas>
             <div class="viewport-foot">
-              <span id="lab6-cloud-foot">431 Frontier crossings, median plane error 0.0195</span>
+              <span id="lab6-cloud-foot">431 Frontier crossings, median plane error 0.0134 (4.0&times; tighter than static clouds)</span>
               <span>All 9/9 topological zones certified</span>
             </div>
           </div>
@@ -649,7 +649,7 @@
             <canvas id="measure-canvas" class="lab-canvas canvas-chart" width="1160" height="300" aria-label="Sign accuracy and mean absolute error for five measurement strategies"></canvas>
             <div class="viewport-foot">
               <span>Higher accuracy bar &amp; lower error bar = better use of quantum shots</span>
-              <span>Tested across 12 held-out settings per model</span>
+              <span>Tested across 32 paired seeds per model</span>
             </div>
           </div>
         </div>
@@ -691,7 +691,7 @@
             <span class="toolbar-label">Test case:</span>
             <div class="pill-group" role="tablist" aria-label="Topology benchmark">
               <button type="button" class="pill-btn accent active" data-topo-scenario="narrow_gap">Narrow ring gap</button>
-              <button type="button" class="pill-btn accent" data-topo-scenario="quantum_spt">Quantum 3-loop map</button>
+              <button type="button" class="pill-btn accent" data-topo-scenario="quantum_spt">Physical 6Q Cluster-Ising SPT loop</button>
               <button type="button" class="pill-btn accent" data-topo-scenario="zigzag_lorenz">Filtering slow transients</button>
             </div>
           </div>
@@ -782,7 +782,7 @@
       <div class="essay-prose" id="modes">
         <h3>Combining cheap scans and high-accuracy checks under one shared budget</h3>
         <p>
-          When both fast approximate probes and slower exact simulations or quantum circuits are available, our cost-aware scheduler picks whichever step reduces boundary uncertainty most per unit cost, transferring cleanly to new physical systems without retraining (Figure&nbsp;8).
+          When both fast approximate probes and slower exact simulations or quantum circuits are available, our cost-aware scheduler picks whichever step reduces boundary uncertainty most per unit cost, transferring across unseen physical families both frozen zero-shot and under warm-prior online MAP adaptation (Figure&nbsp;8).
         </p>
       </div>
 
@@ -813,15 +813,15 @@
             </div>
             <canvas id="paradigm-hybrid" class="lab-canvas canvas-chart" width="1160" height="340" aria-label="Comparison of sampling policies"></canvas>
             <div class="viewport-foot">
-              <span id="hy-foot-left">640 runs across budgets from 24 to 88 cost units</span>
-              <span id="hy-foot-right">Transfers to held-out physics families with zero retraining</span>
+              <span id="hy-foot-left">768 runs (6 policies) across budgets from 24 to 88 cost units</span>
+              <span id="hy-foot-right">Compares strict frozen zero-shot LOSO against warm-prior online MAP adaptation</span>
             </div>
           </div>
         </div>
       </figure>
 
       <details class="deep-dive-drawer">
-        <summary>Cost break-even for coherent edge search across 144 operating regimes</summary>
+        <summary>Cost break-even for coherent edge search across 180 operating regimes</summary>
         <div class="figure-toolbar">
           <label class="slider-control">
             <span>Rare border share $p$</span>
@@ -854,7 +854,7 @@
             <canvas id="paradigm-breakeven" class="lab-canvas canvas-chart" width="580" height="340" aria-label="Expected cost of classical screening and coherent search for the selected setting"></canvas>
             <div class="viewport-foot">
               <span id="be-readout">cost ratio quantum / classical = 0.23</span>
-              <span id="be-summary">144 modeled settings; lower cost in 97.9% of rare cases</span>
+              <span id="be-summary">180 modeled settings (C_Grover/C_cl &ge; 1); lower cost in 36.1% overall (46.7% ideal)</span>
             </div>
           </div>
           <div class="viewport-card">
@@ -865,7 +865,7 @@
             <canvas id="paradigm-heron" class="lab-canvas canvas-chart" width="580" height="340" aria-label="Marked-edge probability on two IBM Heron processors after zero, one and two Grover steps"></canvas>
             <div class="viewport-foot">
               <span>Measured probability of catching the marked crossing edge</span>
-              <span>Hardware gate noise damps deeper steps</span>
+              <span>Ideal unitary return near 0.25 at k = 2; gate noise damps the k = 1 peak</span>
             </div>
           </div>
         </div>

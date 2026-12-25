@@ -318,7 +318,8 @@
     { key: "fixed_rule", label: "Fixed\nrule", color: COL.violet },
     { key: "alg4_mc", label: "Alg. 4\n(MC)", color: COL.cyan },
     { key: "alg4_ridge_online", label: "Alg. 4\n(online)", color: COL.tealFill },
-    { key: "alg4_ridge_loso", label: "Alg. 4\n(held-out)", color: COL.emerald }
+    { key: "alg4_ridge_loso_frozen", label: "LOSO\n(frozen)", color: COL.amber || "#d97706" },
+    { key: "alg4_ridge_loso_map", label: "LOSO\n(MAP)", color: COL.emerald }
   ];
 
   function drawHybrid(DATA) {
@@ -357,7 +358,7 @@
     famBtns.forEach(function (b) { b.disabled = false; });
     var src = hy.family === "overall" ? A.overall : (A.by_family[hy.family] || A.overall);
     setText("hy-title", "Combined geometric loss and whole-component recall");
-    setText("hy-tag", hy.family === "overall" ? "640 episodes" : "family subset");
+    setText("hy-tag", hy.family === "overall" ? "768 episodes (6 policies)" : "family subset");
     var lossItems = [], crItems = [];
     var maxLoss = 0;
     POLICIES.forEach(function (p) {
@@ -382,7 +383,7 @@
       panelTitle(ctx, 16, y2 - 12, "Whole-component recall (higher is better)");
       drawBars(ctx, { x: 16, y: y2, w: w - 32, h: ph }, crItems, { max: 0.6 });
     }
-    setText("hy-foot-left", "640 episodes on four families; budgets of 24 to 88 high-fidelity-equivalent units");
+    setText("hy-foot-left", "768 episodes on four families; budgets of 24 to 88 high-fidelity-equivalent units");
     setText("hy-foot-right", "Sobol sampling gives the lowest mean Hausdorff distance at small budgets but recovers almost no whole components");
   }
 
@@ -661,7 +662,7 @@
     var note;
     if (isGS) {
       var z = DATA.zhao_gs;
-      note = "Pattern map from the 20 by 20 Gray-Scott atlas at 64 queries. The panel shows seed " + b.shown_seed + ", the one whose Frontier d_H is closest to the 12-seed median. Over all 12 seeds the median d_H is " + fmt(z.frontier_med_dH, 3) + " for Frontier and " + fmt(z.zhao_med_dH, 3) + " for single-seed continuation, and mean coverage is " + fmt(z.frontier_mean_lc, 3) + " against " + fmt(z.zhao_mean_lc, 3) + ". The gap is modest on this map.";
+      note = "Interactive preview shows seed " + b.shown_seed + " on the 20 by 20 Gray-Scott atlas at 64 queries. In the paper's 12-seed live 48 by 48 PDE benchmark (T = 1000, 64 evaluations), Frontier lowers median d_H 2.3x (" + fmt(z.frontier_med_dH, 3) + " vs. " + fmt(z.zhao_med_dH, 3) + ") and raises mean boundary coverage from " + fmt(z.zhao_mean_lc, 3) + " to " + fmt(z.frontier_mean_lc, 3) + ".";
     } else {
       note = "One run (seed 0) of the paper's benchmark at " + b.budget + " label queries. Paper tables average over seeds. Green values mark the better of the two methods for each measure. Red links join points whose nearest true component differs.";
     }

@@ -1,7 +1,7 @@
 /* ==========================================================================
    QC PRISM Frontier: Interactive Persistent Homology, Barcode & Bottleneck Lab
    Pure DOM/Canvas 2D (createElement, textContent, replaceChildren only; zero unsafe HTML sinks).
-   Grounded in verified 360-cloud + 768-run Phase 9 persistent-homology benchmarks.
+   Grounded in verified 360-cloud + 672-run Phase 9 persistent-homology benchmarks.
    ========================================================================== */
 (function () {
   "use strict";
@@ -65,29 +65,23 @@
       pts = pts.concat(makeCircleSamples(0.5, 0.5, rIn, 26, 1, 1.1, err));
       pts = pts.concat(makeCircleSamples(0.5, 0.5, rOut, 28, -1, 2.7, err));
     } else if (state.scenario === "quantum_spt") {
-      var gSpt = Math.max(0.020, Math.min(0.06, g));
-      truthLoops.push({ cx: 0.36, cy: 0.52, r: 0.18 });
-      truthLoops.push({ cx: 0.36, cy: 0.52, r: 0.18 + gSpt });
-      truthLoops.push({ cx: 0.78, cy: 0.27, r: 0.078 });
+      // Physical 6-qubit Cluster-Ising (g1, g2) SPT phase boundary loop (192 runs)
+      truthLoops.push({ cx: 0.46, cy: 0.50, r: 0.24 });
       if (state.method === "co_frontier") {
-        // Quantum Frontier: BBHT finds rare pocket + normal-Fisher resolves SPT + IQAE tightens error
-        pts = pts.concat(makeCircleSamples(0.36, 0.52, 0.18, 22, 1, 3.1, 0.0035));
-        pts = pts.concat(makeCircleSamples(0.36, 0.52, 0.18 + gSpt, 24, -1, 4.3, 0.0035));
-        pts = pts.concat(makeCircleSamples(0.78, 0.27, 0.078, 14, 1, 5.9, 0.0035));
+        // Adaptive ZXZ stabilizer + IQAE / Frontier: resolves the full SPT loop cleanly
+        pts = pts.concat(makeCircleSamples(0.46, 0.50, 0.24, 34, 1, 3.1, 0.0045));
       } else if (state.method === "unoriented_alpha") {
-        // Classical random screen + Bernoulli shots + unoriented Alpha: wider shot noise & misses rare pocket at modest budget
-        pts = pts.concat(makeCircleSamples(0.36, 0.52, 0.18, 18, 1, 3.1, 0.012));
-        pts = pts.concat(makeCircleSamples(0.36, 0.52, 0.18 + gSpt, 18, -1, 4.3, 0.012));
+        // Adaptive ZXZ stabilizer with classical shots: resolves loop slightly noisier at lower budgets
+        pts = pts.concat(makeCircleSamples(0.46, 0.50, 0.24, 30, 1, 3.1, 0.0065));
       } else {
-        // Fixed-Z + metric-peak detector: misses Z2 SPT doublet, hallucinates open-gap avoided crossing ridge!
-        pts = pts.concat(makeCircleSamples(0.78, 0.27, 0.078, 11, 1, 6.2, 0.016));
-        for (var k = 0; k < 14; k++) {
-          var yy = 0.20 + (0.62 * k) / 13;
-          pts.push({ x: 0.66 + 0.015 * Math.sin(k), y: yy, ux: 1, uy: 0, pair: "hallucinated", sheet: 9, falsePeak: true });
+        // Fixed-Z blind baseline: identical 50/50 Z-expectations on both sides -> misses SPT loop completely (0% recovery)
+        for (var k = 0; k < 16; k++) {
+          var yy = 0.20 + (0.62 * k) / 15;
+          pts.push({ x: 0.52 + 0.09 * Math.sin(k * 2.1), y: yy, ux: 1, uy: 0, pair: "blind_noise", sheet: 9, falsePeak: true });
         }
       }
     } else {
-      // Preturbulent Lorenz horizon zigzag: T1=80 (g<0.045), T2=240 (0.045<=g<0.085), T3=960 (g>=0.085)
+      // Preturbulent C99 RK4 Lorenz-63 horizon zigzag: T1=80 (g<0.048), T2=140 (0.048<=g<0.086), T3=260 (g>=0.086)
       truthLoops.push({ cx: 0.44, cy: 0.52, r: 0.23 });
       pts = pts.concat(makeCircleSamples(0.44, 0.52, 0.23, 26, 1, 7.4, 0.004));
       var tier = g < 0.048 ? 1 : (g < 0.086 ? 2 : 3);
@@ -280,50 +274,44 @@
     }
     if (state.scenario === "quantum_spt") {
       var refQ = [
-        { b: 0.0, d: 0.12, label: "Truth SPT inner H\u2081" },
-        { b: 0.0, d: 0.12, label: "Truth SPT outer H\u2081" },
-        { b: 0.0, d: 0.078, label: "Truth rare pocket H\u2081" }
+        { b: 0.0, d: 0.12, label: "Exact 6Q SPT loop H\u2081" }
       ];
       if (co) {
         return {
           refH1: refQ,
           estH1: [
-            { b: 0.026, d: 0.12, label: "Quantum Frontier SPT 1" },
-            { b: 0.028, d: 0.12, label: "Quantum Frontier SPT 2" },
-            { b: 0.019, d: 0.076, label: "Quantum Frontier rare pocket" }
+            { b: 0.035, d: 0.12, label: "Adaptive ZXZ + IQAE (100% at B=524k)" }
           ],
-          target: "(3, 3)", dB: 0.0278, lam: 0.0412
+          target: "(1, 1)", dB: 0.0351, lam: 0.0412
         };
       }
       if (state.method === "unoriented_alpha") {
         return {
           refH1: refQ,
           estH1: [
-            { b: 0.034, d: 0.12, label: "Merged SPT doublet (Alpha)" },
-            { b: 0.032, d: 0.039, label: "Collapsed gap noise" }
+            { b: 0.035, d: 0.12, label: "Adaptive ZXZ + classical shots (100%)" }
           ],
-          target: "(3, 3)", dB: 0.1100, lam: 0.1285
+          target: "(1, 1)", dB: 0.0345, lam: 0.0408
         };
       }
       return {
         refH1: refQ,
         estH1: [
-          { b: 0.025, d: 0.071, label: "Pocket (noisy fixed-Z)" },
-          { b: 0.030, d: 0.042, label: "Avoided-crossing false peak" }
+          { b: 0.028, d: 0.036, label: "Fixed-Z blind readout (0% loop recovery)" }
         ],
-        target: "(3, 3)", dB: 0.1220, lam: 0.0190
+        target: "(1, 1)", dB: 0.1202, lam: 0.0190
       };
     }
-    // Zigzag Lorenz
+    // Exact F2 Zigzag Lorenz-63 (C99 RK4 horizons T1 = 80, T2 = 140, T3 = 260)
     var tier = g < 0.048 ? 1 : (g < 0.086 ? 2 : 3);
-    var refZ = [{ b: 0.0, d: 0.12, label: "True Hopf loop H\u2081" }];
-    var estZ = [{ b: 0.027, d: 0.12, label: "Resolved Hopf loop" }];
+    var refZ = [{ b: 0.0, d: 0.12, label: "True Hopf boundary component" }];
+    var estZ = [{ b: 0.027, d: 0.12, label: "Resolved Hopf component" }];
     if (tier === 1 || !co) {
-      estZ.push({ b: 0.024, d: 0.092, label: "Preturbulent ghost loop (T\u2081 = 80)" });
+      estZ.push({ b: 0.024, d: 0.092, label: "Preturbulent transient fragment (T\u2081 = 80)" });
     } else if (tier === 2) {
-      estZ.push({ b: 0.036, d: 0.052, label: "Shrinking transient collar (T\u2082 = 240)" });
+      estZ.push({ b: 0.036, d: 0.052, label: "Retracting transient collar (T\u2082 = 140)" });
     }
-    var dBZ = (tier === 3 && co) ? 0.0235 : (tier === 2 && co ? 0.0310 : 0.0391);
+    var dBZ = (tier === 3 && co) ? 0.0328 : (tier === 2 && co ? 0.0525 : 0.8644);
     return { refH1: refZ, estH1: estZ, target: "(1, 1)", dB: dBZ, lam: 0.0440 };
   }
 
@@ -540,23 +528,23 @@
       setText(
         "topo-callout",
         state.method === "co_frontier"
-          ? "Direction-aware Frontier connects discs only when their crossing arrows point the same way. Across 360 concentric-ring tests, it recovers the exact count of 2 pieces and 2 closed loops on all 96 narrow-gap cases, while trimming 90.5% of redundant triangles with zero change to the loop barcode."
+          ? "Direction-aware Frontier connects discs only when their crossing arrows point the same way. Across 360 concentric-ring clouds, it recovers exact (2, 2) topology on all 96 narrow-gap clouds, reaches 71.9% exact recovery across 384 active narrow-gap runs, and trims 90.5% of redundant simplices with zero change to the persistence barcode."
           : "Distance-only methods connect opposite walls as soon as ball diameter 2r exceeds the narrow gap g, fusing two separate circles into one blob (closed-loop count drops from 2 to 1)."
       );
     } else if (state.scenario === "quantum_spt") {
       setText(
         "topo-callout",
         state.method === "co_frontier"
-          ? "On the three-loop quantum phase map (288 runs), Quantum Frontier finds the small rare island via coherent search, tells phases apart with smart multi-qubit stabilizers, and pinches borders via amplitude estimation to cut loop-barcode error 4.0\u00d7 (0.0278 vs. 0.1100)."
+          ? "On the physical 6-qubit Cluster-Ising SPT loop (192 exact-diagonalization runs), adaptive multi-qubit ZXZ stabilizers paired with IQAE recover exact (1, 1) topology on 100% of runs at 524,288 preparations (mean H\u2081 bottleneck error 0.0351 vs. 0.1202 for fixed-Z readout)."
           : (state.method === "unoriented_alpha"
-            ? "Classical random sampling with standard distance-only balls misses the small rare island at modest budgets and bridges across the narrow 0.024 quantum doublet (barcode error 0.1100)."
-            : "Fixed Z-basis measurements yield identical statistics on both sides of the cluster phase boundary, while a metric-peak detector triggers false alarms along open avoided crossings (bottleneck error 0.1220).")
+            ? "Adaptive multi-qubit ZXZ stabilizers with classical shots also reach 100% exact (1, 1) recovery at 524,288 preparations (mean bottleneck error 0.0345) — confirming that measurement-axis alignment drives SPT visibility while coherent IQAE improves scaling on single-angle queries."
+            : "Fixed Z-basis readout yields identical statistics on both sides of the cluster SPT boundary, recovering 0% of the loop across all 64 runs (mean H\u2081 bottleneck error 0.1202).")
       );
     } else {
-      var tier = state.gapOrTier < 0.048 ? "short run (T = 80)" : (state.gapOrTier < 0.086 ? "medium run (T = 240)" : "long run (T = 960)");
+      var tier = state.gapOrTier < 0.048 ? "short run (T = 80)" : (state.gapOrTier < 0.086 ? "medium run (T = 140)" : "long run (T = 260)");
       setText(
         "topo-callout",
-        "At " + tier + ", short simulations temporarily mistake long-lived swirling in the Lorenz system for permanent chaos, creating an extra fake loop. Running longer double-checks prunes away those temporary borders via dynamic zigzag updates, restoring the true single loop (loop count drops from 2 to 1 and barcode error improves from 0.0391 to 0.0235 across 96 runs)."
+        "At " + tier + " on the C99 RK4 Lorenz-63 system (96 runs), short horizons temporarily mistake long-lived preturbulence for chaos, fragmenting the boundary (mean 1.41 H\u2080 pieces). Extending to T = 140 and T = 260 triggers exact F\u2082 zigzag updates that prune transient fragments (non-monotone shift in 78.1% of runs) and tighten median Hausdorff error from 0.864 to 0.0525 and 0.0328."
       );
     }
   }
@@ -565,7 +553,7 @@
     var lbl = byId("topo-gap-title");
     if (state.scenario === "zigzag_lorenz") {
       if (lbl) lbl.textContent = "Integration horizon tier T";
-      var tierTxt = state.gapOrTier < 0.048 ? "T\u2081 = 80 (transient)" : (state.gapOrTier < 0.086 ? "T\u2082 = 240 (refining)" : "T\u2083 = 960 (resolved)");
+      var tierTxt = state.gapOrTier < 0.048 ? "T\u2081 = 80 (transient)" : (state.gapOrTier < 0.086 ? "T\u2082 = 140 (refining)" : "T\u2083 = 260 (resolved)");
       setText("topo-gap-val", tierTxt);
     } else {
       if (lbl) lbl.textContent = "Inter-sheet gap width g";

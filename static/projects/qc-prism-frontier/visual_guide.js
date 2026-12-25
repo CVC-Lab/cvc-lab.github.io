@@ -196,7 +196,7 @@
       stageMode: "chern",
       title: "Intersecting gap-closing planes in the 3D Qi-Wu-Zhang model",
       hover: "Four diagonal planes divide three-dimensional crystal parameter space into topological phases carrying Chern numbers +1, -1, and 0.",
-      plain: "In the three-parameter Qi-Wu-Zhang topological insulator, the spectral energy gap closes along four intersecting planes. Crossing any plane alters the material's integer Chern invariant. Frontier localizes crossings along all four planes 2.7x more accurately than static point-cloud continuation, and closed Berry plaquette loops certify the topological phase on superconducting hardware.",
+      plain: "In the three-parameter Qi-Wu-Zhang topological insulator, the spectral energy gap closes along four intersecting planes. Crossing any plane alters the material's integer Chern invariant. Frontier localizes crossings along all four planes 4.0x more accurately than static point-cloud continuation, and closed Berry plaquette loops certify the topological phase on superconducting hardware.",
       pins: [
         { x: 0.38, y: 0.42, title: "Four gap-closing planes", desc: "These intersecting planes partition the three-parameter crystal domain into chambers with distinct integer Chern numbers." },
         { x: 0.62, y: 0.54, title: "Localized Frontier crossings", desc: "Teal points mark bisected transitions accumulated along the planes without relying on dense volumetric grids." },
@@ -260,17 +260,17 @@
     "frontier-highd": {
       title: "Active-subspace projection in 10 to 50 ambient dimensions",
       hover: "Left: a transition sheet rotated across many coordinates with local gradient arrows spanning its active plane. Right: projected error across 10, 32, and 50 dimensions.",
-      plain: "Grids become intractable in tens of parameters, yet physical transitions often vary primarily along a low-dimensional active subspace of combined parameter directions. Frontier estimates this active plane from pilot score gradients and runs continuation inside the projected coordinates, achieving 20x lower error than full-space Sobol sampling at d = 10 while degrading gracefully as perpendicular nonlinearities increase up to d = 50.",
+      plain: "Grids become intractable in tens of parameters, yet physical transitions often vary primarily along a low-dimensional active subspace of combined parameter directions. Frontier estimates this active plane from pilot score gradients and runs continuation inside the projected coordinates, achieving 24.7x lower error than full-space Sobol sampling at d = 10 while degrading gracefully as perpendicular nonlinearities increase up to d = 50.",
       pins: [
         { x: 0.26, y: 0.50, title: "Rotated sheet and gradient vectors", desc: "Even when a transition sheet is tilted obliquely across dozens of ambient axes, orange local gradient arrows lie within the hidden 2D active plane." },
         { x: 0.74, y: 0.36, title: "Error across 10, 32, and 50 dimensions", desc: "Curves track median projected Hausdorff distance as rank-1 orthogonal perturbation strength increases." },
-        { x: 0.72, y: 0.72, title: "Graceful perturbation response", desc: "At zero orthogonal perturbation, active-subspace projection reaches 0.0116 error versus 0.2369 for unprojected Sobol sampling, then degrades smoothly as nuisance curvature grows." }
+        { x: 0.72, y: 0.72, title: "Graceful perturbation response", desc: "At zero orthogonal perturbation, active-subspace projection reaches 0.0100 error versus 0.2471 for unprojected Sobol sampling, then degrades smoothly as nuisance curvature grows." }
       ]
     },
     "frontier-bloch": {
       title: "Quantum Bloch sphere: adaptive measurement angles and metric regulation",
       hover: "Left: ground-state vector on the 3D Bloch sphere. Right: spectral energy gap stacked above the Fubini-Study quantum metric peak.",
-      plain: "Measuring a quantum state along a fixed basis can be completely blind to a transition: two opposite equatorial states produce identical 50/50 statistics under a fixed North-South Z measurement. Quantum Frontier selects measurement axes that maximize Fisher distinguishability along the bracket (reaching 100% sign accuracy versus 41.7% for fixed Z). Meanwhile, near an avoided crossing the state rotates rapidly and creates a sharp Fubini-Study metric peak even though the gap never closes; Frontier uses that peak strictly to regulate continuation step size, avoiding false transition claims.",
+      plain: "Measuring a quantum state along a fixed basis can be completely blind to a transition: two opposite equatorial states produce identical 50/50 statistics under a fixed North-South Z measurement. Quantum Frontier selects measurement axes that maximize Fisher distinguishability along the bracket (reaching 100% sign accuracy versus 43.8% for fixed Z). Meanwhile, near an avoided crossing the state rotates rapidly and creates a sharp Fubini-Study metric peak even though the gap never closes; Frontier uses that peak strictly to regulate continuation step size, avoiding false transition claims.",
       pins: [
         { x: 0.25, y: 0.48, title: "Ground state on the Bloch sphere", desc: "As detuning sweeps across zero, the blue ground-state vector rotates smoothly across the equator when coupling Delta > 0 and jumps discontinuously only when Delta = 0." },
         { x: 0.74, y: 0.28, title: "Spectral energy gap", desc: "A genuine quantum phase transition occurs only when the gap between ground and excited states closes to zero." },
@@ -280,7 +280,7 @@
     "frontier-heron": {
       title: "3D Qi-Wu-Zhang phase planes and 156-qubit IBM Heron experiments",
       hover: "Left: 431 Frontier crossings localized across four intersecting 3D topological planes. Right: readout-mitigated results from 150 circuits on IBM Kingston and IBM Fez.",
-      plain: "The left panel reconstructs four intersecting gap-closing planes in the three-parameter Qi-Wu-Zhang Chern insulator, where Frontier achieves 2.7x lower plane distance error than static point-cloud continuation while certifying all 9/9 lattice Chern chambers. The right panel reports real superconducting measurements across 150 circuits (243,712 total shots) executed on 156-qubit IBM Kingston and IBM Fez processors.",
+      plain: "The left panel reconstructs four intersecting gap-closing planes in the three-parameter Qi-Wu-Zhang Chern insulator, where Frontier achieves 4.0x lower plane distance error than static point-cloud continuation while certifying all 9/9 lattice Chern chambers. The right panel reports real superconducting measurements across 150 circuits (243,712 total shots) executed on 156-qubit IBM Kingston and IBM Fez processors.",
       pins: [
         { x: 0.25, y: 0.48, title: "Intersecting 3D topological planes", desc: "Four diagonal gap-closing surfaces partition (m, tx, ty) into topological phases with Chern invariants +1, -1, and 0." },
         { x: 0.74, y: 0.26, title: "Contiguous physical qubit chain", desc: "Zero-SWAP linear qubit layouts paired with XY4 dynamical decoupling minimize two-qubit routing noise on the 156-qubit chips." },
@@ -290,9 +290,9 @@
     "frontier-measure": {
       title: "Quantum measurement strategies across matched shot budgets",
       hover: "Compares phase-sign accuracy and observable mean absolute error for five readout strategies at 128, 512, and 2,048 shots.",
-      plain: "Fixed Z-basis measurements cannot distinguish sideways symmetry-protected order in the 6-qubit Cluster-Ising chain (41.7% sign accuracy), and random Pauli shadows distribute shots thinly across irrelevant bases. Normal-projected Fisher selection concentrates measurements onto the optimal distinguishing stabilizer, reaching 100% sign accuracy by 512 shots with low estimation error.",
+      plain: "Fixed Z-basis measurements cannot distinguish sideways symmetry-protected order in the 6-qubit Cluster-Ising chain (43.8% sign accuracy across 32 seeds), and random Pauli shadows distribute shots thinly across irrelevant bases. Normal-projected Fisher selection concentrates measurements onto the optimal distinguishing stabilizer, reaching 100% sign accuracy by 512 shots with low estimation error.",
       pins: [
-        { x: 0.26, y: 0.52, title: "Phase-sign accuracy", desc: "Adaptive Fisher selection achieves 100% sign accuracy across 12 held-out settings where fixed-Z readout remains near random chance." },
+        { x: 0.26, y: 0.52, title: "Phase-sign accuracy", desc: "Adaptive Fisher selection achieves 100% sign accuracy across 32 held-out seeds where fixed-Z readout remains near random chance (43.8%)." },
         { x: 0.74, y: 0.52, title: "Observable estimation error", desc: "Mean absolute error shrinks steadily as shot counts increase from 128 to 2,048, with Fisher-selected measurements giving the tightest estimates." },
         { x: 0.50, y: 0.22, title: "Held-out evaluation protocol", desc: "Every measurement policy is scored on identical held-out parameter points under matched total shot budgets." }
       ]
@@ -300,7 +300,7 @@
     "frontier-topology": {
       title: "Co-oriented persistent homology across narrow corridors",
       hover: "Left: simplicial complex at filtration radius r keeping opposite walls separate. Right: H1 persistence barcode certifying exact loop counts.",
-      plain: "Standard Vietoris-Rips and Alpha complexes connect any boundary points closer than diameter 2r, immediately fusing two closely spaced loops into a single filled ring. Restricting edges to co-oriented crossings with agreeing normals preserves the true topology (two components, two closed loops) across all 96 narrow-gap clouds while GUDHI-style flag edge collapse removes 90.5% of redundant edges without altering the persistence diagram.",
+      plain: "Standard Vietoris-Rips and Alpha complexes connect any boundary points closer than diameter 2r, immediately fusing two closely spaced loops into a single filled ring. Restricting edges to co-oriented crossings with agreeing normals preserves the true topology (two components, two closed loops) across all 96 narrow-gap clouds while lossless flag edge collapse removes 90.5% of redundant edges without altering the exact F2 persistence diagram.",
       pins: [
         { x: 0.25, y: 0.48, title: "Co-oriented simplicial filtration", desc: "Teal edges and triangles link neighboring crossings along each wall cleanly, whereas unoriented distance balls introduce red cross-gap fusions." },
         { x: 0.74, y: 0.36, title: "H1 persistence barcode", desc: "Horizontal bars show the birth and death radii of detected loops. Long teal bars aligning with the gray reference bars confirm exact loop recovery." },
@@ -309,8 +309,8 @@
     },
     "frontier-hybrid": {
       title: "Cost-aware multifidelity scheduling across four physical families",
-      hover: "Compares our transfer-trained multifidelity controller against fixed-fidelity baselines across 640 discovery episodes.",
-      plain: "When cheap coarse evaluations coexist with expensive high-fidelity simulations or quantum circuits, Algorithm 4 ranks candidate actions by expected uncertainty reduction per unit cost. Fitted on three benchmark families, the policy transfers directly to an unseen fourth family without retraining, balancing low boundary error with high whole-component recall.",
+      hover: "Compares frozen zero-shot and warm-prior MAP multifidelity controllers against fixed-fidelity baselines across 768 discovery episodes.",
+      plain: "When cheap coarse evaluations coexist with expensive high-fidelity simulations or quantum circuits, Algorithm 4 ranks candidate actions by expected uncertainty reduction per unit cost. Fitted on three benchmark families, the strict frozen zero-shot policy beats Sobol overall while warm-prior online MAP adaptation recovers cross-family shift on the Kerr resonator and leads whole-component recall (0.371).",
       pins: [
         { x: 0.26, y: 0.52, title: "Combined geometric loss", desc: "This loss combines Hausdorff boundary accuracy with a penalty for missed disconnected components; shorter bars indicate stronger overall recovery." },
         { x: 0.50, y: 0.28, title: "Multifidelity controller (teal)", desc: "Allocates cheap evaluations to wide exploration and reserves costly checks strictly for narrow uncertain brackets." },
@@ -318,12 +318,12 @@
       ]
     },
     "frontier-breakeven": {
-      title: "Cost break-even for coherent edge search across 144 regimes",
+      title: "Cost break-even for coherent edge search across 180 regimes",
       hover: "Left: expected discovery cost for classical edge screening versus coherent quantum search. Right: 4-qubit Grover edge amplification measured on IBM Heron processors.",
-      plain: "When crossing edges on a rare disconnected island occupy a tiny fraction p of candidate segments, coherent amplitude amplification reduces expected discovery checks quadratically, provided state-preparation overhead and per-step noise remain controlled. Across 144 modeled regimes on the left, coherent search lowers total cost whenever rare fractions and overhead permit, complemented by real 4-qubit IBM Kingston and IBM Fez hardware amplification on the right.",
+      plain: "When crossing edges on a rare disconnected island occupy a tiny fraction p of candidate segments, coherent amplitude amplification reduces expected discovery checks quadratically, provided state-preparation overhead and per-step noise remain controlled. Across 180 modeled regimes on the left (36.1% overall quantum wins), coherent search lowers total cost whenever rare fractions and overhead permit, complemented by real 4-qubit IBM Kingston and IBM Fez hardware amplification on the right.",
       pins: [
         { x: 0.25, y: 0.50, title: "Modeled discovery cost ratio", desc: "Compares expected total cost of classical screening against noise-aware coherent search across rarity, setup cost, gate noise, and step cost ratio." },
-        { x: 0.74, y: 0.44, title: "IBM Heron 4-qubit edge amplification", desc: "One Grover iteration boosts marked-edge detection probability 2.47x on IBM Kingston and 2.04x on IBM Fez before deeper circuit noise damps step 2." },
+        { x: 0.74, y: 0.44, title: "IBM Heron 4-qubit edge amplification", desc: "One Grover iteration boosts marked-edge detection probability 2.47x on IBM Kingston and 2.04x on IBM Fez (damped below the ideal unitary peak by gate noise), while step k = 2 returns near 1/4 already under ideal unitary rotation sin\u00b2(5\u03c0/6) = 0.25." },
         { x: 0.74, y: 0.80, title: "Selective deployment boundary", desc: "Identifies the exact hardware-cost regimes where coherent search outperforms classical edge screening rather than assuming unconditional advantage." }
       ]
     },
@@ -517,7 +517,7 @@
       ]
     },
 
-    /* ---------- FRONTIER MANUSCRIPT FIGURES (26) + CONCEPT GUIDE (10) ---------- */
+    /* ---------- FRONTIER MANUSCRIPT FIGURES (27) + CONCEPT GUIDE (10) ---------- */
     "fig_intro_trilogy_ladder.png": {
       plain: "Panels A through C place all three stages of QC PRISM on the same parameter landscape. Search verifies a single rare parameter inside a target pocket (Panel A), Atlas splits the domain into boxes and retains isolated opposite-regime brackets (Panel B), and Frontier links co-oriented crossings into connected boundary charts while marking sparse gaps openly as open fronts (Panel C).",
       pins: [
@@ -533,15 +533,6 @@
         { x: 0.76, y: 0.28, title: "Panel B: Four integrated state-space orbits", desc: "Shows subthreshold response, 1:1 phase locking, quasiperiodic torus motion, and chaotic trajectories at markers 1 to 4." },
         { x: 0.26, y: 0.74, title: "Panel C: Close-up of a narrow locking ribbon", desc: "Opposite walls of the thin quasiperiodic tongue carry opposing signed crossing chords (u\u1d62 \u00b7 u\u2c7c < 0)." },
         { x: 0.76, y: 0.74, title: "Panel D: Co-oriented chart separation", desc: "Requiring aligned crossing chords keeps narrow walls separate (0.00 false links versus 98.1 for GP-Straddle at B = 2,048)." }
-      ]
-    },
-    "fig_intro_trilogy_progression.png": {
-      plain: "Panels A to C place all three QC PRISM stages side by side, advancing from a single verified target (Search), to adaptive boxes and witness brackets (Atlas), to connected oriented boundary charts with explicit open fronts (Frontier). Panels D and E link the driven FitzHugh-Nagumo parameter map to its state-space orbits, and Panel F shows how signed crossing normals prevent false cross-gap links (0 versus 98.1 for GP-Straddle at B = 2,048).",
-      pins: [
-        { x: 0.18, y: 0.25, title: "Panel A: Stage 1 (Search)", desc: "Locates a single verified rare-regime setting inside a candidate library." },
-        { x: 0.50, y: 0.25, title: "Panel B: Stage 2 (Atlas)", desc: "Partitions parameter space into boxes and retains isolated opposite-regime witness brackets." },
-        { x: 0.82, y: 0.25, title: "Panel C: Stage 3 (Frontier)", desc: "Assembles co-oriented boundary charts, detects disconnected islands, and reports unresolved arcs as open fronts." },
-        { x: 0.82, y: 0.74, title: "Panel F: Co-oriented chart separation", desc: "Signed normal compatibility eliminates cross-gap bridging on narrow corridors (0 incorrect links versus 98.1 for GP-Straddle at B = 2,048)." }
       ]
     },
     "physical_loci.png": {
@@ -589,17 +580,17 @@
       ]
     },
     "fig_c4_3d_and_highd.png": {
-      plain: "When a two-dimensional boundary is embedded inside rotated high-dimensional spaces up to d = 32, active-subspace projection from pilot gradients cuts projected Hausdorff error 20x relative to unprojected Sobol sampling at d = 10 (0.0116 versus 0.2369, Panel A), maintains 100% boundary precision under random rotations at d = 32 (Panel B), and accurately recovers the hidden active plane (Panel C).",
+      plain: "When a two-dimensional boundary is embedded inside rotated high-dimensional spaces up to d = 32, active-subspace projection from pilot gradients cuts projected Hausdorff error 24.7x relative to unprojected Sobol sampling at d = 10 (0.0100 versus 0.2471, Panel A), maintains near-unit boundary precision under random rotations (1.000 at d = 10 and 0.999 at d = 32, Panel B), and accurately recovers the hidden active plane (Panel C).",
       pins: [
         { x: 0.26, y: 0.28, title: "Panel A: Projected Hausdorff error", desc: "Gradient-covariance projection tracks the oracle subspace closely while unprojected sampling degrades rapidly with ambient dimension d." },
-        { x: 0.74, y: 0.28, title: "Panel B: Precision under Haar rotations", desc: "Confirmed bisected crossings maintain 100% precision up to d = 32 regardless of coordinate rotation." },
-        { x: 0.50, y: 0.74, title: "Panel C: Active-subspace estimation error", desc: "Gradient covariance isolates the hidden 2D active plane far more accurately than finite-difference or chord-PCA estimates." }
+        { x: 0.74, y: 0.28, title: "Panel B: Precision under Haar rotations", desc: "Confirmed bisected crossings maintain 1.000 precision at d = 10 and 0.999 at d = 32 regardless of coordinate rotation." },
+        { x: 0.50, y: 0.74, title: "Panel C: Active-subspace estimation error", desc: "Gradient covariance isolates the hidden 2D active plane far more accurately than random-projection or chord-PCA estimates." }
       ]
     },
     "fig_q1_bloch_qgt_iqae.png": {
-      plain: "Core Quantum Frontier subroutines scale cleanly near sharp transitions. Panel A shows iterative quantum amplitude estimation (IQAE, slope -1) requiring 62x fewer state preparations than classical shot averaging (slope -2) at precision 0.0025. Panel B shows metric-regulated continuation maintaining minimum state overlap at 0.936 versus 0.694 for uniform stepping at Delta = 0.02, and Panel C benchmarks finite-difference metric error.",
+      plain: "Core Quantum Frontier subroutines scale cleanly near sharp transitions. Panel A shows iterative quantum amplitude estimation (IQAE, log-log slope -1.044) attaining 100% tolerance coverage with 34x fewer state preparations than classical shot averaging (slope -1.990) at precision 0.0025. Panel B shows metric-regulated continuation maintaining minimum state overlap at 0.936 versus 0.694 for uniform stepping at Delta = 0.02, and Panel C benchmarks finite-difference metric error.",
       pins: [
-        { x: 0.26, y: 0.28, title: "Panel A: Coherent IQAE query scaling", desc: "Amplitude estimation scales as 1 / \u03b5 rather than 1 / \u03b5\u00b2, yielding a 62x preparation savings at \u03b5 = 0.0025." },
+        { x: 0.26, y: 0.28, title: "Panel A: Coherent IQAE query scaling", desc: "Amplitude estimation scales near 1 / \u03b5 (slope -1.044) rather than 1 / \u03b5\u00b2 (-1.990), yielding a 34x preparation savings at \u03b5 = 0.0025 with 100% tolerance attainment." },
         { x: 0.74, y: 0.28, title: "Panel B: Metric-regulated step fidelity", desc: "Shortening steps across high-curvature avoided crossings keeps adjacent state overlap above 0.936 down to Delta = 0.02." },
         { x: 0.50, y: 0.74, title: "Panel C: Quantum metric estimation error", desc: "Compares finite-difference Fubini-Study metric accuracy under standard shot sampling versus coherent amplitude estimation." }
       ]
@@ -622,11 +613,11 @@
       ]
     },
     "fig_h1_alg1_ablations_alg4_loso.png": {
-      plain: "Component ablations and leave-one-system-out transfer tests validate Algorithms 1 and 4. Removing tangent continuation raises mean Hausdorff error 2.9x (Panel A), our cost-aware multifidelity scheduler outperforms single-fidelity and fixed baselines (Panel B), and policies trained on three physical families generalize cleanly to the unseen fourth family without retraining (Panel C).",
+      plain: "Component ablations and leave-one-system-out transfer tests validate Algorithms 1 and 4 across 768 multifidelity episodes. Removing tangent continuation raises mean Hausdorff error 2.9x (Panel A), Algorithm 4 improves combined geometric and component-recall loss over single-fidelity Sobol (Panel B), and comparing strict frozen zero-shot transfer against warm-prior online MAP adaptation shows how light online updating recovers cross-family shift on the Kerr resonator while leading component recall at 0.371 (Panel C).",
       pins: [
         { x: 0.26, y: 0.28, title: "Panel A: Algorithm 1 ablations", desc: "Disabling tangent continuation increases mean boundary error from 0.029 to 0.084, confirming the central role of local curve-following." },
         { x: 0.74, y: 0.28, title: "Panel B: Multifidelity controller comparison", desc: "Algorithm 4 achieves the lowest combined geometric and component-recall loss across matched budgets." },
-        { x: 0.50, y: 0.74, title: "Panel C: Leave-one-system-out transfer", desc: "Zero-retraining transfer matches in-family scheduling across Planar, Bautin, Quantum Chern, and driven Kerr systems." }
+        { x: 0.50, y: 0.74, title: "Panel C: Strict frozen vs. warm-prior MAP LOSO transfer", desc: "Strict frozen zero-shot transfer beats Sobol overall while degrading on shifted Kerr optics; warm-prior online MAP adaptation restores Kerr performance and achieves 0.371 mean component recall." }
       ]
     },
     "fig_s_lorenz_and_antiparallel.png": {
@@ -693,16 +684,33 @@
       ]
     },
     "fig_quantum_classical_persistent_homology.png": {
-      plain: "Four experiments link Frontier reconstructions to GUDHI persistent homology across 768 runs. Active co-oriented filtration attains 71.3% exact narrow-gap recovery while lossless flag edge collapse trims 90.5% of edges with zero barcode shift (Panel A); Quantum Frontier cuts H\u2081 bottleneck error 4.0x on a three-loop quantum map (Panel B); persistent combinatorial Laplacians track spectral stability margins (Panel C); and dynamic zigzag updates prune spurious Lorenz transient loops (Panel D).",
+      plain: "Four experiments link Frontier reconstructions to exact F2 persistent homology across 672 runs. Active co-oriented filtration attains 71.9% exact narrow-gap recovery while lossless flag edge collapse trims 90.5% of edges with zero barcode shift (Panel A); exact-diagonalization 6-qubit Cluster-Ising runs recover the SPT loop on 100% of runs with adaptive ZXZ stabilizers versus 0% for fixed-Z readout (Panel B); persistent Hodge Laplacians match Betti counts exactly across all 192 spectral checks (Panel C); and exact F2 zigzag updates prune transient C99 RK4 Lorenz-63 fragments across T = 80, 140, and 260 (Panel D).",
       pins: [
-        { x: 0.26, y: 0.28, title: "Panel A: Active GUDHI filtration and edge collapse", desc: "Flag edge collapse simplifies the boundary complex by 90.5% while preserving the exact persistence diagram (zero bottleneck shift)." },
-        { x: 0.74, y: 0.28, title: "Panel B: Quantum persistent homology (288 runs)", desc: "Quantum Frontier reduces H\u2081 bottleneck distance to 0.0278 versus 0.1100 for classical shots with an unoriented Alpha complex." },
-        { x: 0.26, y: 0.74, title: "Panel C: Persistent combinatorial Laplacian", desc: "Harmonic zero modes match Betti numbers while the smallest positive eigenvalue quantifies structural stability." },
-        { x: 0.74, y: 0.74, title: "Panel D: Non-monotone zigzag pruning", desc: "As integration horizon extends from T = 80 to 960, overturned preturbulent brackets remove the temporary second loop (\u03b2\u2081 drops from 2 to 1)." }
+        { x: 0.26, y: 0.28, title: "Panel A: Active co-oriented filtration and edge collapse (384 runs)", desc: "Flag edge collapse simplifies the boundary complex by 90.5% while preserving the exact F2 persistence diagram (zero bottleneck shift) and 71.9% exact narrow-gap recovery." },
+        { x: 0.74, y: 0.28, title: "Panel B: Physical 6-qubit Cluster-Ising SPT loop (192 runs)", desc: "Adaptive ZXZ stabilizers reach 100% exact (1, 1) recovery at 524,288 preparations (d_B = 0.0351 IQAE / 0.0345 classical shots) versus 0% recovery (0.1202) for fixed-Z readout." },
+        { x: 0.26, y: 0.74, title: "Panel C: Persistent Hodge Laplacian", desc: "Harmonic zero modes match exact Betti numbers across all 192 checks while the smallest positive eigenvalue tracks structural stability." },
+        { x: 0.74, y: 0.74, title: "Panel D: Exact F2 Lorenz-63 zigzag pruning (96 runs)", desc: "Across C99 RK4 horizons T = 80, 140, and 260, overturned preturbulent brackets prune transient H\u2080 fragments (non-monotone shift in 78.1% of runs) and drop median d_H from 0.864 to 0.0328." }
+      ]
+    },
+    "fig_phase_space_instability.png": {
+      plain: "On a coupled two-mode Hamiltonian system undergoing Krein mode collision, complex-quartet instability develops inside the wedge |u| < 2c (Panel A). Guiding global edge discovery with a resonance-informed proposal mixed with a 25% uniform exploration floor lifts first-hit probability 4.9x at coupling c = 0.002 without losing global coverage (Panel B), while finite-horizon modal amplification quantifies how long trajectories take to reveal the instability strip (Panel C).",
+      pins: [
+        { x: 0.26, y: 0.26, title: "Panel A: Spectral instability wedge", desc: "Opposite-signature modes collide across |u| < 2c, opening a narrow linear instability corridor in parameter space." },
+        { x: 0.74, y: 0.26, title: "Panel B: Fixed-length physics-informed edge mixture", desc: "Combining resonance proximity with a uniform exploration floor (\u03b7 = 0.25) raises crossing discovery 4.9x at c = 0.002 while preserving worst-case coverage." },
+        { x: 0.50, y: 0.74, title: "Panel C: Modal amplification", desc: "Tracks the amplifiable fraction across integration horizons T = 50 to 3,200 to calibrate practical detection thresholds." }
+      ]
+    },
+    "fig_phase_space_response.png": {
+      plain: "Integrating the variational sensitivity equations alongside the forced Duffing oscillator defines a finite-time trajectory response metric G_T(x) that governs continuation stride automatically. Response-limited stepping keeps the perturbed orbit tight against the anchor trajectory (Panel A), closely matches variational predicted RMS against measured trajectory RMS (Panel B), slashes single-step overshoots from 118/128 (fixed cap) and 55/128 (fixed median) down to 5/128 across 128 directions (Panel C), and lowers closed-loop overshoot rate by 44.6% while raising rebracketing by 20.6% across 576 continuation runs (Panel D).",
+      pins: [
+        { x: 0.26, y: 0.26, title: "Panel A: Duffing phase portrait", desc: "Compares the anchor orbit against response-limited and fixed-median parameter steps in position-velocity phase space." },
+        { x: 0.74, y: 0.26, title: "Panel B: Variational prediction", desc: "Shows measured trajectory RMS closely tracking the linear variational prediction near the target threshold \u03b7 = 0.05." },
+        { x: 0.26, y: 0.74, title: "Panel C: 128 matched directions", desc: "Empirical CDF of 1-step trajectory RMS cuts overshoots from 118/128 (fixed cap) and 55/128 (fixed median) to 5/128." },
+        { x: 0.74, y: 0.74, title: "Panel D: Closed-loop continuation (576 runs)", desc: "Across four tolerances and two step caps, response-limited stepping cuts paired overshoot rate by 44.6% and boosts rebracketing by 20.6% over fixed-cap stepping." }
       ]
     },
     "fig_c3_gray_scott_pde.png": {
-      plain: "This figure studies pattern-forming transitions in the two-dimensional Gray-Scott reaction-diffusion PDE. Panel A maps uniform, spotted, and labyrinth-stripe morphologies across feed and kill rates (F, k). Panel B checks mesh and time-horizon convergence via spectral Wasserstein distance, and Panel C shows Algorithm 4 outperforming single-grid baselines at an equal budget of 32 high-fidelity equivalents.",
+      plain: "This figure studies pattern-forming transitions in the two-dimensional Gray-Scott reaction-diffusion PDE. Panel A maps uniform, spotted, and labyrinth-stripe morphologies across feed and kill rates (F, k). Panel B checks mesh and time-horizon convergence via spatial concentration-field Wasserstein distance, and Panel C shows Algorithm 4 outperforming single-grid baselines at an equal budget of 32 high-fidelity equivalents.",
       pins: [
         { x: 0.18, y: 0.54, title: "Panel A: Pattern morphology atlas", desc: "Maps boundaries separating homogeneous extinction, self-replicating Turing spots, and coral stripe regimes over (F, k)." },
         { x: 0.50, y: 0.54, title: "Panel B: Discretization convergence", desc: "Verifies consistency between coarse 64x64 screens and fine 128x128 PDE solutions across integration horizons." },
@@ -727,19 +735,19 @@
       ]
     },
     "fig_s_qwz_3d_surfaces.png": {
-      plain: "In the three-parameter Qi-Wu-Zhang Chern insulator, Frontier localizes 431 crossings across four intersecting gap-closing planes (Panel A), certifies all 9/9 topological chambers on the ty = 1 slice using exact lattice Chern invariants (Panel B), and cuts median plane distance error 2.7x relative to static point-cloud continuation (0.0195 versus 0.0526, Panel C).",
+      plain: "In the three-parameter Qi-Wu-Zhang Chern insulator, Frontier localizes 431 crossings across four intersecting gap-closing planes (Panel A), certifies all 9/9 topological chambers on the ty = 1 slice using exact lattice Chern invariants (Panel B), and cuts median plane distance error 4.0x relative to static point-cloud continuation (0.0134 versus 0.0540, Panel C).",
       pins: [
         { x: 0.18, y: 0.54, title: "Panel A: Four 3D gap-closing planes", desc: "Localized crossings trace all four planes m = \u00b1tx \u00b1 ty across three crystal parameters." },
         { x: 0.50, y: 0.54, title: "Panel B: Certified Chern chambers", desc: "Exact Fukui-Hatsugai-Suzuki lattice calculations certify all 9/9 topological chambers (+1, -1, and 0)." },
-        { x: 0.82, y: 0.54, title: "Panel C: Active Frontier versus static clouds", desc: "Active continuation improves surface localization error from 0.0526 to 0.0195 at matched evaluation budgets." }
+        { x: 0.82, y: 0.54, title: "Panel C: Active Frontier versus static clouds", desc: "Active continuation improves surface localization error from 0.0540 to 0.0134 (4.0x tighter) at matched evaluation budgets." }
       ]
     },
     "fig_s_edge_risk_and_controls.png": {
-      plain: "Four targeted ablations verify the core edge and quantum controls. Panel A validates Sheppard's exact arc-cosine sign-flip formula across 64 paired GP runs. Panel B shows three-regime chord splitting doubling recall of hidden middle pockets. Panel C confirms 100% phase-sign accuracy under Fisher measurement selection versus 41.7% for fixed Z, and Panel D stacks an open energy gap above a tall metric peak (0% false alarms for Frontier versus 100% for metric-peak detectors).",
+      plain: "Four targeted ablations verify the core edge and quantum controls. Panel A validates Sheppard's exact arc-cosine sign-flip formula across 64 paired GP runs. Panel B shows three-regime chord splitting raising recall of hidden middle pockets. Panel C confirms 100% phase-sign accuracy under Fisher measurement selection versus 43.8% for fixed Z across 32 seeds, and Panel D stacks an open energy gap above a tall metric peak (0% false alarms for Frontier versus 100% for metric-peak detectors).",
       pins: [
         { x: 0.26, y: 0.28, title: "Panel A: Correlated GP edge scoring", desc: "Empirical sign-change frequencies match the exact bivariate orthant formula arccos(rho) / pi across endpoint correlations." },
         { x: 0.74, y: 0.28, title: "Panel B: Multi-regime chord splitting", desc: "Splitting chords whenever a third regime appears at the midpoint preserves narrow intermediate pockets." },
-        { x: 0.26, y: 0.74, title: "Panel C: Adaptive measurement selection", desc: "Normal-projected Fisher stabilizers reach 100% sign accuracy on the 6-qubit Cluster-Ising chain where fixed-Z readout stalls at 41.7%." },
+        { x: 0.26, y: 0.74, title: "Panel C: Adaptive measurement selection", desc: "Normal-projected Fisher stabilizers reach 100% sign accuracy on the 6-qubit Cluster-Ising chain where fixed-Z readout stalls at 43.8% across 32 seeds." },
         { x: 0.74, y: 0.74, title: "Panel D: Gap versus metric peak", desc: "Illustrates why a Fubini-Study metric peak at an open avoided crossing regulates step size without certifying a phase transition." }
       ]
     },
