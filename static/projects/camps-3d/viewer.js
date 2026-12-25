@@ -1,4 +1,4 @@
-/* CAMPS in 3D: four interactive views, no libraries.
+/* CAMPS in 3D: five interactive views, no libraries.
    index.html shows all of them, index.html?view=<name> shows one (used by the project page).
    Data: data/meta.json and data/*.bin, written by the script named in data/README.md. */
 ;(function () {
@@ -20,6 +20,12 @@
   const bytes = name => fetch(`./data/${name}`).then(r => {
     if (!r.ok) throw new Error(`${name}: ${r.status}`)
     return r.arrayBuffer()
+  }).then(b => new Uint8Array(b))
+
+  // files of the side-by-side view are gzip streams
+  const packed = name => fetch(`./data/${name}`).then(r => {
+    if (!r.ok) throw new Error(`${name}: ${r.status}`)
+    return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   }).then(b => new Uint8Array(b))
 
   // ---- camera ------------------------------------------------------------------------------
@@ -96,7 +102,7 @@
       const y = R[1][0] * q[0] + R[1][1] * q[1] + R[1][2] * q[2]
       const z = R[2][0] * q[0] + R[2][1] * q[1] + R[2][2] * q[2]
       const k = s.f / (c.dist - z)
-      return { x: s.w / 2 + x * k, y: s.h / 2 - y * k, z, k }
+      return { x: (s.cx || s.w / 2) + x * k, y: s.h / 2 - y * k, z, k }
     }
     const size = () => {
       const r = stage.getBoundingClientRect()
@@ -306,7 +312,7 @@
 in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`
   const FRAG = `#version 300 es
 precision highp float; precision highp sampler3D;
-uniform sampler3D V; uniform vec2 res; uniform float f, dist, cut, lo, hi, gain, power; uniform mat3 Rt;
+uniform sampler3D V; uniform vec2 res, org; uniform float f, dist, cut, lo, hi, gain, power; uniform mat3 Rt;
 out vec4 o;
 vec3 cmap(float t){
   ${INFERNO.map((c, i) => `const vec3 c${i} = vec3(${c.map(v => v.toFixed(8)).join(',')});`).join('\n  ')}
@@ -314,7 +320,7 @@ vec3 cmap(float t){
 }
 float val(vec3 p){ return clamp((texture(V, p*.5+.5).r - lo)/(hi - lo), 0., 1.); }
 void main(){
-  vec2 p = (gl_FragCoord.xy - .5*res)/f;
+  vec2 p = (gl_FragCoord.xy - org - .5*res)/f;
   vec3 ro = Rt*vec3(0., 0., dist), rd = Rt*normalize(vec3(p, -1.));
   vec3 bmin = vec3(-1.), bmax = vec3(1., 1., cut);
   vec3 t0 = (bmin - ro)/rd, t1 = (bmax - ro)/rd;
@@ -360,19 +366,35 @@ void main(){
     gl.enableVertexAttribArray(loc)
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
     const u = {}
-    for (const n of ['res', 'f', 'dist', 'cut', 'lo', 'hi', 'gain', 'power', 'Rt']) u[n] = gl.getUniformLocation(prog, n)
-    gl.bindTexture(gl.TEXTURE_3D, gl.createTexture())
+    for (const n of ['res', 'org', 'f', 'dist', 'cut', 'lo', 'hi', 'gain', 'power', 'Rt']) u[n] = gl.getUniformLocation(prog, n)
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
-    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, k, gl.CLAMP_TO_EDGE)
-    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_3D, k, gl.LINEAR)
+    // one texture per pane
+    const slots = [0, 1].map(() => {
+      const t = gl.createTexture()
+      gl.bindTexture(gl.TEXTURE_3D, t)
+      for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, k, gl.CLAMP_TO_EDGE)
+      for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_3D, k, gl.LINEAR)
+      return t
+    })
     return {
-      load(data, g) {
+      owner: [],
+      clear() {
+        gl.viewport(0, 0, s.glCanvas.width, s.glCanvas.height)
+        gl.clearColor(0, 0, 0, 0)
+        gl.clear(gl.COLOR_BUFFER_BIT)
+      },
+      load(data, g, slot = 0) {
+        gl.bindTexture(gl.TEXTURE_3D, slots[slot])
         gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8, g, g, g, 0, gl.RED, gl.UNSIGNED_BYTE, data)
       },
-      draw({ cut, lo, hi, gain, power = 2.2 }) {
+      draw({ cut, lo, hi, gain, power = 2.2, slot = 0, pane = [0, 1] }) {
         const W = s.glCanvas.width, H = s.glCanvas.height, R = s.R
-        gl.viewport(0, 0, W, H)
-        gl.uniform2f(u.res, W, H)
+        // a pane is a share of the canvas: where it starts and how wide it is
+        const left = Math.round(W * pane[0]), wide = Math.round(W * pane[1])
+        gl.bindTexture(gl.TEXTURE_3D, slots[slot])
+        gl.viewport(left, 0, wide, H)
+        gl.uniform2f(u.org, left, 0)
+        gl.uniform2f(u.res, wide, H)
         gl.uniform1f(u.f, (s.f * W) / s.w)
         gl.uniform1f(u.dist, s.cam.dist)
         gl.uniform1f(u.cut, cut)
@@ -898,8 +920,185 @@ void main(){
     s.redraw()
   }
 
+  // ---- view: side by side --------------------------------------------------------------------
+  const SIMS = {
+    swim: { name: 'Swimming fish', left: 'FP64 LU', right: 'CAMPS-Direct', unit: 'frame', arrow: 'water' },
+    plume: { name: 'Swinging plume', left: 'FP64 GMRES', right: 'CAMPS-Apex', unit: 'step', arrow: 'wind', file: 'race_plume.bin' },
+    smoke: { name: 'Smoke in a room', left: 'FP64 GMRES', right: 'CAMPS-Apex', unit: 'step', arrow: 'fresh air', file: 'race_smoke.bin' },
+    ground: { name: 'Spill in groundwater', left: 'FP64 GMRES', right: 'CAMPS-Apex', unit: 'step', arrow: 'groundwater', file: 'race_ground.bin' },
+  }
+
+  function race(root) {
+    const s = shell(root, {
+      title: 'The same simulation, side by side at measured speed',
+      label: 'Two copies of one simulation. The left one uses FP64 alone, and the right one uses CAMPS and runs ahead.',
+      cam: { yaw: 0.5, pitch: 0.34, dist: 6.7, ty: -0.22, fitW: 0.74 }, gl: true,
+    })
+    s.view.classList.add('race')
+    const vol = volume(s)
+    const cache = {}
+    const st = { sim: 'swim', base: 'gmres64', play: !still, clock: 0, hold: 0 }
+    return fetch('./data/race.json').then(r => r.json()).then(all => {
+      const sides = () => (st.sim === 'swim' ? ['lu64', 'camps'] : [st.base, 'camps'])
+      const sums = {}
+      const sum = key => (sums[`${st.sim} ${key}`] ||= all[st.sim].ms[key].reduce((a, v) => [...a, a[a.length - 1] + v], [0]))
+      const total = key => sum(key)[all[st.sim].steps]
+      // how many steps this solver has finished at time t (the fish keeps swimming)
+      const done = (key, t) => {
+        const c = sum(key), n = all[st.sim].steps
+        const laps = st.sim === 'swim' ? Math.floor(t / c[n]) : 0
+        const rest = t - laps * c[n]
+        let k = 0
+        while (k < n && c[k + 1] <= rest) k += 1
+        return laps * n + k
+      }
+      const rate = () => all[st.sim].rate
+      const load = () => {
+        const id = st.sim
+        if (cache[id]) return
+        cache[id] = { shown: [-1, -1] }
+        const files = id === 'swim' ? ['race_swim_mesh.bin', 'race_swim_speed.bin'] : [SIMS[id].file]
+        Promise.all(files.map(packed)).then(b => {
+          cache[id].data = b
+          s.redraw()
+        }).catch(failed(s))
+      }
+      const say = () => {
+        const m = all[st.sim], [a, b] = sides(), times = total(a) / total(b)
+        const each = k => `${Math.round(total(k) / m.steps)} ms`
+        const other = st.sim === 'swim' ? 'FP64 LU' : a === 'tree64' ? 'the same solver tree in FP64' : 'FP64 GMRES'
+        s.note.textContent = `${m.text} Each ${SIMS[st.sim].unit} takes ${each(b)} with CAMPS and ${each(a)} with ${other}, which makes CAMPS ${times.toFixed(1)}\u00d7 faster. ` +
+          (rate() === 1 ? 'The view plays in real time.' : `The view plays ${rate()}\u00d7 faster than the measured runs.`)
+      }
+      const apply = () => {
+        baseBox.hidden = st.sim === 'swim'
+        st.clock = still ? total('camps') : 0
+        st.hold = 0
+        if (st.sim === 'swim') rampLegend(s.legend, 'Speed of the water along the skin', '0.5\u00d7', '1.9\u00d7 the stream')
+        else rampLegend(s.legend, `${st.sim === 'plume' ? 'Temperature' : 'Concentration'} (square-root scale)`, '0', 'peak')
+        say()
+        load()
+        s.redraw()
+      }
+      choice(s.bar, 'Simulation', Object.entries(SIMS).map(([k, v]) => [k, v.name]), st.sim, v => {
+        st.sim = v
+        apply()
+      })
+      const baseBox = el('div', 'bar')
+      s.bar.append(baseBox)
+      choice(baseBox, 'Compare CAMPS with', [['gmres64', 'against FP64 GMRES'], ['tree64', 'against the same tree in FP64']], st.base, v => {
+        st.base = v
+        apply()
+      })
+      toggle(s.bar, 'Play', st.play, on => {
+        st.play = on
+        s.redraw()
+      })
+      const again = el('button', '', 'Restart')
+      again.type = 'button'
+      again.addEventListener('click', apply)
+      s.bar.append(again)
+
+      s.tick = dt => {
+        const m = all[st.sim]
+        if (!st.play || !cache[st.sim].data) return false
+        st.clock += dt * 1000 * rate()
+        if (st.sim !== 'swim' && st.clock > total(sides()[0])) {
+          st.clock = total(sides()[0])
+          st.hold += dt
+          if (st.hold > 3) {
+            st.clock = 0
+            st.hold = 0
+          }
+        }
+        return m.steps > 0
+      }
+
+      const arrow = (ctx, p, q, label, below = true) => {
+        const a = s.project(p), b = s.project(q)
+        const d = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / d, uy = (b.y - a.y) / d
+        line(ctx, a, b, '#ffd9b8', 2)
+        poly(ctx, [b, { x: b.x - 9 * ux + 4.5 * uy, y: b.y - 9 * uy - 4.5 * ux }, { x: b.x - 9 * ux - 4.5 * uy, y: b.y - 9 * uy + 4.5 * ux }], '#ffd9b8')
+        if (label) text(ctx, label, (a.x + b.x) / 2, (a.y + b.y) / 2 + (below ? 14 : -12), '#ffd9b8', 12)
+      }
+
+      const fish = (ctx, k) => {
+        const [mesh, speed] = cache.swim.data, { nu, nv, steps, scale } = all.swim
+        const at = k % steps, w = nv + 1, pos = (cache.swim.pos ||= new Int16Array(mesh.buffer, mesh.byteOffset, mesh.byteLength / 2))
+        const base = at * (nu + 1) * w * 3, pts = []
+        for (let i = 0; i < (nu + 1) * w; i += 1) {
+          const j = base + 3 * i
+          pts.push(s.project([pos[j] * scale, pos[j + 1] * scale, pos[j + 2] * scale]))
+        }
+        const quads = []
+        for (let i = 0; i < nu; i += 1) {
+          for (let j = 0; j < nv; j += 1) {
+            const q = [pts[i * w + j], pts[(i + 1) * w + j], pts[(i + 1) * w + j + 1], pts[i * w + j + 1]]
+            const area = (q[2].x - q[0].x) * (q[3].y - q[1].y) - (q[2].y - q[0].y) * (q[3].x - q[1].x)
+            if (area * all.swim.front <= 0) continue
+            // light from the viewer: how much of the panel faces the screen
+            const k = q[0].k, dz1 = (q[2].z - q[0].z) * k, dz2 = (q[3].z - q[1].z) * k
+            const ax = q[2].x - q[0].x, ay = q[2].y - q[0].y, bx = q[3].x - q[1].x, by = q[3].y - q[1].y
+            const light = 0.55 + (0.45 * Math.abs(area)) / (Math.hypot(ay * dz2 - dz1 * by, dz1 * bx - ax * dz2, area) || 1)
+            quads.push([q[0].z + q[1].z + q[2].z + q[3].z, q, speed[at * nu * nv + i * nv + j], light])
+          }
+        }
+        quads.sort((a, b) => a[0] - b[0])
+        for (const [, q, v, light] of quads) {
+          const t = clamp(((v / 255) * all.swim.top - 0.5) / 1.4, 0, 1)
+          const c = `rgb(${inferno(0.12 + 0.88 * t).map(x => Math.round(x * light * 255)).join(',')})`
+          poly(ctx, q, c, c, 0.8)
+        }
+      }
+
+      s.draw = ctx => {
+        const m = all[st.sim], sim = SIMS[st.sim], own = cache[st.sim], keys = sides(), half = s.w / 2
+        if (vol) vol.clear()
+        keys.forEach((key, i) => {
+          const k = done(key, st.clock), end = st.sim !== 'swim' && k === m.steps
+          s.cx = half * (i + 0.5)
+          ctx.save()
+          ctx.beginPath()
+          ctx.rect(half * i, 0, half, s.h)
+          ctx.clip()
+          if (own.data && st.sim === 'swim') {
+            fish(ctx, k)
+            arrow(ctx, [-1.0, -0.8, 0.5], [-0.1, -0.8, 0.5], 'water')
+          } else if (own.data && vol) {
+            const n = m.g ** 3
+            if (own.shown[i] !== k || vol.owner[i] !== st.sim) {
+              vol.load(k ? own.data[0].subarray((k - 1) * n, k * n) : new Uint8Array(n), m.g, i)
+              vol.owner[i] = st.sim
+              own.shown[i] = k
+            }
+            vol.draw({ cut: 1, lo: 0.04, hi: 1, gain: 9, power: 1.7, slot: i, pane: [i / 2, 0.5] })
+            cube(s, ctx, 1)
+            if (st.sim === 'smoke') {
+              arrow(ctx, [-1.5, -0.68, 0], [-1.02, -0.68, 0], '')
+              arrow(ctx, [1.02, 0.62, 0], [1.5, 0.62, 0], '')
+            } else arrow(ctx, [-0.55, -1.12, 1], [0.55, -1.12, 1], sim.arrow)
+          } else text(ctx, vol || st.sim === 'swim' ? 'Loading' : 'This one needs WebGL 2', s.cx, s.h / 2, '#aab6c8')
+          ctx.restore()
+
+          const small = half < 260, name = key === 'tree64' ? 'Same tree in FP64' : i ? sim.right : sim.left
+          const sec = Math.min(st.clock, st.sim === 'swim' ? Infinity : total(key)) / 1000
+          text(ctx, name, s.cx, 20, '#ffffff', small ? 14 : 17, 'center', 600)
+          text(ctx, st.sim === 'swim' ? `${k} frames in ${sec.toFixed(1)} s` : `${end ? 'done in' : `step ${k} of ${m.steps},`} ${sec.toFixed(1)} s`, s.cx, 42, end ? '#7fe3cb' : '#aab6c8', small ? 12 : 13.5)
+          const bw = Math.min(half - 28, 260), x = s.cx - bw / 2
+          ctx.fillStyle = 'rgba(148,163,184,0.25)'
+          ctx.fillRect(x, 57, bw, 5)
+          ctx.fillStyle = i ? '#37c2a4' : '#8fb8ee'
+          ctx.fillRect(x, 57, (bw * (st.sim === 'swim' ? k % m.steps : k)) / m.steps, 5)
+        })
+        s.cx = null
+        line(ctx, { x: half, y: 12 }, { x: half, y: s.h - 50 }, 'rgba(148,163,184,0.3)')
+      }
+      apply()
+    }).catch(failed(s))
+  }
+
   // ---- start ---------------------------------------------------------------------------------
-  const VIEWS = { trees, residual, wind, limit }
+  const VIEWS = { race, trees, residual, wind, limit }
   const root = document.getElementById('views')
   const one = new URLSearchParams(window.location.search).get('view')
   if (one && Object.hasOwn(VIEWS, one)) {

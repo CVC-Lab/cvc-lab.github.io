@@ -50,7 +50,7 @@ The child can be an LU factorization, an approximate inverse, CG, FGMRES, a stat
 
 <iframe src="/projects/camps-3d/index.html?view=trees" title="Interactive 3D view of the five CAMPS solver trees" width="100%" height="600"></iframe>
 
-_The five trees in 3D, with one floor per precision. Follow a residual down to the lowest solver and its correction back up. Turn on "Poor correction" to see an adapter reject one, and choose Ladder to see it switch to its FP64 fallback. The motion shows the order of the steps and not their timing. Drag to turn the view, or [open all four 3D views](/projects/camps-3d/) on one page._
+_The five trees in 3D, with one floor per precision. Follow a residual down to the lowest solver and its correction back up. Turn on "Poor correction" to see an adapter reject one, and choose Ladder to see it switch to its FP64 fallback. The motion shows the order of the steps and not their timing. Drag to turn the view, or [open all five 3D views](/projects/camps-3d/) on one page._
 
 ---
 
@@ -58,6 +58,12 @@ _The five trees in 3D, with one floor per precision. Follow a residual down to t
 
 ![Speedup of the fastest CAMPS tree over the fastest uniform FP64 method on ten test problems](../../../images/projects/camps/summary_speedup.png)
 _Ratio of the fastest uniform FP64 time to the fastest CAMPS time on each problem. Dense rows count setup and solve. Sparse rows count the solve. A bar to the right of the line means CAMPS is faster._
+
+<iframe src="/projects/camps-3d/index.html?view=race" title="Four physical simulations with FP64 and CAMPS side by side at measured speed" width="100%" height="620"></iframe>
+
+_Four simulations, each solved twice. Each side moves ahead when its solver finishes a step, at the speed we measured on the GPU named below. Both sides stop at the same tolerance, and their solutions agree to $2\times10^{-10}$ or better._
+
+These simulations are not in the paper. The fish is a dense problem with 6,144 unknowns, and each time covers factorization and solve but not the assembly of the matrix. The other three are transport problems on a $128^3$ grid with about 2.1 million unknowns. For FP64 GMRES we tried six restart lengths on each problem and kept the fastest. The option "against the same tree in FP64" shows how much of the gain comes from low precision, which is $1.8$ to $2.0\times$ here. CAMPS does not win everywhere. On small grids of $32^3$ and $48^3$ points, FP64 GMRES with a short restart is faster than CAMPS-Apex, and FP64 CG is faster on the heat equation in Experiment 3.
 
 All timings come from an NVIDIA GeForce RTX 5070 Ti Laptop GPU with PyTorch 2.11 and CUDA 12.8. On this GPU, FP64 arithmetic runs at $1/64$ of the FP32 rate, which favors lower precision. On a datacenter GPU with full-rate FP64, the dense speedups should be smaller. Every method stops when $\|b-Ax\|_2\le10^{-10}\|b\|_2$, checked in FP64. Times are medians of 15 timed solves for dense problems and 10 for sparse problems, after 3 warmup solves.
 

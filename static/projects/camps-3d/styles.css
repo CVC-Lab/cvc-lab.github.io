@@ -50,6 +50,9 @@ input[type="range"] { width: 120px; accent-color: var(--accent); }
 .c-cor { background: #f7a24b; }
 .c-guide { background: #8b9ab3; }
 
+/* The side-by-side view keeps its titles at the top of each half. */
+.race .legend { top: auto; bottom: 10px; }
+
 /* One view filling an embedded frame. */
 .embed { background: var(--bg); }
 .embed .page-head { display: none; }
