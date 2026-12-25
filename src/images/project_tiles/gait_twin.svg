@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="title description">
+  <title id="title">Gait Twin: observe, model, check</title>
+  <desc id="description">A conceptual diagram connects wearable measurements to structured dynamics and a check of which quantities can be recovered.</desc>
+  <rect width="1200" height="750" rx="20" fill="#f3f5f3"/>
+  <text x="72" y="95" fill="#bf5700" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="3">GAIT TWIN</text>
+  <text x="72" y="157" fill="#25323d" font-family="Arial, sans-serif" font-size="40" font-weight="700">What can wearables tell us?</text>
+  <g stroke="#d5dddf" stroke-width="2" fill="#fff">
+    <rect x="65" y="218" width="315" height="377" rx="16"/>
+    <rect x="443" y="218" width="315" height="377" rx="16"/>
+    <rect x="821" y="218" width="315" height="377" rx="16"/>
+  </g>
+  <g fill="none" stroke="#207b79" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="213" cy="290" r="20"/>
+    <path d="M213 318 L233 377 L194 432 L164 481 M233 377 L275 422 L284 479 M217 332 L182 369 L151 371 M219 334 L266 352 L294 331"/>
+    <path d="M522 320 C543 260 560 389 582 328 S619 285 638 339 S674 380 693 315"/>
+    <path d="M522 405 C543 345 560 474 582 413 S619 370 638 424 S674 465 693 400"/>
+    <path d="M883 312 L901 330 L935 292 M883 388 L901 406 L935 368 M883 464 L901 482 L935 444"/>
+  </g>
+  <g fill="#bf5700">
+    <circle cx="278" cy="443" r="10"/>
+    <rect x="261" y="477" width="47" height="10" rx="5"/>
+    <path d="M395 393 H419 V383 L434 400 L419 417 V407 H395 Z"/>
+    <path d="M773 393 H797 V383 L812 400 L797 417 V407 H773 Z"/>
+  </g>
+  <g fill="#25323d" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="222" y="539" font-size="29" font-weight="700">Observe</text>
+    <text x="222" y="575" font-size="22">Motion + insole sensing</text>
+    <text x="600" y="539" font-size="29" font-weight="700">Model</text>
+    <text x="600" y="575" font-size="22">Structured dynamics</text>
+    <text x="978" y="539" font-size="29" font-weight="700">Check</text>
+    <text x="978" y="575" font-size="22">Measurement requirements</text>
+  </g>
+  <g fill="#5f6d77" font-family="Arial, sans-serif" font-size="21">
+    <text x="955" y="321">Recover</text>
+    <text x="955" y="397">Add sensing</text>
+    <text x="955" y="473">Abstain</text>
+    <text x="72" y="666">Conceptual overview · Research on wearable gait mechanics</text>
+  </g>
+</svg>

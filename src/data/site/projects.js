@@ -7,11 +7,93 @@ const perennialLearningTitle =
   'The Physics, Information, and Computation of Perennial Learning: Kolmogorov Complexity, Information Distance and Port-Hamiltonian Thermodynamics'
 const triModalGeneTherapyTitle =
   'A Novel Tri-Modal Viral–Ultrasound Gene-Delivery Therapy Protocol for Lysosomal Neurodegeneration via Stochastic Model Optimization with Uncertainty Quantification and Generalizability'
+const triModalSensitivityAuditTitle =
+  'A Prior-Robust Sensitivity and Factorial-Necessity Analysis of Tri-Modal Viral-Ultrasound Gene Delivery for Lysosomal Neurodegeneration'
 const parkinsonsHealthcareAiTitle = "AI4PD: Parkinson's Disease"
 const pianoDigitalTwinTitle = 'Piano Digital Twin'
 const skiJumperDigitalTwinTitle = 'Ski Jumper Digital Twin'
 
 module.exports = [
+  {
+    name: 'QC PRISM Frontier',
+    description:
+      'Stage 3 of QC PRISM: interactive discovery and co-oriented continuation of hidden transition manifolds linking parameter space to physical state space across nonlinear oscillators, chemical Turing patterns, 50-dimensional rotated domains, and 156-qubit superconducting quantum processors.',
+    img_name: 'publications/PUB_QC_PRISM_FRONTIER',
+    link: '/projects/qc-prism-frontier/',
+    tags: ['Dynamical Systems', 'Quantum Computing', 'Scientific ML', 'Continuation'],
+    themes: ['AI for Science'],
+    date: '2026-12-16',
+  },
+  {
+    name: 'QC PRISM Atlas',
+    description:
+      'Stage 2 of QC PRISM: budgeted active mapping of dynamical regimes and transition boundaries pairing an adaptive box tree with a split-invariant witness ledger, phase-registered cross-regime waveform interpolation, and an 800-run ten-policy benchmark.',
+    img_name: 'publications/PUB_QC_PRISM_ATLAS',
+    link: '/projects/qc-prism-atlas/',
+    tags: ['Dynamical Systems', 'Active Learning', 'Scientific ML', 'Bifurcations'],
+    themes: ['AI for Science'],
+    date: '2026-12-14',
+  },
+  {
+    name: 'QC PRISM Search',
+    description:
+      'Stage 1 of QC PRISM: fair classical-versus-quantum query, noise-purity, and fault-tolerant reversible-oracle benchmarks for first-hit rare-regime discovery across nonlinear oscillators, 55,616 MaterialsSaddles transition states, and 156-qubit IBM Heron processors.',
+    img_name: 'publications/PUB_QC_PRISM_SEARCH',
+    link: '/projects/qc-prism-search/',
+    tags: ['Dynamical Systems', 'Quantum Computing', 'Scientific ML'],
+    themes: ['AI for Science'],
+    date: '2026-12-12',
+  },
+  {
+    name: 'C-PHAST',
+    description:
+      'Compositional port-Hamiltonian world models that share learned component energy laws through lossless ports for zero-shot quadruped transfer, power-grid reconfiguration, and real Boston Dynamics Spot causal physics.',
+    img_name: 'publications/PUB_CPHAST',
+    link: '/projects/cphast/',
+    tags: ['World Models', 'Port-Hamiltonian', 'Robotics', 'Scientific ML'],
+    themes: ['World Models', 'AI for Science'],
+    date: '2026-12-03',
+  },
+  {
+    name: 'CAMPS',
+    description:
+      'Composable adapters that connect linear solvers across floating-point precisions, with checked corrections and timing and memory results on GPUs.',
+    img_name: 'publications/PUB_CAMPS',
+    link: '/projects/camps/',
+    tags: ['Scientific Computing', 'Numerical Linear Algebra'],
+    themes: ['AI for Science'],
+    date: '2026-11-26',
+  },
+  {
+    name: 'Motion Code',
+    description:
+      'Sparse stochastic-process learning for classifying and forecasting noisy time series, with interpretable informative timestamps.',
+    img_name: 'publications/PUB_Motion_Code',
+    link: '/projects/motion-code/',
+    tags: ['Scientific ML', 'Time Series'],
+    themes: ['AI for Science'],
+    date: '2024-11-25',
+  },
+  {
+    name: 'Gait Twin',
+    description:
+      'A wearable port-Hamiltonian digital twin of gait, with explicit measurement requirements for recovering walking mechanics.',
+    img_name: 'project_tiles/gait_twin',
+    link: '/projects/gait-twin/',
+    tags: ['Human Motion', 'Wearable Sensing'],
+    themes: ['World Models', 'Healthcare AI'],
+    date: '2026-11-03',
+  },
+  {
+    name: 'LieSPHGP: Stochastic Port-Hamiltonian Gaussian Processes',
+    description:
+      'Learning noisy dynamics on Lie groups with structured Gaussian processes, with prediction, control, and interactive results.',
+    img_name: 'publications/PUB_LieSPHGP',
+    link: 'https://thribhuvanrapolu.github.io/liesphgp/',
+    tags: ['Scientific ML', 'Structured Dynamics', 'Control'],
+    themes: ['World Models', 'AI for Science'],
+    date: '2026-11-07',
+  },
   {
     name: 'PD Research Companion',
     description:
@@ -39,6 +121,7 @@ module.exports = [
     img_name: 'projects/Projects_Deep Encoder-Decoder',
     link: '/projects/dedrecon',
     tags: ['Computer Vision', 'Scientific ML'],
+    themes: ['AI for Science'],
     date: '2020-09-01',
   },
   {
@@ -48,6 +131,7 @@ module.exports = [
     img_name: 'project_tiles/video_imputation_crop',
     link: '/projects/video-imputation',
     tags: ['Computer Vision'],
+    themes: ['AI for Science'],
     date: '2021-11-01',
   },
   {
@@ -57,6 +141,7 @@ module.exports = [
     img_name: 'project_tiles/mce_vae',
     link: '/projects/mce-vae',
     tags: ['Scientific ML'],
+    themes: ['AI for Science'],
     date: '2021-11-15',
   },
   {
@@ -66,6 +151,7 @@ module.exports = [
     img_name: 'project_tiles/sample_complexity_2',
     link: '/projects/sample-complexity',
     tags: ['Reinforcement Learning'],
+    themes: ['World Models'],
     date: '2021-09-28',
   },
   {
@@ -75,6 +161,7 @@ module.exports = [
     img_name: 'project_tiles/optimal_control_2',
     link: '/projects/optimal-control',
     tags: ['Scientific ML', 'Reinforcement Learning'],
+    themes: ['World Models'],
     date: '2020-11-11',
   },
   {
@@ -84,6 +171,7 @@ module.exports = [
     img_name: 'project_tiles/adversarial_cloaking_crop',
     link: '/projects/adversarial-cloaking',
     tags: ['Computer Vision', 'Scientific ML'],
+    themes: ['AI for Science'],
     date: '2020-09-01',
   },
   {
@@ -93,6 +181,7 @@ module.exports = [
     img_name: 'project_tiles/isp_crop',
     link: '/projects/camera-isp',
     tags: ['Computer Vision'],
+    themes: ['AI for Science'],
     date: '2020-09-01',
   },
   // {
@@ -111,6 +200,7 @@ module.exports = [
     img_name: 'project_tiles/angstrom',
     link: '/projects/angstrom',
     tags: ['Scientific ML'],
+    themes: ['AI for Science'],
     date: '2020-09-01',
   },
   {
@@ -120,6 +210,7 @@ module.exports = [
     img_name: 'project_tiles/spectre_logo',
     link: '/projects/spectre',
     tags: ['Scientific ML'],
+    themes: ['AI for Science'],
     date: '2020-09-01',
   },
   {
@@ -128,6 +219,7 @@ module.exports = [
     img_name: 'project_tiles/generative_material_logo',
     link: '/projects/generative-material-design',
     tags: ['Scientific ML'],
+    themes: ['AI for Science'],
     date: '2020-09-01',
   },
   // {
@@ -146,6 +238,7 @@ module.exports = [
     img_name: 'project_tiles/search_n_score',
     link: '/projects/search-n-score',
     tags: ['Reinforcement Learning'],
+    themes: ['World Models'],
     date: '2020-09-01',
   },
   {
@@ -155,6 +248,7 @@ module.exports = [
     img_name: 'project_tiles/robust_pinns',
     link: '/projects/robust-pinns',
     tags: ['Scientific ML'],
+    themes: ['AI for Science'],
     date: '2021-10-26',
   },
   {
@@ -163,6 +257,7 @@ module.exports = [
     img_name: 'project_tiles/theoretical_bound',
     link: '/projects/theoretical-bound',
     tags: ['Reinforcement Learning'],
+    themes: ['World Models'],
     date: '2023-08-07',
   },
   {
@@ -172,6 +267,7 @@ module.exports = [
     img_name: 'project_tiles/intelligent_ml',
     link: 'https://cvc-lab.github.io/afc-website/',
     tags: ['Computer Vision'],
+    themes: ['AI for Science'],
     date: '2023-12-01',
   },
   {
@@ -180,6 +276,7 @@ module.exports = [
     img_name: 'project_tiles/dueling_neural_odes',
     link: '/projects/neuralode',
     tags: ['Scientific ML'],
+    themes: ['AI for Science'],
     date: '2023-11-21',
   },
   {
@@ -190,6 +287,7 @@ module.exports = [
     link: '/projects/ai4pd/',
     tags: ['Healthcare AI'],
     themes: ['Healthcare AI'],
+    featuredRank: 3,
     date: '2026-06-12',
   },
   {
@@ -208,6 +306,7 @@ module.exports = [
     img_name: 'projects/Project_Night-time Aerial',
     link: '/projects/aerial-material-segmentation',
     tags: ['Computer Vision'],
+    themes: ['AI for Science'],
     date: '2024-09-12',
   },
   {
@@ -234,7 +333,7 @@ module.exports = [
     name: skiJumperDigitalTwinTitle,
     description:
       'A physics-aware digital twin for phase-dependent ski-jump trajectories, aerodynamic posture, and landing safety.',
-    img_name: 'projects/ski_jumper_digital_twin/ski_jumper_overview',
+    img_name: 'project_tiles/ski_jumper_overview_crop',
     link: '/projects/ski-jumper-digital-twin',
     tags: ['Scientific ML', 'Simulation'],
     themes: ['World Models'],
@@ -247,6 +346,7 @@ module.exports = [
     img_name: 'project_tiles/shastra',
     link: '/projects/shastra',
     tags: ['Scientific ML', 'Computer Vision'],
+    themes: ['AI for Science'],
     date: '2020-09-01',
   },
   {
@@ -256,6 +356,7 @@ module.exports = [
     img_name: 'project_tiles/angstrom',
     link: 'https://web.archive.org/web/20061118080456/http://cvcweb.ices.utexas.edu:80/cvc/projects/DiDi/index.php',
     tags: ['Scientific ML', 'Computer Vision'],
+    themes: ['AI for Science'],
     date: '2004-01-01',
   },
   {
@@ -265,6 +366,7 @@ module.exports = [
     img_name: 'project_tiles/shastra',
     link: 'https://web.archive.org/web/20061118080859/http://cvcweb.ices.utexas.edu:80/cvc/projects/VisualEyes/index.php',
     tags: ['Scientific ML', 'Computer Vision'],
+    themes: ['AI for Science'],
     date: '2004-01-01',
   },
   {
@@ -284,6 +386,8 @@ module.exports = [
     img_name: 'projects/Project_GRL-SNAM',
     link: '/projects/grl-snam',
     tags: ['Reinforcement Learning', 'Scientific ML'],
+    themes: ['World Models'],
+    featuredRank: 2,
     date: '2026-01-01',
   },
   {
@@ -293,17 +397,9 @@ module.exports = [
     img_name: 'project_tiles/phast',
     link: '/projects/phast',
     tags: ['Scientific ML'],
+    themes: ['World Models'],
+    featuredRank: 1,
     date: '2026-02-19',
-  },
-  {
-    name: 'QC-PHAST Search',
-    description:
-      'An evidence-gated protocol for comparing classical and quantum query models in finite-pool rare-regime discovery.',
-    img_name: 'publications/PUB_QC-PHAST_Search',
-    link: '/projects/qc-phast-search',
-    tags: ['Scientific ML', 'Quantum Computing'],
-    themes: ['AI for Science'],
-    date: '2026-07-24',
   },
   {
     name: 'Material-Aware Hamiltonian Risk Fields',
@@ -356,6 +452,16 @@ module.exports = [
     date: '2026-04-01',
   },
   {
+    name: triModalSensitivityAuditTitle,
+    description:
+      'A four-part audit of the tri-modal GM2 model: under corrected priors, enzyme kinetics, not BBB entry, dominate, and focused ultrasound is practically negligible by day 365.',
+    img_name: 'project_tiles/tri_modal_sensitivity_audit',
+    link: '/projects/tri-modal-sensitivity-audit',
+    tags: ['Health AI/ML', 'Scientific ML'],
+    themes: ['Healthcare AI', 'AI for Science'],
+    date: '2026-09-22',
+  },
+  {
     name: triModalGeneTherapyTitle,
     description:
       'Computationally optimized tri-modal AAV-T4, SP2, and focused ultrasound protocol for lysosomal neurodegeneration with stochastic uncertainty quantification.',
@@ -381,6 +487,7 @@ module.exports = [
     img_name: 'publications/PUB_Computer Algebra',
     link: '/projects/computer-algebra-hamiltonian-geometry',
     tags: ['Scientific ML'],
+    themes: ['AI for Science'],
     date: '2025-11-15',
   },
   {
@@ -390,6 +497,7 @@ module.exports = [
     img_name: 'publications/PUB_Compositional ELBOs',
     link: '/projects/scalable-robust-bayesian-co-clustering',
     tags: ['Scientific ML'],
+    themes: ['AI for Science'],
     date: '2024-09-12',
   },
   {
@@ -399,6 +507,7 @@ module.exports = [
     img_name: 'projects/Project_Differential and Pointwise Control',
     link: '/projects/differential-and-pointwise-control-rl',
     tags: ['Reinforcement Learning', 'Scientific ML'],
+    themes: ['World Models'],
     date: '2025-12-01',
   },
 ]

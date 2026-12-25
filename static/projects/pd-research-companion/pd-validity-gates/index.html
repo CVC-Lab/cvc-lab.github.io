@@ -8,6 +8,16 @@
       name="description"
       content="A clear chronology, uncertainty, calendar-shift, and external transfer benchmark for longitudinal multimodal Parkinson disease prediction."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Computational Visualization Center" />
+    <meta property="og:title" content="Paper 1: Validity Gates · CVC Lab · UT Austin" />
+    <meta property="og:description" content="A clear chronology, uncertainty, calendar-shift, and external transfer benchmark for longitudinal multimodal Parkinson disease prediction." />
+    <meta property="og:url" content="https://cvc-lab.github.io/projects/pd-research-companion/pd-validity-gates/" />
+    <meta property="og:image" content="https://cvc-lab.github.io/projects/pd-research-companion/assets/og/validity-gates.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://cvc-lab.github.io/projects/pd-research-companion/assets/og/validity-gates.jpg" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
@@ -15,6 +25,8 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!-- TODO(security): Enforce HTTP headers X-Frame-Options: SAMEORIGIN, Content-Security-Policy: frame-ancestors 'self', and X-Content-Type-Options: nosniff on the static web host. -->
     <title>Paper 1: Validity Gates · CVC Lab · UT Austin</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
     <link rel="stylesheet" href="../assets/styles.css" />
     <link rel="stylesheet" href="../assets/patient-evidence.css" />
     <link rel="stylesheet" href="../assets/companion-visuals.css" />
@@ -36,7 +48,7 @@
           <span class="ut-ribbon-sep" aria-hidden="true">|</span>
           <a href="https://www.oden.utexas.edu/">Oden Institute</a>
           <span class="ut-ribbon-sep" aria-hidden="true">|</span>
-          <a href="https://cvc-lab.github.io/">CVC Lab</a>
+          <a href="/">CVC Lab</a>
         </div>
         <div>
           <a href="../">Back to Research Companion Hub</a>
@@ -123,7 +135,9 @@
                 </div>
                 <div class="figure-viewport">
                   <img
-                    src="../assets/images/paper1_patient_anatomy.png"
+                    src="../assets/images/paper1_patient_anatomy.webp"
+                    srcset="../assets/images/paper1_patient_anatomy_800.webp 800w, ../assets/images/paper1_patient_anatomy.webp 1170w"
+                    sizes="(max-width: 860px) calc(100vw - 46px), 565px"
                     alt="Patients P1-A and P1-B on a neutral human model, with body tint on the side of greater motor burden, putamen binding for P1-A, and no DaT-SPECT value for P1-B"
                     width="1170"
                     height="1062"
@@ -151,7 +165,9 @@
                 </div>
                 <div class="figure-viewport">
                   <img
-                    src="../assets/images/paper1_region_pathway_evidence.png"
+                    src="../assets/images/paper1_region_pathway_evidence.webp"
+                    srcset="../assets/images/paper1_region_pathway_evidence_1200.webp 1200w, ../assets/images/paper1_region_pathway_evidence.webp 2925w"
+                    sizes="(max-width: 860px) calc(100vw - 46px), 565px"
                     alt="Reference brain circuits on named atlas structures above a timeline of which sources each patient has and how old they are"
                     width="2925"
                     height="2925"
@@ -209,14 +225,14 @@
             band that covers whole patient trajectories still has to prove that narrower bands flag
             lower-error forecasts.
           </p>
-          <div class="gate-strip" aria-label="Validity-gate verdicts">
-            <div class="gate-item gate-pass"><strong>Chronology</strong><span>Pass</span></div>
-            <div class="gate-item gate-pass"><strong>Participant</strong><span>Pass</span></div>
-            <div class="gate-item gate-pass"><strong>Site</strong><span>Pass</span></div>
-            <div class="gate-item gate-caution"><strong>Magnitude</strong><span>Small gain</span></div>
-            <div class="gate-item gate-stop"><strong>Calendar</strong><span>Fail</span></div>
-            <div class="gate-item gate-caution"><strong>Uncertainty</strong><span>Abstain</span></div>
-            <div class="gate-item gate-stop"><strong>PDBP transport</strong><span>Fail</span></div>
+          <div class="gate-strip" role="list" aria-label="Validity-gate verdicts">
+            <div class="gate-item gate-pass" role="listitem"><strong>Chronology</strong><span>Pass</span></div>
+            <div class="gate-item gate-pass" role="listitem"><strong>Participant</strong><span>Pass</span></div>
+            <div class="gate-item gate-pass" role="listitem"><strong>Site</strong><span>Pass</span></div>
+            <div class="gate-item gate-caution" role="listitem"><strong>Magnitude</strong><span>Small gain</span></div>
+            <div class="gate-item gate-stop" role="listitem"><strong>Calendar</strong><span>Fail</span></div>
+            <div class="gate-item gate-caution" role="listitem"><strong>Uncertainty</strong><span>Abstain</span></div>
+            <div class="gate-item gate-stop" role="listitem"><strong>PDBP transport</strong><span>Fail</span></div>
           </div>
           <p class="section-intro">
             The explorer below walks through all seven checks, first for the real cohort and then
@@ -256,10 +272,14 @@
               </div>
               <div class="figure-viewport">
                 <img
-                  src="../assets/images/time_valid_design.png"
+                  src="../assets/images/time_valid_design.webp"
+                  srcset="../assets/images/time_valid_design_1200.webp 1200w, ../assets/images/time_valid_design.webp 2341w"
+                  sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="A future-only patient timeline followed by separate participant, site, calendar, uncertainty, and transport gates"
                   width="2341"
                   height="1381"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -285,7 +305,9 @@
               </div>
               <div class="figure-viewport">
                 <img
-                  src="../assets/images/paper1_validity_gates_visual.png"
+                  src="../assets/images/paper1_validity_gates_visual.webp"
+                  srcset="../assets/images/paper1_validity_gates_visual_1200.webp 1200w, ../assets/images/paper1_validity_gates_visual.webp 1512w"
+                  sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Panels showing the future-only timeline, the internal gain, participant coverage, error ranking and external transport results"
                   width="1512"
                   height="1093"
@@ -334,13 +356,13 @@
               population, its own uncertainty interval and its own promotion rule.
             </p>
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap" role="group" aria-labelledby="question-title" tabindex="0">
             <table>
               <thead>
                 <tr>
-                  <th>Analysis</th>
-                  <th>Scale</th>
-                  <th>Question it answers</th>
+                  <th scope="col">Analysis</th>
+                  <th scope="col">Scale</th>
+                  <th scope="col">Question it answers</th>
                 </tr>
               </thead>
               <tbody>
@@ -399,7 +421,10 @@
               <div class="figure-viewport">
                 <img
                   loading="lazy"
-                  src="../assets/images/longitudinal_comparisons.png"
+                  decoding="async"
+                  src="../assets/images/longitudinal_comparisons.webp"
+                  srcset="../assets/images/longitudinal_comparisons_1200.webp 1200w, ../assets/images/longitudinal_comparisons.webp 4627w"
+                  sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Held-out performance across participant, site, enrollment-era, and strict-calendar evaluations"
                   width="4627"
                   height="2753"
@@ -413,7 +438,7 @@
               0.020 practical bar and widening across zero on post-2020 enrollees.
             </figcaption>
           </figure>
-          <div class="metric-grid" aria-label="Primary internal result">
+          <div class="metric-grid" role="group" aria-label="Primary internal result">
             <div class="metric"><strong>+0.015</strong><span>Internal &Delta;R&sup2; over clinical history</span></div>
             <div class="metric"><strong>-0.060</strong><span>&Delta;MAE in motor points/year</span></div>
             <div class="metric"><strong>Small gain</strong><span>Prespecified magnitude verdict</span></div>
@@ -454,7 +479,10 @@
               <div class="figure-viewport">
                 <img
                   loading="lazy"
-                  src="../assets/images/uncertainty_and_gate_stress.png"
+                  decoding="async"
+                  src="../assets/images/uncertainty_and_gate_stress.webp"
+                  srcset="../assets/images/uncertainty_and_gate_stress_1200.webp 1200w, ../assets/images/uncertainty_and_gate_stress.webp 2341w"
+                  sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Selective-risk curves, participant-level interval coverage, and controlled gate behavior"
                   width="2341"
                   height="2021"
@@ -495,7 +523,10 @@
               <div class="figure-viewport">
                 <img
                   loading="lazy"
-                  src="../assets/images/transport_stress_tests.png"
+                  decoding="async"
+                  src="../assets/images/transport_stress_tests.webp"
+                  srcset="../assets/images/transport_stress_tests_1200.webp 1200w, ../assets/images/transport_stress_tests.webp 4576w"
+                  sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Model-capacity and external-transport stress tests from PPMI to PDBP"
                   width="4576"
                   height="2815"
@@ -518,13 +549,13 @@
         <div class="shell">
           <p class="eyebrow">Our claims, check by check</p>
           <h2 id="contract-title">What the evidence lets us say</h2>
-          <div class="table-wrap">
+          <div class="table-wrap" role="group" aria-labelledby="contract-title" tabindex="0">
             <table>
               <thead>
                 <tr>
-                  <th>Check</th>
-                  <th>Outcome</th>
-                  <th>What we can say</th>
+                  <th scope="col">Check</th>
+                  <th scope="col">Outcome</th>
+                  <th scope="col">What we can say</th>
                 </tr>
               </thead>
               <tbody>
@@ -566,14 +597,14 @@
           <h2 id="program-links-title">From patient phenotypes toward mechanism-aware evidence</h2>
           <ol class="research-chain">
             <li><small>01 / Pathway context</small>
-              <a href="https://cvc-lab.github.io/projects/pathway-anchored-pd-clustering/"><strong>CVC pathway-anchored clustering</strong></a>
+              <a href="/projects/pathway-anchored-pd-clustering/"><strong>CVC pathway-anchored clustering</strong></a>
               <p>Organizes structural, microstructural and dopaminergic imaging by predefined biological pathways.</p>
             </li>
             <li><small>02 / Patient phenotypes</small>
-              <a href="https://cvc-lab.github.io/projects/posterior-aware-pd-phenotyping/"><strong>Posterior-aware phenotyping</strong></a>
+              <a href="/projects/posterior-aware-pd-phenotyping/"><strong>Posterior-aware phenotyping</strong></a>
               <p>Addresses clinical heterogeneity and uncertainty in patient representations.</p>
               <a href="https://www.biorxiv.org/content/10.64898/2026.06.12.732003v1">bioRxiv preprint</a>
-              <p><a href="https://cvc-lab.github.io/projects/posterior-aware-pd-phenotyping-miccai/">Related MICCAI project</a></p>
+              <p><a href="/projects/posterior-aware-pd-phenotyping-miccai/">Related MICCAI project</a></p>
             </li>
             <li><small>03 / Biological specificity</small>
               <a href="../pd-signed-laterality/"><strong>Signed dopaminergic laterality</strong></a>
@@ -585,7 +616,7 @@
             </li>
           </ol>
           <p class="evidence-footnote">Our earlier
-            <a href="https://cvc-lab.github.io/projects/integrated-pd-precision-stratification/">integrated
+            <a href="/projects/integrated-pd-precision-stratification/">integrated
             genetic, molecular and wearable-biomarker study</a>
             (<a href="https://www.medrxiv.org/content/10.64898/2025.12.02.25340302v1">medRxiv preprint</a>)
             gives complementary multimodal stratification context, and it stands apart from CVC's
@@ -593,7 +624,7 @@
           <p class="evidence-footnote">Together these studies form a research progression and fall
             short of a single jointly validated diagnostic pipeline. Patient-specific intervention
             simulation and treatment selection are the work ahead. The
-            <a href="https://cvc-lab.github.io/projects/ai4pd/">AI4PD program</a>
+            <a href="/projects/ai4pd/">AI4PD program</a>
             provides the broader systems context, and these pages replay fixed research examples
             instead of live clinical predictions.</p>
           <p class="evidence-footnote">Data: <a href="https://www.ppmi-info.org/">PPMI</a>;

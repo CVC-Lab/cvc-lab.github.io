@@ -8,6 +8,16 @@
       name="description"
       content="Interactive 3D Allen Human Reference Atlas explorer and research companion from CVC Lab at UT Austin uniting longitudinal validity gates with signed striatal asymmetry in Parkinson's disease."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Computational Visualization Center" />
+    <meta property="og:title" content="Parkinson's Disease Research Companion · CVC Lab · UT Austin" />
+    <meta property="og:description" content="Interactive 3D Allen Human Reference Atlas explorer and research companion from CVC Lab at UT Austin uniting longitudinal validity gates with signed striatal asymmetry in Parkinson's disease." />
+    <meta property="og:url" content="https://cvc-lab.github.io/projects/pd-research-companion/" />
+    <meta property="og:image" content="https://cvc-lab.github.io/projects/pd-research-companion/assets/og/companion.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://cvc-lab.github.io/projects/pd-research-companion/assets/og/companion.jpg" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
@@ -15,6 +25,8 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!-- TODO(security): Enforce HTTP headers X-Frame-Options: SAMEORIGIN, Content-Security-Policy: frame-ancestors 'self', and X-Content-Type-Options: nosniff on the static web host. -->
     <title>Parkinson's Disease Research Companion · CVC Lab · UT Austin</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
     <link rel="stylesheet" href="assets/styles.css" />
     <link rel="stylesheet" href="assets/companion-visuals.css" />
     <link rel="stylesheet" href="assets/brain-webgl-explorer.css" />
@@ -33,10 +45,10 @@
           <span class="ut-ribbon-sep" aria-hidden="true">|</span>
           <a href="https://www.oden.utexas.edu/">Oden Institute</a>
           <span class="ut-ribbon-sep" aria-hidden="true">|</span>
-          <a href="https://cvc-lab.github.io/">Computational Visualization Center (CVC Lab)</a>
+          <a href="/">Computational Visualization Center (CVC Lab)</a>
         </div>
         <div>
-          <a href="https://cvc-lab.github.io/projects/ai4pd/">AI4PD Program</a>
+          <a href="/projects/ai4pd/">AI4PD Program</a>
         </div>
       </div>
     </div>
@@ -71,13 +83,13 @@
             Harsh Milind Tirhekar<sup>&dagger;</sup>, Priyanshi Yadav<sup>&dagger;</sup>, Chandrajit Bajaj<sup>*</sup>
             · UT Austin &amp; NIT Raipur
           </p>
-          <div class="hero-actions" aria-label="Primary research routes">
+          <div class="hero-actions" role="group" aria-label="Primary research routes">
             <a class="button" href="#brain-3d-stage">Launch 3D Brain Explorer</a>
             <a class="button button--quiet" href="pd-validity-gates/">Paper 1: Validity Gates</a>
             <a class="button button--quiet" href="pd-signed-laterality/">Paper 2: Signed Laterality</a>
             <a class="button button--quiet" href="#citations">BibTeX &amp; Preprints</a>
           </div>
-          <div class="status-line" aria-label="Research highlights">
+          <div class="status-line" role="group" aria-label="Research highlights">
             <span>Real 3D Allen Human Reference Atlas meshes (WebGL)</span>
             <span>PPMI (1,367 &amp; 1,058) + S4 (56 OFF) + PDBP (233)</span>
             <span>8,000 simulated gate cohorts · Open code &amp; manifests</span>
@@ -194,20 +206,20 @@
             when it was collected, which hemisphere it describes and where uncertainty stops a
             claim. Click the interactive architecture tabs below to highlight each evidence layer.
           </p>
-          <div class="route" aria-label="Research sequence">
-            <div class="route-step">
+          <div class="route" role="list" aria-label="Research sequence">
+            <div class="route-step" role="listitem">
               <strong>1. When was each test recorded?</strong>
               <span>Clinical exams, DaT-SPECT scans, MoCA scores, fluid assays and LEDD logs stay strictly dated before each cutoff.</span>
             </div>
-            <div class="route-step">
+            <div class="route-step" role="listitem">
               <strong>2. Which hemisphere is more depleted?</strong>
               <span>We keep the algebraic sign of striatal binding so opposite hemispheres and scan-exam conflicts remain visible.</span>
             </div>
-            <div class="route-step">
+            <div class="route-step" role="listitem">
               <strong>3. Does the signal hold up on new patients?</strong>
               <span>Every model faces participant-disjoint splits, 50-52 held-out sites, strict post-2020 calendar tests and external cohorts.</span>
             </div>
-            <div class="route-step">
+            <div class="route-step" role="listitem">
               <strong>4. Where does evidence stop?</strong>
               <span>Each validation gate issues an explicit pass, abstain or ineligible verdict rather than averaging over failures.</span>
             </div>
@@ -249,7 +261,9 @@
               </div>
               <div class="figure-viewport">
                 <img
-                  src="assets/images/pd_research_ladder.png"
+                  src="assets/images/pd_research_ladder.webp"
+                  srcset="assets/images/pd_research_ladder_1200.webp 1200w, assets/images/pd_research_ladder.webp 3082w"
+                  sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Research program architecture connecting patient-state representations and signed biological coordinates through sequential validity gates"
                   width="3082"
                   height="1603"

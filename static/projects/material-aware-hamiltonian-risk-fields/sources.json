@@ -1,0 +1,134 @@
+{
+  "source_repository": "https://github.com/SetasAditya/material-aware-grl-snam",
+  "source_commit": "10b4506ea24363c9046918865f34fc08bd862b7d",
+  "source_directory": "site/media",
+  "attribution": "Aditya Sai Ellendula, Yi Wang, and Chandrajit Bajaj, UT Austin",
+  "conversion": "Original GIF timing retained, H.264 CRF20 yuv420p MP4 with faststart; odd widths padded by one pixel; poster extracted at1.3 seconds. No audio.",
+  "files": [
+    {
+      "source_file": "authored_slow_leader.gif",
+      "source_sha256": "d77fa2b66c77521fdc9844b835a959b57f538ffcabb31285cdf6b38637807883",
+      "source_bytes": 2945409,
+      "video": "authored_slow_leader.mp4",
+      "video_bytes": 298540,
+      "video_sha256": "46945dcdad2bdb377fe3247fa9b3644d61139627a57b18453235d2ad1a49c1bf",
+      "poster": "authored_slow_leader.jpg",
+      "poster_bytes": 127913,
+      "metadata": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 2400,
+            "height": 570,
+            "r_frame_rate": "10/1",
+            "nb_frames": "70"
+          }
+        ],
+        "format": {
+          "duration": "7.000000"
+        }
+      }
+    },
+    {
+      "source_file": "authored_slow_leader_boxed.gif",
+      "source_sha256": "1af2d8c7f352480ecb11adbfdd33e2f2e4aa1507e67078f04575403ece069d29",
+      "source_bytes": 3913818,
+      "video": "authored_slow_leader_boxed.mp4",
+      "video_bytes": 278495,
+      "video_sha256": "7daa2c1384722e6631bdcc8b414a8fa88f276dccd553f8e48c89c1a07bad8742",
+      "poster": "authored_slow_leader_boxed.jpg",
+      "poster_bytes": 132135,
+      "metadata": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 2400,
+            "height": 570,
+            "r_frame_rate": "10/1",
+            "nb_frames": "70"
+          }
+        ],
+        "format": {
+          "duration": "7.000000"
+        }
+      }
+    },
+    {
+      "source_file": "planner_comparison.gif",
+      "source_sha256": "04fcf8750259a3874812d4c6f262bf6a67d1d323912256f858860a4685d2a4b2",
+      "source_bytes": 4627980,
+      "video": "planner_comparison.mp4",
+      "video_bytes": 179818,
+      "video_sha256": "508b583d3e04b6e766b214256adca060b9f8ed9ece274f6408089ea4f922f4c0",
+      "poster": "planner_comparison.jpg",
+      "poster_bytes": 202689,
+      "metadata": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1156,
+            "height": 840,
+            "r_frame_rate": "100/13",
+            "nb_frames": "71"
+          }
+        ],
+        "format": {
+          "duration": "9.230000"
+        }
+      }
+    },
+    {
+      "source_file": "rellis_delayed_escape_example_1.gif",
+      "source_sha256": "ae010d1d87d897c335464915f4ea21fa6023b2acfcc1948cb22913888a7b24a3",
+      "source_bytes": 5931273,
+      "video": "rellis_delayed_escape_example_1.mp4",
+      "video_bytes": 211937,
+      "video_sha256": "8750bef579b8f10c486a4b332f9f9f020bacdcfb3635e4782312ea7e54cb5bc0",
+      "poster": "rellis_delayed_escape_example_1.jpg",
+      "poster_bytes": 226091,
+      "metadata": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1134,
+            "height": 850,
+            "r_frame_rate": "100/13",
+            "nb_frames": "71"
+          }
+        ],
+        "format": {
+          "duration": "9.230000"
+        }
+      }
+    },
+    {
+      "source_file": "rellis_delayed_escape_example_2.gif",
+      "source_sha256": "77961298302bd76b39205ff565894d08a341b1daa87140b031738e6e759fd5ea",
+      "source_bytes": 8659326,
+      "video": "rellis_delayed_escape_example_2.mp4",
+      "video_bytes": 269628,
+      "video_sha256": "90d3e3c49f4e6f4b21407589fb80d5c3289ff758add87687de18053eb7670fd9",
+      "poster": "rellis_delayed_escape_example_2.jpg",
+      "poster_bytes": 325280,
+      "metadata": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 1134,
+            "height": 850,
+            "r_frame_rate": "100/13",
+            "nb_frames": "71"
+          }
+        ],
+        "format": {
+          "duration": "9.230000"
+        }
+      }
+    }
+  ]
+}

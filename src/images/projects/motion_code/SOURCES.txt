@@ -1,0 +1,19 @@
+Motion Code project figure provenance
+
+Primary source: https://arxiv.org/html/2402.14081v3
+Authors: Chandrajit Bajaj and Minh Nguyen
+Version: arXiv:2402.14081v3, November 25, 2024
+
+figure1a-collections.png is the unmodified original Figure 1a:
+https://arxiv.org/html/2402.14081v3/images/uneven_length_combine.png
+
+../../publications/PUB_Motion_Code.png is the unmodified original Figure 1b,
+also used as the CVC project/publication teaser:
+https://arxiv.org/html/2402.14081v3/images/uneven_length0.png
+
+figure1c-second-process.png is the unmodified original Figure 1c:
+https://arxiv.org/html/2402.14081v3/images/uneven_length1.png
+
+All three panels are displayed with attribution on the project page.
+The interactive SVG is separately labeled synthetic explanatory content;
+it contains no paper data and does not implement Motion Code inference.

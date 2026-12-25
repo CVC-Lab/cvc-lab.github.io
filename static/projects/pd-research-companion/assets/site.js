@@ -67,6 +67,7 @@
 
   const dialogTitle = document.createElement('span')
   dialogTitle.className = 'dialog-title'
+  dialogTitle.id = 'figure-dialog-title'
 
   const tools = document.createElement('div')
   tools.className = 'dialog-tools'
@@ -88,6 +89,9 @@
 
   const dialogCanvas = document.createElement('div')
   dialogCanvas.className = 'dialog-canvas'
+  dialogCanvas.setAttribute('role', 'group')
+  dialogCanvas.setAttribute('aria-labelledby', 'figure-dialog-title')
+  dialogCanvas.tabIndex = 0
   const dialogImage = document.createElement('img')
   dialogImage.alt = ''
   dialogCanvas.append(dialogImage)
@@ -95,15 +99,26 @@
   dialog.append(toolbar, dialogCanvas)
   document.body.append(dialog)
 
+  let opener = null
+
   function openDialog() {
     if (typeof dialog.showModal === 'function') dialog.showModal()
     else dialog.setAttribute('open', '')
+    if (typeof dialogCanvas.scrollTo === 'function') dialogCanvas.scrollTo({ top: 0, left: 0 })
     document.body.classList.add('dialog-open')
+  }
+
+  function restoreOpener() {
+    if (opener && typeof opener.focus === 'function') opener.focus()
+    opener = null
   }
 
   function closeDialog() {
     if (typeof dialog.close === 'function' && dialog.hasAttribute('open')) dialog.close()
-    else dialog.removeAttribute('open')
+    else {
+      dialog.removeAttribute('open')
+      restoreOpener()
+    }
     document.body.classList.remove('dialog-open')
     dialog.classList.remove('figure-dialog--actual')
     dialogImage.removeAttribute('src')
@@ -111,6 +126,7 @@
 
   figureButtons.forEach(button => {
     button.addEventListener('click', () => {
+      opener = button
       const source = button.dataset.figureOpen
       const title = button.dataset.figureTitle || 'Scientific figure'
       dialogTitle.textContent = title
@@ -139,5 +155,6 @@
     document.body.classList.remove('dialog-open')
     dialog.classList.remove('figure-dialog--actual')
     dialogImage.removeAttribute('src')
+    restoreOpener()
   })
 })()
