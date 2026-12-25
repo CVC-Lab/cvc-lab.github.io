@@ -17,21 +17,27 @@ date: '2026-11-26'
 
 **Do the hard work in low precision, and check every step in high precision.**
 
+Simulations spend much of their time solving large linear systems $Ax=b$. Low precision (FP32 or FP16) can be fast, but it rounds more. High precision (FP64) is accurate, but it can be slow. CAMPS connects solvers in different precisions through one reusable part, the **adapter**. We call the result a solver tree.
+
 <iframe src="/projects/camps-3d/index.html?view=trees" title="Interactive 3D view of the five CAMPS solver trees" width="100%" height="600"></iframe>
 
-_A residual travels down to a fast low-precision solver, and a correction travels back up. An adapter checks it at every precision boundary. Turn on "Poor correction" to see one rejected._
+_Each floor is a precision, and each box is a solver or an adapter. The residual $b-Ax$ measures how far we are from the solution. It travels down to a low-precision solver, and a correction travels back up. The adapter keeps the correction if the residual did not grow. Turn on "Poor correction" to see one rejected._
 
 ---
 
 ### Each Correction Shrinks the Residual
 
+A low-precision solver cannot reach an accurate answer in one try. It can still remove most of the residual that is left. We repeat this and compute each new residual in FP64, so the answer becomes accurate after a few corrections.
+
 <iframe src="/projects/camps-3d/index.html?view=residual" title="Interactive 3D view of the residual inside a cube after each correction" width="100%" height="560"></iframe>
 
-_A 3D Poisson problem, solved to FP64 accuracy with an FP32 solver._
+_A heat source inside a cube, solved with an FP32 solver. Bright colors mark a large residual. Each correction makes it about 10,000 times smaller._
 
 ---
 
 ### Stacked Adapters Multiply Their Gains
+
+An adapter can be the child of another adapter, so one tree can pass from FP64 to FP32 to FP16. We prove how much the whole tree gains from the gains at each boundary. This chart compares our proven limit with measurements.
 
 <iframe src="/projects/camps-3d/index.html?view=theory" title="Interactive chart of the measured residual against the number of inner corrections, with the proven limit" width="100%" height="500"></iframe>
 
@@ -41,6 +47,8 @@ _Two adapters, one inside the other. We weaken the lowest solver on purpose, so 
 
 ### When Low Precision Fails, the Adapter Notices
 
+The condition number $\kappa$ says how strongly a problem amplifies rounding errors. When it is too large for the low precision, a correction can make the residual larger. The adapter measures this ratio at every step, so it can reject the correction and switch to an FP64 child.
+
 <iframe src="/projects/camps-3d/index.html?view=limit" title="Interactive 3D chart of the measured residual ratio over condition number and precision" width="100%" height="580"></iframe>
 
 _Harder problems lie to the right, and red dots are solves that failed. With an FP64 fallback child, the problems that stop FP32 converge._
@@ -49,6 +57,8 @@ _Harder problems lie to the right, and red dots are solves that failed. With an 
 
 ### Side by Side at Measured Speed
 
+Each step of these simulations needs a new linear solve. The left side uses FP64 alone, and the right side uses CAMPS. Each side moves ahead when its solver finishes a step.
+
 <iframe src="/projects/camps-3d/index.html?view=race" title="Four physical simulations with FP64 and CAMPS side by side at measured speed" width="100%" height="620"></iframe>
 
 _Both sides solve the same equations to the same tolerance on a laptop GPU. These simulations are not in the paper._
@@ -56,6 +66,8 @@ _Both sides solve the same equations to the same tolerance on a laptop GPU. Thes
 ---
 
 ### All Results
+
+CAMPS helps most when the FP64 work it replaces is expensive. A large dense FP64 factorization is slow on a laptop GPU, so CAMPS wins there by up to $9.6\times$. FP64 conjugate gradient on Poisson is already cheap, so it stays faster. Datacenter GPUs run FP64 much faster, and most of the gain disappears.
 
 <iframe src="/projects/camps-3d/index.html?view=results" title="Interactive chart of time and memory for every problem and GPU" width="100%" height="850"></iframe>
 
