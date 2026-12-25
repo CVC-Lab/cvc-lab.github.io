@@ -23,7 +23,7 @@ date: '2026-11-26'
 
 ### Summary
 
-CAMPS connects linear solvers that run in different floating-point precisions through one reusable component, the adapter. Adapters can be placed at any compatible set of precision boundaries in a solver tree, and each one checks its own progress. On an NVIDIA laptop GPU, CAMPS trees are up to $9.6\times$ faster than an FP64 direct solve on dense systems and $1.15$ to $1.59\times$ faster than FP64 GMRES on 3D convection-diffusion. A CAMPS tree matches our implementation of the nested solver F3R in time and uses about $3.4\times$ less peak memory. On 3D Poisson, plain FP64 conjugate gradient is faster than every CAMPS tree.
+CAMPS connects linear solvers that run in different floating-point precisions through one reusable component, the adapter. Adapters can be placed at any compatible set of precision boundaries in a solver tree, and each one checks its own progress. On an NVIDIA laptop GPU, CAMPS trees are up to $9.6\times$ faster than an FP64 direct solve on dense systems. On sparse nonsymmetric systems, FP64 GMRES with a tuned restart length is faster on small grids. On a $128^3$ transport problem with uneven coefficients, a CAMPS tree is $2.1$ to $2.4\times$ faster than tuned GMRES. The same tree matches our implementation of the nested solver F3R in time with about $1.3\times$ less peak memory. On 3D Poisson, plain FP64 conjugate gradient is faster than every CAMPS tree.
 
 ---
 
@@ -33,7 +33,7 @@ Mixed-precision solvers usually assign a fixed precision to each component. This
 
 We prove three results. Adapters can be placed at any compatible set of precision boundaries in a solver tree. Every output the root solver reports as successful satisfies a backward-error bound set by the stopping tolerance and the root precision. Convergence follows from one sufficient condition per boundary, computed from the leaves to the root.
 
-We test five configurations on dense and sparse systems in 64-bit, 32-bit, and 16-bit arithmetic (FP64, FP32, and FP16). On dense well-conditioned systems, CAMPS is up to $9.6\times$ faster than an FP64 direct solver, including the factorization. On sparse nonsymmetric systems, a three-precision hierarchy is the fastest method we tested. Compared with our implementation of the nested solver F3R, CAMPS is as fast and uses about $3.4\times$ less peak memory. Plain conjugate gradient is faster on sparse symmetric positive definite systems. On very ill-conditioned systems, FP32 corrections fail, and the adapter detects this and switches to an FP64 fallback.
+We test five configurations on dense and sparse systems in 64-bit, 32-bit, and 16-bit arithmetic (FP64, FP32, and FP16). On dense well-conditioned systems, CAMPS is up to $9.6\times$ faster than an FP64 direct solver, including the factorization. On sparse nonsymmetric systems, FP64 GMRES with a tuned restart length is faster on small grids. On a $128^3$ transport problem, CAMPS is $2.1$ to $2.4\times$ faster than this baseline, and lower precision makes the same solver tree $1.8$ to $1.9\times$ faster. Compared with our implementation of the nested solver F3R, CAMPS is as fast and uses about $1.3\times$ less peak memory. Plain conjugate gradient is faster on sparse symmetric positive definite systems. On very ill-conditioned systems, FP32 corrections fail, and the adapter detects this and switches to an FP64 fallback.
 
 ---
 
@@ -56,14 +56,16 @@ _The five trees in 3D, with one floor per precision. Follow a residual down to t
 
 ### Results at a Glance
 
-![Speedup of the fastest CAMPS tree over the fastest uniform FP64 method on ten test problems](../../../images/projects/camps/summary_speedup.png)
-_Ratio of the fastest uniform FP64 time to the fastest CAMPS time on each problem. Dense rows count setup and solve. Sparse rows count the solve. A bar to the right of the line means CAMPS is faster._
+![Speedup of the fastest CAMPS tree over the fastest FP64 method on thirteen test problems](../../../images/projects/camps/summary_speedup.png)
+_Ratio of the fastest FP64 time to the fastest CAMPS time on each problem. Dense rows count setup and solve. Sparse rows count the solve. On convection-diffusion and transport, FP64 GMRES uses its fastest restart length. The transport row is the median of three problems. A bar that ends to the right of the line means CAMPS is faster._
 
 <iframe src="/projects/camps-3d/index.html?view=race" title="Four physical simulations with FP64 and CAMPS side by side at measured speed" width="100%" height="620"></iframe>
 
 _Four simulations, each solved twice. Each side moves ahead when its solver finishes a step, at the speed we measured on the GPU named below. Both sides stop at the same tolerance, and their solutions agree to $2\times10^{-10}$ or better._
 
-These simulations are not in the paper. The fish is a dense problem with 6,144 unknowns, and each time covers factorization and solve but not the assembly of the matrix. The other three are transport problems on a $128^3$ grid with about 2.1 million unknowns. For FP64 GMRES we tried six restart lengths on each problem and kept the fastest. The option "against the same tree in FP64" shows how much of the gain comes from low precision, which is $1.8$ to $2.0\times$ here. CAMPS does not win everywhere. On the $32^3$ and $48^3$ grids of Experiment 4, FP64 GMRES with a short restart is faster than CAMPS-Apex, and FP64 CG is faster on the heat equation in Experiment 3.
+These simulations are not in the paper. The fish is a dense problem with 6,144 unknowns, and each time covers factorization and solve but not the assembly of the matrix. The other three are transport problems on a $128^3$ grid with about 2.1 million unknowns. For FP64 GMRES we tried eight restart lengths on the first, a middle, and the last step of each problem and kept the fastest. Over the whole run, CAMPS-Apex is $2.7\times$ faster than GMRES on the swinging plume, $1.7\times$ on the smoke, and $1.2\times$ on the groundwater. The option "against the same tree in FP64" shows how much of the gain comes from low precision, which is about $1.4\times$ here.
+
+CAMPS does not win everywhere. On the $32^3$ and $48^3$ grids of Experiment 4, FP64 GMRES with a tuned restart length is faster than every CAMPS tree, and FP64 CG is faster on the heat equation in Experiment 3.
 
 All timings come from an NVIDIA GeForce RTX 5070 Ti Laptop GPU with PyTorch 2.11 and CUDA 12.8. On this GPU, FP64 arithmetic runs at $1/64$ of the FP32 rate, which favors lower precision. On a datacenter GPU with full-rate FP64, the dense speedups should be smaller. Every method stops when $\|b-Ax\|_2\le10^{-10}\|b\|_2$, checked in FP64. Times are medians of 15 timed solves for dense problems and 10 for sparse problems, after 3 warmup solves.
 
@@ -175,14 +177,14 @@ _A visual example on the $32^3$ test matrices: the same heat source carried by t
 _The same problems in the whole cube. "Moving source" plays the time-dependent example at the end of this section, stored on a $24^3$ grid._
 
 ![Solve time and peak memory of four methods on four convection-diffusion problems](../../../images/projects/camps/sparse_nsy_time_memory.png)
-_Top: solve time. Bottom: peak memory measured during one solve._
+_Top: solve time. Bottom: peak memory measured during one solve. GMRES and FGMRES restart every 30 steps here._
 
-CAMPS-Cascade stores the matrix in three precisions, places an adapter at both precision boundaries, and does its innermost products in FP16. It is the fastest of these four methods in all four cases. Against the best FP64 baseline it is $1.48\times$ faster at $w=2$, $1.59\times$ faster at $w=20$, $1.15\times$ faster at $w=100$, and $1.41\times$ faster on the $48^3$ grid. Its peak memory is higher than that of both baselines, because it keeps three copies of the matrix and a Krylov basis at each level.
+CAMPS-Cascade stores the matrix in three precisions, places an adapter at both precision boundaries, and does its innermost products in FP16. It is $1.15$ to $1.59\times$ faster than FP64 GMRES and FGMRES when they restart every 30 steps. Its peak memory is higher than that of both baselines, because it keeps three copies of the matrix and a Krylov basis at each level.
 
 | Method ($48^3$, $w=20$)           | Solve (ms), median [IQR] | Outer | Matvecs (FP64 / FP32 / FP16) | Peak (MiB) |
 | --------------------------------- | ------------------------ | ----- | ---------------------------- | ---------- |
-| GMRES$_{64}$(Jacobi$_{64}$)       | 757.0 [749, 783]         | 175   | 364 / 0 / 0                  | 55.7       |
-| FGMRES$_{64}$(Jacobi$_{64}$)      | 792.3 [782, 905]         | 175   | 358 / 0 / 0                  | 82.5       |
+| GMRES$_{64}$(Jacobi$_{64}$), restart 30 | 757.0 [749, 783]         | 175   | 364 / 0 / 0                  | 55.7       |
+| FGMRES$_{64}$(Jacobi$_{64}$), restart 30 | 792.3 [782, 905]         | 175   | 358 / 0 / 0                  | 82.5       |
 | CAMPS-Krylov [FGMRES$_{32}$]      | 1224.9 [1157, 1390]      | 2     | 13 / 538 / 0                 | 100.8      |
 | CAMPS-Cascade [Jacobi$_{16}$]     | **535.9** [518, 595]     | 1     | 8 / 31 / 403                 | 90.1       |
 
@@ -192,13 +194,31 @@ _Where the work goes at $48^3$. The cascade performs most of its matrix-vector p
 ![Relative residual per outer iteration of three methods](../../../images/projects/camps/sparse_nsy_convergence.png)
 _Convergence at $48^3$, $w=20$. The cascade reaches the tolerance in one outer iteration._
 
+#### GMRES with a Tuned Restart Length
+
+A restart length of 30 is a poor choice for these problems. We ran FP64 GMRES again with several restart lengths and kept the fastest one for each problem. We also stored the Krylov vectors of every solver one after another in memory, which makes long restarts faster on large grids.
+
+| Problem                   | GMRES$_{64}$, tuned (ms) | CAMPS-Cascade (ms) | CAMPS-Apex (ms) | GMRES$_{64}$ / Apex |
+| ------------------------- | ------------------------ | ------------------ | --------------- | ------------------- |
+| Conv.-diff. $32^3$, $w=20$  | **85**                 | 272                | 224             | 0.38                |
+| Conv.-diff. $48^3$, $w=20$  | **144**                | 550                | 293             | 0.49                |
+| Conv.-diff. $128^3$, $w=20$ | 927                    | 2682               | 926             | 1.00                |
+| Conv.-diff. $256^3$, $w=20$ | 13310                  | 30095              | 13355           | 1.00                |
+| Transport $48^3$          | 307                      | 873                | 299             | 0.90 to 1.04        |
+| Transport $96^3$          | 893                      | 1952               | **595**         | 1.40 to 1.67        |
+| Transport $128^3$         | 2191                     | 2807               | **1011**        | 2.09 to 2.36        |
+
+_The transport problems have a turning flow and uneven coefficients. Their rows give medians over three problems and the range of the ratios. A ratio above one means that CAMPS-Apex is faster. CAMPS-Apex is described in Experiment 5._
+
+Tuned GMRES is the fastest method on the small convection-diffusion grids, and CAMPS-Cascade is slower than it on every problem in this table. CAMPS-Apex gains as the grid grows and as the problem gets harder. Lower precision is part of the reason. At $128^3$, it makes the same tree about $1.8\times$ faster.
+
 #### Time-Dependent Example: A Swinging Plume
 
 <video autoplay muted loop playsinline controls width="800" poster="../../../images/projects/camps/plume_transient.jpg" src="../../../images/projects/camps/plume_transient.mp4" aria-label="Temperature on the mid-plane of the cube as a heat source swings across the flow, beside the relative residual of each time step"></video>
 
 _Time-dependent convection-diffusion on the $48^3$ grid at $w=20$, with a source that swings across the flow. Each backward Euler step solves $(I+\lambda A_w)\,u^{k+1}=u^{k}+\lambda f^{k+1}$, where $A_w$ is the matrix of this experiment and $\lambda=0.05$, so the flow carries the heat one grid cell per step. CAMPS-Cascade solves every step with its innermost products in FP16._
 
-This example is not in the paper. All 48 steps converge in one outer iteration with a relative residual near $4\times10^{-12}$. The median step takes 107.9 ms with CAMPS-Cascade and 133.1 ms with GMRES$_{64}$(Jacobi$_{64}$), which makes the cascade $1.23\times$ faster. Its peak memory is 89.4 MiB against 55.7 MiB.
+This example is not in the paper. All 48 steps converge in one outer iteration with a relative residual near $4\times10^{-12}$. The problem is small and easy, and FP64 GMRES is the better choice for it. The median step takes 91 ms with CAMPS-Cascade and 38 ms with GMRES$_{64}$(Jacobi$_{64}$) at its best restart length, which is 2.
 
 ---
 
@@ -207,9 +227,9 @@ This example is not in the paper. All 48 steps converge in one outer iteration w
 F3R nests three FGMRES solvers in FP64, FP32, and FP16 and ends in Richardson sweeps. Its precision boundaries are plain casts. We rebuilt the F3R algorithm in our own code with the same kernels, matrices, stopping rule, and Jacobi preconditioner as the CAMPS trees, and tuned all nested solvers with the same procedure. CAMPS-Apex keeps the FP32 and FP16 levels of F3R and replaces its outer FP64 FGMRES with an adapter.
 
 ![Solve time and peak memory of six methods on two Poisson and two convection-diffusion problems](../../../images/projects/camps/f3r_time_memory.png)
-_Top: solve time. Bottom: peak memory measured during one solve._
+_Top: solve time. Bottom: peak memory measured during one solve. The outer solver of F3R and FGMRES have a restart length of 30 here._
 
-CAMPS-Apex is as fast as our F3R implementation and uses about $3.4\times$ less peak memory in every case, because it stores no FP64 Krylov basis. It also checks every correction at its top edge.
+CAMPS-Apex is as fast as our F3R implementation. In this figure, most of the memory of F3R is space that its outer FGMRES reserves for 30 steps, while it finishes in two or three. With an outer restart length of 3, F3R takes the same steps and needs 26 to 28 MiB at $48^3$, against about 21 MiB for CAMPS-Apex. Thus, CAMPS-Apex saves a factor of about $1.3$, because it stores no FP64 Krylov basis. It also checks every correction at its top edge.
 
 | Method                              | Adapter edges | Poisson $32^3$ (ms) | Poisson $48^3$ (ms) | Conv.-diff. $32^3$ (ms) | Conv.-diff. $48^3$ (ms) | Peak, Poisson $48^3$ (MiB) | Peak, conv.-diff. $48^3$ (MiB) |
 | ----------------------------------- | ------------- | ------------------- | ------------------- | ----------------------- | ----------------------- | -------------------------- | ------------------------------ |

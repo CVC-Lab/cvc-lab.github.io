@@ -4,6 +4,8 @@
 
 Backward Euler: (I + dt L) u_new = u_old + dt f. At every step the solvers get the same right-hand side,
 one after the other, and stop at ||b - M u|| <= 1e-10 ||b||. The residual is recomputed in FP64.
+Every solver stores each Krylov vector contiguously. GMRES uses the restart length with the smallest total
+time over the first, a middle, and the last step.
 """
 import sys, os, time, json
 sys.path[:0] = [os.getcwd(), os.path.dirname(os.path.abspath(__file__))]
@@ -11,6 +13,9 @@ import numpy as np, torch, scipy.sparse as sp, physics as P
 from experiments import instances as I, matched_controls as MC
 from experiments.matrices import Problem
 from camps.diagnostics import configure_backend
+from camps.gmres import GMRESSolver
+from camps.fgmres import FGMRESSolver
+GMRESSolver.contiguous_basis = FGMRESSolver.contiguous_basis = True
 configure_backend(); DEV = torch.device("cuda"); TOL = 1e-10
 T = lambda a: torch.tensor(np.ascontiguousarray(a).reshape(-1), dtype=torch.float64, device=DEV)
 def prob(M, spd=False):
@@ -30,11 +35,17 @@ dt = time_end/steps; M = (sp.eye(g**3, format="csr") + dt*P.transport(g, vel, D)
 _csr = torch.sparse_csr_tensor(*[torch.tensor(a, device=DEV) for a in (M.indptr.astype(np.int64), M.indices.astype(np.int64), M.data)], size=M.shape)
 def timed(s, b):
     torch.cuda.synchronize(); t = time.perf_counter(); r = s.solve(b); torch.cuda.synchronize(); return (time.perf_counter()-t)*1e3, r
-f0 = dt*T(src(1)); tune = {}
-for r in (5, 8, 10, 14, 20, 30):
-    s = I.build_gmres64_jacobi(p, TOL, r, 4000).solver; ms, res = min((timed(s, f0) for _ in range(2)), key=lambda q: q[0]); tune[r] = ms if res.status.value == "success" else 1e9
+f0 = dt*T(src(1)); tune = {}; apex = I.build_camps_ir_f3r_body(p, TOL, m2=10, m3=5, sweeps=2).solver
+u = torch.zeros_like(f0); B = []
+for k in range(1, steps+1):
+    b = u + dt*T(src(k)); u = apex.solve(b).correction.double()
+    if k in (1, steps//2, steps): B.append(b)
+for r in (2, 3, 5, 8, 10, 14, 20, 30):
+    s = I.build_gmres64_jacobi(p, TOL, r, 4000).solver; timed(s, B[0]); tune[r] = 0.
+    for b in B:
+        q = [timed(s, b) for _ in range(2)]; tune[r] += min(x[0] for x in q) if q[0][1].status.value == "success" else 1e9
 best = min(tune, key=tune.get); print(name, g, "restart", {k: round(v) for k, v in tune.items()}, "->", best, flush=True)
-S = {"camps": I.build_camps_ir_f3r_body(p, TOL, m2=10, m3=5, sweeps=2).solver, "tree64": MC.apex(p, mixed=False)["solver"], "gmres64": I.build_gmres64_jacobi(p, TOL, best, 4000).solver}
+S = {"camps": apex, "tree64": MC.apex(p, mixed=False)["solver"], "gmres64": I.build_gmres64_jacobi(p, TOL, best, 4000).solver}
 for s in S.values(): timed(s, f0)
 u = torch.zeros_like(f0); ms = {k: [] for k in S}; its = {k: [] for k in S}; resid = {k: [] for k in S}; diff = 0.; F = []; k4 = g//32
 for k in range(1, steps+1):

@@ -8,6 +8,6 @@ Run from the root of the [CAMPS repository](https://github.com/CVC-Lab/CAMPS) wi
     python <here>/swim.py 40 <runs>/swim.npz
     python <here>/pack.py <runs> <this repository>/static/projects/camps-3d/data
 
-- `flows.py`: three transport problems. At every step CAMPS-Apex, the same tree in FP64, and FP64 GMRES get the same right-hand side. GMRES uses the fastest of six restart lengths.
+- `flows.py`: three transport problems. At every step CAMPS-Apex, the same tree in FP64, and FP64 GMRES get the same right-hand side. GMRES uses the fastest of eight restart lengths over the first, a middle, and the last step. Every solver stores each Krylov vector contiguously.
 - `swim.py`: potential flow past a bending body, with source panels and no wake. The body moves, so each frame has a new dense matrix. The times cover factorization and solve.
 - `check_sphere.py`: compares the panel method with the exact flow past a sphere.
