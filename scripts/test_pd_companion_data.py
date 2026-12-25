@@ -198,5 +198,132 @@ class CompanionTests(unittest.TestCase):
         self.assertIn("not inputs to these focused forecasts", laterality)
 
 
+    def test_security_csp_and_interactive_mounts(self):
+        disallowed_js_patterns = (
+            "innerHTML",
+            "outerHTML",
+            "insertAdjacentHTML",
+            "document.write",
+            "localStorage",
+            "sessionStorage",
+            "eval(",
+            "new Function",
+        )
+        for js_path in sorted((SITE / "assets").glob("*.js")):
+            src = js_path.read_text(encoding="utf-8")
+            for pat in disallowed_js_patterns:
+                self.assertNotIn(pat, src, f"{js_path.name} uses disallowed sink/API: {pat}")
+
+        html_specs = {
+            SITE / "index.html": [
+                "data-program-architecture",
+                "data-count-target",
+                "data-motion-toggle",
+                "companion-visuals.css",
+                "companion-visuals.js",
+            ],
+            SITE / "pd-validity-gates" / "index.html": [
+                "data-gate-simulator",
+                "data-era-uq-explorer",
+                "data-motion-toggle",
+                "companion-visuals.css",
+                "companion-visuals.js",
+                "10.64898/2026.09.23.26363849",
+            ],
+            SITE / "pd-signed-laterality" / "index.html": [
+                "data-pathway-explorer",
+                "data-sign-collapse",
+                "data-discordance-explorer",
+                "data-motion-toggle",
+                "companion-visuals.css",
+                "companion-visuals.js",
+                "10.64898/2026.09.23.753983",
+            ],
+        }
+        for html_path, required_markers in html_specs.items():
+            text = html_path.read_text(encoding="utf-8")
+            self.assertIn('http-equiv="Content-Security-Policy"', text, f"{html_path} missing CSP meta")
+            self.assertIn("object-src 'none'", text, f"{html_path} CSP missing object-src 'none'")
+            self.assertIn('name="referrer"', text, f"{html_path} missing referrer policy meta")
+            self.assertIn("TODO(security)", text, f"{html_path} missing server-header TODO comment")
+            self.assertNotRegex(text, r"\sstyle\s*=", f"{html_path} contains inline style= attribute")
+            self.assertNotRegex(text, r"\son[a-z]+\s*=", f"{html_path} contains inline on* handler attribute")
+            for marker in required_markers:
+                self.assertIn(marker, text, f"{html_path} missing interactive marker: {marker}")
+
+
+    def test_human_first_person_prose_and_no_instructional_slop(self):
+        banned = (
+            "How to read the program",
+            "Read each record as",
+            "not one headline score",
+            "A large archive is not",
+            "The scientific output is",
+            "Run pulse #",
+            "Coverage !=",
+            "What this work does not claim",
+            "These are not 365 misdiagnoses",
+            "File presence alone is not",
+            "DECUSATTING",
+            "Select. UQ",
+            "t <= t0",
+        )
+        sources = {
+            path: path.read_text(encoding="utf-8")
+            for path in [
+                SITE / "index.html",
+                SITE / "pd-validity-gates" / "index.html",
+                SITE / "pd-signed-laterality" / "index.html",
+                SITE / "assets" / "companion-visuals.js",
+                SITE / "assets" / "patient-evidence.js",
+            ]
+        }
+        for path, text in sources.items():
+            for phrase in banned:
+                self.assertNotIn(phrase, text, f"{path.name} still contains robotic phrase: {phrase}")
+        for path, text in sources.items():
+            if path.suffix != ".html":
+                continue
+            visible = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.S)
+            visible = re.sub(r"<!--.*?-->", " ", visible, flags=re.S)
+            visible = re.sub(r"<[^>]+>", " ", visible)
+            self.assertRegex(visible, r"\b[Ww]e\b", f"{path} should speak in first person plural")
+            self.assertRegex(visible, r"\b[Oo]ur\b", f"{path} should speak in first person plural")
+            negatives = len(re.findall(r"\bnot\b", visible, flags=re.I))
+            self.assertLessEqual(negatives, 6, f"{path} leans on negations ({negatives} uses of 'not')")
+
+
+    def test_3d_renders_figures_and_algorithm_mounts(self):
+        images = SITE / "assets" / "images"
+        renders = [
+            "body_L.png", "body_R.png", "body_neutral.png",
+            "brain_L.png", "brain_R.png", "brain_neutral.png",
+            "pathway.png", "reference_pathways.png",
+        ]
+        figures = [
+            "paper1_patient_anatomy.png", "paper1_region_pathway_evidence.png",
+            "paper1_validity_gates_visual.png", "paper2_patient_to_pathway_annotated.png",
+            "paper2_regional_source_comparison.png", "paper2_verified_examination_profiles.png",
+            "concept_contralateral_anatomy.png", "concept_time_valid_patient.png",
+        ]
+        for name in renders:
+            path = images / "renders" / name
+            self.assertTrue(path.is_file() and path.stat().st_size > 10000, f"missing render {name}")
+        for name in figures:
+            path = images / name
+            self.assertTrue(path.is_file() and path.stat().st_size > 10000, f"missing figure {name}")
+        script = (SITE / "assets" / "companion-3d.js").read_text(encoding="utf-8")
+        for name in set(re.findall(r"['\"]((?:body|brain)_[A-Za-z]+\.png|reference_pathways\.png)['\"]", script)):
+            self.assertTrue((images / "renders" / name).is_file(), f"companion-3d.js references missing {name}")
+        for rel, markers in {
+            "index.html": ["data-multiscale-theater", "companion-3d.js"],
+            "pd-validity-gates/index.html": ["data-p1-algorithms", "data-p1-results-animator", "companion-3d.js", 'id="algorithms"'],
+            "pd-signed-laterality/index.html": ["data-pathway-explorer", "data-p2-algorithms", "companion-3d.js", 'id="algorithms"'],
+        }.items():
+            text = (SITE / rel).read_text(encoding="utf-8")
+            for marker in markers:
+                self.assertIn(marker, text, f"{rel} missing {marker}")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,106 +3,213 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Preserve the research companion's existing indexing policy; publication links below point to the posted preprints. -->
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta
       name="description"
-      content="A human-readable chronology, uncertainty, calendar, and transport audit for longitudinal multimodal Parkinson disease prediction."
+      content="A clear chronology, uncertainty, calendar-shift, and external transfer benchmark for longitudinal multimodal Parkinson disease prediction."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Computational Visualization Center" />
-    <meta property="og:title" content="Validity Gates for Longitudinal Parkinson Disease Prediction" />
-    <meta property="og:description" content="A human-readable chronology, uncertainty, calendar, and transport audit for longitudinal multimodal Parkinson disease prediction." />
+    <meta property="og:title" content="Paper 1: Validity Gates · CVC Lab · UT Austin" />
+    <meta property="og:description" content="A clear chronology, uncertainty, calendar-shift, and external transfer benchmark for longitudinal multimodal Parkinson disease prediction." />
     <meta property="og:url" content="https://cvc-lab.github.io/projects/pd-research-companion/pd-validity-gates/" />
     <meta property="og:image" content="https://cvc-lab.github.io/projects/pd-research-companion/assets/og/validity-gates.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://cvc-lab.github.io/projects/pd-research-companion/assets/og/validity-gates.jpg" />
-    <title>Validity Gates for Longitudinal Parkinson Disease Prediction</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- TODO(security): Enforce HTTP headers X-Frame-Options: SAMEORIGIN, Content-Security-Policy: frame-ancestors 'self', and X-Content-Type-Options: nosniff on the static web host. -->
+    <title>Paper 1: Validity Gates · CVC Lab · UT Austin</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
     <link rel="stylesheet" href="../assets/styles.css" />
     <link rel="stylesheet" href="../assets/patient-evidence.css" />
+    <link rel="stylesheet" href="../assets/companion-visuals.css" />
+    <link rel="stylesheet" href="../assets/brain-webgl-explorer.css" />
+    <script defer src="../assets/site.js"></script>
+    <script defer src="../assets/allen-brain-3d-data.js"></script>
+    <script defer src="../assets/brain-webgl-explorer.js"></script>
+    <script defer src="../assets/patient-evidence-data.js"></script>
+    <script defer src="../assets/patient-evidence.js"></script>
+    <script defer src="../assets/companion-visuals.js"></script>
+    <script defer src="../assets/companion-3d.js"></script>
   </head>
   <body class="patient-first">
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="ut-ribbon" role="banner">
+      <div class="ut-ribbon-inner">
+        <div>
+          <a href="https://www.utexas.edu/">The University of Texas at Austin</a>
+          <span class="ut-ribbon-sep" aria-hidden="true">|</span>
+          <a href="https://www.oden.utexas.edu/">Oden Institute</a>
+          <span class="ut-ribbon-sep" aria-hidden="true">|</span>
+          <a href="/">CVC Lab</a>
+        </div>
+        <div>
+          <a href="../">Back to Research Companion Hub</a>
+        </div>
+      </div>
+    </div>
 
     <header class="site-header">
       <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="../">Parkinson Disease Research</a>
+        <a class="brand" href="../">CVC Lab · Parkinson's Disease Research</a>
         <div class="nav-links">
           <a href="../">Program</a>
-          <a href="./" aria-current="page">Validity gates</a>
-          <a href="../pd-signed-laterality/">Signed laterality</a>
-          <a href="/projects/ai4pd/">AI4PD program</a>
+          <a href="./" aria-current="page">Paper 1: Validity Gates</a>
+          <a href="../pd-signed-laterality/">Paper 2: Signed Laterality</a>
+          <a href="#cite-p1">Cite</a>
+          <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animations</button>
         </div>
       </nav>
     </header>
 
     <main id="main-content">
-      <header class="hero">
+      <header class="hero hero--program-modern">
         <div class="shell">
-          <p class="eyebrow">Paper 1 / Longitudinal prediction</p>
+          <p class="eyebrow">Paper 1 · Longitudinal Multimodal Validation Benchmark</p>
           <h1>Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction</h1>
           <p class="lead">
-            Similar motor scores can sit on very different evidence histories. This study makes
-            those differences visible, then tests whether they support a trustworthy forecast.
-            A small predictive gain is not the same as a clinically useful prediction.
+            Ask any clinician what will happen to a patient's motor symptoms over the next year, and
+            individual trajectories remain tough to forecast. Here we walk through 5,404 rolling
+            cutoffs across 1,058 PPMI participants, 8,000 simulated cohorts and 233 external PDBP
+            participants to show where dated biomarkers add real signal and where sequential
+            validation gates stop deployment claims.
           </p>
-          <p class="authors">Harsh Milind Tirhekar, Priyanshi Yadav, Chandrajit Bajaj</p>
-          <p>Posted 25 September 2026 on medRxiv · Research preprint, not peer reviewed.</p>
+          <p class="authors">Harsh Milind Tirhekar<sup>&dagger;</sup>, Priyanshi Yadav<sup>&dagger;</sup>, Chandrajit Bajaj<sup>*</sup></p>
           <div class="hero-actions">
-            <a class="button" href="https://doi.org/10.64898/2026.09.23.26363849">Read the medRxiv preprint</a>
-            <a class="button" href="#patient-evidence">Patient evidence</a>
-            <a class="button button--quiet" href="#gate-summary">Seven validity gates</a>
-            <a class="button button--quiet" href="../pd-signed-laterality/">See the biological coordinate</a>
+            <a class="button" href="#p1-brain-3d">3D Anatomy &amp; Missing Scans</a>
+            <a class="button button--quiet" href="#patient-evidence">Cases P1-A &amp; P1-B</a>
+            <a class="button button--quiet" href="#gate-summary">Validation Gates</a>
+            <a class="button button--quiet" href="#algorithms">Interactive Algorithms</a>
+            <a class="button button--quiet" href="https://doi.org/10.64898/2026.09.23.26363849">medRxiv Preprint</a>
           </div>
         </div>
       </header>
 
+      <section class="section" id="p1-brain-3d" aria-labelledby="p1-brain-3d-title">
+        <div class="shell">
+          <p class="eyebrow">Interactive 3D Reference Anatomy · Observed Versus Unmeasured Imaging</p>
+          <h2 id="p1-brain-3d-title">Compare localized striatal imaging (P1-A) against an unmeasured scan (P1-B) in 3D</h2>
+          <p class="section-intro">
+            Switch between <strong>P1-A</strong> (same-month DaT-SPECT localizing lower right
+            putamen binding alongside left-limb symptoms) and <strong>P1-B</strong> (nearly
+            identical total motor score with NfL and GCase blood markers, yet zero pre-cutoff
+            DaT-SPECT scan). Drag to orbit, slice through depth, or click directly on any 3D brain
+            nucleus or pinned label to explore its role in basal-ganglia biology.
+          </p>
+          <div data-brain-webgl data-brain-mode="paper1"></div>
+        </div>
+      </section>
+
       <section class="section evidence-section" id="patient-evidence" aria-labelledby="patient-evidence-title">
         <div class="shell">
-          <p class="eyebrow">Actual PPMI records / Baseline-selected comparison</p>
-          <h2 id="patient-evidence-title">Motor scores of 10 and 11. Different evidence behind them.</h2>
-          <p class="section-intro">P1-A has recent imaging and cognitive measurements; P1-B has no
-            eligible DaT-SPECT value but does have NfL and GCase assay evidence. A missing
-            measurement is not a normal result. Neither record supports a treatment recommendation.</p>
+          <p class="eyebrow">Real PPMI records · A baseline-matched pair</p>
+          <h2 id="patient-evidence-title">Motor scores of 10 and 11, with very different evidence behind them</h2>
+          <p class="section-intro">P1-A has a recent scan and a cognitive test. P1-B has no usable
+            DaT-SPECT value, though we do have NfL and GCase assays for that person. We treat a
+            missing measurement as missing and never as a normal result. Neither record supports a
+            treatment recommendation.</p>
           <div data-patient-explorer="paper1">
             <p class="evidence-fallback">The two complete measured histories are also available in the
               <a href="../assets/images/patient_evidence_histories.png">patient comparison figure</a>.</p>
           </div>
-          <script src="../assets/patient-evidence-data.js"></script>
-          <script src="../assets/patient-evidence.js"></script>
+          <div class="showcase-pair">
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>The two patients on a neutral body model</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper1_patient_anatomy.png"
+                    data-figure-title="The two patients on a neutral body model"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper1_patient_anatomy.webp"
+                    srcset="../assets/images/paper1_patient_anatomy_800.webp 800w, ../assets/images/paper1_patient_anatomy.webp 1170w"
+                    sizes="(max-width: 860px) calc(100vw - 46px), 565px"
+                    alt="Patients P1-A and P1-B on a neutral human model, with body tint on the side of greater motor burden, putamen binding for P1-A, and no DaT-SPECT value for P1-B"
+                    width="1170"
+                    height="1062"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Body tint marks the side with greater motor burden, and the brain panel shows putamen binding when a DaT-SPECT value exists. P1-B has none, so we draw no imaging inference for that patient.
+              </figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>Reference circuits and the evidence each patient has</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper1_region_pathway_evidence.png"
+                    data-figure-title="Reference circuits and the evidence each patient has"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper1_region_pathway_evidence.webp"
+                    srcset="../assets/images/paper1_region_pathway_evidence_1200.webp 1200w, ../assets/images/paper1_region_pathway_evidence.webp 2925w"
+                    sizes="(max-width: 860px) calc(100vw - 46px), 565px"
+                    alt="Reference brain circuits on named atlas structures above a timeline of which sources each patient has and how old they are"
+                    width="2925"
+                    height="2925"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                The top panel places motor, associative and nigrostriatal reference routes on named atlas structures. The lower panel shows which sources P1-A and P1-B actually have, and how old each one is.
+              </figcaption>
+            </figure>
+          </div>
           <details class="evidence-methods">
-            <summary>Selection, score meaning and uncertainty</summary>
-            <p>The pair was selected without future outcomes or forecast errors. The earliest eligible
-              records were matched within sex and analysis fold, with baseline calipers for motor
+            <summary>How we chose the pair, what the scores mean, and how we handle uncertainty</summary>
+            <p>We chose the pair before looking at any future outcome or forecast error. We matched
+              the earliest eligible records within sex and analysis fold, using calipers for motor
               score (3 points), age (5 years), disease duration (2 years) and prior motor slope
-              (2 points/year). The closest clinical pair among 30 candidates was retained.
-              Treatment was not matched; this is an illustration, not a causal comparison.</p>
-            <p>Evidence coordinates are oriented, training-fold-relative ranks on a scale from
-              -1 to +1, not probabilities or clinical severity grades. Positive values indicate
-              relatively greater evidence on that axis. Reliability summarizes available source
-              weights, with a 24-month age half-life; it is not the probability of a correct forecast.
-              An older source can retain its relative score while losing reliability.</p>
+              (2 points per year), and we kept the closest clinical pair among 30 candidates.
+              Treatment was left unmatched, so this is an illustration and carries no causal weight.</p>
+            <p>Evidence coordinates are oriented, training-fold-relative ranks on a scale from -1 to
+              +1. Higher values mean relatively more evidence on that axis, and they describe rank,
+              which makes them different from probabilities or clinical severity grades. Reliability
+              summarizes how much supporting measurement we have, with a 24-month half-life, so an
+              older source keeps its relative score and counts for less.</p>
             <div class="table-wrap">
               <table>
                 <caption>Measurements behind the evidence coordinates</caption>
-                <thead><tr><th scope="col">Measurement and scale</th><th scope="col">What it contributes</th><th scope="col">Interpretation limit</th></tr></thead>
+                <thead><tr><th scope="col">Measurement and scale</th><th scope="col">What it contributes</th><th scope="col">How we read it</th></tr></thead>
                 <tbody>
-                  <tr><td>DaT-SPECT SBR: regional imaging</td><td>Specific-binding ratio, used as dopaminergic evidence</td><td>Not a direct count of surviving neurons</td></tr>
-                  <tr><td>MoCA: clinical cognition</td><td>Cognitive screening score out of 30</td><td>Not proof of a specific molecular co-pathology</td></tr>
-                  <tr><td>NfL: fluid biomarker</td><td>Neurofilament light evidence within the injury/glial coordinate</td><td>NfL alone does not establish inflammation</td></tr>
-                  <tr><td>GCase: enzyme assay</td><td>Glucocerebrosidase-related lysosomal evidence</td><td>Not a GBA genotype or a treatment-response test</td></tr>
-                  <tr><td>LEDD: treatment record</td><td>Levodopa-equivalent daily dose and its availability</td><td>An absent record does not mean untreated</td></tr>
+                  <tr><td>DaT-SPECT SBR: regional imaging</td><td>Specific-binding ratio, used as dopaminergic evidence</td><td>A proxy for transporter availability in striatal neurons</td></tr>
+                  <tr><td>MoCA: clinical cognition</td><td>Cognitive screening score out of 30</td><td>A broad cognitive snapshot, with the molecular cause behind a low score left open</td></tr>
+                  <tr><td>NfL: fluid biomarker</td><td>Neurofilament light evidence within the injury/glial coordinate</td><td>A general marker of neuronal injury that we read alongside other signals</td></tr>
+                  <tr><td>GCase: enzyme assay</td><td>Glucocerebrosidase-related lysosomal evidence</td><td>Enzyme activity, while genotype and treatment response need their own tests</td></tr>
+                  <tr><td>LEDD: treatment record</td><td>Levodopa-equivalent daily dose and whether it was recorded</td><td>A blank means the record is missing and the treatment status is unknown</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>The displayed prediction interval belongs only to the separately fitted nested uncertainty
-              model, not to the main point forecasts. Valid interval coverage did not establish
-              reliable error ranking. The cohort-level selective-uncertainty verdict is ABSTAIN;
-              this is not an individualized diagnosis or a claim that either patient failed a test.</p>
+            <p>The prediction interval shown belongs to a separately fitted nested uncertainty
+              model, and valid coverage turned out to be a different thing from reliable error
+              ranking. At the cohort level our selective-uncertainty verdict is ABSTAIN, which is a
+              statement about the method and says nothing about either patient.</p>
           </details>
         </div>
       </section>
@@ -110,26 +217,34 @@
       <section class="section section--soft" id="gate-summary" aria-labelledby="gate-summary-title">
         <div class="shell">
           <p class="eyebrow">The result at a glance</p>
-          <h2 id="gate-summary-title">Seven questions produce seven verdicts, not one headline score</h2>
+          <h2 id="gate-summary-title">Seven checks, seven separate answers</h2>
           <p class="section-intro">
-            Each gate protects a different claim. Passing chronology cannot rescue failed
-            transport, and correct interval coverage cannot substitute for useful error ranking.
+            Each checkpoint guards one distinct scientific claim. Passing the timing check confirms
+            that predictors came before follow-up, yet clean timestamps cannot rescue a model that
+            drifts across enrollment waves or stalls in an external cohort. Likewise, a prediction
+            band that covers whole patient trajectories still has to prove that narrower bands flag
+            lower-error forecasts.
           </p>
           <div class="gate-strip" role="list" aria-label="Validity-gate verdicts">
             <div class="gate-item gate-pass" role="listitem"><strong>Chronology</strong><span>Pass</span></div>
             <div class="gate-item gate-pass" role="listitem"><strong>Participant</strong><span>Pass</span></div>
             <div class="gate-item gate-pass" role="listitem"><strong>Site</strong><span>Pass</span></div>
-            <div class="gate-item gate-caution" role="listitem"><strong>Magnitude</strong><span>Information only</span></div>
+            <div class="gate-item gate-caution" role="listitem"><strong>Magnitude</strong><span>Small gain</span></div>
             <div class="gate-item gate-stop" role="listitem"><strong>Calendar</strong><span>Fail</span></div>
-            <div class="gate-item gate-caution" role="listitem"><strong>Selective UQ</strong><span>Abstain</span></div>
+            <div class="gate-item gate-caution" role="listitem"><strong>Uncertainty</strong><span>Abstain</span></div>
             <div class="gate-item gate-stop" role="listitem"><strong>PDBP transport</strong><span>Fail</span></div>
           </div>
+          <p class="section-intro">
+            The explorer below walks through all seven checks, first for the real cohort and then
+            for four simulation studies. Selecting a step shows what we tested and what we found.
+          </p>
+          <div class="vis-shell" data-gate-simulator></div>
           <div class="callout">
             <p>
-              <strong>The scientific output is the decision boundary.</strong> Dated multimodal
-              history contains a reproducible internal increment, but the effect is clinically
-              tiny, temporally fragile, and not externally transportable in the available export.
-              The protocol therefore stops the claim before deployment language begins.
+              <strong>Where our evidence pauses.</strong> Dated DaT-SPECT and MoCA history add a
+              reproducible internal signal across unseen people and clinical centers, yet the error
+              drop is tiny at the bedside, fades in post-2020 enrollees and lacks matching external
+              PD scans in PDBP. Stopping deployment claims right there keeps our conclusions honest.
             </p>
           </div>
         </div>
@@ -138,11 +253,11 @@
       <section class="section" aria-labelledby="design-title">
         <div class="shell">
           <p class="eyebrow">Study design</p>
-          <h2 id="design-title">Every forecast begins at a dated cutoff</h2>
+          <h2 id="design-title">Every forecast starts from a dated cutoff</h2>
           <p class="section-intro">
-            Each patient's record is paused at a dated cutoff. Only measurements already
-            available at that moment may describe the state. Their age and absence remain visible;
-            the future motor examination, 9 to 15 months later, stays hidden until evaluation.
+            We pause each patient record at a dated cutoff. Only measurements that already existed
+            at that moment describe the starting state, and we keep their age and any gaps visible.
+            The motor examination 9 to 15 months later stays hidden until we evaluate the forecast.
           </p>
           <figure class="figure">
             <div class="figure-shell">
@@ -169,28 +284,76 @@
               </div>
             </div>
             <figcaption>
-              The model receives each source's most recent eligible value, age, availability, and
-              observation context. The timeline is a protocol schematic, not an individual record.
-              Every gate permits only its own claim.
+              The model receives each source with its most recent eligible value, its age, whether
+              it was available, and the context of the visit. The timeline is a protocol schematic
+              that shows the design, and no individual record sits behind it. Each gate answers its
+              own question.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-shell">
+              <div class="figure-toolbar">
+                <strong>Separate validity gates, separate scientific verdicts</strong>
+                <button
+                  class="figure-action"
+                  type="button"
+                  data-figure-open="../assets/images/paper1_validity_gates_visual.png"
+                  data-figure-title="Separate validity gates, separate scientific verdicts"
+                >
+                  Inspect full figure
+                </button>
+              </div>
+              <div class="figure-viewport">
+                <img
+                  src="../assets/images/paper1_validity_gates_visual.webp"
+                  srcset="../assets/images/paper1_validity_gates_visual_1200.webp 1200w, ../assets/images/paper1_validity_gates_visual.webp 1512w"
+                  sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
+                  alt="Panels showing the future-only timeline, the internal gain, participant coverage, error ranking and external transport results"
+                  width="1512"
+                  height="1093"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <figcaption>
+              Each panel tests a distinct requirement: backward-looking timelines, internal variance
+              lift against the 0.02 threshold, simultaneous 90.6% trajectory coverage, selective
+              error ranking (ABSTAIN) and external PDBP recalibration. Passing an earlier gate never
+              waives a later check.
             </figcaption>
           </figure>
         </div>
       </section>
 
+      <section class="section section--soft" id="algorithms" aria-labelledby="p1-algo-title">
+        <div class="shell">
+          <p class="eyebrow">Algorithms and techniques</p>
+          <h2 id="p1-algo-title">The methods behind the benchmark, one step at a time</h2>
+          <p class="section-intro">
+            We combine rank-based evidence coordinates, participant-disjoint ridge regression,
+            learned sequence controls, split conformal prediction with boosted residual scales, and
+            an external cohort check. Each tab opens one method, and the first one lets you slide a
+            measurement through time to watch its weight fade.
+          </p>
+          <div class="vis-shell" data-p1-algorithms></div>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="question-title">
         <div class="shell">
-          <p class="eyebrow">Why ordinary validation is insufficient</p>
-          <h2 id="question-title">A repeated clinical history is not a flat table</h2>
+          <p class="eyebrow">Why ordinary validation falls short</p>
+          <h2 id="question-title">A repeated clinical history is more than a flat table</h2>
           <div class="prose">
             <p>
-              The same person appears at multiple visits. A scan may be months older than the
-              examination it accompanies. Missingness may encode a study protocol rather than
-              biology. Medication state changes motor scores, and a new enrollment era can change
-              both who is measured and how sources are collected.
+              The same person shows up at many visits. A scan can be months older than the
+              examination it accompanies. Missing values can reflect how a study was run as much as
+              biology. Medication state shifts motor scores, and a new enrollment era changes who
+              gets measured and how the data are collected.
             </p>
             <p>
-              These are different scientific risks. The benchmark therefore assigns each one a
-              distinct population, uncertainty interval, and promotion rule.
+              Each of these is a different scientific risk, so our benchmark gives each one its own
+              population, its own uncertainty interval and its own promotion rule.
             </p>
           </div>
           <div class="table-wrap" role="group" aria-labelledby="question-title" tabindex="0">
@@ -236,8 +399,14 @@
 
       <section class="section section--soft" aria-labelledby="internal-title">
         <div class="shell">
-          <p class="eyebrow">Internal result</p>
-          <h2 id="internal-title">The signal is measurable; the improvement is not clinically persuasive</h2>
+          <p class="eyebrow">The internal result</p>
+          <h2 id="internal-title">A real signal, with an improvement too small to change practice</h2>
+          <p class="section-intro">
+            The cascade below replays our validation in order: participants, sites, the period
+            after 2020, and an external cohort. Watching each interval against zero and against our
+            0.020 promotion line shows where the added value fades.
+          </p>
+          <div class="vis-shell" data-p1-results-animator></div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
@@ -263,22 +432,23 @@
               </div>
             </div>
             <figcaption>
-              Dated DaT-SPECT and MoCA history improve internal prediction over clinical trajectory
-              by delta R-squared 0.015 and delta MAE -0.060 MDS-UPDRS Part III points. The interval
-              supports a small information increment, but it misses the prespecified promotion
-              magnitude and becomes uncertain under strict calendar testing.
+              Dated DaT-SPECT and MoCA history improve held-out prediction over clinical motor
+              history by &Delta;R&sup2; = 0.015 and &Delta;MAE = -0.060 MDS-UPDRS Part III points
+              per year. That interval confirms a genuine internal signal while sitting below our
+              0.020 practical bar and widening across zero on post-2020 enrollees.
             </figcaption>
           </figure>
           <div class="metric-grid" role="group" aria-label="Primary internal result">
-            <div class="metric"><strong>0.015</strong><span>Internal delta R-squared</span></div>
-            <div class="metric"><strong>-0.060</strong><span>Delta MAE in motor points</span></div>
-            <div class="metric"><strong>Information only</strong><span>Prespecified magnitude verdict</span></div>
+            <div class="metric"><strong>+0.015</strong><span>Internal &Delta;R&sup2; over clinical history</span></div>
+            <div class="metric"><strong>-0.060</strong><span>&Delta;MAE in motor points/year</span></div>
+            <div class="metric"><strong>Small gain</strong><span>Prespecified magnitude verdict</span></div>
           </div>
           <div class="callout">
             <p>
-              A statistically stable improvement can still be practically negligible. The 0.060
-              point MAE reduction does not establish individual prognosis, patient-management
-              value, or clinical-trial enrichment.
+              Statistical precision and bedside impact answer two separate questions. Trimming
+              average error by 0.060 points per year shows that dated scans and cognitive tests
+              carry real signal, while sitting far below the 4.6-to-5.0-point threshold that shifts
+              clinical care or trial enrichment.
             </p>
           </div>
         </div>
@@ -287,11 +457,14 @@
       <section class="section" aria-labelledby="uncertainty-title">
         <div class="shell">
           <p class="eyebrow">Uncertainty and stress testing</p>
-          <h2 id="uncertainty-title">An interval may cover well and still fail to identify safer predictions</h2>
+          <h2 id="uncertainty-title">An interval can cover the truth and still fail to flag the safer predictions</h2>
           <p class="section-intro">
-            Coverage asks whether the future falls inside an interval. Selective prediction asks a
-            harder question: when the model says it is more certain, is it actually less wrong?
+            Coverage asks whether the future lands inside an interval. Selective prediction asks
+            something harder: when the model tells us it is more certain, is it actually less wrong?
+            The explorer below shows two views, how recording practice changed after 2020 and how
+            interval width relates to error ranking.
           </p>
+          <div class="vis-shell" data-era-uq-explorer></div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
@@ -317,11 +490,11 @@
               </div>
             </div>
             <figcaption>
-              Source-aware 90% intervals covered every eligible forecast for 90.6% of participants,
-              yet interval width did not rank future error better than the clinical reference and
-              reversed under calendar shift. The locked selective-prediction verdict is ABSTAIN.
-              Across 8,000 controlled experiments, the full gate limited null promotion to 0.35%,
-              detected constructed leakage, and blocked 94.75% of calendar reversals.
+              Source-aware 90% intervals covered every eligible forecast for 90.6% of participants.
+              Interval width ranked future error no better than the clinical reference, and the
+              ranking reversed under calendar shift, so our locked selective-prediction verdict is
+              ABSTAIN. Across 8,000 controlled experiments the complete gate held null promotion to
+              0.35%, detected constructed leakage, and blocked 94.75% of calendar reversals.
             </figcaption>
           </figure>
         </div>
@@ -330,11 +503,11 @@
       <section class="section section--soft" aria-labelledby="transport-title">
         <div class="shell">
           <p class="eyebrow">External transport</p>
-          <h2 id="transport-title">A large archive is not the same as a compatible cohort</h2>
+          <h2 id="transport-title">A big archive and a compatible cohort are two different things</h2>
           <p class="section-intro">
-            PDBP contains valuable Parkinson disease data, but a transport claim requires the same
-            diagnosis, modalities, timing, endpoint, and eligible participants to intersect. File
-            presence alone is not validation.
+            PDBP holds valuable Parkinson disease data. For a transport test we need the same
+            diagnosis, modalities, timing, endpoint and eligible participants to overlap, because
+            the presence of files alone cannot validate a model.
           </p>
           <figure class="figure">
             <div class="figure-shell">
@@ -361,11 +534,12 @@
               </div>
             </div>
             <figcaption>
-              A six-variable clinical model achieved internal PPMI R-squared 0.134 but fell to
-              -0.077 under raw PDBP transport. Recalibration reached R-squared 0.005 and did not
-              beat the PDBP mean reference on MAE. The local imaging export contained no eligible
-              diagnosis-modality-time intersection, so this is a failed transport and
-              interoperability result, not external multimodal validation.
+              A six-variable clinical baseline reached R&sup2; = 0.134 inside PPMI, fell to -0.077
+              under raw transfer to NINDS PDBP, and recovered to 0.005 after linear recalibration
+              while remaining 0.022 points/year above the simple PDBP cohort mean on MAE. Because
+              zero of the 139 archived PDBP DaTSCAN records belonged to confirmed idiopathic
+              Parkinson disease with longitudinal follow-up, external multimodal validation awaits
+              a cohort with shared imaging.
             </figcaption>
           </figure>
         </div>
@@ -373,45 +547,45 @@
 
       <section class="section" aria-labelledby="contract-title">
         <div class="shell">
-          <p class="eyebrow">Claim contract</p>
-          <h2 id="contract-title">What the evidence permits us to say</h2>
+          <p class="eyebrow">Our claims, check by check</p>
+          <h2 id="contract-title">What the evidence lets us say</h2>
           <div class="table-wrap" role="group" aria-labelledby="contract-title" tabindex="0">
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Gate</th>
-                  <th scope="col">Verdict</th>
-                  <th scope="col">Permitted statement</th>
+                  <th scope="col">Check</th>
+                  <th scope="col">Outcome</th>
+                  <th scope="col">What we can say</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Future-only chronology</td><td class="verdict-pass">Pass</td><td>Every predictor precedes its endpoint</td></tr>
-                <tr><td>Participant separation</td><td class="verdict-pass">Pass</td><td>The internal signal is not produced by repeated-person leakage</td></tr>
-                <tr><td>Site separation</td><td class="verdict-pass">Pass</td><td>A similarly small increment survives a center-held-out challenge</td></tr>
-                <tr><td>Effect magnitude</td><td class="verdict-caution">Information only</td><td>Dated sources add an internal increment below promotion magnitude</td></tr>
-                <tr><td>Calendar stability</td><td class="verdict-stop">Fail</td><td>Added value is not established across enrollment era</td></tr>
-                <tr><td>Selective uncertainty</td><td class="verdict-caution">Abstain</td><td>Coverage is adequate, but uncertainty does not reliably rank error</td></tr>
-                <tr><td>External PDBP transport</td><td class="verdict-stop">Fail</td><td>Recalibration and archive size do not establish transport</td></tr>
+                <tr><td>Future-only chronology</td><td class="verdict-pass">Pass</td><td>Every predictor comes before its endpoint</td></tr>
+                <tr><td>Participant separation</td><td class="verdict-pass">Pass</td><td>Repeated-person leakage cannot explain the internal signal</td></tr>
+                <tr><td>Site separation</td><td class="verdict-pass">Pass</td><td>A similarly small gain survives when whole centers are held out</td></tr>
+                <tr><td>Effect magnitude</td><td class="verdict-caution">Small gain</td><td>Dated sources add an internal gain below our promotion size</td></tr>
+                <tr><td>Calendar stability</td><td class="verdict-stop">Fail</td><td>The added value stays unconfirmed across enrollment eras</td></tr>
+                <tr><td>Selective uncertainty</td><td class="verdict-caution">Abstain</td><td>Coverage is adequate, and uncertainty does not yet rank error reliably</td></tr>
+                <tr><td>External PDBP transport</td><td class="verdict-stop">Fail</td><td>Recalibration and a large archive leave transport unestablished</td></tr>
               </tbody>
             </table>
           </div>
           <div class="scope-list">
             <section>
-              <h3>What this work contributes</h3>
+              <h3>What our study establishes</h3>
               <ul>
                 <li>A future-only rolling-origin patient representation</li>
-                <li>Separate people for model fitting, calibration, and testing</li>
-                <li>Independent gate verdicts instead of one favorable score</li>
-                <li>Executable stopping decisions under null effects, leakage, and shift</li>
+                <li>Separate people for model fitting, calibration and testing</li>
+                <li>Independent check verdicts in place of one favorable score</li>
+                <li>Executable stopping decisions under null effects, leakage and shift</li>
               </ul>
             </section>
             <section>
-              <h3>What this work does not claim</h3>
+              <h3>Open questions for future cohorts</h3>
               <ul>
-                <li>Individual clinical prognosis</li>
-                <li>Calibrated mechanism probability</li>
-                <li>Treatment selection or treatment benefit</li>
-                <li>Successful external multimodal validation</li>
+                <li>Individual clinical prognosis, which awaits prospective studies</li>
+                <li>A calibrated mechanism probability, which needs new modeling and data</li>
+                <li>Treatment selection and benefit, which need interventional evidence</li>
+                <li>External multimodal validation, which needs a cohort with overlapping modalities</li>
               </ul>
             </section>
           </div>
@@ -419,7 +593,7 @@
       </section>
       <section class="section section--soft" aria-labelledby="program-links-title">
         <div class="shell">
-          <p class="eyebrow">Connected research / Different questions, different claims</p>
+          <p class="eyebrow">Connected research · Different questions, different answers</p>
           <h2 id="program-links-title">From patient phenotypes toward mechanism-aware evidence</h2>
           <ol class="research-chain">
             <li><small>01 / Pathway context</small>
@@ -445,13 +619,14 @@
             <a href="/projects/integrated-pd-precision-stratification/">integrated
             genetic, molecular and wearable-biomarker study</a>
             (<a href="https://www.medrxiv.org/content/10.64898/2025.12.02.25340302v1">medRxiv preprint</a>)
-            provides complementary multimodal stratification context. It is distinct from CVC's
+            gives complementary multimodal stratification context, and it stands apart from CVC's
             pathway-anchored imaging study.</p>
-          <p class="evidence-footnote">This is a research progression, not a single jointly validated
-            diagnostic pipeline. Patient-specific intervention simulation and treatment selection
-            remain future work. The <a href="/projects/ai4pd/">AI4PD program</a>
-            provides the broader systems context; these pages replay fixed research examples,
-            not live clinical predictions.</p>
+          <p class="evidence-footnote">Together these studies form a research progression and fall
+            short of a single jointly validated diagnostic pipeline. Patient-specific intervention
+            simulation and treatment selection are the work ahead. The
+            <a href="/projects/ai4pd/">AI4PD program</a>
+            provides the broader systems context, and these pages replay fixed research examples
+            instead of live clinical predictions.</p>
           <p class="evidence-footnote">Data: <a href="https://www.ppmi-info.org/">PPMI</a>;
             access to underlying participant data follows the source study's application process.
             Code is available from the authors on request; the paper-specific repository is
@@ -463,28 +638,44 @@
             rendered here as neutral two-dimensional views. They are not patient scans.</p>
         </div>
       </section>
-      <section class="section" aria-labelledby="citation-title">
+      <section class="section" id="cite-p1" aria-labelledby="cite-p1-title">
         <div class="shell">
-          <h2 id="citation-title">Citation</h2>
-          <p>Tirhekar, H. M., Yadav, P., and Bajaj, C. (2026).
-            <em>Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction.</em> medRxiv.
-            <a href="https://doi.org/10.64898/2026.09.23.26363849">doi:10.64898/2026.09.23.26363849</a>.</p>
-          <p>The interactive examples on this page accompany the research; cite the posted
-            preprint for the manuscript and its publication history.</p>
+          <p class="eyebrow">Cite This Study &amp; Related Literature</p>
+          <h2 id="cite-p1-title">Reference and BibTeX for Paper 1</h2>
+          <p class="section-intro">
+            Our protocol translates PROBAST+AI risk-of-bias domains (Moons et al., 2025) into
+            executable checkpoints, building on van Houwelingen (2007), Kapoor &amp; Narayanan
+            (2023), Kompa et al. (2021), Lee et al. (2026), Barber et al. (2023), Morris et al.
+            (2019), Latourelle et al. (2017), H&auml;hnel et al. (2024), Su et al. (2024), Lian et
+            al. (2024) and Minster &amp; Jafri (2026).
+          </p>
+          <div class="citation-box">
+            <div class="citation-box-head">
+              <h3>Paper 1 BibTeX</h3>
+              <button type="button" class="citation-copy-btn" data-copy-bibtex="bib-p1-page">Copy BibTeX</button>
+            </div>
+            <pre class="citation-pre" id="bib-p1-page">@article{tirhekar2026validity,
+  author  = {Tirhekar, Harsh Milind and Yadav, Priyanshi and Bajaj, Chandrajit},
+  title   = {Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction},
+  journal = {medRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.09.23.26363849},
+  url     = {https://github.com/CVC-Lab/pd-validity-gates}
+}</pre>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="shell">
-        <p><strong>Research companion content: 11 September 2026. Publication links updated 15 November 2026.</strong></p>
+        <p><strong>Computational Visualization Center (CVC Lab) · UT Austin · Updated 25 December 2026.</strong></p>
         <p>
-          Aggregate findings and six selected, de-identified illustrations across the two papers
-          are shown. These pages disclose rounded measurements and relative times, not participant
-          identifiers, calendar dates, raw cohort tables or participant scans.
+          We share aggregate findings and six selected, de-identified illustrations across our two
+          papers. These pages show rounded measurements and relative times, leaving out participant
+          identifiers, calendar dates, raw cohort tables and participant scans.
         </p>
       </div>
     </footer>
-    <script src="../assets/site.js"></script>
   </body>
 </html>
