@@ -11,6 +11,7 @@ const {
 // lives in STATIC_PREFIXES (src/components/ui/SmartLink.js); indexable ones are also in
 // STATIC_SITEMAP_PATHS (gatsby-config.js).
 const STATIC_MICROSITES = [
+  'camps-3d',
   'cphast',
   'pd-research-companion',
   'posterior-aware-pd-phenotyping-miccai',

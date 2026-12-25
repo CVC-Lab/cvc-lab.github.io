@@ -48,6 +48,10 @@ An adapter joins a parent that works in a higher precision to a child that works
 
 The child can be an LU factorization, an approximate inverse, CG, FGMRES, a stationary sweep, or another adapter. The same adapter code serves all of them. A solver tree is a nest of such nodes, and the figure above shows the five trees we evaluate.
 
+<iframe src="/projects/camps-3d/index.html?view=trees" title="Interactive 3D view of the five CAMPS solver trees" width="100%" height="600"></iframe>
+
+_The five trees in 3D, with one floor per precision. Follow a residual down to the lowest solver and its correction back up. Turn on "Poor correction" to see an adapter reject one, and choose Ladder to see it switch to its FP64 fallback. The motion shows the order of the steps and not their timing. Drag to turn the view, or [open all four 3D views](/projects/camps-3d/) on one page._
+
 ---
 
 ### Results at a Glance
@@ -96,6 +100,10 @@ _How each method ends at each condition number. Trees whose single child is an F
 ![Measured residual ratio per correction against the condition number](../../../images/projects/camps/dense_ic_eta.png)
 _The adapter measures the residual ratio $\hat\eta$ of every correction. The measured values follow the classical prediction and cross $1$ between $\kappa=10^7$ and $10^8$. Beyond that point the adapter rejects the FP32 correction._
 
+<iframe src="/projects/camps-3d/index.html?view=limit" title="Interactive 3D chart of the measured residual ratio over condition number and precision" width="100%" height="600"></iframe>
+
+_The same limit for three precisions, all at $n=2048$. Each dot is the largest residual ratio in one measured solve, from this experiment and from Experiment 6. The FP32 child fails at $\kappa=10^8$, and the FP16 and BF16 children fail at $\kappa=10^6$. The gray sheet is the rule of thumb $\kappa u$, where $u$ is the unit roundoff of the child._
+
 ![Time to finish at two condition numbers and memory of six methods](../../../images/projects/camps/dense_ic_time_memory.png)
 _Time to finish on a log scale, and memory owned by each solver. At $\kappa=10^{10}$, CAMPS-Direct stops after 9 ms and reports that a correction was rejected. The FGMRES-wrapped tree runs for 2.5 s to its iteration limit. The fallback tree converges in 34 ms and pays for its second factorization in memory._
 
@@ -116,6 +124,10 @@ _A visual example on the $64^3$ test matrix: a heat source and the steady temper
 
 ![Residual on the mid-plane at the start and after each of three corrections](../../../images/projects/camps/poisson_refinement.png)
 _The residual of the same problem after each correction of CAMPS-Direct with an FP32 CG child. Each correction lowers the residual by a factor of about $10^{-4}$ everywhere in the domain._
+
+<iframe src="/projects/camps-3d/index.html?view=residual" title="Interactive 3D view of the residual inside the cube after each correction" width="100%" height="600"></iframe>
+
+_The same solve in the whole cube. Step through the corrections, and use the slider to cut into the cube. The view stores the $64^3$ fields on a $32^3$ grid._
 
 ![Solve time and peak memory of six methods on three Poisson grids](../../../images/projects/camps/sparse_spd_time_memory.png)
 _Top: solve time. Bottom: peak memory measured by the CUDA allocator during one solve._
@@ -151,6 +163,10 @@ _The 3D convection-diffusion equation and its seven-point stencil. The wind stre
 
 ![Mid-plane slices of a heat source and of the temperature for three wind strengths](../../../images/projects/camps/convdiff_solution.png)
 _A visual example on the $32^3$ test matrices: the same heat source carried by the flow at the three wind strengths we test, solved with CAMPS-Cascade. As in Experiment 3, the picture uses a smooth source and the timed runs use a random manufactured solution._
+
+<iframe src="/projects/camps-3d/index.html?view=wind" title="Interactive 3D view of heat carried by the wind" width="100%" height="600"></iframe>
+
+_The same problems in the whole cube. "Moving source" plays the time-dependent example at the end of this section, stored on a $24^3$ grid._
 
 ![Solve time and peak memory of four methods on four convection-diffusion problems](../../../images/projects/camps/sparse_nsy_time_memory.png)
 _Top: solve time. Bottom: peak memory measured during one solve._

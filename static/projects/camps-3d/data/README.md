@@ -1,0 +1,7 @@
+Written by `scripts/build_camps_3d.py`. One byte per grid point, z fastest.
+
+- `poisson_residual.bin`: residual on a 32^3 grid at the start and after 1, 2 and 3 corrections, on a log scale (0 is 10^-14, 255 is 1). Each value is the largest of 2^3 points of the 64^3 solve.
+- `poisson_temperature.bin`: the solution, as a share of its peak.
+- `wind_steady.bin`: steady solutions for w = 2, 20 and 100 on the 32^3 grid, as the square root of the share of each peak.
+- `plume.bin`: 48 time steps of the moving source on a 24^3 grid, averaged from the 48^3 solve, as the square root of the share of the peak.
+- `meta.json`: residual norms, and the measured residual ratios from the CAMPS results files.
