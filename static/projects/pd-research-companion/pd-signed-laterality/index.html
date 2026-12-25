@@ -14,11 +14,14 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!-- TODO(security): Enforce HTTP headers X-Frame-Options: SAMEORIGIN, Content-Security-Policy: frame-ancestors 'self', and X-Content-Type-Options: nosniff on the static web host. -->
-    <title>Signed Dopaminergic Asymmetry and Motor Laterality</title>
+    <title>Paper 2: Signed Dopaminergic Asymmetry · CVC Lab · UT Austin</title>
     <link rel="stylesheet" href="../assets/styles.css" />
     <link rel="stylesheet" href="../assets/patient-evidence.css" />
     <link rel="stylesheet" href="../assets/companion-visuals.css" />
+    <link rel="stylesheet" href="../assets/brain-webgl-explorer.css" />
     <script defer src="../assets/site.js"></script>
+    <script defer src="../assets/allen-brain-3d-data.js"></script>
+    <script defer src="../assets/brain-webgl-explorer.js"></script>
     <script defer src="../assets/patient-evidence-data.js"></script>
     <script defer src="../assets/patient-evidence.js"></script>
     <script defer src="../assets/companion-visuals.js"></script>
@@ -26,40 +29,69 @@
   </head>
   <body class="patient-first">
     <a class="skip-link" href="#main-content">Skip to evidence</a>
+    <div class="ut-ribbon" role="banner">
+      <div class="ut-ribbon-inner">
+        <div>
+          <a href="https://www.utexas.edu/">The University of Texas at Austin</a>
+          <span class="ut-ribbon-sep" aria-hidden="true">|</span>
+          <a href="https://www.oden.utexas.edu/">Oden Institute</a>
+          <span class="ut-ribbon-sep" aria-hidden="true">|</span>
+          <a href="https://cvc-lab.github.io/">CVC Lab</a>
+        </div>
+        <div>
+          <a href="../">Back to Research Companion Hub</a>
+        </div>
+      </div>
+    </div>
+
     <header class="site-header">
       <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="../">Parkinson Disease Research</a>
+        <a class="brand" href="../">CVC Lab · Parkinson's Disease Research</a>
         <div class="nav-links">
           <a href="../">Program</a>
-          <a href="../pd-validity-gates/">Validity gates</a>
-          <a href="./" aria-current="page">Signed laterality</a>
-          <a href="https://cvc-lab.github.io/projects/ai4pd/">AI4PD program</a>
+          <a href="../pd-validity-gates/">Paper 1: Validity Gates</a>
+          <a href="./" aria-current="page">Paper 2: Signed Laterality</a>
+          <a href="#cite-p2">Cite</a>
           <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animations</button>
         </div>
       </nav>
     </header>
 
     <main id="main-content">
-      <header class="hero">
+      <header class="hero hero--program-modern">
         <div class="shell">
-          <p class="eyebrow">Paper 2 · Signed biological evidence</p>
+          <p class="eyebrow">Paper 2 · Contralateral Striatal-Motor Biology</p>
           <h1>Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality in Parkinson's Disease</h1>
           <p class="lead">
-            How much asymmetry there is cannot tell us which side of the brain is affected. When we
-            keep the direction, opposite biological states separate and disagreement between the
-            scan and the examination becomes visible. In our data this describes the present more
-            sharply than it predicts the future.
+            Averaging left and right brain scans or dropping the sign erases which hemisphere lost
+            more dopamine. Keeping one fixed anatomical left-right coordinate reproduces opposite-side
+            motor biology across 1,367 PPMI and 56 OFF-state S4 participants, refines 12-month
+            laterality and exposes scan-exam conflict as an early marker of side instability.
           </p>
-          <p class="authors">Harsh Milind Tirhekar, Priyanshi Yadav, Chandrajit Bajaj</p>
+          <p class="authors">Harsh Milind Tirhekar<sup>&dagger;</sup>, Priyanshi Yadav<sup>&dagger;</sup>, Chandrajit Bajaj<sup>*</sup></p>
           <div class="hero-actions">
-            <a class="button" href="#patient-evidence">Patient evidence</a>
-            <a class="button button--quiet" href="#replication">Biological replication</a>
-            <a class="button button--quiet" href="#algorithms">Algorithms</a>
-            <a class="button button--quiet" href="#patient-selection">Case selection</a>
+            <a class="button" href="#p2-brain-3d">3D Contralateral Simulator</a>
+            <a class="button button--quiet" href="#patient-evidence">Cases A-D Explorer</a>
+            <a class="button button--quiet" href="#replication">PPMI + S4 Replication</a>
+            <a class="button button--quiet" href="#algorithms">Interactive Math Lab</a>
             <a class="button button--quiet" href="https://doi.org/10.64898/2026.09.23.753983">bioRxiv Preprint</a>
           </div>
         </div>
       </header>
+
+      <section class="section" id="p2-brain-3d" aria-labelledby="p2-brain-3d-title">
+        <div class="shell">
+          <p class="eyebrow">Interactive 3D WebGL Brain · Click Any Nucleus or Drag the Asymmetry Slider</p>
+          <h2 id="p2-brain-3d-title">Watch left-right striatal depletion drive opposite-side motor laterality in 3D</h2>
+          <p class="section-intro">
+            Load real outcome-blind Cases A, B, C and D onto the 3D Allen Human Reference Atlas
+            brain, drag the putamen asymmetry slider <strong>A</strong>, or click
+            <strong>Drop Sign (|A|)</strong> to see why mirror-image patients collapse together and
+            PPMI / S4 correlations plunge when hemisphere identity is discarded.
+          </p>
+          <div data-brain-webgl data-brain-mode="paper2"></div>
+        </div>
+      </section>
 
       <section class="section evidence-section" id="patient-evidence" aria-labelledby="patient-evidence-title">
         <div class="shell">
@@ -115,34 +147,6 @@
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
-                <strong>Each hemisphere, the opposite side of the body</strong>
-                <button
-                  class="figure-action"
-                  type="button"
-                  data-figure-open="../assets/images/concept_contralateral_anatomy.png"
-                  data-figure-title="Each hemisphere, the opposite side of the body"
-                >
-                  Inspect full figure
-                </button>
-              </div>
-              <div class="figure-viewport">
-                <img
-                  src="../assets/images/concept_contralateral_anatomy.png"
-                  alt="Two coronal brain slices with a highlighted striatum, each linked to the opposite arm and leg of a standing human figure"
-                  width="1672"
-                  height="941"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
-            <figcaption>
-              In this conceptual illustration, a striatum with lower binding on one side goes with heavier motor signs on the other side of the body.
-            </figcaption>
-          </figure>
-          <figure class="figure">
-            <div class="figure-shell">
-              <div class="figure-toolbar">
                 <strong>Study overview and frozen sign convention</strong>
                 <button
                   class="figure-action"
@@ -174,7 +178,7 @@
 
       <section class="section section--soft" id="patient-selection" aria-labelledby="selection-title">
         <div class="shell">
-          <p class="eyebrow">An outcome-blind selection audit</p>
+          <p class="eyebrow">Outcome-Blind Case Selection</p>
           <h2 id="selection-title">We chose the illustrated histories before seeing their futures</h2>
           <p class="section-intro">
             Thirty-two of 1,204 future-only participants met our strict same-month and multimodal
@@ -833,11 +837,38 @@
             rendered here as neutral two-dimensional views. They are not patient scans.</p>
         </div>
       </section>
+      <section class="section" id="cite-p2" aria-labelledby="cite-p2-title">
+        <div class="shell">
+          <p class="eyebrow">Cite This Study &amp; Related Literature</p>
+          <h2 id="cite-p2-title">Reference and BibTeX for Paper 2</h2>
+          <p class="section-intro">
+            Our signed coordinate builds directly on Scherfler et al. (2012), Isaias et al. (2012),
+            Honhar et al. (2024), Fiorenzato et al. (2021), Cotogni et al. (2021), L&oslash;vdal et
+            al. (2024), Dzialas et al. (2025), Ozawa et al. (2026), Schnalke et al. (2026) and
+            Papke &amp; Wooldridge (1996), uniting cross-cohort PPMI + S4 replication with bounded
+            longitudinal forecasting and scan-exam stability analysis.
+          </p>
+          <div class="citation-box">
+            <div class="citation-box-head">
+              <h3>Paper 2 BibTeX</h3>
+              <button type="button" class="citation-copy-btn" data-copy-bibtex="bib-p2-page">Copy BibTeX</button>
+            </div>
+            <pre class="citation-pre" id="bib-p2-page">@article{tirhekar2026laterality,
+  author  = {Tirhekar, Harsh Milind and Yadav, Priyanshi and Bajaj, Chandrajit},
+  title   = {Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality in Parkinson's Disease},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.09.23.753983},
+  url     = {https://github.com/CVC-Lab/pd-signed-laterality}
+}</pre>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <div class="shell">
-        <p><strong>Research companion updated 22 November 2026.</strong></p>
+        <p><strong>Computational Visualization Center (CVC Lab) · UT Austin · Updated 25 December 2026.</strong></p>
         <p>
           We share aggregate results and de-identified, outcome-blind histories. Participant
           identifiers, calendar dates, source records and participant scans stay out of these

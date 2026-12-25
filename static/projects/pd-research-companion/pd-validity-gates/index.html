@@ -14,11 +14,14 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!-- TODO(security): Enforce HTTP headers X-Frame-Options: SAMEORIGIN, Content-Security-Policy: frame-ancestors 'self', and X-Content-Type-Options: nosniff on the static web host. -->
-    <title>Validity Gates for Longitudinal Parkinson Disease Prediction</title>
+    <title>Paper 1: Validity Gates · CVC Lab · UT Austin</title>
     <link rel="stylesheet" href="../assets/styles.css" />
     <link rel="stylesheet" href="../assets/patient-evidence.css" />
     <link rel="stylesheet" href="../assets/companion-visuals.css" />
+    <link rel="stylesheet" href="../assets/brain-webgl-explorer.css" />
     <script defer src="../assets/site.js"></script>
+    <script defer src="../assets/allen-brain-3d-data.js"></script>
+    <script defer src="../assets/brain-webgl-explorer.js"></script>
     <script defer src="../assets/patient-evidence-data.js"></script>
     <script defer src="../assets/patient-evidence.js"></script>
     <script defer src="../assets/companion-visuals.js"></script>
@@ -26,41 +29,71 @@
   </head>
   <body class="patient-first">
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="ut-ribbon" role="banner">
+      <div class="ut-ribbon-inner">
+        <div>
+          <a href="https://www.utexas.edu/">The University of Texas at Austin</a>
+          <span class="ut-ribbon-sep" aria-hidden="true">|</span>
+          <a href="https://www.oden.utexas.edu/">Oden Institute</a>
+          <span class="ut-ribbon-sep" aria-hidden="true">|</span>
+          <a href="https://cvc-lab.github.io/">CVC Lab</a>
+        </div>
+        <div>
+          <a href="../">Back to Research Companion Hub</a>
+        </div>
+      </div>
+    </div>
 
     <header class="site-header">
       <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="../">Parkinson Disease Research</a>
+        <a class="brand" href="../">CVC Lab · Parkinson's Disease Research</a>
         <div class="nav-links">
           <a href="../">Program</a>
-          <a href="./" aria-current="page">Validity gates</a>
-          <a href="../pd-signed-laterality/">Signed laterality</a>
-          <a href="https://cvc-lab.github.io/projects/ai4pd/">AI4PD program</a>
+          <a href="./" aria-current="page">Paper 1: Validity Gates</a>
+          <a href="../pd-signed-laterality/">Paper 2: Signed Laterality</a>
+          <a href="#cite-p1">Cite</a>
           <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animations</button>
         </div>
       </nav>
     </header>
 
     <main id="main-content">
-      <header class="hero">
+      <header class="hero hero--program-modern">
         <div class="shell">
-          <p class="eyebrow">Paper 1 · Longitudinal prediction</p>
+          <p class="eyebrow">Paper 1 · Longitudinal Multimodal Validation Benchmark</p>
           <h1>Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction</h1>
           <p class="lead">
-            Two patients can arrive with almost the same motor score and very different stories
-            behind it. In this study we make those differences visible, and then ask whether they
-            let us forecast the future reliably. A small predictive gain is a real finding, and it
-            takes much more evidence before it becomes a clinically useful prediction.
+            Ask any clinician what will happen to a patient's motor symptoms over the next year, and
+            individual trajectories remain tough to forecast. Here we walk through 5,404 rolling
+            cutoffs across 1,058 PPMI participants, 8,000 simulated cohorts and 233 external PDBP
+            participants to show where dated biomarkers add real signal and where sequential
+            validation gates stop deployment claims.
           </p>
-          <p class="authors">Harsh Milind Tirhekar, Priyanshi Yadav, Chandrajit Bajaj</p>
+          <p class="authors">Harsh Milind Tirhekar<sup>&dagger;</sup>, Priyanshi Yadav<sup>&dagger;</sup>, Chandrajit Bajaj<sup>*</sup></p>
           <div class="hero-actions">
-            <a class="button" href="#patient-evidence">Patient evidence</a>
-            <a class="button button--quiet" href="#gate-summary">Seven validity gates</a>
-            <a class="button button--quiet" href="#algorithms">Algorithms</a>
+            <a class="button" href="#p1-brain-3d">3D Anatomy &amp; Missing Scans</a>
+            <a class="button button--quiet" href="#patient-evidence">Cases P1-A &amp; P1-B</a>
+            <a class="button button--quiet" href="#gate-summary">Validation Gates</a>
+            <a class="button button--quiet" href="#algorithms">Interactive Algorithms</a>
             <a class="button button--quiet" href="https://doi.org/10.64898/2026.09.23.26363849">medRxiv Preprint</a>
-            <a class="button button--quiet" href="../pd-signed-laterality/">See the biological coordinate</a>
           </div>
         </div>
       </header>
+
+      <section class="section" id="p1-brain-3d" aria-labelledby="p1-brain-3d-title">
+        <div class="shell">
+          <p class="eyebrow">Interactive 3D Reference Anatomy · Observed Versus Unmeasured Imaging</p>
+          <h2 id="p1-brain-3d-title">Compare localized striatal imaging (P1-A) against an unmeasured scan (P1-B) in 3D</h2>
+          <p class="section-intro">
+            Switch between <strong>P1-A</strong> (same-month DaT-SPECT localizing lower right
+            putamen binding alongside left-body symptoms) and <strong>P1-B</strong> (identical
+            motor range with NfL and GCase fluids, yet zero pre-cutoff DaT-SPECT scan). Drag to
+            orbit and click any brain nucleus to read how each modality maps onto basal-ganglia
+            biology.
+          </p>
+          <div data-brain-webgl data-brain-mode="paper1"></div>
+        </div>
+      </section>
 
       <section class="section evidence-section" id="patient-evidence" aria-labelledby="patient-evidence-title">
         <div class="shell">
@@ -236,64 +269,37 @@
               own question.
             </figcaption>
           </figure>
-          <div class="showcase-pair">
-            <figure class="figure">
-              <div class="figure-shell">
-                <div class="figure-toolbar">
-                  <strong>A visit, as the model sees it</strong>
-                  <button
-                    class="figure-action"
-                    type="button"
-                    data-figure-open="../assets/images/concept_time_valid_patient.png"
-                    data-figure-title="A visit, as the model sees it"
-                  >
-                    Inspect full figure
-                  </button>
-                </div>
-                <div class="figure-viewport">
-                  <img
-                    src="../assets/images/concept_time_valid_patient.png"
-                    alt="A clinician reviewing examination, wearable, imaging and fluid evidence for one patient, with a dashed line marking the prediction cutoff"
-                    width="1672"
-                    height="941"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+          <figure class="figure">
+            <div class="figure-shell">
+              <div class="figure-toolbar">
+                <strong>Separate validity gates, separate scientific verdicts</strong>
+                <button
+                  class="figure-action"
+                  type="button"
+                  data-figure-open="../assets/images/paper1_validity_gates_visual.png"
+                  data-figure-title="Separate validity gates, separate scientific verdicts"
+                >
+                  Inspect full figure
+                </button>
               </div>
-              <figcaption>
-                Movement, scans, scores and samples that exist at the visit form the starting state. The dashed line is the cutoff, and nothing after it may enter the forecast.
-              </figcaption>
-            </figure>
-            <figure class="figure">
-              <div class="figure-shell">
-                <div class="figure-toolbar">
-                  <strong>Separate tests, separate claims</strong>
-                  <button
-                    class="figure-action"
-                    type="button"
-                    data-figure-open="../assets/images/paper1_validity_gates_visual.png"
-                    data-figure-title="Separate tests, separate claims"
-                  >
-                    Inspect full figure
-                  </button>
-                </div>
-                <div class="figure-viewport">
-                  <img
-                    src="../assets/images/paper1_validity_gates_visual.png"
-                    alt="Panels showing the future-only timeline, the internal gain, participant coverage, error ranking and external transport results"
-                    width="1512"
-                    height="1093"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+              <div class="figure-viewport">
+                <img
+                  src="../assets/images/paper1_validity_gates_visual.png"
+                  alt="Panels showing the future-only timeline, the internal gain, participant coverage, error ranking and external transport results"
+                  width="1512"
+                  height="1093"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-              <figcaption>
-                The timeline, the internal gain, the coverage, the error ranking and the external transport result each answer a different question, so a pass in one panel cannot stand in for another.
-              </figcaption>
-            </figure>
-          </div>
+            </div>
+            <figcaption>
+              Each panel tests a distinct requirement: backward-looking timelines, internal variance
+              lift against the 0.02 threshold, simultaneous 90.6% trajectory coverage, selective
+              error ranking (ABSTAIN) and external PDBP recalibration. Passing an earlier gate never
+              waives a later check.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -599,15 +605,42 @@
             rendered here as neutral two-dimensional views. They are not patient scans.</p>
         </div>
       </section>
+      <section class="section" id="cite-p1" aria-labelledby="cite-p1-title">
+        <div class="shell">
+          <p class="eyebrow">Cite This Study &amp; Related Literature</p>
+          <h2 id="cite-p1-title">Reference and BibTeX for Paper 1</h2>
+          <p class="section-intro">
+            Our protocol translates PROBAST+AI risk-of-bias domains (Moons et al., 2025) into
+            executable checkpoints, building on van Houwelingen (2007), Kapoor &amp; Narayanan
+            (2023), Kompa et al. (2021), Lee et al. (2026), Barber et al. (2023), Morris et al.
+            (2019), Latourelle et al. (2017), H&auml;hnel et al. (2024), Su et al. (2024), Lian et
+            al. (2024) and Minster &amp; Jafri (2026).
+          </p>
+          <div class="citation-box">
+            <div class="citation-box-head">
+              <h3>Paper 1 BibTeX</h3>
+              <button type="button" class="citation-copy-btn" data-copy-bibtex="bib-p1-page">Copy BibTeX</button>
+            </div>
+            <pre class="citation-pre" id="bib-p1-page">@article{tirhekar2026validity,
+  author  = {Tirhekar, Harsh Milind and Yadav, Priyanshi and Bajaj, Chandrajit},
+  title   = {Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction},
+  journal = {medRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.09.23.26363849},
+  url     = {https://github.com/CVC-Lab/pd-validity-gates}
+}</pre>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <div class="shell">
-        <p><strong>Research companion updated 22 November 2026.</strong></p>
+        <p><strong>Computational Visualization Center (CVC Lab) · UT Austin · Updated 25 December 2026.</strong></p>
         <p>
-          We share aggregate findings and six selected, de-identified illustrations across the two
-          papers. These pages show rounded measurements and relative times, and they leave out
-          participant identifiers, calendar dates, raw cohort tables and participant scans.
+          We share aggregate findings and six selected, de-identified illustrations across our two
+          papers. These pages show rounded measurements and relative times, leaving out participant
+          identifiers, calendar dates, raw cohort tables and participant scans.
         </p>
       </div>
     </footer>
