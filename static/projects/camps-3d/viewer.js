@@ -1,6 +1,6 @@
-/* CAMPS in 3D: five interactive views, no libraries.
+/* CAMPS: seven interactive views, no libraries.
    index.html shows all of them, index.html?view=<name> shows one (used by the project page).
-   Data: data/meta.json and data/*.bin, written by the script named in data/README.md. */
+   Data: data/*.json and data/*.bin, written by the scripts named in data/README.md. */
 ;(function () {
   'use strict'
 
@@ -452,7 +452,7 @@ void main(){
     })
     const vol = volume(s)
     if (!vol) return noGl(s)
-    const st = { step: 0, same: true, cut: 0 }
+    const st = { step: 0, same: true, cut: 0, play: !still, wait: 0 }
     return Promise.all([meta(), bytes('poisson_residual.bin'), bytes('poisson_temperature.bin')]).then(([m, res, temp]) => {
       const { g, decades, max, norms } = m.poisson
       const n = g ** 3
@@ -461,7 +461,7 @@ void main(){
           vol.load(temp, g)
           rampLegend(s.legend, 'Temperature', 'cold', 'hot')
           s.readout.replaceChildren()
-          s.note.textContent = 'The solution: a heat source in the middle of the cube, with the walls held at zero. CAMPS-Direct solves it on a 64\u00b3 grid with an FP32 CG child.'
+          s.note.textContent = 'The solution: heat spreading from the middle of a cube with cold walls.'
         } else {
           vol.load(res.subarray(st.step * n, (st.step + 1) * n), g)
           const top = Math.log10(max[st.step])
@@ -471,19 +471,36 @@ void main(){
           s.note.textContent = st.step === 0
             ? 'Before the first correction, the residual is the heat source itself.'
             : `After ${st.step} correction${st.step > 1 ? 's' : ''}, the residual is ${sci(norms[st.step])} of its starting size. ` +
-              (st.same ? 'The colors use one scale for all steps, so the cube goes dark as the solver converges.'
-                : 'The colors are rescaled for this step, so you can see where the remaining residual sits.')
+              (st.same ? 'The cube goes dark as the solver converges.' : 'The colors are rescaled for this step.')
         }
         s.redraw()
       }
-      choice(s.bar, 'What to show', [[0, 'Start'], [1, 'After 1'], [2, 'After 2'], [3, 'After 3'], ['u', 'Temperature']], 0, v => {
+      const mark = choice(s.bar, 'What to show', [[0, 'Start'], [1, 'After 1'], [2, 'After 2'], [3, 'After 3'], ['u', 'Temperature']], 0, v => {
         st.step = v
+        st.play = false
+        playing(false)
         apply()
       })
-      toggle(s.bar, 'Rescale colors each step', false, on => {
+      const playing = toggle(s.bar, 'Play', st.play, on => {
+        st.play = on
+        st.wait = 0
+        s.redraw()
+      })
+      toggle(s.bar, 'Rescale colors', false, on => {
         st.same = !on
         apply()
       })
+      s.tick = dt => {
+        if (!st.play) return false
+        st.wait += dt
+        if (st.wait > 1.9) {
+          st.wait = 0
+          st.step = st.step === 'u' ? 0 : (st.step + 1) % 4
+          mark(st.step)
+          apply()
+        }
+        return true
+      }
       cutSlider(s, st.cut, v => {
         st.cut = v
         s.redraw()
@@ -595,7 +612,7 @@ void main(){
       const st = { guide: true, limit: true }
       let dots = []
       legendRows(s.legend, [['c-pass', 'solve converged'], ['c-fail', 'solve failed'], ['c-guide', 'rule of thumb, \u03ba \u00d7 u']])
-      s.note.textContent = 'Each dot is a measured solve: the largest residual ratio of any correction in it. Above the plane at 1, a correction makes the residual larger and the adapter rejects it. Lower precision reaches that plane at a smaller condition number. Point at a dot or tap it for its values.'
+      s.note.textContent = 'Each dot is a measured solve. Above the plane at 1, a correction makes the residual larger and the adapter rejects it. Lower precision gets there sooner.'
       toggle(s.bar, 'Limit at 1', true, on => {
         st.limit = on
         s.redraw()
@@ -1097,8 +1114,228 @@ void main(){
     }).catch(failed(s))
   }
 
+  // ---- charts --------------------------------------------------------------------------------
+  // A view with HTML rows or SVG in place of the 3D canvas.
+  function panel(root, title) {
+    const view = el('section', 'view chart')
+    view.setAttribute('aria-label', title)
+    const head = el('header'), bar = el('div', 'bar'), body = el('div', 'plot'), note = el('p', 'note')
+    head.append(el('h2', '', title), bar)
+    note.setAttribute('aria-live', 'polite')
+    view.append(head, body, note)
+    root.append(view)
+    return { view, bar, body, note }
+  }
+  const failedPanel = s => () => {
+    s.note.textContent = 'The data did not load.'
+  }
+  // one row of buttons that can be rebuilt when its choices change
+  function picker(bar, name) {
+    const box = el('div', 'group')
+    box.setAttribute('role', 'group')
+    box.setAttribute('aria-label', name)
+    bar.append(box)
+    return (items, value, onPick) => {
+      const had = box.contains(document.activeElement)
+      box.hidden = items.length < 2
+      box.replaceChildren(...items.map(([v, label]) => {
+        const b = el('button', '', label)
+        b.type = 'button'
+        b.setAttribute('aria-pressed', String(v === value))
+        b.addEventListener('click', () => onPick(v))
+        return b
+      }))
+      if (had) box.querySelector('[aria-pressed="true"]')?.focus()
+    }
+  }
+  const PROBLEMS = {
+    dense: { name: 'Dense', unit: 'Factor and solve' },
+    ill: { name: 'Ill-conditioned', unit: 'Factor and solve' },
+    poisson: { name: 'Poisson', unit: 'Solve' },
+    wind: { name: 'Convection', unit: 'Solve' },
+    flow: { name: 'Transport', unit: 'Solve' },
+  }
+  const caseName = (group, c) => (group === 'ill' ? `\u03ba = 10${sup(c.name)}` : c.name)
+  const num = v => (v >= 100 ? Math.round(v).toLocaleString('en-US') : v >= 10 ? v.toFixed(1) : v.toFixed(2))
+  const duration = v => (v >= 1000 ? `${num(v / 1000)} s` : `${num(v)} ms`)
+  const verdict = r => (r > 1.03 ? `CAMPS is ${r.toFixed(1)}\u00d7 faster` : r < 0.97 ? `FP64 is ${(1 / r).toFixed(1)}\u00d7 faster` : 'A tie')
+
+  const versus = c => (c.ratio > 1.03 ? `The fastest CAMPS tree is ${c.ratio.toFixed(1)}\u00d7 faster than the fastest FP64 method.`
+    : c.ratio < 0.97 ? `The fastest FP64 method is ${(1 / c.ratio).toFixed(1)}\u00d7 faster than the fastest CAMPS tree.` : 'CAMPS and FP64 tie here.')
+  // F3R is a mixed-precision solver by others, so it is compared on its own
+  const rival = c => {
+    const f = c.rows.find(r => r.c === 2)
+    if (!f) return ''
+    const r = f.ms / Math.min(...c.rows.filter(q => q.c === 1 && !q.bad).map(q => q.ms))
+    return r > 1.05 ? ` CAMPS is ${r.toFixed(1)}\u00d7 faster than F3R.` : r < 0.95 ? ` F3R is ${(1 / r).toFixed(1)}\u00d7 faster than CAMPS.` : ' F3R and CAMPS tie.'
+  }
+
+  function results(root) {
+    const s = panel(root, 'Where CAMPS wins, and where it does not')
+    return fetch('./data/results.json').then(r => r.json()).then(data => {
+      const st = { gpu: 0, group: 'all', at: 0, by: 'ms' }
+      const pickGpu = picker(s.bar, 'GPU'), pickGroup = picker(s.bar, 'Problem'), pickCase = picker(s.bar, 'Size'), pickBy = picker(s.bar, 'Measure')
+      const row = (label, cls, tag = 'div') => {
+        const r = el(tag, `row ${cls}`), track = el('span', 'track'), fill = el('span', 'fill'), value = el('span', 'value')
+        track.append(fill)
+        r.append(el('span', 'name', label), track, value)
+        return { r, fill, value }
+      }
+      const grow = (fill, width, ms) => {
+        fill.style.width = `${width}%`
+        if (!still) fill.animate([{ width: '0%' }, { width: `${width}%` }], { duration: ms, easing: 'linear' })
+      }
+
+      const overview = groups => {
+        const rows = [], span = Math.log2(12)
+        const head = el('div', 'sides')
+        head.append(el('span', '', '\u2190 FP64 is faster'), el('span', '', 'CAMPS is faster \u2192'))
+        for (const [g, cases] of Object.entries(groups)) {
+          rows.push(el('h3', '', PROBLEMS[g].name))
+          cases.forEach((c, i) => {
+            const { r, fill, value } = row(caseName(g, c), `split ${c.ratio >= 1 ? 'camps' : 'base'}`, 'button')
+            const w = (Math.abs(Math.log2(c.ratio)) / span) * 50
+            r.type = 'button'
+            r.setAttribute('aria-label', `${PROBLEMS[g].name}, ${caseName(g, c)}: ${verdict(c.ratio)}. Show the methods.`)
+            fill.style.left = c.ratio >= 1 ? '50%' : `${50 - w}%`
+            fill.style.width = `${Math.max(w, 0.4)}%`
+            value.textContent = c.ratio > 1.03 || c.ratio < 0.97 ? `${(c.ratio >= 1 ? c.ratio : 1 / c.ratio).toFixed(1)}\u00d7` : 'tie'
+            r.addEventListener('click', () => {
+              Object.assign(st, { group: g, at: i })
+              show()
+              s.bar.querySelector('[aria-label="Problem"] [aria-pressed="true"]').focus()
+            })
+            rows.push(r)
+          })
+        }
+        s.body.replaceChildren(head, ...rows)
+        s.note.textContent = st.gpu
+          ? 'FP64 is fast on this GPU, so CAMPS rarely wins. We have not run tuned GMRES here, so the two transport problems are missing.'
+          : 'CAMPS wins when FP64 work is expensive: large dense systems and large, uneven transport. Click a bar for the methods.'
+      }
+
+      const detail = (group, c) => {
+        const good = c.rows.filter(r => !r.bad).map(r => r[st.by]), top = Math.max(...(st.by === 'ms' ? good : c.rows.map(r => r.mem)))
+        const list = c.rows.map(r => {
+          const { r: box, fill, value } = row(r.m, ['base', 'camps', 'f3r'][r.c] + (r.bad && st.by === 'ms' ? ' bad' : ''))
+          const width = Math.min(1, r[st.by] / top) * 100
+          grow(fill, width, st.by === 'ms' ? Math.max(60, 22 * width) : 350)
+          value.textContent = st.by === 'ms' ? `${duration(r.ms)}${r.bad ? ` \u2717 ${r.bad}` : ''}` : `${num(r.mem)} MiB`
+          return box
+        })
+        s.body.replaceChildren(el('p', 'unit', st.by === 'ms' ? `${PROBLEMS[group].unit} time${c.rows.some(r => r.ms > top) ? ', longest bar cut off' : ''}` : 'Memory'), ...list)
+        const own = c.rows.filter(r => !r.bad), least = k => Math.min(...own.filter(r => r.c === k).map(r => r.mem))
+        s.note.textContent = st.by === 'ms' ? `${versus(c)}${rival(c)}` : least(1) <= least(0) * 1.03 ? 'CAMPS needs no more memory than FP64 here.' : `The smallest CAMPS tree needs ${(least(1) / least(0)).toFixed(1)}\u00d7 the memory of FP64.`
+      }
+
+      function show() {
+        const groups = data.gpus[st.gpu].groups
+        if (st.group !== 'all' && !groups[st.group]) st.group = 'all'
+        const cases = groups[st.group]
+        const set = key => v => {
+          st[key] = v
+          if (key === 'group') st.at = v === 'all' ? 0 : groups[v].length - 1
+          show()
+        }
+        pickGpu(data.gpus.map((g, i) => [i, g.name]), st.gpu, set('gpu'))
+        pickGroup([['all', 'All'], ...Object.keys(groups).map(g => [g, PROBLEMS[g].name])], st.group, set('group'))
+        pickCase(cases ? cases.map((c, i) => [i, caseName(st.group, c)]) : [], st.at, set('at'))
+        pickBy(cases ? [['ms', 'Time'], ['mem', 'Memory']] : [], st.by, set('by'))
+        if (cases) detail(st.group, cases[st.at])
+        else overview(groups)
+        s.body.scrollTop = 0
+      }
+      show()
+    }).catch(failedPanel(s))
+  }
+
+  // Two stacked adapters: every extra inner correction multiplies the residual by the same factor.
+  // The lowest solver of these runs is weakened to a factor of about 0.5.
+  function theory(root) {
+    const s = panel(root, 'Each inner correction halves what is left')
+    return fetch('./data/results.json').then(r => r.json()).then(({ theory: runs }) => {
+      const NS = 'http://www.w3.org/2000/svg'
+      const mk = (tag, at, str) => {
+        const e = document.createElementNS(NS, tag)
+        for (const [k, v] of Object.entries(at)) e.setAttribute(k, v)
+        if (str !== undefined) e.textContent = str
+        return e
+      }
+      const st = { run: 0, k: 0 }
+      let timer = 0
+      const pick = picker(s.bar, 'Condition number')
+      const slider = el('label', 'slider', 'Inner corrections'), range = el('input')
+      range.type = 'range'
+      range.min = 0
+      range.max = runs[0].rows.length - 1
+      slider.append(range)
+      s.bar.append(slider)
+      const draw = () => {
+        const w = s.body.clientWidth, h = s.body.clientHeight, rows = runs[st.run].rows
+        if (!w || !h) return
+        const L = 58, R = w - 22, T = 34, B = h - 46, n = rows.length - 1
+        const x = i => L + ((R - L) * i) / n, y = v => T + ((B - T) * -Math.log10(v)) / 8.2
+        const svg = mk('svg', { width: w, height: h, role: 'img', 'aria-label': 'Residual left by one outer correction against the number of inner corrections, measured and bounded.' })
+        for (let e = 0; e <= 7; e += 1) {
+          svg.append(mk('line', { x1: L, x2: R, y1: y(10 ** -e), y2: y(10 ** -e), class: 'grid' }), mk('text', { x: L - 9, y: y(10 ** -e) + 4, class: 'tick end' }, e ? `10${sup(-e)}` : '1'))
+        }
+        rows.forEach((r, i) => svg.append(mk('text', { x: x(i), y: B + 19, class: 'tick mid' }, r[0])))
+        svg.append(mk('text', { x: (L + R) / 2, y: B + 39, class: 'axis mid' }, 'inner corrections'), mk('text', { x: 12, y: 18, class: 'axis' }, 'residual left after one outer correction'))
+        const seen = rows.slice(0, st.k + 1), path = j => seen.map((r, i) => `${i ? 'L' : 'M'}${x(i)} ${y(r[j])}`).join('')
+        const zone = `M${x(0)} ${T}${seen.map((r, i) => `L${x(i)} ${y(r[2])}`).join('')}L${x(st.k)} ${T}Z`
+        svg.append(mk('path', { d: zone, class: 'never' }), mk('path', { d: path(2), class: 'bound' }), mk('path', { d: path(1), class: 'measured' }))
+        seen.forEach((r, i) => svg.append(mk('circle', { cx: x(i), cy: y(r[1]), r: i === st.k ? 7 : 4.5, class: 'dot' })))
+        const last = rows[st.k], side = st.k > n / 2 ? -1 : 1
+        svg.append(mk('text', { x: x(st.k) + (side < 0 ? 6 : 13), y: y(last[1]) + (side < 0 ? 22 : 5), class: `tag ${side < 0 ? 'end' : ''}` }, `measured ${last[1] < 0.01 ? sci(last[1]) : last[1].toFixed(2)}`))
+        if (st.k) svg.append(mk('text', { x: x(st.k), y: y(last[2]) - 9, class: 'tag2 end' }, 'proven limit'))
+        s.body.replaceChildren(svg)
+        range.value = st.k
+        range.setAttribute('aria-valuetext', `${last[0]} inner corrections`)
+        s.note.textContent = `With ${last[0]} inner correction${last[0] > 1 ? 's' : ''}, one outer correction makes the residual ${Number((1 / last[1]).toPrecision(2)).toLocaleString('en-US')}\u00d7 smaller. The measured residual stays below the limit we prove.${st.k > 4 ? ' FP32 rounding stops the gain near 10\u207b\u2077.' : ''}`
+      }
+      const play = () => {
+        clearInterval(timer)
+        if (still) {
+          st.k = Number(range.max)
+          draw()
+          return
+        }
+        st.k = 0
+        draw()
+        timer = setInterval(() => {
+          st.k += 1
+          draw()
+          if (st.k >= Number(range.max)) clearInterval(timer)
+        }, 750)
+      }
+      range.addEventListener('input', () => {
+        clearInterval(timer)
+        st.k = Number(range.value)
+        draw()
+      })
+      const choose = v => {
+        st.run = v
+        pick(runs.map((r, i) => [i, `\u03ba = ${r.kappa}`]), v, choose)
+        draw()
+      }
+      const again = el('button', '', 'Replay')
+      again.type = 'button'
+      again.addEventListener('click', play)
+      s.bar.append(again)
+      choose(0)
+      new ResizeObserver(draw).observe(s.body)
+      // the first run starts when the chart comes into view
+      const seen = new IntersectionObserver(e => {
+        if (!e[e.length - 1].isIntersecting) return
+        seen.disconnect()
+        play()
+      }, { threshold: 0.6 })
+      seen.observe(s.body)
+    }).catch(failedPanel(s))
+  }
+
   // ---- start ---------------------------------------------------------------------------------
-  const VIEWS = { race, trees, residual, wind, limit }
+  const VIEWS = { trees, residual, theory, limit, race, results, wind }
   const root = document.getElementById('views')
   const one = new URLSearchParams(window.location.search).get('view')
   if (one && Object.hasOwn(VIEWS, one)) {
