@@ -7,6 +7,8 @@
   'use strict'
 
   const SVG_NS = 'http://www.w3.org/2000/svg'
+  const STAGE_W = 760
+  const STAGE_H = 470
   const isReducedMotion = () => document.documentElement.dataset.motion === 'reduced'
 
   function h(tag, attrs, ...children) {
@@ -47,163 +49,196 @@
     putamen_L: {
       name: 'Left Putamen',
       short: 'L Putamen',
+      pinNote: 'Controls right limbs',
       group: 'striatum',
-      role: 'Primary motor input hub of the left basal ganglia',
-      plain: 'Receives dense dopamine fibers from the left substantia nigra and regulates smooth movement on the RIGHT side of the body. In Parkinson disease, posterior putamen dopamine loss typically begins asymmetrically (Marek et al., 2018; Scherfler et al., 2012).',
-      measure: 'Measured directly by 123I-ioflupane DaT-SPECT specific binding ratio (S_L). Lower S_L makes signed asymmetry A = (S_R - S_L)/(S_R + S_L) positive, matching heavier right-body symptoms.',
+      radius: 0.14,
+      role: 'Main motor input nucleus of the left basal ganglia',
+      plain: 'Receives dense dopamine fibers from the left substantia nigra and helps coordinate smooth, effortless movement on the RIGHT side of the body. In early Parkinson disease, dopamine transporter loss usually begins asymmetrically in the posterior putamen.',
+      measure: 'Measured directly by DaT-SPECT specific binding ratio (S_L). When S_L drops below S_R, signed asymmetry A = (S_R - S_L)/(S_R + S_L) turns positive and aligns with heavier right-body motor signs.',
       citation: 'Scherfler et al. (2012) Brain; Marek et al. (2018) Ann Clin Transl Neurol; Ozawa et al. (2026) Brain.'
     },
     putamen_R: {
       name: 'Right Putamen',
       short: 'R Putamen',
+      pinNote: 'Controls left limbs',
       group: 'striatum',
-      role: 'Primary motor input hub of the right basal ganglia',
-      plain: 'Receives dopamine projections from the right substantia nigra and coordinates voluntary movement on the LEFT side of the body. Keeping left and right putamen separate preserves mirror-image patient phenotypes that magnitude-only averages erase.',
-      measure: 'Measured directly by DaT-SPECT specific binding ratio (S_R). Lower S_R makes signed asymmetry A negative, matching heavier left-body motor burden (L < 0).',
+      radius: 0.14,
+      role: 'Main motor input nucleus of the right basal ganglia',
+      plain: 'Receives dopamine projections from the right substantia nigra and supports voluntary movement on the LEFT side of the body. Keeping left and right putamen separate preserves mirror-image patient profiles that unsigned averages fold together.',
+      measure: 'Measured directly by DaT-SPECT specific binding ratio (S_R). When S_R drops below S_L, signed asymmetry A turns negative and aligns with heavier left-body motor burden.',
       citation: 'Fiorenzato et al. (2021) Neurology; Honhar et al. (2024) Mov Disord; Dzialas et al. (2025) Brain.'
     },
     caudate_L: {
-      name: 'Caudate Nucleus (L / R)',
+      name: 'Caudate Nucleus',
       short: 'Caudate',
+      pinNote: 'Cognitive-executive loop',
+      pairR: 'caudate_R',
       group: 'striatum',
+      radius: 0.13,
       role: 'Associative and executive striatal nucleus',
-      plain: 'Connects with prefrontal associative cortex to support cognitive flexibility and executive control. Dopamine loss usually affects the posterior putamen first before progressing into the caudate head.',
-      measure: 'Secondary DaT-SPECT region tested in both PPMI and S4 (S4 OFF caudate r = 0.664; adding signed caudate to putamen lifted 12-month OOF Delta R^2 to 0.0198).',
-      citation: 'Ozawa et al. (2026) Brain (left-putamen, right-putamen & bilateral-caudate SuStaIn paths).'
+      plain: 'Forms an anatomical loop with prefrontal cortex that supports planning, attention switching and cognitive flexibility. Dopamine loss in Parkinson disease typically reaches the caudate head later than the posterior putamen.',
+      measure: 'Tracked alongside the putamen in both PPMI and S4 (S4 OFF caudate r = 0.664; adding signed caudate to signed putamen raised 12-month held-out ΔR² to +0.0198).',
+      citation: 'Ozawa et al. (2026) Brain; Lenglet et al. (2012) PLoS ONE.'
     },
     nigra_L: {
-      name: 'Substantia Nigra (L / R)',
+      name: 'Substantia Nigra',
       short: 'Substantia Nigra',
+      pinNote: 'Dopamine cell source',
+      pairR: 'nigra_R',
       group: 'nigra',
-      role: 'Midbrain source of nigrostriatal dopamine neurons',
-      plain: 'Pigmented dopamine-producing neurons in the substantia nigra pars compacta send long ipsilateral axons upward to the putamen and caudate. Progressive loss of these neurons causes the striatal transporter drop seen on DaT-SPECT.',
-      measure: 'Not directly quantified by clinical DaT-SPECT SBR; shown here as the anatomical origin of the schematic nigrostriatal projections to the striatum.',
+      radius: 0.08,
+      role: 'Midbrain origin of dopamine-producing neurons',
+      plain: 'Dopamine neurons in the substantia nigra send long ascending axons up to the putamen and caudate on the same side of the brain. Gradual loss of these cells causes the drop in striatal transporter binding visible on DaT-SPECT.',
+      measure: 'Shown here from the Allen Human Reference Atlas to illustrate where the ascending nigrostriatal dopamine fibers originate.',
       citation: 'Bloem, Okun & Klein (2021) Lancet; Morbelli et al. (2020) Eur J Nucl Med Mol Imaging.'
     },
     gpi_L: {
-      name: 'Globus Pallidus Internus (GPi)',
-      short: 'GPi',
+      name: 'Internal Globus Pallidus (GPi)',
+      short: 'Internal Pallidum',
+      pinNote: 'Basal-ganglia brake',
+      pairR: 'gpi_R',
       group: 'loop',
-      role: 'Main inhibitory output gate of the basal ganglia',
-      plain: 'Integrates direct ("go") and indirect ("no-go") striatal pathways and sends calibrated inhibition to the motor thalamus. Dopamine loss tilts this balance toward excessive inhibition, producing bradykinesia and rigidity.',
-      measure: 'Anatomical reference structure showing how striatal dopamine imbalance propagates into cortical motor output.',
+      radius: 0.09,
+      role: 'Inhibitory output gate of the motor basal ganglia',
+      plain: 'Balances "go" and "brake" signals leaving the striatum before they reach the motor thalamus. When putamen dopamine falls, this output gate brakes the thalamus too strongly, slowing limb movement and increasing muscle stiffness.',
+      measure: 'Reference atlas nucleus illustrating how striatal dopamine loss translates into slowed movement on the bedside motor exam.',
       citation: 'Lenglet et al. (2012) PLoS ONE (7T human basal ganglia connectome).'
     },
     thalamus_L: {
-      name: 'Motor & Associative Thalamus (VA/VL/MD)',
+      name: 'Motor & Associative Thalamus',
       short: 'Thalamus',
+      pinNote: 'Relay up to cortex',
+      pairR: 'thalamus_R',
       group: 'loop',
-      role: 'Subcortical relay back to frontal and motor cortex',
-      plain: 'Ventral anterior (VA) and ventral lateral (VL) nuclei relay basal-ganglia motor signals back up to the precentral gyrus, while the mediodorsal (MD) nucleus links the caudate with prefrontal associative regions.',
-      measure: 'Reference circuit hub connecting striatal imaging findings to cortical and limb motor signs.',
+      radius: 0.14,
+      role: 'Central relay returning basal-ganglia signals to cortex',
+      plain: 'Ventral anterior and ventral lateral thalamic nuclei carry calibrated motor signals back up to the primary motor cortex, closing the cortico-striato-thalamo-cortical loop.',
+      measure: 'Reference circuit hub linking deep striatal imaging changes to cortical motor commands.',
       citation: 'Lenglet et al. (2012) PLoS ONE; Ding et al. (2020) Allen Human Reference Atlas.'
     },
     motor_L: {
-      name: 'Primary Motor Cortex (Precentral Gyrus)',
+      name: 'Primary Motor Cortex',
       short: 'Motor Cortex',
+      pinNote: 'Sends crossed limb tract',
+      pairR: 'motor_R',
       group: 'cortex',
-      role: 'Origin of crossed corticospinal motor commands',
-      plain: 'Upper motor neurons descend from the precentral gyrus and cross the midline in the brainstem (pyramidal decussation). That midline crossing explains why left-brain putamen depletion drives right-side limb slowness, rigidity and tremor.',
-      measure: 'Bedside motor output is quantified across 11 matched right- and left-body MDS-UPDRS Part III item pairs (Goetz et al., 2008).',
+      radius: 0.18,
+      role: 'Cortical launchpad for crossed limb-movement commands',
+      plain: 'Motor neurons leave the precentral gyrus, travel down into the lower brainstem and physically cross the midline (the pyramidal decussation). That crossing is why left-hemisphere dopamine depletion produces right-arm and right-leg motor signs.',
+      measure: 'Its downstream output is scored clinically across 11 matched right- and left-limb MDS-UPDRS Part III items.',
       citation: 'Goetz et al. (2008) Mov Disord; Postuma et al. (2015) Mov Disord.'
     }
   }
 
-  /* ---- Real Patient & Study Presets ---- */
+  /* ---- Longitudinal Horizon Reference (1,204 PPMI landmarks, Paper 2) ---- */
+  const HORIZONS = [
+    { months: 0, label: 'Baseline (0m)', slope: null, dr2: null, retain: 1.0, note: 'At the baseline visit, signed putamen asymmetry tracks opposite-side limb burden across PPMI (r = 0.676) and OFF-state S4 (r = 0.551).' },
+    { months: 12, label: '+12 Months', slope: '+0.0507', dr2: '+0.0176', retain: 0.80, note: 'One year later across 1,204 PPMI participants, each +0.10 baseline putamen asymmetry predicts +0.0507 motor laterality (ΔR² = +0.0176; fractional logit +0.0135).' },
+    { months: 24, label: '+24 Months', slope: '+0.0370', dr2: '+0.0108', retain: 0.62, note: 'At two years (n = 832), baseline striatal direction still informs limb balance (+0.0370 per 0.10 A; ΔR² = +0.0108) as the less-affected hemisphere begins losing reserve.' },
+    { months: 36, label: '+36 Months', slope: '+0.0242', dr2: '+0.0080', retain: 0.46, note: 'By three years (n = 678), the baseline directional slope eases to +0.0242 per 0.10 A (ΔR² = +0.0080) as motor symptoms gradually become more bilateral.' }
+  ]
+
+  /* ---- Real Outcome-Blind Patient & Study Presets ---- */
   const PRESETS = {
     A: {
       id: 'A',
-      label: 'Case A · R-Body Concordant',
-      tag: 'Concordant (+ / +)',
+      label: 'Case A · Right-Body Match',
+      tag: 'Scan & Exam Agree (+ / +)',
       tone: 'teal',
       leftSbr: 0.62,
       rightSbr: 1.07,
       aVal: 0.266,
       lVal: 0.100,
+      l12Val: 0.000,
       motorL: 9,
       motorR: 11,
       total: 31,
       missingDat: false,
-      summary: 'Lower LEFT putamen binding (0.62 vs 1.07, A = +0.266) matches heavier RIGHT-body motor burden (11 vs 9, L0 = +0.100). Mirror twin of Case B that unsigned models erase.'
+      summary: 'Lower LEFT putamen binding (0.62 vs 1.07, A = +0.266) pairs naturally with heavier RIGHT-limb symptoms (11 vs 9, L₀ = +0.100). One year later, this person balanced out to L₁₂ = 0.000.'
     },
     B: {
       id: 'B',
-      label: 'Case B · Mirror L-Body',
-      tag: 'Concordant (- / -)',
+      label: 'Case B · Left-Body Mirror',
+      tag: 'Mirror Agreement (- / -)',
       tone: 'teal',
       leftSbr: 1.26,
       rightSbr: 0.56,
       aVal: -0.385,
       lVal: -0.500,
+      l12Val: -0.500,
       motorL: 6,
       motorR: 2,
       total: 12,
       missingDat: false,
-      summary: 'Lower RIGHT putamen binding (0.56 vs 1.26, A = -0.385) matches heavier LEFT-body signs (6 vs 2, L0 = -0.500). Signed imaging shifted the 12-month forecast to -0.472 (realized -0.500).'
+      summary: 'The mirror twin of Case A: lower RIGHT putamen binding (0.56 vs 1.26, A = -0.385) pairs with heavier LEFT-limb signs (6 vs 2, L₀ = -0.500). At 12 months, signed imaging predicted -0.472 against an actual -0.500.'
     },
     C: {
       id: 'C',
       label: 'Case C · Balanced Scan',
-      tag: 'Near-Symmetric Scan',
+      tag: 'Even Scan, Asymmetric Exam',
       tone: 'amber',
       leftSbr: 0.58,
       rightSbr: 0.57,
       aVal: -0.009,
       lVal: 0.833,
+      l12Val: 0.000,
       motorL: 1,
       motorR: 11,
       total: 17,
       missingDat: false,
-      summary: 'Nearly equal bilateral putamen loss (0.58 vs 0.57, A = -0.009) despite strongly right-lateralized exam (L0 = +0.833). One year later, symptoms became tied (L12 = 0.000).'
+      summary: 'Left and right putamen binding are nearly identical (0.58 vs 0.57, A = -0.009), even though the bedside exam leans strongly right (11 vs 1, L₀ = +0.833). By 12 months, both body sides had evened out (0.000).'
     },
     D: {
       id: 'D',
       label: 'Case D · Scan-Exam Conflict',
-      tag: 'Opposing Signs (+ / -)',
+      tag: 'Opposing Directions (+ / -)',
       tone: 'brick',
       leftSbr: 0.15,
       rightSbr: 0.76,
       aVal: 0.670,
       lVal: -0.143,
+      l12Val: 0.143,
       motorL: 12,
       motorR: 9,
       total: 27,
       missingDat: false,
-      summary: 'Severe LEFT putamen depletion (0.15 vs 0.76, A = +0.670) opposes left-heavier exam (L0 = -0.143), echoing Scherfler et al. (2012). Across PPMI, opposing signs halve 12-month side persistence (OR = 0.491).'
+      summary: 'Marked LEFT putamen loss (0.15 vs 0.76, A = +0.670) points toward the right limbs, yet the baseline exam leans slightly left (12 vs 9, L₀ = -0.143). Across PPMI, such conflict halves 12-month side stability (OR = 0.491); by +12m this patient shifted to +0.143.'
     },
     P1A: {
       id: 'P1A',
-      label: 'P1-A · DaT + MoCA Observed',
-      tag: 'Paper 1 · Complete Imaging',
+      label: 'P1-A · Scan + MoCA Present',
+      tag: 'Paper 1 · Localized Scan',
       tone: 'teal',
       leftSbr: 0.96,
       rightSbr: 0.71,
       aVal: -0.150,
       lVal: -1.000,
+      l12Val: -0.820,
       motorL: 4,
       motorR: 0,
       total: 10,
       missingDat: false,
-      summary: 'Motor total 10 with same-month DaT-SPECT (right putamen 0.71 < left 0.96, matching 4 left-body motor points) and MoCA 19/30, without fluid assays or LEDD log.'
+      summary: 'Baseline motor score 10 backed by a same-month DaT-SPECT scan (right putamen 0.71 < left 0.96, matching 4 left-body motor points) and MoCA 19/30, with fluid assays unmeasured.'
     },
     P1B: {
       id: 'P1B',
-      label: 'P1-B · DaT-SPECT Missing',
-      tag: 'Paper 1 · Unmeasured Scan',
+      label: 'P1-B · Scan Unmeasured',
+      tag: 'Paper 1 · Missing Imaging',
       tone: 'amber',
       leftSbr: null,
       rightSbr: null,
       aVal: 0.0,
       lVal: 0.875,
+      l12Val: 0.750,
       motorL: 0.5,
       motorR: 7.5,
       total: 11,
       missingDat: true,
-      summary: 'Almost identical motor total (11) with right-sided signs, MoCA 25/30, active LEDD 1,300 mg/day, NfL and 14-month-old GCase, yet NO pre-cutoff DaT-SPECT scan. Missing stays neutral, never imputed as normal.'
+      summary: 'Nearly identical total motor score (11) with right-limb signs, MoCA 25/30, NfL, a 14-month-old GCase assay and 1,300 mg/day levodopa, yet no DaT-SPECT scan on file. We keep missing imaging neutral rather than pretending it is normal.'
     }
   }
 
-  /* ---- 3D Math Helpers ---- */
+  /* ---- 3D Matrix Math ---- */
   function mat4Mul(a, b) {
     const o = new Float32Array(16)
     for (let c = 0; c < 4; c++) {
@@ -253,6 +288,14 @@
       (m[1] * x + m[5] * y + m[9] * z + m[13]) / (w || 1),
       (m[2] * x + m[6] * y + m[10] * z + m[14]) / (w || 1),
       w
+    ]
+  }
+
+  function transformVec3(m, p) {
+    return [
+      m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12],
+      m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13],
+      m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]
     ]
   }
 
@@ -308,7 +351,26 @@
     ]
   }
 
-  /* ---- WebGL Renderer Class ---- */
+  /* ---- Vertical Collision Resolver for Margin-Docked 3D Callouts ---- */
+  function resolveVerticalSlots(items, minY, maxY, minGap) {
+    if (!items.length) return
+    items.sort((a, b) => a.sy - b.sy)
+    items[0].slotY = Math.max(minY, Math.min(maxY, items[0].sy))
+    for (let i = 1; i < items.length; i++) {
+      items[i].slotY = Math.max(items[i].sy, items[i - 1].slotY + minGap)
+    }
+    if (items[items.length - 1].slotY > maxY) {
+      items[items.length - 1].slotY = maxY
+      for (let i = items.length - 2; i >= 0; i--) {
+        items[i].slotY = Math.min(items[i].slotY, items[i + 1].slotY - minGap)
+      }
+    }
+    for (let i = 0; i < items.length; i++) {
+      items[i].slotY = Math.max(minY, Math.min(maxY, items[i].slotY))
+    }
+  }
+
+  /* ---- WebGL Renderer ---- */
   function createWebGLRenderer(canvas, meshes) {
     if (typeof window.WebGLRenderingContext === 'undefined') return null
     let gl = null
@@ -407,9 +469,7 @@
 
     return {
       render(mv, mvp, drawList) {
-        const w = canvas.width
-        const hgt = canvas.height
-        gl.viewport(0, 0, w, hgt)
+        gl.viewport(0, 0, canvas.width, canvas.height)
         gl.clearColor(0, 0, 0, 0)
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
         gl.useProgram(prog)
@@ -456,35 +516,36 @@
     })
 
     const state = {
-      yaw: 0.36,
+      yaw: 0.34,
       pitch: 0.16,
-      zoom: 2.85,
+      zoom: 3.12,
       autoRotate: !isReducedMotion(),
       showCortex: true,
       showCircuits: true,
       showLabels: true,
       clipZ: 1.25,
-      signMode: 'signed', // 'signed' | 'unsigned'
+      signMode: 'signed',
+      horizonIdx: 0,
       asymmetryA: PRESETS[defaultPreset].aVal,
       motorL: PRESETS[defaultPreset].lVal,
       missingDat: PRESETS[defaultPreset].missingDat,
       activePreset: defaultPreset,
       selectedStructure: 'putamen_L',
+      hoveredStructure: null,
       pulsePhase: 0
     }
 
     const CAMERA_PRESETS = [
-      { id: 'oblique', label: '3D Oblique', yaw: 0.36, pitch: 0.16, zoom: 2.85 },
-      { id: 'coronal', label: 'Coronal (Front)', yaw: 0.0, pitch: 0.04, zoom: 2.75 },
-      { id: 'axial', label: 'Axial (Top)', yaw: 0.0, pitch: 1.38, zoom: 2.80 },
-      { id: 'sagittal', label: 'Sagittal (Left)', yaw: -1.52, pitch: 0.06, zoom: 2.85 }
+      { id: 'oblique', label: '3D Oblique', yaw: 0.34, pitch: 0.16, zoom: 3.12 },
+      { id: 'coronal', label: 'Front (Coronal)', yaw: 0.0, pitch: 0.04, zoom: 3.05 },
+      { id: 'axial', label: 'Top (Axial)', yaw: 0.0, pitch: 1.38, zoom: 3.10 },
+      { id: 'sagittal', label: 'Side (Sagittal)', yaw: -1.52, pitch: 0.06, zoom: 3.12 }
     ]
 
-    /* ---- Build DOM Strictly via createElement (Safe DOM APIs only) ---- */
     mount.replaceChildren()
     mount.classList.add('brain3d-root')
 
-    // Top control ribbon: presets + sign toggle
+    // Top preset bar
     const presetRow = h('div', { className: 'brain3d-preset-bar', role: 'tablist', 'aria-label': 'Real patient and anatomical presets' })
     const presetKeys = mode === 'paper1' ? ['P1A', 'P1B', 'A', 'D'] : ['A', 'B', 'C', 'D', 'P1A', 'P1B']
     const presetButtons = {}
@@ -503,23 +564,23 @@
       presetRow.append(btn)
     })
 
-    // Stage container: WebGL canvas + SVG interactive HUD overlay (zero inline styles!)
+    // Stage container: WebGL canvas + synchronized SVG HUD overlay
     const canvas = h('canvas', {
       className: 'brain3d-canvas',
-      width: '720',
-      height: '460',
-      'aria-label': 'Interactive 3D Allen Human Reference Atlas brain viewer showing putamen, caudate, substantia nigra, thalamus and motor cortex'
+      width: String(STAGE_W),
+      height: String(STAGE_H),
+      'aria-label': 'Interactive 3D Allen Human Reference Atlas brain viewer with pinned structure annotations and crossed body motor pathway'
     })
     const overlay = svgEl('svg', {
       class: 'brain3d-overlay',
-      viewBox: '0 0 720 460',
+      viewBox: '0 0 ' + STAGE_W + ' ' + STAGE_H,
       role: 'img',
-      'aria-label': 'Interactive 3D anatomical annotations and nigrostriatal pathway overlay'
+      'aria-label': 'Pinned 3D anatomical callouts and live crossed brain-to-body motor pathway'
     })
 
     const stageWrap = h('div', { className: 'brain3d-stage-wrap' }, canvas, overlay)
 
-    // Camera & Layer toolbar below stage
+    // Camera & Layer toolbar
     const camGroup = h('div', { className: 'brain3d-tool-group', 'aria-label': 'Camera view presets' })
     CAMERA_PRESETS.forEach(cp => {
       const b = h('button', {
@@ -539,10 +600,10 @@
       camGroup.append(b)
     })
 
-    const btnRotate = h('button', { type: 'button', className: 'brain3d-tool-btn', 'data-toggle': 'rotate', 'aria-pressed': String(state.autoRotate), textContent: 'Orbit' })
+    const btnRotate = h('button', { type: 'button', className: 'brain3d-tool-btn', 'data-toggle': 'rotate', 'aria-pressed': String(state.autoRotate), textContent: 'Auto-Orbit' })
     const btnCortex = h('button', { type: 'button', className: 'brain3d-tool-btn', 'data-toggle': 'cortex', 'aria-pressed': String(state.showCortex), textContent: 'Glass Cortex' })
-    const btnCircuits = h('button', { type: 'button', className: 'brain3d-tool-btn', 'data-toggle': 'circuits', 'aria-pressed': String(state.showCircuits), textContent: 'Pathways' })
-    const btnLabels = h('button', { type: 'button', className: 'brain3d-tool-btn', 'data-toggle': 'labels', 'aria-pressed': String(state.showLabels), textContent: '3D Pins' })
+    const btnCircuits = h('button', { type: 'button', className: 'brain3d-tool-btn', 'data-toggle': 'circuits', 'aria-pressed': String(state.showCircuits), textContent: 'Neural Tracts' })
+    const btnLabels = h('button', { type: 'button', className: 'brain3d-tool-btn', 'data-toggle': 'labels', 'aria-pressed': String(state.showLabels), textContent: 'Pinned Callouts' })
 
     btnRotate.addEventListener('click', () => { state.autoRotate = !state.autoRotate; syncToolbar() })
     btnCortex.addEventListener('click', () => { state.showCortex = !state.showCortex; syncToolbar(); drawFrame() })
@@ -552,12 +613,73 @@
     const layerGroup = h('div', { className: 'brain3d-tool-group', 'aria-label': 'Display layers' }, btnRotate, btnCortex, btnCircuits, btnLabels)
     const toolbar = h('div', { className: 'brain3d-toolbar' }, camGroup, layerGroup)
 
-    // Interactive Asymmetry & Slice Sliders + Keep/Drop Sign Toggle
+    // Interactive Sign Toggle + 3-Year Longitudinal Horizon Bar + Sliders
     const btnKeepSign = h('button', { type: 'button', className: 'brain3d-mode-btn', 'aria-pressed': 'true', 'data-sign-mode': 'signed', textContent: 'Keep Sign (A)' })
     const btnDropSign = h('button', { type: 'button', className: 'brain3d-mode-btn', 'aria-pressed': 'false', 'data-sign-mode': 'unsigned', textContent: 'Drop Sign (|A|)' })
-    btnKeepSign.addEventListener('click', () => { state.signMode = 'signed'; syncSignButtons(); updateReadouts(); drawFrame() })
-    btnDropSign.addEventListener('click', () => { state.signMode = 'unsigned'; syncSignButtons(); updateReadouts(); drawFrame() })
+    btnKeepSign.addEventListener('click', () => { stopHorizonPlay(); state.signMode = 'signed'; syncSignButtons(); updateReadouts(); drawFrame() })
+    btnDropSign.addEventListener('click', () => { stopHorizonPlay(); state.signMode = 'unsigned'; syncSignButtons(); updateReadouts(); drawFrame() })
     const signSwitch = h('div', { className: 'brain3d-sign-switch', role: 'group', 'aria-label': 'Imaging representation mode' }, btnKeepSign, btnDropSign)
+
+    const horizonBtns = HORIZONS.map((hz, idx) => {
+      const b = h('button', {
+        type: 'button',
+        className: 'brain3d-hz-btn',
+        'aria-pressed': String(idx === 0),
+        'data-horizon': String(hz.months),
+        textContent: hz.label
+      })
+      b.addEventListener('click', () => {
+        stopHorizonPlay()
+        state.horizonIdx = idx
+        syncHorizonButtons()
+        updateReadouts()
+        drawFrame()
+      })
+      return b
+    })
+
+    let horizonTimer = null
+    const btnPlayHorizon = h('button', {
+      type: 'button',
+      className: 'brain3d-hz-play',
+      'aria-pressed': 'false',
+      textContent: 'Play 3-Yr Course'
+    })
+    function stopHorizonPlay() {
+      if (horizonTimer !== null) {
+        window.clearInterval(horizonTimer)
+        horizonTimer = null
+      }
+      btnPlayHorizon.setAttribute('aria-pressed', 'false')
+      btnPlayHorizon.textContent = 'Play 3-Yr Course'
+    }
+    btnPlayHorizon.addEventListener('click', () => {
+      if (horizonTimer !== null) {
+        stopHorizonPlay()
+        return
+      }
+      state.horizonIdx = (state.horizonIdx + 1) % HORIZONS.length
+      syncHorizonButtons()
+      updateReadouts()
+      drawFrame()
+      if (isReducedMotion()) return
+      btnPlayHorizon.setAttribute('aria-pressed', 'true')
+      btnPlayHorizon.textContent = 'Pause 3-Yr'
+      horizonTimer = window.setInterval(() => {
+        state.horizonIdx = (state.horizonIdx + 1) % HORIZONS.length
+        syncHorizonButtons()
+        updateReadouts()
+        drawFrame()
+      }, 2300)
+    })
+
+    const horizonRow = h(
+      'div',
+      { className: 'brain3d-horizon-bar', role: 'group', 'aria-label': 'Longitudinal follow-up horizon from baseline to 36 months' },
+      h('span', { className: 'brain3d-hz-label', textContent: 'Time horizon:' }),
+      ...horizonBtns,
+      btnPlayHorizon
+    )
 
     const asymOut = h('output', { className: 'brain3d-out', textContent: '+0.27' })
     const asymSlider = h('input', {
@@ -569,6 +691,7 @@
       'aria-label': 'Signed putamen asymmetry A from negative 0.70 to positive 0.70'
     })
     asymSlider.addEventListener('input', () => {
+      stopHorizonPlay()
       state.asymmetryA = Number(asymSlider.value)
       state.missingDat = false
       state.motorL = Math.max(-1, Math.min(1, state.asymmetryA * 1.45))
@@ -578,7 +701,7 @@
       drawFrame()
     })
 
-    const sliceOut = h('output', { className: 'brain3d-out', textContent: 'Full' })
+    const sliceOut = h('output', { className: 'brain3d-out', textContent: 'Full brain' })
     const sliceSlider = h('input', {
       type: 'range',
       min: '-0.40',
@@ -589,21 +712,22 @@
     })
     sliceSlider.addEventListener('input', () => {
       state.clipZ = Number(sliceSlider.value)
-      sliceOut.textContent = state.clipZ >= 1.15 ? 'Full' : 'Z ' + state.clipZ.toFixed(2)
+      sliceOut.textContent = state.clipZ >= 1.15 ? 'Full brain' : 'Slice ' + state.clipZ.toFixed(2)
       drawFrame()
     })
 
     const controlsBox = h(
       'div',
       { className: 'brain3d-controls' },
-      h('div', { className: 'brain3d-control-head' }, h('strong', { textContent: 'Interactive Striatal Signal & Coronal Slicer' }), signSwitch),
+      h('div', { className: 'brain3d-control-head' }, h('strong', { textContent: 'Striatal Direction, 3-Year Course & Coronal Slicer' }), signSwitch),
+      horizonRow,
       h('label', { className: 'brain3d-slider-row' }, h('span', { textContent: 'Putamen asymmetry A' }), asymSlider, asymOut),
-      h('label', { className: 'brain3d-slider-row' }, h('span', { textContent: '3D Coronal slab slice' }), sliceSlider, sliceOut)
+      h('label', { className: 'brain3d-slider-row' }, h('span', { textContent: '3D coronal depth slice' }), sliceSlider, sliceOut)
     )
 
     const leftCol = h('div', { className: 'brain3d-left' }, stageWrap, toolbar, controlsBox)
 
-    /* ---- Right Inspector Panel: Live Biological Readout + Clickable Structure Explainer ---- */
+    /* ---- Right Inspector Panel ---- */
     const statusBadge = h('span', { className: 'brain3d-badge' })
     const readoutHeadline = h('h3', { className: 'brain3d-panel-title' })
     const readoutSummary = h('p', { className: 'brain3d-panel-body' })
@@ -634,7 +758,7 @@
 
     const attrib = h('p', {
       className: 'brain3d-attrib',
-      textContent: 'Real 3D reference meshes from NIH 3D Human Reference Atlas (3DPX-020960 v1 · Allen Human Reference Atlas 3D 2020, CC BY 4.0). Drag to rotate; click any pin or structure button to inspect.'
+      textContent: '3D meshes adapted from the NIH 3D Human Reference Atlas (3DPX-020960 v1 · Allen Human Reference Atlas 3D 2020, CC BY 4.0). Drag to rotate, slice through depth, or click directly on any 3D nucleus or pinned label.'
     })
 
     const rightCol = h(
@@ -644,7 +768,7 @@
       readoutHeadline,
       readoutSummary,
       kpiGrid,
-      h('p', { className: 'brain3d-subhead', textContent: 'Click a 3D brain structure to inspect' }),
+      h('p', { className: 'brain3d-subhead', textContent: 'Click any 3D nucleus or button below to read its biology' }),
       structTabs,
       structCard,
       attrib
@@ -653,32 +777,114 @@
     const grid = h('div', { className: 'brain3d-grid' }, leftCol, rightCol)
     mount.append(presetRow, grid)
 
-    /* ---- Pointer Orbit & Wheel Zoom ---- */
+    /* ---- Camera Matrices & 3D Picking ---- */
+    function currentMatrices() {
+      const aspect = STAGE_W / STAGE_H
+      const proj = mat4Perspective((38 * Math.PI) / 180, aspect, 0.1, 20)
+      // Shift 3D brain cleanly into the left-center brain zone (x ≈ 286 in 760px stage)
+      const view = mat4Translate(-0.48, 0.03, -state.zoom)
+      const rot = mat4Mul(mat4RotX(state.pitch), mat4RotY(state.yaw))
+      const mv = mat4Mul(view, rot)
+      const mvp = mat4Mul(proj, mv)
+      return { rot, mv, mvp }
+    }
+
+    function projectToScreen(mvp, mv, p3) {
+      const ndc = transformPoint(mvp, p3)
+      const cam = transformVec3(mv, p3)
+      return {
+        x: (ndc[0] * 0.5 + 0.5) * STAGE_W,
+        y: (0.5 - ndc[1] * 0.5) * STAGE_H,
+        z: ndc[2],
+        mvZ: cam[2],
+        visible: ndc[3] > 0.1
+      }
+    }
+
+    function pickStructureAtClientPoint(clientX, clientY) {
+      const rect = stageWrap.getBoundingClientRect ? stageWrap.getBoundingClientRect() : null
+      if (!rect || rect.width <= 0 || rect.height <= 0) return null
+      const sx = ((clientX - rect.left) / rect.width) * STAGE_W
+      const sy = ((clientY - rect.top) / rect.height) * STAGE_H
+      if (sx > 565) return null
+      const { mv, mvp } = currentMatrices()
+      let bestKey = null
+      let bestScore = Infinity
+      Object.entries(ANATOMY_INFO).forEach(([infoKey, info]) => {
+        const candidates = info.pairR ? [infoKey, info.pairR] : [infoKey]
+        candidates.forEach(meshKey => {
+          const m = meshes[meshKey]
+          if (!m) return
+          if (m.centroid[2] > state.clipZ + 0.02) return
+          const scr = projectToScreen(mvp, mv, m.centroid)
+          if (!scr.visible) return
+          const hitRadius = (info.radius || 0.12) * (540 / state.zoom)
+          const dist = Math.hypot(sx - scr.x, sy - scr.y)
+          if (dist <= hitRadius) {
+            // Prefer closer-to-cursor and front-most in camera space
+            const score = dist - scr.mvZ * 14
+            if (score < bestScore) {
+              bestScore = score
+              bestKey = infoKey
+            }
+          }
+        })
+      })
+      return bestKey
+    }
+
+    /* ---- Pointer Orbit, Direct 3D Mesh Click Picking & Wheel Zoom ---- */
     let dragging = false
+    let downX = 0
+    let downY = 0
     let lastX = 0
     let lastY = 0
+    let movedDist = 0
+
     stageWrap.addEventListener('pointerdown', ev => {
       if (ev.target && ev.target.closest && ev.target.closest('.brain3d-pin')) return
       dragging = true
+      downX = ev.clientX
+      downY = ev.clientY
       lastX = ev.clientX
       lastY = ev.clientY
+      movedDist = 0
       state.autoRotate = false
       syncToolbar()
     })
+
     window.addEventListener('pointermove', ev => {
-      if (!dragging) return
+      if (!dragging) {
+        const picked = pickStructureAtClientPoint(ev.clientX, ev.clientY)
+        if (picked !== state.hoveredStructure) {
+          state.hoveredStructure = picked
+          stageWrap.classList.toggle('is-hover-target', Boolean(picked))
+          drawFrame()
+        }
+        return
+      }
       const dx = ev.clientX - lastX
       const dy = ev.clientY - lastY
+      movedDist += Math.hypot(dx, dy)
       lastX = ev.clientX
       lastY = ev.clientY
       state.yaw += dx * 0.0085
       state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch + dy * 0.0085))
       drawFrame()
     })
-    window.addEventListener('pointerup', () => { dragging = false })
+
+    window.addEventListener('pointerup', ev => {
+      if (!dragging) return
+      dragging = false
+      if (movedDist < 6 && Math.hypot(ev.clientX - downX, ev.clientY - downY) < 6) {
+        const picked = pickStructureAtClientPoint(ev.clientX, ev.clientY)
+        if (picked) selectStructure(picked)
+      }
+    })
+
     stageWrap.addEventListener('wheel', ev => {
       ev.preventDefault()
-      state.zoom = Math.max(1.85, Math.min(4.2, state.zoom + ev.deltaY * 0.002))
+      state.zoom = Math.max(2.15, Math.min(4.3, state.zoom + ev.deltaY * 0.002))
       drawFrame()
     }, { passive: false })
 
@@ -694,14 +900,34 @@
       btnDropSign.setAttribute('aria-pressed', String(state.signMode === 'unsigned'))
     }
 
+    function syncHorizonButtons() {
+      horizonBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === state.horizonIdx)))
+    }
+
+    function effectiveAsymmetry() {
+      const hz = HORIZONS[state.horizonIdx]
+      return state.asymmetryA * hz.retain
+    }
+
+    function effectiveMotorLaterality() {
+      const p = state.activePreset ? PRESETS[state.activePreset] : null
+      if (state.horizonIdx === 0) return state.motorL
+      if (p && state.horizonIdx === 1 && typeof p.l12Val === 'number') return p.l12Val
+      const hz = HORIZONS[state.horizonIdx]
+      return state.motorL * hz.retain
+    }
+
     function applyPreset(pk) {
       const p = PRESETS[pk]
       if (!p) return
+      stopHorizonPlay()
       state.activePreset = pk
+      state.horizonIdx = 0
       state.asymmetryA = p.aVal
       state.motorL = p.lVal
       state.missingDat = p.missingDat
       asymSlider.value = String(p.aVal)
+      syncHorizonButtons()
       Object.entries(presetButtons).forEach(([k, b]) => b.setAttribute('aria-selected', String(k === pk)))
       if (p.aVal > 0.03) selectStructure('putamen_L')
       else if (p.aVal < -0.03) selectStructure('putamen_R')
@@ -717,8 +943,8 @@
       structTitle.textContent = info.name
       structRole.textContent = info.role
       structPlain.textContent = info.plain
-      structMeasure.textContent = 'In our studies: ' + info.measure
-      structCite.textContent = 'Literature: ' + info.citation
+      structMeasure.textContent = 'How we measure it: ' + info.measure
+      structCite.textContent = 'Key studies: ' + info.citation
       drawFrame()
     }
 
@@ -735,18 +961,19 @@
       const A = state.asymmetryA
       const absA = Math.abs(A)
       const signed = state.signMode === 'signed'
-      asymOut.textContent = state.missingDat ? 'Missing' : (signed ? (A >= 0 ? '+' : '') + A.toFixed(2) : '|' + absA.toFixed(2) + '|')
+      const hz = HORIZONS[state.horizonIdx]
+      asymOut.textContent = state.missingDat ? 'Unmeasured' : (signed ? (A >= 0 ? '+' : '') + A.toFixed(2) : '|' + absA.toFixed(2) + '|')
 
       const p = state.activePreset ? PRESETS[state.activePreset] : null
       if (state.missingDat) {
         statusBadge.className = 'brain3d-badge is-amber'
-        statusBadge.textContent = 'DaT-SPECT UNMEASURED · NO IMAGING LOCALIZATION'
+        statusBadge.textContent = 'DaT-SPECT UNMEASURED · NO SCAN ASSUMED'
         readoutHeadline.textContent = 'Case P1-B: Missing scan stays neutral'
-        readoutSummary.textContent = p.summary
+        readoutSummary.textContent = p ? p.summary : 'No pre-cutoff DaT-SPECT scan is on record.'
         kpiGrid.replaceChildren(
-          makeKpi('Putamen SBR', 'Missing', 'amber'),
-          makeKpi('Motor Side (L0)', '+0.875 (Right)', 'teal'),
-          makeKpi('Fluid / Meds', 'NfL + GCase · 1,300 mg', 'neutral')
+          makeKpi('Putamen SBR', 'Unmeasured', 'amber'),
+          makeKpi('Bedside Side (L₀)', '+0.875 (Right)', 'teal'),
+          makeKpi('Fluids & Meds', 'NfL + GCase · 1,300 mg', 'neutral')
         )
         return
       }
@@ -755,11 +982,29 @@
         statusBadge.className = 'brain3d-badge is-brick'
         statusBadge.textContent = 'SIGN DROPPED · HEMISPHERE IDENTITY ERASED'
         readoutHeadline.textContent = 'Unsigned |A| = ' + absA.toFixed(3) + ' cannot tell left from right'
-        readoutSummary.textContent = 'Dropping the sign merges mirror-image patients (like Cases A and B) into one indistinguishable number, cutting PPMI alignment from r = 0.676 to 0.206 and erasing S4 replication (0.551 to 0.058).'
+        readoutSummary.textContent = 'Once the sign is discarded, mirror-image people (such as Cases A and B) collapse onto the exact same value. Cross-sectional alignment drops from r = 0.676 to 0.206 in PPMI and disappears in OFF-state S4 (0.551 to 0.058).'
         kpiGrid.replaceChildren(
           makeKpi('Unsigned |A|', absA.toFixed(3), 'brick'),
-          makeKpi('PPMI Corr', 'r = 0.206 (from 0.676)', 'brick'),
-          makeKpi('S4 OFF Corr', 'r = 0.058 (P = 0.672)', 'brick')
+          makeKpi('PPMI Alignment', 'r = 0.206 (from 0.676)', 'brick'),
+          makeKpi('S4 OFF Alignment', 'r = 0.058 (P = 0.672)', 'brick')
+        )
+        return
+      }
+
+      if (state.horizonIdx > 0) {
+        const curL = effectiveMotorLaterality()
+        statusBadge.className = 'brain3d-badge is-teal'
+        statusBadge.textContent = ('FOLLOW-UP HORIZON · ' + hz.label).toUpperCase()
+        readoutHeadline.textContent = p
+          ? (p.label + ' at ' + hz.label)
+          : (hz.label + ': gradual bilateral spread')
+        readoutSummary.textContent = (p && state.horizonIdx === 1)
+          ? ('At +12 months, ' + p.id + ' recorded actual motor laterality ' + (p.l12Val >= 0 ? '+' : '') + p.l12Val.toFixed(3) + '. ' + hz.note)
+          : hz.note
+        kpiGrid.replaceChildren(
+          makeKpi('Baseline Putamen A', (A >= 0 ? '+' : '') + A.toFixed(3), 'teal'),
+          makeKpi(hz.label + ' Slope', hz.slope + ' per 0.10 A', 'teal'),
+          makeKpi(p && state.horizonIdx === 1 ? 'Actual +12m L₁₂' : 'Held-Out Lift ΔR²', p && state.horizonIdx === 1 ? ((curL >= 0 ? '+' : '') + curL.toFixed(3)) : hz.dr2, 'neutral')
         )
         return
       }
@@ -771,23 +1016,23 @@
         readoutSummary.textContent = p.summary
         kpiGrid.replaceChildren(
           makeKpi('Signed Putamen A', (A >= 0 ? '+' : '') + A.toFixed(3), p.tone),
-          makeKpi('Motor Laterality L0', (p.lVal >= 0 ? '+' : '') + p.lVal.toFixed(3), p.tone),
+          makeKpi('Bedside Side (L₀)', (p.lVal >= 0 ? '+' : '') + p.lVal.toFixed(3), p.tone),
           makeKpi('Putamen SBR (L / R)', p.leftSbr.toFixed(2) + ' / ' + p.rightSbr.toFixed(2), 'neutral')
         )
       } else {
         const sideText = Math.abs(A) <= 0.03
-          ? 'Near-symmetric bilateral putamen binding'
+          ? 'Nearly balanced left and right putamen binding'
           : A > 0
-            ? 'Lower LEFT putamen -> heavier RIGHT body'
-            : 'Lower RIGHT putamen -> heavier LEFT body'
+            ? 'Lower LEFT putamen binding → heavier RIGHT limbs'
+            : 'Lower RIGHT putamen binding → heavier LEFT limbs'
         statusBadge.className = 'brain3d-badge is-teal'
-        statusBadge.textContent = 'SIGNED CONTRALATERAL RULE ACTIVE'
+        statusBadge.textContent = 'CROSSED ANATOMICAL COORDINATE ACTIVE'
         readoutHeadline.textContent = sideText
-        readoutSummary.textContent = 'Because corticospinal fibers cross the midline, lower dopamine-transporter binding in one putamen aligns with heavier motor signs on the opposite limbs (PPMI r = 0.676; S4 OFF r = 0.551).'
+        readoutSummary.textContent = 'Because descending motor tracts cross the brainstem midline, lower dopamine-transporter binding in one putamen aligns with heavier stiffness, slowness and tremor on the opposite side of the body (PPMI r = 0.676; S4 OFF r = 0.551).'
         kpiGrid.replaceChildren(
           makeKpi('Signed Putamen A', (A >= 0 ? '+' : '') + A.toFixed(3), 'teal'),
-          makeKpi('Expected Body Side', Math.abs(A) <= 0.03 ? 'Balanced' : (A > 0 ? 'Right-heavier' : 'Left-heavier'), 'teal'),
-          makeKpi('PPMI / S4 Sign Corr', '0.676 / 0.551', 'neutral')
+          makeKpi('Expected Limb Side', Math.abs(A) <= 0.03 ? 'Balanced' : (A > 0 ? 'Right limbs' : 'Left limbs'), 'teal'),
+          makeKpi('PPMI / S4 Replication', 'r = 0.676 / 0.551', 'neutral')
         )
       }
     }
@@ -795,30 +1040,32 @@
     const renderer = createWebGLRenderer(canvas, meshes)
 
     function computeStructureVisuals() {
-      const A = state.asymmetryA
+      const A = effectiveAsymmetry()
       const signed = state.signMode === 'signed'
-      const depletedCol = [0.85, 0.29, 0.24] // Crimson / clinical rust
-      const healthyCol = [0.09, 0.64, 0.58]  // Dopaminergic teal
-      const neutralCol = [0.54, 0.60, 0.65]  // Neutral slate
-      const highlightBoost = key => (state.selectedStructure === key ? 0.34 : 0.0)
+      const depletedCol = [0.86, 0.28, 0.23]
+      const healthyCol = [0.09, 0.64, 0.58]
+      const bilateralSpreadCol = [0.76, 0.49, 0.24]
+      const neutralCol = [0.54, 0.60, 0.65]
+      const boost = key => (state.selectedStructure === key || state.hoveredStructure === key ? 0.34 : 0.0)
 
       let putLCol = neutralCol
       let putRCol = neutralCol
       if (!state.missingDat) {
         if (signed) {
-          const strength = Math.min(1, Math.abs(A) / 0.45)
+          const strength = Math.min(1, Math.abs(A) / 0.42)
+          const spread = state.horizonIdx * 0.22
+          const partnerCol = lerpColor(healthyCol, bilateralSpreadCol, spread)
           if (A > 0.02) {
-            putLCol = lerpColor(healthyCol, depletedCol, 0.35 + 0.65 * strength)
-            putRCol = healthyCol
+            putLCol = lerpColor(healthyCol, depletedCol, 0.38 + 0.62 * strength)
+            putRCol = partnerCol
           } else if (A < -0.02) {
-            putRCol = lerpColor(healthyCol, depletedCol, 0.35 + 0.65 * strength)
-            putLCol = healthyCol
+            putRCol = lerpColor(healthyCol, depletedCol, 0.38 + 0.62 * strength)
+            putLCol = partnerCol
           } else {
             putLCol = [0.76, 0.58, 0.22]
             putRCol = [0.76, 0.58, 0.22]
           }
         } else {
-          // Unsigned mode collapses both hemispheres to ambiguous uniform amber-gray
           const mag = Math.min(1, Math.abs(A) / 0.45)
           const uCol = lerpColor([0.52, 0.57, 0.62], [0.75, 0.56, 0.24], mag)
           putLCol = uCol
@@ -826,55 +1073,217 @@
         }
       }
 
-      const list = []
-      // Opaque deep nuclei first
-      list.push(
-        { key: 'putamen_L', color: putLCol, alpha: 0.96, emissive: 0.14 + highlightBoost('putamen_L'), rim: 0.35, clipZ: state.clipZ },
-        { key: 'putamen_R', color: putRCol, alpha: 0.96, emissive: 0.14 + highlightBoost('putamen_R'), rim: 0.35, clipZ: state.clipZ },
-        { key: 'caudate_L', color: [0.22, 0.54, 0.72], alpha: 0.88, emissive: 0.06 + highlightBoost('caudate_L'), rim: 0.25, clipZ: state.clipZ },
-        { key: 'caudate_R', color: [0.22, 0.54, 0.72], alpha: 0.88, emissive: 0.06 + highlightBoost('caudate_L'), rim: 0.25, clipZ: state.clipZ },
-        { key: 'nigra_L', color: [0.88, 0.44, 0.14], alpha: 0.98, emissive: 0.22 + highlightBoost('nigra_L'), rim: 0.30, clipZ: state.clipZ },
-        { key: 'nigra_R', color: [0.88, 0.44, 0.14], alpha: 0.98, emissive: 0.22 + highlightBoost('nigra_L'), rim: 0.30, clipZ: state.clipZ },
-        { key: 'gpi_L', color: [0.58, 0.42, 0.68], alpha: 0.84, emissive: 0.08 + highlightBoost('gpi_L'), rim: 0.22, clipZ: state.clipZ },
-        { key: 'gpi_R', color: [0.58, 0.42, 0.68], alpha: 0.84, emissive: 0.08 + highlightBoost('gpi_L'), rim: 0.22, clipZ: state.clipZ },
-        { key: 'thalamus_L', color: [0.46, 0.56, 0.72], alpha: 0.65, emissive: 0.05 + highlightBoost('thalamus_L'), rim: 0.20, clipZ: state.clipZ },
-        { key: 'thalamus_R', color: [0.46, 0.56, 0.72], alpha: 0.65, emissive: 0.05 + highlightBoost('thalamus_L'), rim: 0.20, clipZ: state.clipZ }
-      )
+      const list = [
+        { key: 'putamen_L', color: putLCol, alpha: 0.96, emissive: 0.15 + boost('putamen_L'), rim: 0.35, clipZ: state.clipZ },
+        { key: 'putamen_R', color: putRCol, alpha: 0.96, emissive: 0.15 + boost('putamen_R'), rim: 0.35, clipZ: state.clipZ },
+        { key: 'caudate_L', color: [0.22, 0.54, 0.72], alpha: 0.88, emissive: 0.06 + boost('caudate_L'), rim: 0.25, clipZ: state.clipZ },
+        { key: 'caudate_R', color: [0.22, 0.54, 0.72], alpha: 0.88, emissive: 0.06 + boost('caudate_L'), rim: 0.25, clipZ: state.clipZ },
+        { key: 'nigra_L', color: [0.88, 0.44, 0.14], alpha: 0.98, emissive: 0.22 + boost('nigra_L'), rim: 0.30, clipZ: state.clipZ },
+        { key: 'nigra_R', color: [0.88, 0.44, 0.14], alpha: 0.98, emissive: 0.22 + boost('nigra_L'), rim: 0.30, clipZ: state.clipZ },
+        { key: 'gpi_L', color: [0.58, 0.42, 0.68], alpha: 0.85, emissive: 0.08 + boost('gpi_L'), rim: 0.22, clipZ: state.clipZ },
+        { key: 'gpi_R', color: [0.58, 0.42, 0.68], alpha: 0.85, emissive: 0.08 + boost('gpi_L'), rim: 0.22, clipZ: state.clipZ },
+        { key: 'thalamus_L', color: [0.46, 0.56, 0.72], alpha: 0.65, emissive: 0.05 + boost('thalamus_L'), rim: 0.20, clipZ: state.clipZ },
+        { key: 'thalamus_R', color: [0.46, 0.56, 0.72], alpha: 0.65, emissive: 0.05 + boost('thalamus_L'), rim: 0.20, clipZ: state.clipZ }
+      ]
       if (state.showCircuits) {
         list.push(
-          { key: 'motor_L', color: [0.15, 0.60, 0.56], alpha: 0.34, emissive: 0.08 + highlightBoost('motor_L'), rim: 0.32, transparent: true, clipZ: state.clipZ },
-          { key: 'motor_R', color: [0.15, 0.60, 0.56], alpha: 0.34, emissive: 0.08 + highlightBoost('motor_L'), rim: 0.32, transparent: true, clipZ: state.clipZ }
+          { key: 'motor_L', color: [0.15, 0.60, 0.56], alpha: 0.36, emissive: 0.09 + boost('motor_L'), rim: 0.32, transparent: true, clipZ: state.clipZ },
+          { key: 'motor_R', color: [0.15, 0.60, 0.56], alpha: 0.36, emissive: 0.09 + boost('motor_L'), rim: 0.32, transparent: true, clipZ: state.clipZ }
         )
       }
       if (state.showCortex) {
         list.push(
-          { key: 'cortex_L', color: [0.70, 0.80, 0.88], alpha: 0.14, emissive: 0.02, rim: 0.55, transparent: true, clipZ: state.clipZ },
-          { key: 'cortex_R', color: [0.70, 0.80, 0.88], alpha: 0.14, emissive: 0.02, rim: 0.55, transparent: true, clipZ: state.clipZ }
+          { key: 'cortex_L', color: [0.70, 0.80, 0.88], alpha: 0.13, emissive: 0.02, rim: 0.52, transparent: true, clipZ: state.clipZ },
+          { key: 'cortex_R', color: [0.70, 0.80, 0.88], alpha: 0.13, emissive: 0.02, rim: 0.52, transparent: true, clipZ: state.clipZ }
         )
       }
       return list
     }
 
-    function projectToScreen(mvp, p3) {
-      const ndc = transformPoint(mvp, p3)
-      return {
-        x: (ndc[0] * 0.5 + 0.5) * 720,
-        y: (0.5 - ndc[1] * 0.5) * 460,
-        z: ndc[2],
-        visible: ndc[3] > 0.1
+    /* ---- 3D Orientation Rose / Compass Gizmo ---- */
+    function drawCompassGizmo(rot, mvp, mv) {
+      const gx = 48
+      const gy = 38
+      const scale = 20
+      const axes = [
+        { v: [1, 0, 0], lbl: 'R', cls: 'is-lr' },
+        { v: [-1, 0, 0], lbl: 'L', cls: 'is-lr' },
+        { v: [0, 0, 1], lbl: 'Ant', cls: 'is-ap' }
+      ]
+      const g = svgEl('g', { class: 'brain3d-gizmo' })
+      g.append(svgEl('circle', { cx: String(gx), cy: String(gy), r: '24', class: 'brain3d-gizmo-ring' }))
+      axes
+        .map(ax => ({ ...ax, rv: transformVec3(rot, ax.v) }))
+        .sort((a, b) => a.rv[2] - b.rv[2])
+        .forEach(ax => {
+          const ex = gx + ax.rv[0] * scale
+          const ey = gy - ax.rv[1] * scale
+          g.append(
+            svgEl('line', { x1: String(gx), y1: String(gy), x2: ex.toFixed(1), y2: ey.toFixed(1), class: 'brain3d-gizmo-axis ' + ax.cls }),
+            svgEl('text', { x: (gx + ax.rv[0] * (scale + 7)).toFixed(1), y: (gy - ax.rv[1] * (scale + 7) + 3).toFixed(1), 'text-anchor': 'middle', class: 'brain3d-gizmo-lbl ' + ax.cls }, ax.lbl)
+          )
+        })
+      overlay.append(g)
+
+      // Non-colliding 3D hemisphere orientation banners above the rotating brain
+      const rAxis = transformVec3(rot, [1, 0, 0])
+      if (Math.abs(rAxis[0]) >= 0.30) {
+        const rPt = projectToScreen(mvp, mv, [0.76, 0.72, 0.0])
+        const lPt = projectToScreen(mvp, mv, [-0.76, 0.72, 0.0])
+        const rx = Math.max(150, Math.min(420, rPt.x))
+        const lx = Math.max(150, Math.min(420, lPt.x))
+        if (Math.abs(rx - lx) > 95) {
+          overlay.append(
+            svgEl('text', { x: rx.toFixed(1), y: '22', class: 'brain3d-compass', 'text-anchor': 'middle' }, 'PATIENT RIGHT'),
+            svgEl('text', { x: lx.toFixed(1), y: '22', class: 'brain3d-compass', 'text-anchor': 'middle' }, 'PATIENT LEFT')
+          )
+        }
+      } else {
+        const fPt = projectToScreen(mvp, mv, [0.0, 0.72, 0.80])
+        const bPt = projectToScreen(mvp, mv, [0.0, 0.72, -0.80])
+        overlay.append(
+          svgEl('text', { x: Math.max(150, Math.min(420, fPt.x)).toFixed(1), y: '22', class: 'brain3d-compass', 'text-anchor': 'middle' }, 'ANTERIOR (FRONT)'),
+          svgEl('text', { x: Math.max(150, Math.min(420, bPt.x)).toFixed(1), y: '22', class: 'brain3d-compass', 'text-anchor': 'middle' }, 'POSTERIOR (BACK)')
+        )
       }
     }
 
-    function drawOverlay(mvp) {
+    /* ---- Synchronized Contralateral Body & Midline Crossing Stage ---- */
+    function drawContralateralBodyStage(mvp, mv) {
+      const panelX = 572
+      const panelY = 12
+      const panelW = 176
+      const panelH = 400
+      const midX = panelX + panelW / 2 // 660
+      const decussY = 114
+
+      const A = effectiveAsymmetry()
+      const L = effectiveMotorLaterality()
+      const signed = state.signMode === 'signed'
+      const p = state.activePreset ? PRESETS[state.activePreset] : null
+      const isConflict = !state.missingDat && signed && Math.abs(A) > 0.03 && Math.abs(L) > 0.03 && A * L < 0
+
+      // Determine expected body side from scan vs observed body side from exam
+      const scanExpects = state.missingDat || !signed || Math.abs(A) <= 0.03 ? 'none' : (A > 0 ? 'right' : 'left')
+      const examObserved = Math.abs(L) <= 0.03 ? 'balanced' : (L > 0 ? 'right' : 'left')
+
+      const g = svgEl('g', { class: 'brain3d-body-stage' })
+      g.append(
+        svgEl('rect', { x: String(panelX), y: String(panelY), width: String(panelW), height: String(panelH), rx: '10', class: 'brain3d-body-panel' }),
+        svgEl('text', { x: String(midX), y: String(panelY + 20), 'text-anchor': 'middle', class: 'brain3d-body-kicker' }, 'CROSSED MOTOR PATHWAY'),
+        svgEl('text', { x: String(midX), y: String(panelY + 34), 'text-anchor': 'middle', class: 'brain3d-body-sub' }, 'Front view · R limbs on left'),
+        svgEl('line', { x1: String(midX), y1: String(panelY + 44), x2: String(midX), y2: String(panelY + 350), class: 'brain3d-body-midline' })
+      )
+
+      // Brainstem midline crossing node
+      g.append(
+        svgEl('rect', { x: String(midX - 54), y: String(decussY - 12), width: '108', height: '22', rx: '11', class: 'brain3d-decuss-pill' }),
+        svgEl('text', { x: String(midX), y: String(decussY + 3), 'text-anchor': 'middle', class: 'brain3d-decuss-text' }, 'Midline crossing')
+      )
+
+      // Clean anatomical human silhouette (patient facing viewer: Patient Right at x < midX, Patient Left at x > midX)
+      const rLimbX = midX - 42 // 618 (Patient Right arm/leg)
+      const lLimbX = midX + 42 // 702 (Patient Left arm/leg)
+      const rTone = !signed && !state.missingDat
+        ? 'ambig'
+        : examObserved === 'right'
+          ? (isConflict ? 'conflict' : 'active')
+          : 'quiet'
+      const lTone = !signed && !state.missingDat
+        ? 'ambig'
+        : examObserved === 'left'
+          ? (isConflict ? 'conflict' : 'active')
+          : 'quiet'
+
+      // Head & Torso neutral silhouette
+      g.append(
+        svgEl('circle', { cx: String(midX), cy: '156', r: '15', class: 'brain3d-body-neutral' }),
+        svgEl('rect', { x: String(midX - 22), y: '176', width: '44', height: '78', rx: '14', class: 'brain3d-body-neutral' }),
+        // Patient Right arm & leg (viewer left)
+        svgEl('path', { d: 'M ' + (midX - 22) + ' 184 Q ' + (rLimbX - 4) + ' 208 ' + rLimbX + ' 248', class: 'brain3d-limb is-' + rTone }),
+        svgEl('path', { d: 'M ' + (midX - 11) + ' 252 L ' + (midX - 20) + ' 326', class: 'brain3d-limb is-' + rTone }),
+        svgEl('circle', { cx: String(rLimbX), cy: '250', r: '6.5', class: 'brain3d-hand is-' + rTone }),
+        // Patient Left arm & leg (viewer right)
+        svgEl('path', { d: 'M ' + (midX + 22) + ' 184 Q ' + (lLimbX + 4) + ' 208 ' + lLimbX + ' 248', class: 'brain3d-limb is-' + lTone }),
+        svgEl('path', { d: 'M ' + (midX + 11) + ' 252 L ' + (midX + 20) + ' 326', class: 'brain3d-limb is-' + lTone }),
+        svgEl('circle', { cx: String(lLimbX), cy: '250', r: '6.5', class: 'brain3d-hand is-' + lTone })
+      )
+
+      // Pulsing rings on the side carrying heavier clinical motor burden
+      if (rTone === 'active' || rTone === 'conflict') {
+        const pulseR = isReducedMotion() ? 13 : 10 + (state.pulsePhase * 10)
+        g.append(svgEl('circle', { cx: String(rLimbX), cy: '250', r: pulseR.toFixed(1), class: 'brain3d-limb-ring is-' + rTone }))
+      }
+      if (lTone === 'active' || lTone === 'conflict') {
+        const pulseR = isReducedMotion() ? 13 : 10 + (state.pulsePhase * 10)
+        g.append(svgEl('circle', { cx: String(lLimbX), cy: '250', r: pulseR.toFixed(1), class: 'brain3d-limb-ring is-' + lTone }))
+      }
+
+      // Live descending corticospinal bridge directly from 3D Motor Cortex through Midline Crossing to opposite limbs!
+      if (state.showCircuits && scanExpects !== 'none') {
+        const srcKey = scanExpects === 'right' ? 'motor_L' : 'motor_R'
+        const srcMesh = meshes[srcKey]
+        if (srcMesh && srcMesh.centroid[2] <= state.clipZ + 0.02) {
+          const mScr = projectToScreen(mvp, mv, srcMesh.centroid)
+          const targetX = scanExpects === 'right' ? rLimbX : lLimbX
+          const bridgeD =
+            'M ' + mScr.x.toFixed(1) + ' ' + mScr.y.toFixed(1) +
+            ' C ' + (mScr.x + 90).toFixed(1) + ' ' + Math.min(100, mScr.y - 18).toFixed(1) +
+            ', ' + (midX - 38).toFixed(1) + ' ' + (decussY - 26).toFixed(1) +
+            ', ' + midX.toFixed(1) + ' ' + decussY.toFixed(1) +
+            ' C ' + (midX + (scanExpects === 'right' ? -24 : 24)).toFixed(1) + ' ' + (decussY + 48).toFixed(1) +
+            ', ' + targetX.toFixed(1) + ' 204, ' + targetX.toFixed(1) + ' 244'
+          g.append(svgEl('path', {
+            d: bridgeD,
+            class: 'brain3d-corticospinal' + (isConflict ? ' is-conflict' : '')
+          }))
+          if (!isReducedMotion()) {
+            g.append(svgEl('path', {
+              d: bridgeD,
+              class: 'brain3d-corticospinal-pulse' + (isConflict ? ' is-conflict' : '')
+            }))
+          }
+        }
+      }
+
+      // Side labels & motor point readouts beneath limbs
+      const rSub = p && state.horizonIdx === 0 ? ('Sum ' + p.motorR) : (rTone === 'active' || rTone === 'conflict' ? 'Heavier' : 'Lighter')
+      const lSub = p && state.horizonIdx === 0 ? ('Sum ' + p.motorL) : (lTone === 'active' || lTone === 'conflict' ? 'Heavier' : 'Lighter')
+      g.append(
+        svgEl('text', { x: String(midX - 42), y: '348', 'text-anchor': 'middle', class: 'brain3d-limb-lbl' }, 'R Limbs'),
+        svgEl('text', { x: String(midX - 42), y: '362', 'text-anchor': 'middle', class: 'brain3d-limb-val' }, !signed && !state.missingDat ? '?' : rSub),
+        svgEl('text', { x: String(midX + 42), y: '348', 'text-anchor': 'middle', class: 'brain3d-limb-lbl' }, 'L Limbs'),
+        svgEl('text', { x: String(midX + 42), y: '362', 'text-anchor': 'middle', class: 'brain3d-limb-val' }, !signed && !state.missingDat ? '?' : lSub)
+      )
+
+      // Bottom status pill inside body stage
+      const footText = state.missingDat
+        ? 'Exam: R limbs heavier'
+        : !signed
+          ? 'Sign dropped: side lost'
+          : isConflict
+            ? 'Scan expects R · Exam L'
+            : examObserved === 'balanced'
+              ? 'Balanced limb burden'
+              : (examObserved === 'right' ? 'L brain → R limbs match' : 'R brain → L limbs match')
+      g.append(
+        svgEl('rect', { x: String(panelX + 10), y: '376', width: String(panelW - 20), height: '24', rx: '6', class: 'brain3d-body-foot' + (isConflict || (!signed && !state.missingDat) ? ' is-warn' : '') }),
+        svgEl('text', { x: String(midX), y: '392', 'text-anchor': 'middle', class: 'brain3d-body-foot-text' }, footText)
+      )
+
+      overlay.append(g)
+    }
+
+    function drawOverlay(rot, mv, mvp) {
       overlay.replaceChildren()
 
-      // Fallback silhouette when WebGL is absent (e.g., headless JSDOM tests)
+      // Fallback silhouette when WebGL is absent (headless JSDOM tests)
       if (!renderer) {
         ;['cortex_L', 'cortex_R', 'putamen_L', 'putamen_R', 'caudate_L', 'caudate_R', 'nigra_L', 'nigra_R'].forEach(k => {
           const m = meshes[k]
-          if (!m) return
-          const scr = projectToScreen(mvp, m.centroid)
-          const r = k.startsWith('cortex') ? 105 : k.startsWith('putamen') ? 26 : k.startsWith('caudate') ? 18 : 11
+          if (!m || m.centroid[2] > state.clipZ + 0.02) return
+          const scr = projectToScreen(mvp, mv, m.centroid)
+          const r = k.startsWith('cortex') ? 92 : k.startsWith('putamen') ? 24 : k.startsWith('caudate') ? 16 : 10
           overlay.append(svgEl('circle', {
             cx: scr.x.toFixed(1),
             cy: scr.y.toFixed(1),
@@ -884,16 +1293,11 @@
         })
       }
 
-      // Orientation compass: PATIENT RIGHT (+X) vs PATIENT LEFT (-X)
-      const rEdge = projectToScreen(mvp, [0.88, 0.0, 0.0])
-      const lEdge = projectToScreen(mvp, [-0.88, 0.0, 0.0])
-      overlay.append(
-        svgEl('text', { x: Math.max(46, Math.min(674, rEdge.x)).toFixed(1), y: '28', class: 'brain3d-compass', 'text-anchor': 'middle' }, 'PATIENT RIGHT'),
-        svgEl('text', { x: Math.max(46, Math.min(674, lEdge.x)).toFixed(1), y: '28', class: 'brain3d-compass', 'text-anchor': 'middle' }, 'PATIENT LEFT')
-      )
+      drawCompassGizmo(rot, mvp, mv)
 
-      // Animated 3D Nigrostriatal + Basal Ganglia Circuit Paths projected from real centroids
+      // Animated 3D Nigrostriatal + Basal Ganglia Circuit Paths clipped cleanly to state.clipZ
       if (state.showCircuits) {
+        const A = effectiveAsymmetry()
         const paths = [
           { from: meshes.nigra_L.centroid, ctrl: [-0.24, -0.05, 0.16], to: meshes.putamen_L.centroid, side: 'L', kind: 'nigro' },
           { from: meshes.nigra_R.centroid, ctrl: [0.26, -0.05, 0.15], to: meshes.putamen_R.centroid, side: 'R', kind: 'nigro' },
@@ -903,105 +1307,202 @@
           { from: meshes.thalamus_R.centroid, ctrl: [0.30, 0.34, -0.04], to: meshes.motor_R.centroid, side: 'R', kind: 'loop' }
         ]
         paths.forEach(tr => {
-          const pts3 = sampleQuadratic3D(tr.from, tr.ctrl, tr.to, 14)
+          const pts3 = sampleQuadratic3D(tr.from, tr.ctrl, tr.to, 14).filter(p3 => p3[2] <= state.clipZ + 0.02)
+          if (pts3.length < 2) return
           const d = pts3
             .map((p, i) => {
-              const s = projectToScreen(mvp, p)
+              const s = projectToScreen(mvp, mv, p)
               return (i === 0 ? 'M ' : 'L ') + s.x.toFixed(1) + ' ' + s.y.toFixed(1)
             })
             .join(' ')
           const depleted =
             !state.missingDat &&
             state.signMode === 'signed' &&
-            ((tr.side === 'L' && state.asymmetryA > 0.03) || (tr.side === 'R' && state.asymmetryA < -0.03))
+            ((tr.side === 'L' && A > 0.03) || (tr.side === 'R' && A < -0.03))
           overlay.append(svgEl('path', {
             d,
             class: 'brain3d-tract is-' + tr.kind + (depleted ? ' is-depleted' : '')
           }))
-          // Moving dopaminergic / motor-loop action-potential bead
           if (!isReducedMotion()) {
             const speed = depleted ? 0.45 : 1.0
             const idx = Math.floor(((state.pulsePhase * speed) % 1) * (pts3.length - 1))
-            const bead = projectToScreen(mvp, pts3[idx])
+            const bead = projectToScreen(mvp, mv, pts3[idx])
             overlay.append(svgEl('circle', {
               cx: bead.x.toFixed(1),
               cy: bead.y.toFixed(1),
-              r: tr.kind === 'nigro' ? '4.2' : '3.2',
+              r: tr.kind === 'nigro' ? '4.0' : '3.0',
               class: 'brain3d-bead is-' + tr.kind + (depleted ? ' is-depleted' : '')
             }))
           }
         })
       }
 
-      // Clickable 3D Anatomical Hotspot Pins
+      // Synchronized Contralateral Body & Midline Crossing Stage on right side of HUD
+      drawContralateralBodyStage(mvp, mv)
+
+      // Strictly 3D-Locked Anatomical Target Reticles + Collision-Free Margin Callouts
       if (state.showLabels) {
-        const pins = [
-          { key: 'putamen_L', pt: meshes.putamen_L.centroid, ox: -54, oy: 18 },
-          { key: 'putamen_R', pt: meshes.putamen_R.centroid, ox: 54, oy: 18 },
-          { key: 'caudate_L', pt: meshes.caudate_L.centroid, ox: -58, oy: -28 },
-          { key: 'nigra_L', pt: meshes.nigra_L.centroid, ox: -56, oy: 34 },
-          { key: 'thalamus_L', pt: meshes.thalamus_L.centroid, ox: 64, oy: -24 },
-          { key: 'motor_L', pt: meshes.motor_L.centroid, ox: -62, oy: -24 }
+        const brainCenter = projectToScreen(mvp, mv, [0, 0, 0])
+        const p = state.activePreset ? PRESETS[state.activePreset] : null
+        const A = effectiveAsymmetry()
+        const signed = state.signMode === 'signed'
+
+        function pickFrontSide(keyL, keyR) {
+          const mL = meshes[keyL]
+          const mR = meshes[keyR]
+          const sL = projectToScreen(mvp, mv, mL.centroid)
+          const sR = projectToScreen(mvp, mv, mR.centroid)
+          const clipL = mL.centroid[2] > state.clipZ + 0.02
+          const clipR = mR.centroid[2] > state.clipZ + 0.02
+          if (clipL && !clipR) return { pt: mR.centroid, scr: sR, sidePrefix: 'R ' }
+          if (clipR && !clipL) return { pt: mL.centroid, scr: sL, sidePrefix: 'L ' }
+          return sL.mvZ >= sR.mvZ
+            ? { pt: mL.centroid, scr: sL, sidePrefix: 'L ' }
+            : { pt: mR.centroid, scr: sR, sidePrefix: 'R ' }
+        }
+
+        const rawPins = [
+          {
+            key: 'putamen_L',
+            pt: meshes.putamen_L.centroid,
+            title: 'L Putamen',
+            sub: state.missingDat
+              ? 'No scan on record'
+              : !signed
+                ? '|A| ' + Math.abs(A).toFixed(2) + ' (no side)'
+                : p && state.horizonIdx === 0 && p.leftSbr !== null
+                  ? 'SBR ' + p.leftSbr.toFixed(2) + (A > 0.03 ? ' · lower' : '')
+                  : (A > 0.03 ? 'Lower binding' : 'Controls R limbs')
+          },
+          {
+            key: 'putamen_R',
+            pt: meshes.putamen_R.centroid,
+            title: 'R Putamen',
+            sub: state.missingDat
+              ? 'No scan on record'
+              : !signed
+                ? '|A| ' + Math.abs(A).toFixed(2) + ' (no side)'
+                : p && state.horizonIdx === 0 && p.rightSbr !== null
+                  ? 'SBR ' + p.rightSbr.toFixed(2) + (A < -0.03 ? ' · lower' : '')
+                  : (A < -0.03 ? 'Lower binding' : 'Controls L limbs')
+          }
         ]
-        pins.forEach(pin => {
-          const s = projectToScreen(mvp, pin.pt)
-          if (!s.visible) return
-          const active = state.selectedStructure === pin.key
-          const lx = Math.max(58, Math.min(662, s.x + pin.ox))
-          const ly = Math.max(46, Math.min(436, s.y + pin.oy))
-          const g = svgEl('g', {
-            class: 'brain3d-pin' + (active ? ' is-active' : ''),
-            role: 'button',
-            tabindex: '0',
-            'data-pin': pin.key,
-            'aria-label': 'Inspect ' + ANATOMY_INFO[pin.key].name
+
+        ;[
+          { key: 'caudate_L', r: 'caudate_R', base: 'Caudate', sub: 'Executive loop' },
+          { key: 'nigra_L', r: 'nigra_R', base: 'Substantia Nigra', sub: 'Dopamine origin' },
+          { key: 'gpi_L', r: 'gpi_R', base: 'Internal Pallidum', sub: 'Output gate (GPi)' },
+          { key: 'thalamus_L', r: 'thalamus_R', base: 'Thalamus', sub: 'Relay to cortex' },
+          { key: 'motor_L', r: 'motor_R', base: 'Motor Cortex', sub: 'Crosses midline' }
+        ].forEach(pair => {
+          const chosen = pickFrontSide(pair.key, pair.r)
+          rawPins.push({
+            key: pair.key,
+            pt: chosen.pt,
+            title: chosen.sidePrefix + pair.base,
+            sub: pair.sub
           })
-          g.append(
-            svgEl('line', { x1: s.x.toFixed(1), y1: s.y.toFixed(1), x2: lx.toFixed(1), y2: ly.toFixed(1), class: 'brain3d-pin-line' }),
-            svgEl('circle', { cx: s.x.toFixed(1), cy: s.y.toFixed(1), r: active ? '6.5' : '4.8', class: 'brain3d-pin-dot' }),
-            svgEl('rect', { x: (lx - 48).toFixed(1), y: (ly - 12).toFixed(1), width: '96', height: '22', rx: '11', class: 'brain3d-pin-pill' }),
-            svgEl('text', { x: lx.toFixed(1), y: (ly + 3).toFixed(1), class: 'brain3d-pin-text', 'text-anchor': 'middle' }, ANATOMY_INFO[pin.key].short)
-          )
-          g.addEventListener('click', () => selectStructure(pin.key))
-          g.addEventListener('keydown', ev => {
-            if (ev.key === 'Enter' || ev.key === ' ') {
-              ev.preventDefault()
-              selectStructure(pin.key)
-            }
-          })
-          overlay.append(g)
         })
+
+        const leftRail = []
+        const rightRail = []
+
+        rawPins.forEach(pin => {
+          if (pin.pt[2] > state.clipZ + 0.02) return
+          const s = projectToScreen(mvp, mv, pin.pt)
+          if (!s.visible) return
+          const item = {
+            ...pin,
+            sx: s.x,
+            sy: s.y,
+            mvZ: s.mvZ,
+            isBack: s.mvZ < brainCenter.mvZ - 0.16
+          }
+          if (s.x < brainCenter.x) leftRail.push(item)
+          else rightRail.push(item)
+        })
+
+        resolveVerticalSlots(leftRail, 76, 392, 42)
+        resolveVerticalSlots(rightRail, 56, 392, 42)
+
+        const renderRail = (items, side) => {
+          // Draw back-occluded pins first so front pins always sit crisply on top
+          const ordered = items.slice().sort((a, b) => a.mvZ - b.mvZ)
+          ordered.forEach(item => {
+            const active = state.selectedStructure === item.key || state.hoveredStructure === item.key
+            const pillW = 124
+            const pillH = 32
+            const pillX = side === 'left' ? 8 : 436
+            const anchorX = side === 'left' ? pillX + pillW : pillX
+            const elbowX = side === 'left'
+              ? Math.min(item.sx - 8, anchorX + 14)
+              : Math.max(item.sx + 8, anchorX - 14)
+            const leaderPath =
+              'M ' + item.sx.toFixed(1) + ' ' + item.sy.toFixed(1) +
+              ' L ' + elbowX.toFixed(1) + ' ' + item.slotY.toFixed(1) +
+              ' L ' + anchorX.toFixed(1) + ' ' + item.slotY.toFixed(1)
+
+            const g = svgEl('g', {
+              class: 'brain3d-pin' + (active ? ' is-active' : '') + (item.isBack && !active ? ' is-back' : ''),
+              role: 'button',
+              tabindex: '0',
+              'data-pin': item.key,
+              'aria-label': 'Inspect ' + ANATOMY_INFO[item.key].name + ': ' + item.sub
+            })
+            g.append(
+              svgEl('path', { d: leaderPath, class: 'brain3d-pin-line' }),
+              svgEl('circle', { cx: item.sx.toFixed(1), cy: item.sy.toFixed(1), r: active ? '8.5' : '6.5', class: 'brain3d-pin-halo' }),
+              svgEl('circle', { cx: item.sx.toFixed(1), cy: item.sy.toFixed(1), r: active ? '4.2' : '3.3', class: 'brain3d-pin-dot' }),
+              svgEl('rect', { x: pillX.toFixed(1), y: (item.slotY - pillH / 2).toFixed(1), width: String(pillW), height: String(pillH), rx: '8', class: 'brain3d-pin-pill' }),
+              svgEl('text', { x: (pillX + 9).toFixed(1), y: (item.slotY - 3).toFixed(1), class: 'brain3d-pin-text' }, item.title),
+              svgEl('text', { x: (pillX + 9).toFixed(1), y: (item.slotY + 10).toFixed(1), class: 'brain3d-pin-sub' }, item.sub)
+            )
+            g.addEventListener('click', () => selectStructure(item.key))
+            g.addEventListener('keydown', ev => {
+              if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault()
+                selectStructure(item.key)
+              }
+            })
+            overlay.append(g)
+          })
+        }
+
+        renderRail(leftRail, 'left')
+        renderRail(rightRail, 'right')
       }
 
-      // Bottom contralateral readout bar inside SVG
+      // Bottom plain-English summary bar across the stage
+      const hz = HORIZONS[state.horizonIdx]
+      const A = effectiveAsymmetry()
       const barText = state.missingDat
-        ? 'DaT-SPECT unmeasured · Anatomical hemispheres shown neutrally'
+        ? 'DaT-SPECT unmeasured · Brain hemispheres stay neutral while bedside limb signs remain visible on the right'
         : state.signMode === 'unsigned'
-          ? 'Sign dropped: |A| = ' + Math.abs(state.asymmetryA).toFixed(3) + ' (hemisphere identity erased)'
-          : 'Contralateral rule: A = ' + (state.asymmetryA >= 0 ? '+' : '') + state.asymmetryA.toFixed(3) +
-            ' · ' + (Math.abs(state.asymmetryA) <= 0.03 ? 'Near-symmetric striatum' : state.asymmetryA > 0 ? 'Left putamen lower -> Right limbs heavier' : 'Right putamen lower -> Left limbs heavier')
+          ? 'Sign dropped: |A| = ' + Math.abs(state.asymmetryA).toFixed(3) + ' · Left and right putamen look identical, so limb side cannot be oriented'
+          : (hz.months > 0 ? hz.label + ' · ' : 'Baseline · ') +
+            'Signed putamen A = ' + (state.asymmetryA >= 0 ? '+' : '') + state.asymmetryA.toFixed(3) +
+            ' · ' +
+            (Math.abs(A) <= 0.03
+              ? 'Nearly equal binding on both sides'
+              : A > 0
+                ? 'Lower left putamen binding drives right-limb burden across the midline'
+                : 'Lower right putamen binding drives left-limb burden across the midline')
       overlay.append(
-        svgEl('rect', { x: '16', y: '422', width: '688', height: '26', rx: '6', class: 'brain3d-hud-bar' }),
-        svgEl('text', { x: '360', y: '439', class: 'brain3d-hud-text', 'text-anchor': 'middle' }, barText)
+        svgEl('rect', { x: '10', y: '426', width: '738', height: '32', rx: '7', class: 'brain3d-hud-bar' }),
+        svgEl('text', { x: '379', y: '446', class: 'brain3d-hud-text', 'text-anchor': 'middle' }, barText)
       )
     }
 
     function drawFrame() {
-      const aspect = 720 / 460
-      const proj = mat4Perspective((40 * Math.PI) / 180, aspect, 0.1, 20)
-      const view = mat4Translate(0, -0.02, -state.zoom)
-      const rot = mat4Mul(mat4RotX(state.pitch), mat4RotY(state.yaw))
-      const mv = mat4Mul(view, rot)
-      const mvp = mat4Mul(proj, mv)
+      const { rot, mv, mvp } = currentMatrices()
       if (renderer) renderer.render(mv, mvp, computeStructureVisuals())
-      drawOverlay(mvp)
+      drawOverlay(rot, mv, mvp)
     }
 
-    // Smooth animation loop respecting global Pause Animations button
     let rafId = 0
     function tick() {
       if (!isReducedMotion()) {
-        if (state.autoRotate) state.yaw += 0.0055
+        if (state.autoRotate) state.yaw += 0.0052
         state.pulsePhase = (state.pulsePhase + 0.014) % 1
         drawFrame()
       }
@@ -1011,24 +1512,29 @@
     document.addEventListener('pd-motion-change', () => {
       if (isReducedMotion()) {
         state.autoRotate = false
+        stopHorizonPlay()
         syncToolbar()
       }
       drawFrame()
     })
+    window.addEventListener('pagehide', stopHorizonPlay)
 
-    // Initialize state and first render
     selectStructure(state.selectedStructure)
     applyPreset(defaultPreset)
     syncToolbar()
     syncSignButtons()
+    syncHorizonButtons()
     drawFrame()
     if (typeof window.requestAnimationFrame === 'function') {
       rafId = window.requestAnimationFrame(tick)
     }
-    return () => window.cancelAnimationFrame(rafId)
+    return () => {
+      stopHorizonPlay()
+      window.cancelAnimationFrame(rafId)
+    }
   }
 
-  /* ---- Interactive Plain-English Glossary & One-Click Copy BibTeX ---- */
+  /* ---- One-Click Copy BibTeX ---- */
   function initCitationTools() {
     document.querySelectorAll('[data-copy-bibtex]').forEach(btn => {
       btn.addEventListener('click', () => {

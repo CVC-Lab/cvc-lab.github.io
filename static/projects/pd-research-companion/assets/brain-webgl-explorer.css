@@ -4,6 +4,15 @@
  * and scientific clinical teal (#0B6E68) / rust (#A63A32)
  * ============================================================================ */
 
+@keyframes brain3d-corticospinal-flow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* Institutional UT Austin / CVC Lab ribbon */
 .ut-ribbon {
   background: #1d2429;
@@ -161,7 +170,7 @@ body {
 
 .brain3d-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.92fr);
+  grid-template-columns: minmax(0, 1.44fr) minmax(300px, 0.88fr);
   gap: 0;
 }
 
@@ -175,11 +184,15 @@ body {
 .brain3d-stage-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 720 / 460;
-  background: radial-gradient(circle at 50% 42%, #192b3b 0%, #0d151d 74%);
+  aspect-ratio: 760 / 470;
+  background: radial-gradient(circle at 38% 44%, #192c3d 0%, #0c141c 74%);
   cursor: grab;
   user-select: none;
   touch-action: none;
+}
+
+.brain3d-stage-wrap.is-hover-target {
+  cursor: pointer;
 }
 
 .brain3d-stage-wrap:active {
@@ -223,13 +236,40 @@ body {
   stroke: #fff3e8;
 }
 
+/* 3D Orientation Gizmo */
+.brain3d-gizmo-ring {
+  fill: rgba(12, 22, 31, 0.78);
+  stroke: rgba(162, 191, 212, 0.34);
+  stroke-width: 1;
+}
+
+.brain3d-gizmo-axis {
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.brain3d-gizmo-axis.is-lr {
+  stroke: #5ad2c6;
+}
+
+.brain3d-gizmo-axis.is-ap {
+  stroke: #f29d52;
+}
+
+.brain3d-gizmo-lbl {
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: #d8e7f2;
+}
+
 .brain3d-compass {
-  fill: #9fb5c7;
-  font-size: 11px;
+  fill: #a7bfd1;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
+/* 3D Tracts & Action-Potential Beads */
 .brain3d-tract {
   fill: none;
   stroke-linecap: round;
@@ -250,7 +290,7 @@ body {
 .brain3d-tract.is-loop {
   stroke: #3ec6b8;
   stroke-width: 1.6;
-  stroke-opacity: 0.48;
+  stroke-opacity: 0.5;
   stroke-dasharray: 3 4;
 }
 
@@ -266,31 +306,51 @@ body {
   fill: #8ff5e8;
 }
 
+/* Strictly 3D-Pinned Callout Reticles & Margin Pills */
 .brain3d-pin {
   cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.brain3d-pin.is-back {
+  opacity: 0.62;
 }
 
 .brain3d-pin-line {
-  stroke: rgba(210, 228, 240, 0.52);
+  fill: none;
+  stroke: rgba(205, 226, 240, 0.58);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.brain3d-pin-halo {
+  fill: rgba(255, 195, 130, 0.16);
+  stroke: rgba(255, 210, 157, 0.72);
   stroke-width: 1.1;
 }
 
 .brain3d-pin-dot {
   fill: #ffffff;
   stroke: #bf5700;
-  stroke-width: 2;
+  stroke-width: 1.8;
 }
 
 .brain3d-pin-pill {
-  fill: rgba(15, 25, 35, 0.88);
-  stroke: rgba(185, 207, 222, 0.45);
+  fill: rgba(13, 23, 33, 0.92);
+  stroke: rgba(173, 198, 216, 0.42);
   stroke-width: 1;
 }
 
 .brain3d-pin-text {
-  fill: #edf4f8;
-  font-size: 10.5px;
-  font-weight: 650;
+  fill: #f0f6fa;
+  font-size: 10.2px;
+  font-weight: 700;
+}
+
+.brain3d-pin-sub {
+  fill: #9ec0d6;
+  font-size: 8.9px;
+  font-weight: 550;
 }
 
 .brain3d-pin:hover .brain3d-pin-pill,
@@ -300,19 +360,187 @@ body {
   stroke-width: 1.4;
 }
 
+.brain3d-pin:hover .brain3d-pin-sub,
+.brain3d-pin.is-active .brain3d-pin-sub {
+  fill: #fff1df;
+}
+
+.brain3d-pin:hover .brain3d-pin-line,
+.brain3d-pin.is-active .brain3d-pin-line {
+  stroke: #ffd29d;
+  stroke-width: 1.7;
+}
+
 .brain3d-pin.is-active .brain3d-pin-dot {
   fill: #ffd29d;
 }
 
+/* Synchronized Contralateral Body & Midline Crossing Stage */
+.brain3d-body-panel {
+  fill: rgba(14, 24, 34, 0.88);
+  stroke: rgba(149, 179, 201, 0.30);
+  stroke-width: 1;
+}
+
+.brain3d-body-kicker {
+  fill: #7ee0d5;
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+}
+
+.brain3d-body-sub {
+  fill: #9ab3c6;
+  font-size: 8.8px;
+  font-weight: 500;
+}
+
+.brain3d-body-midline {
+  stroke: rgba(164, 191, 212, 0.24);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.brain3d-decuss-pill {
+  fill: #182c3d;
+  stroke: #4aa89e;
+  stroke-width: 1.1;
+}
+
+.brain3d-decuss-text {
+  fill: #d8f3ef;
+  font-size: 8.8px;
+  font-weight: 700;
+}
+
+.brain3d-body-neutral {
+  fill: rgba(154, 181, 201, 0.18);
+  stroke: rgba(177, 201, 219, 0.42);
+  stroke-width: 1.2;
+}
+
+.brain3d-limb {
+  fill: none;
+  stroke-width: 6.5;
+  stroke-linecap: round;
+}
+
+.brain3d-limb.is-quiet {
+  stroke: rgba(144, 170, 190, 0.34);
+}
+
+.brain3d-limb.is-active {
+  stroke: #26b8a9;
+}
+
+.brain3d-limb.is-conflict {
+  stroke: #e0584e;
+}
+
+.brain3d-limb.is-ambig {
+  stroke: #cfa049;
+  stroke-dasharray: 4 4;
+}
+
+.brain3d-hand.is-quiet {
+  fill: rgba(144, 170, 190, 0.45);
+}
+
+.brain3d-hand.is-active {
+  fill: #7ef2e4;
+  stroke: #0b6e68;
+  stroke-width: 1.5;
+}
+
+.brain3d-hand.is-conflict {
+  fill: #ff9c94;
+  stroke: #9e2a22;
+  stroke-width: 1.5;
+}
+
+.brain3d-hand.is-ambig {
+  fill: #f0c978;
+}
+
+.brain3d-limb-ring {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.brain3d-limb-ring.is-active {
+  stroke: rgba(114, 242, 227, 0.72);
+}
+
+.brain3d-limb-ring.is-conflict {
+  stroke: rgba(255, 133, 122, 0.80);
+}
+
+.brain3d-corticospinal {
+  fill: none;
+  stroke: rgba(68, 214, 199, 0.45);
+  stroke-width: 2.1;
+}
+
+.brain3d-corticospinal.is-conflict {
+  stroke: rgba(242, 152, 73, 0.55);
+  stroke-dasharray: 5 4;
+}
+
+.brain3d-corticospinal-pulse {
+  fill: none;
+  stroke: #97fff2;
+  stroke-width: 2.3;
+  stroke-dasharray: 8 24;
+  animation: brain3d-corticospinal-flow 1.3s linear infinite;
+}
+
+.brain3d-corticospinal-pulse.is-conflict {
+  stroke: #ffc48a;
+}
+
+html[data-motion='reduced'] .brain3d-corticospinal-pulse {
+  animation: none;
+}
+
+.brain3d-limb-lbl {
+  fill: #d7e6f2;
+  font-size: 9.6px;
+  font-weight: 700;
+}
+
+.brain3d-limb-val {
+  fill: #9ab5c9;
+  font-size: 8.8px;
+  font-weight: 600;
+}
+
+.brain3d-body-foot {
+  fill: rgba(19, 54, 58, 0.75);
+  stroke: rgba(92, 196, 184, 0.42);
+  stroke-width: 1;
+}
+
+.brain3d-body-foot.is-warn {
+  fill: rgba(74, 31, 29, 0.80);
+  stroke: rgba(232, 128, 116, 0.52);
+}
+
+.brain3d-body-foot-text {
+  fill: #eaf4fa;
+  font-size: 9.2px;
+  font-weight: 650;
+}
+
+/* Bottom Stage Summary Bar */
 .brain3d-hud-bar {
-  fill: rgba(10, 17, 24, 0.84);
-  stroke: rgba(162, 189, 208, 0.25);
+  fill: rgba(10, 17, 24, 0.88);
+  stroke: rgba(162, 189, 208, 0.26);
   stroke-width: 1;
 }
 
 .brain3d-hud-text {
-  fill: #dbe8f0;
-  font-size: 11.5px;
+  fill: #e1edf5;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -393,9 +621,60 @@ body {
   color: #ffffff;
 }
 
+/* 3-Year Longitudinal Horizon Scrubber */
+.brain3d-horizon-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #152330;
+  border: 1px solid #26394b;
+}
+
+.brain3d-hz-label {
+  font-size: 0.76rem;
+  font-weight: 650;
+  color: #9fb6c8;
+  margin-right: 4px;
+}
+
+.brain3d-hz-btn,
+.brain3d-hz-play {
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1px solid #32495e;
+  background: #1b2c3b;
+  color: #d6e4ee;
+  font-size: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.brain3d-hz-btn[aria-pressed='true'] {
+  background: #0b6e68;
+  border-color: #1ca69c;
+  color: #ffffff;
+}
+
+.brain3d-hz-play {
+  margin-left: auto;
+  border-color: #8f4709;
+  background: #2b1d14;
+  color: #ffd3a8;
+}
+
+.brain3d-hz-play[aria-pressed='true'] {
+  background: #bf5700;
+  border-color: #e87a24;
+  color: #ffffff;
+}
+
 .brain3d-slider-row {
   display: grid;
-  grid-template-columns: 158px minmax(0, 1fr) 62px;
+  grid-template-columns: 162px minmax(0, 1fr) 78px;
   align-items: center;
   gap: 12px;
   margin-top: 7px;
@@ -411,7 +690,7 @@ body {
 .brain3d-out {
   text-align: right;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #ffffff;
 }
@@ -448,15 +727,15 @@ body {
 
 .brain3d-panel-title {
   margin: 0;
-  font-size: 1.24rem;
-  line-height: 1.25;
+  font-size: 1.22rem;
+  line-height: 1.26;
   color: var(--ut-charcoal-dark);
 }
 
 .brain3d-panel-body {
   margin: 0;
   font-size: 0.92rem;
-  line-height: 1.56;
+  line-height: 1.58;
   color: #425059;
 }
 
@@ -491,7 +770,7 @@ body {
 
 .brain3d-kpi-label {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -501,7 +780,7 @@ body {
 .brain3d-kpi-val {
   display: block;
   margin-top: 2px;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   color: var(--ut-charcoal-dark);
 }
 
@@ -561,7 +840,7 @@ body {
 .brain3d-struct-measure {
   margin: 0 0 7px;
   font-size: 0.85rem;
-  line-height: 1.5;
+  line-height: 1.52;
   color: #3b4952;
 }
 

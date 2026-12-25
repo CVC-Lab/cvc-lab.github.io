@@ -85,9 +85,10 @@
           <h2 id="p2-brain-3d-title">Watch left-right striatal depletion drive opposite-side motor laterality in 3D</h2>
           <p class="section-intro">
             Load real outcome-blind Cases A, B, C and D onto the 3D Allen Human Reference Atlas
-            brain, drag the putamen asymmetry slider <strong>A</strong>, or click
-            <strong>Drop Sign (|A|)</strong> to see why mirror-image patients collapse together and
-            PPMI / S4 correlations plunge when hemisphere identity is discarded.
+            brain, click directly on any rotating nucleus or pinned callout, and watch descending
+            motor signals cross the brainstem midline into the opposite limbs. Toggle
+            <strong>Drop Sign (|A|)</strong> to see why mirror-image hemispheres collapse together,
+            or scrub the <strong>3-year time horizon</strong> to follow gradual bilateral spread.
           </p>
           <div data-brain-webgl data-brain-mode="paper2"></div>
         </div>
@@ -97,17 +98,18 @@
         <div class="shell">
           <p class="eyebrow">Real PPMI records · Four different starting points</p>
           <h2 id="patient-evidence-title">Which side, according to which measurement?</h2>
-          <p class="section-intro">Cases A and B show opposite scan-and-examination directions.
-            Case C has a nearly balanced scan despite an asymmetric examination. In Case D the two
-            sources point to different sides. These are measured records, and they include cases
-            where adding imaging gave no help.</p>
+          <p class="section-intro">Cases A and B show mirror-image brain-and-body agreement.
+            Case C pairs a nearly balanced putamen scan with strongly one-sided limb signs, while
+            in Case D scan and physical exam point to opposite sides. Because we selected all four
+            profiles before unblinding follow-up visits, you see both helpful and humbling
+            one-year forecasts side by side.</p>
           <div data-patient-explorer="paper2">
             <p class="evidence-fallback">The complete records remain available in the
-              <a href="#case-explorer">four patient dossiers</a>.</p>
+              <a href="#case-explorer">four patient case profiles</a>.</p>
           </div>
           <details class="evidence-methods">
-            <summary>Sign convention, how we picked the cases, and what goes into the models</summary>
-            <p>Signed imaging is (right SBR - left SBR) / (right SBR + left SBR), and signed motor laterality is (right paired motor sum - left paired motor sum) / (right paired motor sum + left paired motor sum). A positive imaging value therefore means relatively lower binding in the left putamen, and a positive motor value means heavier burden on the right side of the body. Lower binding on one side describes that side, and it is a different thing from global disease severity.</p>
+            <summary>Sign convention, how we selected the four cases, and what enters each model</summary>
+            <p>Signed putamen asymmetry is (right SBR - left SBR) / (right SBR + left SBR), and signed motor laterality is (right paired limb sum - left paired limb sum) / (right paired limb sum + left paired limb sum). Positive imaging values therefore mark relatively lower binding in the left putamen, and positive motor values mark heavier symptoms on the right limbs. That ratio captures left-versus-right balance rather than overall disease severity.</p>
             <p>The four frozen cases come from a 32-record strict multimodal pool within 1,204 longitudinal participants. We chose them using baseline state, source freshness, held-out model disagreement, interval width and a hashed tie-breaker, and we never looked at the individual future value or forecast error. Cases A and B differ in severity, and the fuller selection map appears further down.</p>
             <p>In our longitudinal models, baseline motor scores, demographics, examination state and levodopa dose form the clinical baseline, and imaging joins in the comparison models. Cognitive scores (MoCA), seed amplification (SAA) and cerebrospinal fluid assays appear alongside the cases for biological context and in separate exploratory context comparisons, though they are not inputs to these focused forecasts. Those comparisons found no molecular explanation for the directional differences. CSF percentiles are relative to the 32-record illustration pool and differ from clinical reference ranges.</p>
             <div class="table-wrap">
@@ -189,7 +191,7 @@
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
-                <strong>The complete 32-record selection landscape</strong>
+                <strong>All 32 eligible baseline records on the signed coordinate map</strong>
                 <button
                   class="figure-action"
                   type="button"
@@ -224,13 +226,14 @@
       <section class="section" id="case-explorer" aria-labelledby="case-title">
         <div class="shell">
           <p class="eyebrow">Patient-state evidence explorer</p>
-          <h2 id="case-title">Four patients, four ways the evidence can line up</h2>
+          <h2 id="case-title">Four patients, four ways brain scan and bedside exam can meet</h2>
           <p class="section-intro">
-            Each dossier gathers source age, bilateral anatomy, clinical side balance, the observed
-            history and four held-out model forecasts in one view. The separate quantile-model
-            median and interval describe that model alone and give no bounds for the ridge
-            forecasts. We picked the records to show different starting points, so the forecasts
-            include favorable and unfavorable ones alike.
+            Each case profile brings measurement recency, bilateral striatal binding, 11-pair limb
+            balance, prior clinic visits and four held-out model forecasts together in one view.
+            The separate quantile band comes from its own conformalized quantile model rather than
+            bounding the linear ridge point estimates. Because we locked all four cases before
+            unblinding follow-up visits, favorable and unexpected one-year outcomes appear
+            transparently side by side.
           </p>
           <div class="showcase-pair">
             <figure class="figure">
@@ -354,7 +357,7 @@
             </figcaption>
           </figure>
 
-          <div class="case-explorer" aria-label="Interactive patient-state dossiers">
+          <div class="case-explorer" aria-label="Interactive patient-state case profiles">
             <div class="case-controls" role="tablist" aria-label="Choose a patient information state">
               <button
                 class="case-tab"
@@ -421,11 +424,11 @@
                 </div>
                 <div>
                   <strong>At follow-up</strong>
-                  <span>Signed imaging moved the forecast to 0.249, further from the observed 0.000 laterality.</span>
+                  <span>Limb balance evened out to 0.000; signed imaging had projected +0.249 versus +0.106 clinical-only.</span>
                 </div>
               </div>
               <div class="figure-toolbar">
-                <strong>Case A complete multimodal dossier</strong>
+                <strong>Case A complete multimodal profile</strong>
                 <button
                   class="figure-action"
                   type="button"
@@ -455,15 +458,15 @@
                 </div>
                 <div>
                   <strong>What it shows</strong>
-                  <span>The same coordinate keeps the mirror direction, which carries biological meaning.</span>
+                  <span>Preserving the sign keeps this mirror-image hemisphere state distinct from Case A.</span>
                 </div>
                 <div>
                   <strong>At follow-up</strong>
-                  <span>The signed forecast of -0.472 landed closer to the observed -0.500, and a single case is a single case.</span>
+                  <span>Signed imaging projected -0.472 beside the actual -0.500 exam, illustrating one helpful case among mixed outcomes.</span>
                 </div>
               </div>
               <div class="figure-toolbar">
-                <strong>Case B complete multimodal dossier</strong>
+                <strong>Case B complete multimodal profile</strong>
                 <button
                   class="figure-action"
                   type="button"
@@ -497,11 +500,11 @@
                 </div>
                 <div>
                   <strong>At follow-up</strong>
-                  <span>Signed imaging lowered the forecast to 0.538, and the observed laterality was zero, so some error remained.</span>
+                  <span>Signed imaging tempered the forecast to +0.538 while actual laterality balanced to 0.000 inside a full [-1, +1] quantile band.</span>
                 </div>
               </div>
               <div class="figure-toolbar">
-                <strong>Case C complete multimodal dossier</strong>
+                <strong>Case C complete multimodal profile</strong>
                 <button
                   class="figure-action"
                   type="button"
@@ -531,15 +534,15 @@
                 </div>
                 <div>
                   <strong>What it shows</strong>
-                  <span>This record holds real disagreement between sources, and we keep it as it is.</span>
+                  <span>Real cross-source disagreement stays transparent instead of being forced into one label.</span>
                 </div>
                 <div>
                   <strong>At follow-up</strong>
-                  <span>Signed imaging anticipated the later sign, and the magnitude-only forecast had the smaller absolute error.</span>
+                  <span>Limb balance flipped to +0.143 toward the scan side; signed imaging anticipated the positive sign while unsigned magnitude had smaller error.</span>
                 </div>
               </div>
               <div class="figure-toolbar">
-                <strong>Case D complete multimodal dossier</strong>
+                <strong>Case D complete multimodal profile</strong>
                 <button
                   class="figure-action"
                   type="button"
@@ -563,10 +566,10 @@
           </div>
           <div class="callout">
             <p>
-              Labels are arbitrary and used once, time is measured relative to each landmark, and
-              the values shown are rounded. The dossiers carry no identifier, calendar date, source
-              record or participant scan. They illustrate information states, and the cohort-level
-              analyses carry the inference.
+              Case letters are arbitrary, visit times are measured in months from each cutoff, and
+              values are rounded for privacy. No participant identifiers, calendar dates, raw source
+              files or participant scans appear on this site; cohort-wide models carry the
+              statistical inference.
             </p>
           </div>
         </div>
@@ -649,10 +652,11 @@
               </div>
             </div>
             <figcaption>
-              Across 1,204 PPMI landmarks, each 0.1 increase in baseline signed putamen asymmetry
-              went with a 0.0507 increase in 12-month clinical laterality (95% CI 0.0387-0.0626).
-              Held-out R-squared improved by 0.0176 over a non-directional comparator, a measurable
-              but modest gain.
+              Across 1,204 PPMI landmarks, each +0.10 unit of baseline signed putamen asymmetry
+              aligned with +0.0507 higher 12-month limb laterality (95% CI +0.0387 to +0.0626),
+              easing gradually to +0.0370 at 24 months and +0.0242 at 36 months. Held-out
+              &Delta;R&sup2; improved by +0.0176 over unsigned magnitude (+0.0135 to +0.0163 under
+              Papke-Wooldridge fractional logit).
             </figcaption>
           </figure>
           <div class="metric-grid">
@@ -723,9 +727,10 @@
           <p class="eyebrow">Algorithms and techniques</p>
           <h2 id="p2-algo-title">The methods behind signed laterality, one step at a time</h2>
           <p class="section-intro">
-            We compute a signed coordinate, compare four matched ridge models, draw separate
-            quantile intervals, and audit what an unsigned summary would hide. The first tab is a
-            small lab where you can change the left and right values and swap the hemispheres.
+            We compute a fixed signed coordinate, compare four nested linear and bounded
+            fractional-logit models, calibrate separate conformal quantile bands, and examine what
+            unsigned summaries hide across 365 mirror-image pairs. Try changing left and right
+            values or swapping hemispheres in the interactive lab below.
           </p>
           <div class="vis-shell" data-p2-algorithms></div>
         </div>
@@ -736,19 +741,19 @@
           <p class="eyebrow">Where our evidence stops</p>
           <h2 id="evidence-title">What the sign adds, and where it stops adding</h2>
           <div class="prose">
-            <p><strong>Which patients would an unsigned summary merge?</strong> A secondary audit
-              found 365 non-overlapping patient pairs with similar total motor scores, mean
-              putamen binding and absolute asymmetry, but opposite imaging signs. In 281 of those
-              pairs the clinical signs were opposite as well. Keeping the direction keeps these
-              biological states distinguishable.</p>
-            <p><strong>What do the 365 pairs tell us?</strong> They show what an unsigned summary
-              would blur, and we read them as an audit of representation with no misdiagnoses
-              implied, since the clinical reference already contains clinical laterality. In the
-              full future-outcome comparison, binary side accuracy was 90.2% for the clinical model
-              and 89.8% after adding signed imaging, so we saw no improvement there. The earlier
-              matched-profile analysis also left open whether secondary biomarkers explain later
-              divergence. A richer representation, better prediction and biological explanation
-              are three separate questions, and we answer them one at a time.</p>
+            <p><strong>Which patients get merged when pipelines drop the sign?</strong> Pairing
+              participants across the cohort identified 365 non-overlapping pairs matched within 3
+              UPDRS-III points, 0.10 mean putamen SBR and 0.05 unsigned asymmetry who still
+              carried opposite striatal signs. In 281 of those 365 pairs, bedside limb dominance
+              pointed to opposite sides of the body as well. Keeping the sign preserves that
+              distinction cleanly.</p>
+            <p><strong>Where does the longitudinal lift level off?</strong> Those 365 mirror pairs
+              show directly what an unsigned imaging summary blurs, while clinical history itself
+              already records baseline limb dominance. When predicting coarse binary 12-month
+              dominant side across the cohort, clinical history alone reached 90.2% accuracy versus
+              89.8% after adding signed imaging, and midline axial symptoms showed zero lift.
+              Separating biological representation, continuous refinement and coarse classification
+              keeps each conclusion accurate.</p>
           </div>
           <div class="table-wrap">
             <table>

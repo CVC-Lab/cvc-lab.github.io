@@ -383,6 +383,88 @@ function testPaper2() {
   assert.ok(brain3d.textContent.includes('+0.670'), 'paper2: Case D preset should load +0.670 asymmetry')
   brain3d.querySelector('[data-struct="nigra_L"]').click()
   assert.ok(brain3d.querySelector('.brain3d-struct-title').textContent.includes('Substantia Nigra'))
+
+  // Verify 3D pin target-lock and zero pill overlap across all camera angles and drag orbits
+  function assertPinsLockedAndNonOverlapping(angleLabel) {
+    const pins = Array.from(brain3d.querySelectorAll('.brain3d-pin'))
+    assert.ok(pins.length >= 6, `paper2 (${angleLabel}): expected >= 6 active pins`)
+    const boxes = []
+    pins.forEach(pin => {
+      const dot = pin.querySelector('.brain3d-pin-dot')
+      const line = pin.querySelector('.brain3d-pin-line')
+      const pill = pin.querySelector('.brain3d-pin-pill')
+      assert.ok(dot && line && pill, `paper2 (${angleLabel}): missing pin sub-elements`)
+      const d = line.getAttribute('d') || ''
+      const m = d.match(/^M\s+([-\d.]+)\s+([-\d.]+)\s+L\s+[-\d.]+\s+[-\d.]+\s+L\s+([-\d.]+)\s+([-\d.]+)$/)
+      assert.ok(m, `paper2 (${angleLabel}): unexpected leader path format: ${d}`)
+      const startX = Number(m[1])
+      const startY = Number(m[2])
+      const endX = Number(m[3])
+      const endY = Number(m[4])
+      assert.ok(Math.abs(startX - Number(dot.getAttribute('cx'))) < 0.2, `paper2 (${angleLabel}): leader startX drifted from 3D dot`)
+      assert.ok(Math.abs(startY - Number(dot.getAttribute('cy'))) < 0.2, `paper2 (${angleLabel}): leader startY drifted from 3D dot`)
+      const px = Number(pill.getAttribute('x'))
+      const py = Number(pill.getAttribute('y'))
+      const pw = Number(pill.getAttribute('width'))
+      const ph = Number(pill.getAttribute('height'))
+      assert.ok(Math.abs(endX - px) < 0.2 || Math.abs(endX - (px + pw)) < 0.2, `paper2 (${angleLabel}): leader endX detached from pill edge`)
+      assert.ok(Math.abs(endY - (py + ph / 2)) < 0.2, `paper2 (${angleLabel}): leader endY detached from pill midpoint`)
+      assert.ok(px + pw <= 565, `paper2 (${angleLabel}): pin pill intruded into contralateral body stage`)
+      boxes.push({ px, py, pw, ph })
+    })
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const xOverlap = boxes[i].px < boxes[j].px + boxes[j].pw && boxes[j].px < boxes[i].px + boxes[i].pw
+        const yOverlap = boxes[i].py < boxes[j].py + boxes[j].ph - 1 && boxes[j].py < boxes[i].py + boxes[i].ph - 1
+        assert.ok(!(xOverlap && yOverlap), `paper2 (${angleLabel}): 3D annotation pills ${i} and ${j} overlapped`)
+      }
+    }
+  }
+
+  ;['oblique', 'coronal', 'axial', 'sagittal'].forEach(camId => {
+    const camBtn = brain3d.querySelector(`[data-cam="${camId}"]`)
+    assert.ok(camBtn, `paper2: missing camera button ${camId}`)
+    camBtn.click()
+    assertPinsLockedAndNonOverlapping(camId)
+  })
+
+  // Test 3-year longitudinal horizon scrubber (0m -> 12m -> 24m -> 36m)
+  brain3d.querySelector('[data-brain-preset="A"]').click()
+  brain3d.querySelector('[data-horizon="12"]').click()
+  assert.ok(brain3d.textContent.includes('+0.0507'), 'paper2: +12m horizon should display +0.0507 slope')
+  brain3d.querySelector('[data-horizon="24"]').click()
+  assert.ok(brain3d.textContent.includes('+0.0370'), 'paper2: +24m horizon should display +0.0370 slope')
+  brain3d.querySelector('[data-horizon="36"]').click()
+  assert.ok(brain3d.textContent.includes('+0.0242'), 'paper2: +36m horizon should display +0.0242 slope')
+  brain3d.querySelector('[data-horizon="0"]').click()
+
+  // Test coronal depth slicer clips anterior pins cleanly so nothing floats in empty space
+  const sliceInputs = brain3d.querySelectorAll('input[type="range"]')
+  assert.equal(sliceInputs.length, 2, 'paper2: expected asymmetry and coronal slicer sliders')
+  sliceInputs[1].value = '-0.25'
+  sliceInputs[1].dispatchEvent(new win.Event('input', { bubbles: true }))
+  assert.ok(brain3d.querySelectorAll('.brain3d-pin').length < 7, 'paper2: coronal slice should clip anterior pins')
+  sliceInputs[1].value = '1.25'
+  sliceInputs[1].dispatchEvent(new win.Event('input', { bubbles: true }))
+  assert.equal(brain3d.querySelectorAll('.brain3d-pin').length, 7, 'paper2: restoring slice should show all 7 pins')
+
+  // Verify morphing scatter anchor callouts stay target-locked and non-overlapping in Drop Sign mode
+  dsTabs[0].click()
+  modeBtns[1].click()
+  flushFrames(rafQueue, win)
+  const scatterPills = Array.from(collapseMount.querySelectorAll('.svg-pinned-layer rect'))
+  assert.equal(scatterPills.length, 4, 'paper2: expected 4 pinned anchor callouts in PPMI scatter')
+  for (let i = 0; i < scatterPills.length; i++) {
+    for (let j = i + 1; j < scatterPills.length; j++) {
+      const ax = Number(scatterPills[i].getAttribute('x'))
+      const ay = Number(scatterPills[i].getAttribute('y'))
+      const bx = Number(scatterPills[j].getAttribute('x'))
+      const by = Number(scatterPills[j].getAttribute('y'))
+      const overlap = Math.abs(ax - bx) < 102 && Math.abs(ay - by) < 18
+      assert.ok(!overlap, `paper2: morphing scatter callouts ${i} and ${j} overlapped in Drop Sign mode`)
+    }
+  }
+
   assert.equal(doc.querySelectorAll('main [style]').length, 0, 'paper2: zero inline style attributes after 3D interactions')
   ctx.win.close()
   console.log('PASS paper2 jsdom suite (including 3D WebGL explorer)')

@@ -1138,3 +1138,56 @@ html[data-motion='reduced'] .svg-ci-grow {
 html[data-motion='reduced'] .svg-tremor-ring {
   opacity: 0.6;
 }
+
+/* Target-Pinned Callout Pills & Leader Lines for Interactive Moving Charts */
+.svg-callout-leader {
+  stroke: #566b78;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.svg-callout-leader.is-teal {
+  stroke: #0b6e68;
+}
+
+.svg-callout-leader.is-brick {
+  stroke: #a63a32;
+}
+
+.svg-callout-leader.is-plum {
+  stroke: #6a4c82;
+}
+
+.svg-anchor-halo {
+  fill: rgba(191, 87, 0, 0.14);
+  stroke: rgba(191, 87, 0, 0.52);
+  stroke-width: 1.1;
+}
+
+.svg-callout-pill {
+  fill: rgba(255, 255, 255, 0.96);
+  stroke: #8ca0ad;
+  stroke-width: 1.1;
+}
+
+.svg-callout-pill.is-teal {
+  fill: #eef8f7;
+  stroke: #1b8079;
+}
+
+.svg-callout-pill.is-brick {
+  fill: #fdf1ef;
+  stroke: #b5453c;
+}
+
+.svg-callout-pill.is-plum {
+  fill: #f5f0fa;
+  stroke: #7c5c94;
+}
+
+.svg-callout-text {
+  fill: #17242d;
+  font-size: 10px;
+  font-weight: 700;
+}

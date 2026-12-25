@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta
       name="description"
-      content="A human-readable chronology, uncertainty, calendar, and transport audit for longitudinal multimodal Parkinson disease prediction."
+      content="A clear chronology, uncertainty, calendar-shift, and external transfer benchmark for longitudinal multimodal Parkinson disease prediction."
     />
     <meta
       http-equiv="Content-Security-Policy"
@@ -86,10 +86,10 @@
           <h2 id="p1-brain-3d-title">Compare localized striatal imaging (P1-A) against an unmeasured scan (P1-B) in 3D</h2>
           <p class="section-intro">
             Switch between <strong>P1-A</strong> (same-month DaT-SPECT localizing lower right
-            putamen binding alongside left-body symptoms) and <strong>P1-B</strong> (identical
-            motor range with NfL and GCase fluids, yet zero pre-cutoff DaT-SPECT scan). Drag to
-            orbit and click any brain nucleus to read how each modality maps onto basal-ganglia
-            biology.
+            putamen binding alongside left-limb symptoms) and <strong>P1-B</strong> (nearly
+            identical total motor score with NfL and GCase blood markers, yet zero pre-cutoff
+            DaT-SPECT scan). Drag to orbit, slice through depth, or click directly on any 3D brain
+            nucleus or pinned label to explore its role in basal-ganglia biology.
           </p>
           <div data-brain-webgl data-brain-mode="paper1"></div>
         </div>
@@ -203,10 +203,11 @@
           <p class="eyebrow">The result at a glance</p>
           <h2 id="gate-summary-title">Seven checks, seven separate answers</h2>
           <p class="section-intro">
-            Each check protects one specific claim. Passing the timing check tells us the timelines
-            are clean, and a clean timeline cannot rescue a model that fails to travel to a new
-            cohort. In the same way, an interval that covers the truth well still has to show that
-            it ranks errors usefully.
+            Each checkpoint guards one distinct scientific claim. Passing the timing check confirms
+            that predictors came before follow-up, yet clean timestamps cannot rescue a model that
+            drifts across enrollment waves or stalls in an external cohort. Likewise, a prediction
+            band that covers whole patient trajectories still has to prove that narrower bands flag
+            lower-error forecasts.
           </p>
           <div class="gate-strip" aria-label="Validity-gate verdicts">
             <div class="gate-item gate-pass"><strong>Chronology</strong><span>Pass</span></div>
@@ -224,10 +225,10 @@
           <div class="vis-shell" data-gate-simulator></div>
           <div class="callout">
             <p>
-              <strong>Where our evidence ends.</strong> Dated multimodal history gives a
-              reproducible internal gain. The gain is clinically tiny, shifts with enrollment era,
-              and has no external test available to us. So we stop the claim there, before any
-              language about deployment begins.
+              <strong>Where our evidence pauses.</strong> Dated DaT-SPECT and MoCA history add a
+              reproducible internal signal across unseen people and clinical centers, yet the error
+              drop is tiny at the bedside, fades in post-2020 enrollees and lacks matching external
+              PD scans in PDBP. Stopping deployment claims right there keeps our conclusions honest.
             </p>
           </div>
         </div>
@@ -406,23 +407,23 @@
               </div>
             </div>
             <figcaption>
-              Dated DaT-SPECT and MoCA history improve internal prediction over the clinical
-              trajectory by delta R-squared 0.015 and delta MAE -0.060 MDS-UPDRS Part III points.
-              The interval supports a small information gain that falls short of our prespecified
-              promotion magnitude and becomes uncertain under strict calendar testing.
+              Dated DaT-SPECT and MoCA history improve held-out prediction over clinical motor
+              history by &Delta;R&sup2; = 0.015 and &Delta;MAE = -0.060 MDS-UPDRS Part III points
+              per year. That interval confirms a genuine internal signal while sitting below our
+              0.020 practical bar and widening across zero on post-2020 enrollees.
             </figcaption>
           </figure>
           <div class="metric-grid" aria-label="Primary internal result">
-            <div class="metric"><strong>0.015</strong><span>Internal delta R-squared</span></div>
-            <div class="metric"><strong>-0.060</strong><span>Delta MAE in motor points</span></div>
+            <div class="metric"><strong>+0.015</strong><span>Internal &Delta;R&sup2; over clinical history</span></div>
+            <div class="metric"><strong>-0.060</strong><span>&Delta;MAE in motor points/year</span></div>
             <div class="metric"><strong>Small gain</strong><span>Prespecified magnitude verdict</span></div>
           </div>
           <div class="callout">
             <p>
-              A gain can be statistically stable and still be practically small. A 0.060-point MAE
-              reduction tells us the dated sources carry information, and it falls well short of
-              showing value for individual prognosis, patient management or clinical-trial
-              enrichment.
+              Statistical precision and bedside impact answer two separate questions. Trimming
+              average error by 0.060 points per year shows that dated scans and cognitive tests
+              carry real signal, while sitting far below the 4.6-to-5.0-point threshold that shifts
+              clinical care or trial enrichment.
             </p>
           </div>
         </div>
@@ -502,11 +503,12 @@
               </div>
             </div>
             <figcaption>
-              A six-variable clinical model reached an internal PPMI R-squared of 0.134 and fell to
-              -0.077 under raw PDBP transport. Recalibration brought it to 0.005, and it still did
-              not beat the PDBP mean reference on MAE. The local imaging export had no eligible
-              diagnosis-modality-time overlap, so this result reports a failed transport and an
-              interoperability gap, and external multimodal validation remains future work.
+              A six-variable clinical baseline reached R&sup2; = 0.134 inside PPMI, fell to -0.077
+              under raw transfer to NINDS PDBP, and recovered to 0.005 after linear recalibration
+              while remaining 0.022 points/year above the simple PDBP cohort mean on MAE. Because
+              zero of the 139 archived PDBP DaTSCAN records belonged to confirmed idiopathic
+              Parkinson disease with longitudinal follow-up, external multimodal validation awaits
+              a cohort with shared imaging.
             </figcaption>
           </figure>
         </div>
