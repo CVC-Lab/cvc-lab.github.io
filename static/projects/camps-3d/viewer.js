@@ -947,6 +947,8 @@ void main(){
   const SIMS = {
     bird: { name: 'Flapping bird', unit: 'frame', arrow: 'wind', body: true, ramp: ['Speed of the air along the skin', '0', '2.5\u00d7 the wind'] },
     dock: { name: 'Molecules docking', unit: 'frame', body: true, signed: true, ramp: ['Electric potential', 'negative', 'positive'] },
+    heart: { name: 'Beating heart', unit: 'frame', body: true, signed: true, glass: true, ramp: ['Electric potential', 'negative', 'positive'] },
+    wires: { name: 'Chip wiring', unit: 'frame', body: true, signed: true, ramp: ['Electric charge', 'negative', 'positive'] },
     swim: { name: 'Swimming fish', unit: 'frame', arrow: 'water', body: true, ramp: ['Speed of the water along the skin', '0', '2\u00d7 the stream'] },
     plume: { name: 'Swinging plume', unit: 'step', arrow: 'wind', ramp: ['Temperature (square-root scale)', '0', 'peak'] },
     smoke: { name: 'Smoke in a room', unit: 'step', arrow: 'fresh air', ramp: ['Concentration (square-root scale)', '0', 'peak'] },
@@ -1067,7 +1069,7 @@ void main(){
               const z = q[0].k, dz1 = (q[2].z - q[0].z) * z, dz2 = (q[3].z - q[1].z) * z
               const ax = q[2].x - q[0].x, ay = q[2].y - q[0].y, bx = q[3].x - q[1].x, by = q[3].y - q[1].y
               const light = 0.5 + (0.5 * Math.abs(area)) / (Math.hypot(ay * dz2 - dz1 * by, dz1 * bx - ax * dz2, area) || 1)
-              quads.push([q[0].z + q[1].z + q[2].z + q[3].z, q, color[c0 + i * nv + j] / 255, light])
+              quads.push([q[0].z + q[1].z + q[2].z + q[3].z, q, color[c0 + i * nv + j] / 255, light, SIMS[st.sim].glass && !part])
             }
           }
           p0 += size[part][0]
@@ -1075,9 +1077,13 @@ void main(){
         })
         quads.sort((a, b) => a[0] - b[0])
         const paint = SIMS[st.sim].signed ? charge : t => inferno(0.12 + 0.88 * t)
-        for (const [, q, v, light] of quads) {
+        // a see-through skin is drawn last and without outlines, so that the organs show
+        if (SIMS[st.sim].glass) quads.sort((a, b) => a[4] - b[4])
+        for (const [, q, v, light, glass] of quads) {
           const c = `rgb(${paint(v).map(x => Math.round(x * light * 255)).join(',')})`
-          poly(ctx, q, c, c, 0.8)
+          ctx.globalAlpha = glass ? 0.72 : 1
+          poly(ctx, q, c, glass ? undefined : c, 0.8)
+          ctx.globalAlpha = 1
         }
       }
 
