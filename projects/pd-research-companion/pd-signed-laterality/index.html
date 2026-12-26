@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Preserve the research companion's existing indexing policy; publication links below point to the posted preprints. -->
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta
       name="description"
@@ -11,7 +10,7 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Computational Visualization Center" />
-    <meta property="og:title" content="Signed Dopaminergic Asymmetry and Motor Laterality" />
+    <meta property="og:title" content="Paper 2: Signed Dopaminergic Asymmetry · CVC Lab · UT Austin" />
     <meta property="og:description" content="A sign-preserving DaT-SPECT coordinate linking striatal asymmetry to contralateral motor laterality and future side-balance in Parkinson disease." />
     <meta property="og:url" content="https://cvc-lab.github.io/projects/pd-research-companion/pd-signed-laterality/" />
     <meta property="og:image" content="https://cvc-lab.github.io/projects/pd-research-companion/assets/og/signed-laterality.jpg" />
@@ -19,95 +18,126 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://cvc-lab.github.io/projects/pd-research-companion/assets/og/signed-laterality.jpg" />
-    <title>Signed Dopaminergic Asymmetry and Motor Laterality</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- TODO(security): Enforce HTTP headers X-Frame-Options: SAMEORIGIN, Content-Security-Policy: frame-ancestors 'self', and X-Content-Type-Options: nosniff on the static web host. -->
+    <title>Paper 2: Signed Dopaminergic Asymmetry · CVC Lab · UT Austin</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
     <link rel="stylesheet" href="../assets/styles.css" />
     <link rel="stylesheet" href="../assets/patient-evidence.css" />
+    <link rel="stylesheet" href="../assets/companion-visuals.css" />
+    <link rel="stylesheet" href="../assets/brain-webgl-explorer.css" />
     <script defer src="../assets/site.js"></script>
+    <script defer src="../assets/allen-brain-3d-data.js"></script>
+    <script defer src="../assets/brain-webgl-explorer.js"></script>
+    <script defer src="../assets/patient-evidence-data.js"></script>
+    <script defer src="../assets/patient-evidence.js"></script>
+    <script defer src="../assets/companion-visuals.js"></script>
+    <script defer src="../assets/companion-3d.js"></script>
   </head>
   <body class="patient-first">
     <a class="skip-link" href="#main-content">Skip to evidence</a>
+    <div class="ut-ribbon" role="banner">
+      <div class="ut-ribbon-inner">
+        <div>
+          <a href="https://www.utexas.edu/">The University of Texas at Austin</a>
+          <span class="ut-ribbon-sep" aria-hidden="true">|</span>
+          <a href="https://www.oden.utexas.edu/">Oden Institute</a>
+          <span class="ut-ribbon-sep" aria-hidden="true">|</span>
+          <a href="/">CVC Lab</a>
+        </div>
+        <div>
+          <a href="../">Back to Research Companion Hub</a>
+        </div>
+      </div>
+    </div>
+
     <header class="site-header">
       <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="../">Parkinson Disease Research</a>
+        <a class="brand" href="../">CVC Lab · Parkinson's Disease Research</a>
         <div class="nav-links">
           <a href="../">Program</a>
-          <a href="../pd-validity-gates/">Validity gates</a>
-          <a href="./" aria-current="page">Signed laterality</a>
-          <a href="/projects/ai4pd/">AI4PD program</a>
+          <a href="../pd-validity-gates/">Paper 1: Validity Gates</a>
+          <a href="./" aria-current="page">Paper 2: Signed Laterality</a>
+          <a href="#cite-p2">Cite</a>
+          <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animations</button>
         </div>
       </nav>
     </header>
 
     <main id="main-content">
-      <header class="hero">
+      <header class="hero hero--program-modern">
         <div class="shell">
-          <p class="eyebrow">Paper 2 / Signed biological evidence</p>
+          <p class="eyebrow">Paper 2 · Contralateral Striatal-Motor Biology</p>
           <h1>Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality in Parkinson's Disease</h1>
           <p class="lead">
-            The amount of asymmetry does not tell us which side is affected. Retaining its direction
-            distinguishes opposite biological states and exposes disagreement between imaging and
-            examination. It helps describe the present more clearly than it predicts the future.
+            Averaging left and right brain scans or dropping the sign erases which hemisphere lost
+            more dopamine. Keeping one fixed anatomical left-right coordinate reproduces opposite-side
+            motor biology across 1,367 PPMI and 56 OFF-state S4 participants, refines 12-month
+            laterality and exposes scan-exam conflict as an early marker of side instability.
           </p>
-          <p class="authors">Harsh Milind Tirhekar, Priyanshi Yadav, Chandrajit Bajaj</p>
-          <p>Posted 29 September 2026 on bioRxiv · Research preprint, not peer reviewed.</p>
+          <p class="authors">Harsh Milind Tirhekar<sup>&dagger;</sup>, Priyanshi Yadav<sup>&dagger;</sup>, Chandrajit Bajaj<sup>*</sup></p>
           <div class="hero-actions">
-            <a class="button" href="https://doi.org/10.64898/2026.09.23.753983">Read the bioRxiv preprint</a>
-            <a class="button" href="#patient-evidence">Patient evidence</a>
-            <a class="button button--quiet" href="#replication">Biological replication</a>
-            <a class="button button--quiet" href="#patient-selection">Case selection</a>
+            <a class="button" href="#p2-brain-3d">3D Contralateral Simulator</a>
+            <a class="button button--quiet" href="#patient-evidence">Cases A-D Explorer</a>
+            <a class="button button--quiet" href="#replication">PPMI + S4 Replication</a>
+            <a class="button button--quiet" href="#algorithms">Interactive Math Lab</a>
+            <a class="button button--quiet" href="https://doi.org/10.64898/2026.09.23.753983">bioRxiv Preprint</a>
           </div>
         </div>
       </header>
 
+      <section class="section" id="p2-brain-3d" aria-labelledby="p2-brain-3d-title">
+        <div class="shell">
+          <p class="eyebrow">3D Contralateral Neuroanatomy · Striatal Dopamine &amp; Crossed Limb Control</p>
+          <h2 id="p2-brain-3d-title">How left-right striatal depletion drives opposite-side motor laterality in 3D</h2>
+          <p class="section-intro">
+            Across outcome-blind Cases A through D on the 3D Allen Human Reference Atlas brain,
+            descending motor fibers cross the brainstem midline so dopamine loss in one putamen
+            shapes stiffness, slowness and tremor in the opposite limbs. Preserving algebraic sign
+            distinguishes mirror-image patients and exposes baseline scan-exam disagreement, whereas
+            unsigned magnitudes erase hemisphere identity and hide gradual three-year bilateral spread.
+          </p>
+          <div data-brain-webgl data-brain-mode="paper2"></div>
+        </div>
+      </section>
+
       <section class="section evidence-section" id="patient-evidence" aria-labelledby="patient-evidence-title">
         <div class="shell">
-          <p class="eyebrow">Actual PPMI records / Four different information states</p>
+          <p class="eyebrow">Real PPMI records · Four different starting points</p>
           <h2 id="patient-evidence-title">Which side, according to which measurement?</h2>
-          <p class="section-intro">Cases A and B show opposite imaging-motor directions. Case C has
-            nearly symmetric imaging despite an asymmetric examination. In Case D the two sources
-            disagree. These are measured records, including cases where added imaging did not help.</p>
+          <p class="section-intro">Cases A and B show mirror-image brain-and-body agreement.
+            Case C pairs a nearly balanced putamen scan with strongly one-sided limb signs, while
+            in Case D scan and physical exam point to opposite sides. Because we selected all four
+            profiles before unblinding follow-up visits, you see both helpful and humbling
+            one-year forecasts side by side.</p>
           <div data-patient-explorer="paper2">
             <p class="evidence-fallback">The complete records remain available in the
-              <a href="#case-explorer">four patient dossiers</a>.</p>
+              <a href="#case-explorer">four patient case profiles</a>.</p>
           </div>
-          <script src="../assets/patient-evidence-data.js"></script>
-          <script src="../assets/patient-evidence.js"></script>
           <details class="evidence-methods">
-            <summary>Sign convention, case selection and model inputs</summary>
-            <p>Signed imaging is (right SBR - left SBR) / (right SBR + left SBR).
-              Signed motor laterality is (right paired motor sum - left paired motor sum) /
-              (right paired motor sum + left paired motor sum). Thus positive imaging means
-              relatively lower left putamen binding; positive motor laterality means greater
-              right-body burden. Lower binding on one side is not a measurement of global disease severity.</p>
-            <p>The four frozen cases came from the 32-record strict multimodal pool within 1,204
-              longitudinal participants. Baseline state, source freshness, held-out model disagreement,
-              interval width and a hashed tie-breaker were used, not the individual's future value
-              or forecast error. A and B are not severity-matched. The fuller selection map follows below.</p>
-            <p>Clinical scores, demographics, examination state and LEDD enter the clinical model;
-              imaging is added in the comparison models. MoCA, SAA and CSF values are contextual
-              annotations, not inputs to these focused forecasts. These sources were also examined
-              in separate exploratory context comparisons; those tests did not establish a
-              molecular explanation for the directional differences. CSF percentiles are relative to
-              the 32-record illustration pool, not clinical reference ranges.</p>
+            <summary>Sign convention, how we selected the four cases, and what enters each model</summary>
+            <p>Signed putamen asymmetry is (right SBR - left SBR) / (right SBR + left SBR), and signed motor laterality is (right paired limb sum - left paired limb sum) / (right paired limb sum + left paired limb sum). Positive imaging values therefore mark relatively lower binding in the left putamen, and positive motor values mark heavier symptoms on the right limbs. That ratio captures left-versus-right balance rather than overall disease severity.</p>
+            <p>The four frozen cases come from a 32-record strict multimodal pool within 1,204 longitudinal participants. We chose them using baseline state, source freshness, held-out model disagreement, interval width and a hashed tie-breaker, and we never looked at the individual future value or forecast error. Cases A and B differ in severity, and the fuller selection map appears further down.</p>
+            <p>In our longitudinal models, baseline motor scores, demographics, examination state and levodopa dose form the clinical baseline, and imaging joins in the comparison models. Cognitive scores (MoCA), seed amplification (SAA) and cerebrospinal fluid assays appear alongside the cases for biological context and in separate exploratory context comparisons, though they are not inputs to these focused forecasts. Those comparisons found no molecular explanation for the directional differences. CSF percentiles are relative to the 32-record illustration pool and differ from clinical reference ranges.</p>
             <div class="table-wrap">
               <table>
-                <caption>Reading the patient's sources across scales</caption>
+                <caption>Reading the patient sources across scales</caption>
                 <thead><tr><th scope="col">Measurement</th><th scope="col">Scale and meaning</th><th scope="col">Role here</th></tr></thead>
                 <tbody>
                   <tr><td>Putamen SBR</td><td>Regional imaging: dopamine-transporter specific-binding ratio</td><td>Mean, magnitude and signed forecast comparisons</td></tr>
                   <tr><td>Paired motor scores</td><td>Clinical examination: matched left/right MDS-UPDRS III items</td><td>Current state and separately dated future endpoint</td></tr>
-                  <tr><td>LEDD and examination state</td><td>Treatment record: levodopa-equivalent dose and ON/OFF documentation</td><td>Clinical-model inputs, with missingness retained</td></tr>
-                  <tr><td>MoCA</td><td>Clinical cognition: screening score out of 30</td><td>Display and exploratory context, not a forecast input</td></tr>
-                  <tr><td>SAA, CSF alpha-synuclein and NfL</td><td>Fluid biomarkers: seeding assay, protein measurements and neurofilament light</td><td>Display and exploratory context, not causal explanations</td></tr>
+                  <tr><td>LEDD and examination state</td><td>Treatment record: levodopa-equivalent dose and ON/OFF documentation</td><td>Clinical-model inputs, with missing values kept as missing</td></tr>
+                  <tr><td>MoCA</td><td>Clinical cognition: screening score out of 30</td><td>Display and exploratory context only</td></tr>
+                  <tr><td>SAA, CSF alpha-synuclein and NfL</td><td>Fluid biomarkers: seeding assay, protein measurements and neurofilament light</td><td>Display and exploratory context, where each finding stays an association</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>The 90% interval and its median belong to a separate conformalized quantile-regression
-              model. They must not be attached to the four ridge-model point forecasts. Points on
-              the history trace are actual examinations; connecting segments are not measured
-              intervening states or a simulation of disease.</p>
+            <p>The 90% interval and its median come from a separate conformalized quantile-regression model, and we keep them apart from the four ridge-model point forecasts. Points on the history trace are actual examinations, and the connecting segments are straight lines between visits that simply guide the eye.</p>
           </details>
         </div>
       </section>
@@ -115,13 +145,19 @@
 
       <section class="section" aria-labelledby="coordinate-title">
         <div class="shell">
-          <p class="eyebrow">Directional coordinate</p>
-          <h2 id="coordinate-title">A side-aware representation retains anatomical meaning</h2>
+          <p class="eyebrow">The directional coordinate</p>
+          <h2 id="coordinate-title">A side-aware measure keeps the anatomy intact</h2>
           <p class="section-intro">
-            Positive imaging values are fixed to relatively lower left putamen binding; positive
-            clinical values are fixed to greater right-body burden. The orientation is defined
-            before analysis and is carried unchanged across PPMI, S4, and future outcomes.
+            We fixed the orientation before analysis: positive imaging values mean relatively lower
+            left putamen binding, and positive clinical values mean heavier burden on the right
+            side of the body. The same orientation carries through PPMI, S4 and the future
+            outcomes without any change.
           </p>
+          <p class="section-intro">
+            The schematic below follows the crossed motor pathway for each of our four cases, from
+            striatal binding in the brain to motor burden in the body.
+          </p>
+          <div class="vis-shell" data-pathway-explorer data-asset-prefix="../assets/images"></div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
@@ -138,20 +174,20 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/directional_coordinate.webp"
-                  srcset="../assets/images/directional_coordinate_1200.webp 1200w, ../assets/images/directional_coordinate.webp 3792w"
+                  srcset="../assets/images/directional_coordinate_1200.webp 1200w, ../assets/images/directional_coordinate.webp 3971w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Atlas-based left and right putamen coordinate linked to contralateral clinical laterality and future side-balance"
-                  width="3792"
-                  height="2833"
+                  width="3971"
+                  height="2798"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
             </div>
             <figcaption>
-              Positive imaging and clinical values form a contralaterally compatible state. The
-              same mapping is used in both cohorts without sign reversal. Anatomical outlines are
-              reference atlas contours, not participant scans.
+              Positive imaging and clinical values describe a state in which brain and body agree
+              through the crossed pathways. We apply the same mapping in both cohorts with no sign
+              reversal. The anatomical outlines are reference-atlas contours drawn for orientation.
             </figcaption>
           </figure>
         </div>
@@ -159,18 +195,18 @@
 
       <section class="section section--soft" id="patient-selection" aria-labelledby="selection-title">
         <div class="shell">
-          <p class="eyebrow">Outcome-blind selection audit</p>
-          <h2 id="selection-title">The illustrative histories were chosen before their futures were viewed</h2>
+          <p class="eyebrow">Outcome-Blind Case Selection</p>
+          <h2 id="selection-title">We chose the illustrated histories before seeing their futures</h2>
           <p class="section-intro">
-            Thirty-two of 1,204 future-only participants met the strict same-month and multimodal
-            completeness gate. Four baseline information states were defined in advance. One record
-            was selected from each state using only landmark evidence, source freshness, model
-            disagreement, interval width, and a hashed tie-breaker.
+            Thirty-two of the 1,204 longitudinal participants met our strict same-month and
+            multimodal completeness gate. We defined four baseline information states in advance and
+            picked one record per state, using only landmark evidence, source freshness, model
+            disagreement, interval width and a hashed tie-breaker.
           </p>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
-                <strong>The complete 32-record selection landscape</strong>
+                <strong>All 32 eligible baseline records on the signed coordinate map</strong>
                 <button
                   class="figure-action"
                   type="button"
@@ -183,22 +219,22 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/patient_selection_state_map.webp"
-                  srcset="../assets/images/patient_selection_state_map_1200.webp 1200w, ../assets/images/patient_selection_state_map.webp 3356w"
+                  srcset="../assets/images/patient_selection_state_map_1200.webp 1200w, ../assets/images/patient_selection_state_map.webp 2777w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Outcome-blind flow from 1,204 participants to 32 candidates, archetype counts, and the signed DaT-motor state map"
-                  width="3356"
-                  height="2636"
+                  width="2777"
+                  height="2474"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
             </div>
             <figcaption>
-              The strict pool contains six positive-sign concordant records, 15 mirror-direction
-              concordant records, four near-symmetric imaging records, five imaging-clinical
-              conflicts, and two records outside these thresholds. Outlined letters identify the
-              displayed Cases A-D. Future value, future sign, forecast error, and later trajectory
-              never entered this map. Pool counts are not population prevalence estimates.
+              The strict pool holds six positive-sign concordant records, 15 mirror-direction
+              concordant records, four near-symmetric imaging records, five scan-exam conflicts and
+              two records outside those thresholds. Outlined letters mark the displayed Cases A to
+              D. Future value, future sign, forecast error and later trajectory stayed out of this
+              map, and the pool counts describe the pool and offer no population prevalence.
             </figcaption>
           </figure>
         </div>
@@ -207,13 +243,109 @@
       <section class="section" id="case-explorer" aria-labelledby="case-title">
         <div class="shell">
           <p class="eyebrow">Patient-state evidence explorer</p>
-          <h2 id="case-title">Read each record as a sequence, not a pile of modalities</h2>
+          <h2 id="case-title">Four patients, four ways brain scan and bedside exam can meet</h2>
           <p class="section-intro">
-            Each dossier keeps source age, bilateral anatomy, clinical side balance, observed
-            history and four held-out model forecasts in one view. The separate quantile-model
-            median and interval are not uncertainty bounds for the ridge forecasts. The records were
-            selected to expose different information states, not four favorable predictions.
+            Each case profile brings measurement recency, bilateral striatal binding, 11-pair limb
+            balance, prior clinic visits and four held-out model forecasts together in one view.
+            The separate quantile band comes from its own conformalized quantile model rather than
+            bounding the linear ridge point estimates. Because we locked all four cases before
+            unblinding follow-up visits, favorable and unexpected one-year outcomes appear
+            transparently side by side.
           </p>
+          <div class="showcase-pair">
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>Cases A and B on a neutral body and an atlas brain</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper2_patient_to_pathway_annotated.png"
+                    data-figure-title="Cases A and B on a neutral body and an atlas brain"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper2_patient_to_pathway_annotated.webp"
+                    srcset="../assets/images/paper2_patient_to_pathway_annotated_1200.webp 1200w, ../assets/images/paper2_patient_to_pathway_annotated.webp 2546w"
+                    sizes="(max-width: 860px) calc(100vw - 46px), 565px"
+                    alt="Cases A and B on a neutral human model with an atlas brain, putamen binding values, motor sums, laterality over time and forecasts"
+                    width="2546"
+                    height="2584"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Body tint shows the side with more motor burden, and rust marks the putamen with lower binding. Below, we plot the motor laterality over time and the held-out forecasts against what happened.
+              </figcaption>
+            </figure>
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>The eleven paired items behind each side sum</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper2_verified_examination_profiles.png"
+                    data-figure-title="The eleven paired items behind each side sum"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper2_verified_examination_profiles.webp"
+                    srcset="../assets/images/paper2_verified_examination_profiles_1200.webp 1200w, ../assets/images/paper2_verified_examination_profiles.webp 2925w"
+                    sizes="(max-width: 860px) calc(100vw - 46px), 565px"
+                    alt="Butterfly plots of eleven paired MDS-UPDRS Part III items with left scores to the left and right scores to the right for Cases A to D"
+                    width="2925"
+                    height="2182"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Left scores extend to the left and right scores to the right for Cases A to D. The side sums come straight from these items.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="showcase-pair">
+            <figure class="figure">
+              <div class="figure-shell">
+                <div class="figure-toolbar">
+                  <strong>Putamen and caudate side by side</strong>
+                  <button
+                    class="figure-action"
+                    type="button"
+                    data-figure-open="../assets/images/paper2_regional_source_comparison.png"
+                    data-figure-title="Putamen and caudate side by side"
+                  >
+                    Inspect full figure
+                  </button>
+                </div>
+                <div class="figure-viewport">
+                  <img
+                    src="../assets/images/paper2_regional_source_comparison.webp"
+                    srcset="../assets/images/paper2_regional_source_comparison_800.webp 800w, ../assets/images/paper2_regional_source_comparison.webp 1170w"
+                    sizes="(max-width: 860px) calc(100vw - 46px), 565px"
+                    alt="Left and right putamen and caudate specific-binding ratios for Cases A to D with the signed asymmetry of each region"
+                    width="1170"
+                    height="827"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>
+                Left binding is a filled circle and right binding an open square, with the signed asymmetry of each region on the right. The putamen stays our primary region, and the caudate adds regional context.
+              </figcaption>
+            </figure>
+          </div>
 
           <figure class="figure">
             <div class="figure-shell">
@@ -231,26 +363,26 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/patient_specific_mirror_histories.webp"
-                  srcset="../assets/images/patient_specific_mirror_histories_1200.webp 1200w, ../assets/images/patient_specific_mirror_histories.webp 2776w"
+                  srcset="../assets/images/patient_specific_mirror_histories_1200.webp 1200w, ../assets/images/patient_specific_mirror_histories.webp 2541w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Two de-identified outcome-blind PPMI histories showing mirror-image signed dopaminergic and motor states"
-                  width="2776"
-                  height="3098"
+                  width="2541"
+                  height="2800"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
             </div>
             <figcaption>
-              Case A shows relatively lower left putamen binding with greater right-body burden;
-              Case B shows the mirror state. Only one retained its imaging-indicated sign at 12
-              months. Current anatomy can therefore be resolved while an individual's future
-              side-balance remains uncertain. A and B are opposite directional examples, not a
-              severity-matched pair. The interval belongs only to the separately fitted quantile model.
+              Case A shows relatively lower left putamen binding with heavier right-body burden, and
+              Case B shows the mirror state. Only one of them kept the imaging-indicated sign at 12
+              months. So current anatomy can be resolved clearly while one person's future side
+              balance stays uncertain. A and B are opposite directional examples with different
+              severity, and the interval comes from the separately fitted quantile model.
             </figcaption>
           </figure>
 
-          <div class="case-explorer" role="group" aria-label="Interactive patient-state dossiers">
+          <div class="case-explorer" role="group" aria-label="Interactive patient-state case profiles">
             <div class="case-controls" role="tablist" aria-label="Choose a patient information state">
               <button
                 class="case-tab"
@@ -308,20 +440,20 @@
             <section class="case-panel" id="case-a" role="tabpanel" aria-labelledby="tab-case-a" data-case-panel>
               <div class="case-summary">
                 <div>
-                  <strong>Evidence state</strong>
-                  <span>Lower left putamen binding with greater right-body motor burden.</span>
+                  <strong>Baseline picture</strong>
+                  <span>Lower left putamen binding with heavier right-body motor burden.</span>
                 </div>
                 <div>
-                  <strong>Why it matters</strong>
-                  <span>Imaging and examination resolve the same contralateral direction.</span>
+                  <strong>What it shows</strong>
+                  <span>Scan and examination resolve the same crossed direction.</span>
                 </div>
                 <div>
-                  <strong>Boundary</strong>
-                  <span>Signed imaging moved the forecast to 0.249, farther from the observed zero laterality.</span>
+                  <strong>At follow-up</strong>
+                  <span>Limb balance evened out to 0.000; signed imaging had projected +0.249 versus +0.106 clinical-only.</span>
                 </div>
               </div>
               <div class="figure-toolbar">
-                <strong>Case A complete multimodal dossier</strong>
+                <strong>Case A complete multimodal profile</strong>
                 <button
                   class="figure-action"
                   type="button"
@@ -334,11 +466,11 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/case_A_dossier.webp"
-                  srcset="../assets/images/case_A_dossier_1200.webp 1200w, ../assets/images/case_A_dossier.webp 3189w"
+                  srcset="../assets/images/case_A_dossier_1200.webp 1200w, ../assets/images/case_A_dossier.webp 2843w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 78px), 1142px"
                   alt="Case A dated sources, bilateral state, observed motor laterality, and held-out uncertainty"
-                  width="3189"
-                  height="2633"
+                  width="2843"
+                  height="2388"
                   loading="lazy"
                   decoding="async"
                 />
@@ -348,20 +480,20 @@
             <section class="case-panel" id="case-b" role="tabpanel" aria-labelledby="tab-case-b" data-case-panel hidden>
               <div class="case-summary">
                 <div>
-                  <strong>Evidence state</strong>
-                  <span>Lower right putamen binding with greater left-body motor burden.</span>
+                  <strong>Baseline picture</strong>
+                  <span>Lower right putamen binding with heavier left-body motor burden.</span>
                 </div>
                 <div>
-                  <strong>Why it matters</strong>
-                  <span>The same coordinate retains the biologically meaningful mirror direction.</span>
+                  <strong>What it shows</strong>
+                  <span>Preserving the sign keeps this mirror-image hemisphere state distinct from Case A.</span>
                 </div>
                 <div>
-                  <strong>Boundary</strong>
-                  <span>The signed forecast of -0.472 was closer to the observed -0.500, but one case is not proof of utility.</span>
+                  <strong>At follow-up</strong>
+                  <span>Signed imaging projected -0.472 beside the actual -0.500 exam, illustrating one helpful case among mixed outcomes.</span>
                 </div>
               </div>
               <div class="figure-toolbar">
-                <strong>Case B complete multimodal dossier</strong>
+                <strong>Case B complete multimodal profile</strong>
                 <button
                   class="figure-action"
                   type="button"
@@ -374,11 +506,11 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/case_B_dossier.webp"
-                  srcset="../assets/images/case_B_dossier_1200.webp 1200w, ../assets/images/case_B_dossier.webp 3189w"
+                  srcset="../assets/images/case_B_dossier_1200.webp 1200w, ../assets/images/case_B_dossier.webp 2843w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 78px), 1142px"
                   alt="Case B dated sources, bilateral state, observed motor laterality, and held-out uncertainty"
-                  width="3189"
-                  height="2633"
+                  width="2843"
+                  height="2388"
                   loading="lazy"
                   decoding="async"
                 />
@@ -388,20 +520,20 @@
             <section class="case-panel" id="case-c" role="tabpanel" aria-labelledby="tab-case-c" data-case-panel hidden>
               <div class="case-summary">
                 <div>
-                  <strong>Evidence state</strong>
-                  <span>Near-symmetric putamen imaging with pronounced clinical laterality.</span>
+                  <strong>Baseline picture</strong>
+                  <span>A nearly balanced putamen scan alongside pronounced clinical laterality.</span>
                 </div>
                 <div>
-                  <strong>Why it matters</strong>
-                  <span>The clinical side is visible while imaging offers weak directional support.</span>
+                  <strong>What it shows</strong>
+                  <span>The examination shows a clear side while the scan offers weak direction.</span>
                 </div>
                 <div>
-                  <strong>Boundary</strong>
-                  <span>Signed imaging reduced the forecast to 0.538 but did not resolve the error: observed laterality was zero.</span>
+                  <strong>At follow-up</strong>
+                  <span>Signed imaging tempered the forecast to +0.538 while actual laterality balanced to 0.000 inside a full [-1, +1] quantile band.</span>
                 </div>
               </div>
               <div class="figure-toolbar">
-                <strong>Case C complete multimodal dossier</strong>
+                <strong>Case C complete multimodal profile</strong>
                 <button
                   class="figure-action"
                   type="button"
@@ -414,11 +546,11 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/case_C_dossier.webp"
-                  srcset="../assets/images/case_C_dossier_1200.webp 1200w, ../assets/images/case_C_dossier.webp 3189w"
+                  srcset="../assets/images/case_C_dossier_1200.webp 1200w, ../assets/images/case_C_dossier.webp 2843w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 78px), 1142px"
                   alt="Case C dated sources, near-symmetric imaging, clinical laterality, and held-out uncertainty"
-                  width="3189"
-                  height="2633"
+                  width="2843"
+                  height="2388"
                   loading="lazy"
                   decoding="async"
                 />
@@ -428,20 +560,20 @@
             <section class="case-panel" id="case-d" role="tabpanel" aria-labelledby="tab-case-d" data-case-panel hidden>
               <div class="case-summary">
                 <div>
-                  <strong>Evidence state</strong>
-                  <span>Directional putamen deficit and clinical burden point to opposite sides.</span>
+                  <strong>Baseline picture</strong>
+                  <span>The putamen deficit and the clinical burden point to opposite sides.</span>
                 </div>
                 <div>
-                  <strong>Why it matters</strong>
-                  <span>The record contains genuine cross-source conflict, not one clean subtype.</span>
+                  <strong>What it shows</strong>
+                  <span>Real cross-source disagreement stays transparent instead of being forced into one label.</span>
                 </div>
                 <div>
-                  <strong>Boundary</strong>
-                  <span>Signed imaging anticipated the future sign, but the magnitude-only forecast had a smaller absolute error.</span>
+                  <strong>At follow-up</strong>
+                  <span>Limb balance flipped to +0.143 toward the scan side; signed imaging anticipated the positive sign while unsigned magnitude had smaller error.</span>
                 </div>
               </div>
               <div class="figure-toolbar">
-                <strong>Case D complete multimodal dossier</strong>
+                <strong>Case D complete multimodal profile</strong>
                 <button
                   class="figure-action"
                   type="button"
@@ -454,11 +586,11 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/case_D_dossier.webp"
-                  srcset="../assets/images/case_D_dossier_1200.webp 1200w, ../assets/images/case_D_dossier.webp 3189w"
+                  srcset="../assets/images/case_D_dossier_1200.webp 1200w, ../assets/images/case_D_dossier.webp 2843w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 78px), 1142px"
                   alt="Case D dated sources, conflicting imaging and clinical direction, and held-out uncertainty"
-                  width="3189"
-                  height="2633"
+                  width="2843"
+                  height="2388"
                   loading="lazy"
                   decoding="async"
                 />
@@ -467,10 +599,10 @@
           </div>
           <div class="callout">
             <p>
-              Labels are arbitrary and one-use, time is relative to each landmark, and displayed
-              values are rounded. The dossiers contain no identifier, calendar date, source record,
-              or participant scan. They explain information states; cohort-level analyses carry the
-              inference.
+              Case letters are arbitrary, visit times are measured in months from each cutoff, and
+              values are rounded for privacy. No participant identifiers, calendar dates, raw source
+              files or participant scans appear on this site; cohort-wide models carry the
+              statistical inference.
             </p>
           </div>
         </div>
@@ -480,6 +612,11 @@
         <div class="shell">
           <p class="eyebrow">Biological replication</p>
           <h2 id="replication-title">Signed anatomy reproduces across independent cohorts</h2>
+          <p class="section-intro">
+            The explorer below redraws the same patients three ways: with the sign kept, with the
+            sign dropped, and with both sides averaged.
+          </p>
+          <div class="vis-shell" data-sign-collapse></div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
@@ -496,11 +633,11 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/biological_replication.webp"
-                  srcset="../assets/images/biological_replication_1200.webp 1200w, ../assets/images/biological_replication.webp 3427w"
+                  srcset="../assets/images/biological_replication_1200.webp 1200w, ../assets/images/biological_replication.webp 3314w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Signed putamen DaT-SPECT asymmetry correlated with contralateral motor laterality in PPMI and S4"
-                  width="3427"
-                  height="2381"
+                  width="3314"
+                  height="2251"
                   loading="lazy"
                   decoding="async"
                 />
@@ -508,14 +645,14 @@
             </div>
             <figcaption>
               Signed putamen asymmetry aligned with contralateral MDS-UPDRS Part III laterality in
-              PPMI (n = 1,367; r = 0.676) and independently in S4 (n = 56; r = 0.551). The sign
-              convention was neither reversed nor retuned for S4.
+              PPMI (n = 1,367; r = 0.676) and independently in S4 (n = 56; r = 0.551). We applied
+              the sign convention to S4 exactly as defined, with no reversal and no retuning.
             </figcaption>
           </figure>
           <div class="callout">
             <p>
-              Replication supports a transferable anatomical coordinate. It does not establish a
-              causal mechanism, clinical diagnosis, or treatment target by itself.
+              Replication supports a transferable anatomical coordinate. Showing a causal
+              mechanism, a clinical diagnosis or a treatment target would take further studies.
             </p>
           </div>
         </div>
@@ -528,12 +665,12 @@
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
-                <strong>Future-only participant-held-out longitudinal analysis</strong>
+                <strong>Held-out 12-month longitudinal laterality analysis</strong>
                 <button
                   class="figure-action"
                   type="button"
                   data-figure-open="../assets/images/longitudinal_laterality.png"
-                  data-figure-title="Future-only signed laterality results"
+                  data-figure-title="Held-out 12-month signed laterality results"
                 >
                   Inspect full figure
                 </button>
@@ -541,21 +678,22 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/longitudinal_laterality.webp"
-                  srcset="../assets/images/longitudinal_laterality_1200.webp 1200w, ../assets/images/longitudinal_laterality.webp 3992w"
+                  srcset="../assets/images/longitudinal_laterality_1200.webp 1200w, ../assets/images/longitudinal_laterality.webp 3037w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
-                  alt="Future-only PPMI laterality analysis comparing signed and non-directional imaging representations"
-                  width="3992"
-                  height="2449"
+                  alt="Longitudinal PPMI laterality analysis comparing signed and non-directional imaging representations"
+                  width="3037"
+                  height="2309"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
             </div>
             <figcaption>
-              In 1,204 PPMI landmarks, each 0.1 increase in baseline signed putamen asymmetry
-              corresponded to a 0.0507 increase in 12-month clinical laterality (95% CI
-              0.0387-0.0626). Held-out R-squared improved by 0.0176 over a non-directional
-              comparator, a measurable but modest increment.
+              Across 1,204 PPMI landmarks, each +0.10 unit of baseline signed putamen asymmetry
+              aligned with +0.0507 higher 12-month limb laterality (95% CI +0.0387 to +0.0626),
+              easing gradually to +0.0370 at 24 months and +0.0242 at 36 months. Held-out
+              &Delta;R&sup2; improved by +0.0176 over unsigned magnitude (+0.0135 to +0.0163 under
+              Papke-Wooldridge fractional logit).
             </figcaption>
           </figure>
           <div class="metric-grid">
@@ -578,12 +716,15 @@
       <section class="section section--soft" aria-labelledby="discordance-title">
         <div class="shell">
           <p class="eyebrow">Making disagreement visible</p>
-          <h2 id="discordance-title">Imaging and clinical direction do not always agree</h2>
+          <h2 id="discordance-title">Scan and examination do not always point to the same side</h2>
           <p class="section-intro">
-            A useful state must preserve disagreement rather than forcing every source into one
-            label. The analysis therefore separates records whose imaging and clinical signs agree,
-            disagree, or contain weak directional evidence.
+            A useful patient state keeps disagreement visible and avoids forcing every source into
+            one label. Our analysis therefore separates records where imaging and clinical signs
+            agree, records where they disagree, and records with weak directional evidence. The
+            two views below show how often the dominant side stayed the same and how the 11 fluid
+            and cognitive markers fared.
           </p>
+          <div class="vis-shell" data-discordance-explorer></div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
@@ -600,42 +741,57 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/discordance_stability.webp"
-                  srcset="../assets/images/discordance_stability_1200.webp 1200w, ../assets/images/discordance_stability.webp 2341w"
+                  srcset="../assets/images/discordance_stability_1200.webp 1200w, ../assets/images/discordance_stability.webp 2878w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Directional agreement groups, stability estimates, prediction error, and molecular context screen"
-                  width="2341"
-                  height="2213"
+                  width="2878"
+                  height="2609"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
             </div>
             <figcaption>
-              Greater imaging-clinical disagreement was associated with lower directional
-              persistence (odds ratio 0.491 per IQR-standardized unit; 95% CI 0.297-0.711), but did
-              not provide a validated uncertainty ranking. None of 11 dated molecular and cognitive
-              context comparisons passed false-discovery control.
+              Greater disagreement between imaging and clinical direction went with lower
+              directional persistence (odds ratio 0.491 per IQR-standardized unit; 95% CI
+              0.297-0.711). It offered no validated ranking of uncertainty, and none of 11 dated
+              molecular and cognitive context comparisons passed false-discovery control.
             </figcaption>
           </figure>
         </div>
       </section>
 
+      <section class="section section--soft" id="algorithms" aria-labelledby="p2-algo-title">
+        <div class="shell">
+          <p class="eyebrow">Algorithms and techniques</p>
+          <h2 id="p2-algo-title">The methods behind signed laterality, one step at a time</h2>
+          <p class="section-intro">
+            We pair one fixed signed coordinate with four nested linear and bounded
+            Papke-Wooldridge fractional-logit models, separate conformalized quantile bands, 365
+            severity-matched mirror-image pairs and an 11-marker false-discovery screen.
+          </p>
+          <div class="vis-shell" data-p2-algorithms></div>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="evidence-title">
         <div class="shell">
-          <p class="eyebrow">Claim boundary</p>
-          <h2 id="evidence-title">What sign adds, and what it does not</h2>
+          <p class="eyebrow">Where our evidence stops</p>
+          <h2 id="evidence-title">What the sign adds, and where it stops adding</h2>
           <div class="prose">
-            <p><strong>Which patients would an unsigned summary merge?</strong> A secondary audit
-              identified 365 non-overlapping patient pairs with similar total motor scores, mean
-              putamen binding and absolute asymmetry, but opposite imaging signs. In 281 pairs,
-              the clinical signs were opposite too. Retaining direction keeps these biological
-              states distinguishable.</p>
-            <p>These are <strong>not 365 misdiagnoses</strong>. The clinical reference already
-              includes clinical laterality. In the full future-outcome comparison, binary side
-              accuracy was 90.2% for the clinical model and 89.8% after adding signed imaging:
-              no improvement. Nor did the earlier matched-profile analysis establish that
-              secondary biomarkers explain future divergence. More informative representation,
-              better prediction and biological explanation remain separate questions.</p>
+            <p><strong>Which patients get merged when pipelines drop the sign?</strong> Pairing
+              participants across the cohort identified 365 non-overlapping pairs matched within 3
+              UPDRS-III points, 0.10 mean putamen SBR and 0.05 unsigned asymmetry who still
+              carried opposite striatal signs. In 281 of those 365 pairs, bedside limb dominance
+              pointed to opposite sides of the body as well. Keeping the sign preserves that
+              distinction cleanly.</p>
+            <p><strong>Where does the longitudinal lift level off?</strong> Those 365 mirror pairs
+              show directly what an unsigned imaging summary blurs, while clinical history itself
+              already records baseline limb dominance. When predicting coarse binary 12-month
+              dominant side across the cohort, clinical history alone reached 90.2% accuracy versus
+              89.8% after adding signed imaging, and midline axial symptoms showed zero lift.
+              Separating biological representation, continuous refinement and coarse classification
+              keeps each conclusion accurate.</p>
           </div>
           <div class="table-wrap" role="group" aria-labelledby="evidence-title" tabindex="0">
             <table>
@@ -647,50 +803,30 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>Contralateral biological anatomy</td>
-                  <td class="verdict-pass">Replicated</td>
-                  <td>Signed putamen asymmetry tracks opposite-side motor burden in PPMI and S4</td>
-                </tr>
-                <tr>
-                  <td>Future continuous side-balance</td>
-                  <td class="verdict-caution">Limited information</td>
-                  <td>Association persists, but predictive improvement is small</td>
-                </tr>
-                <tr>
-                  <td>Binary side classification</td>
-                  <td class="verdict-stop">No improvement</td>
-                  <td>Sign does not improve every outcome representation</td>
-                </tr>
-                <tr>
-                  <td>Axial motor prediction</td>
-                  <td class="verdict-stop">No improvement</td>
-                  <td>The coordinate is anatomically specific rather than a global severity score</td>
-                </tr>
-                <tr>
-                  <td>Clinical utility or treatment benefit</td>
-                  <td class="verdict-caution">Not tested</td>
-                  <td>Prospective response and treatment-policy validation remain necessary</td>
-                </tr>
+                <tr><td>Contralateral biological anatomy</td><td class="verdict-pass">Replicated</td><td>Signed putamen asymmetry tracks opposite-side motor burden in PPMI and S4</td></tr>
+                <tr><td>Future continuous side balance</td><td class="verdict-caution">Limited information</td><td>The association persists and the predictive gain is small</td></tr>
+                <tr><td>Binary side classification</td><td class="verdict-stop">No improvement</td><td>Adding the sign leaves binary classification unchanged</td></tr>
+                <tr><td>Axial motor prediction</td><td class="verdict-stop">No improvement</td><td>The coordinate is anatomically specific and behaves differently from a global severity score</td></tr>
+                <tr><td>Clinical utility or treatment benefit</td><td class="verdict-caution">Untested</td><td>Prospective response and treatment-policy validation come next</td></tr>
               </tbody>
             </table>
           </div>
           <div class="scope-list">
             <section>
-              <h3>Contribution</h3>
+              <h3>What our study contributes</h3>
               <ul>
                 <li>A frozen signed DaT-SPECT coordinate</li>
                 <li>Independent cross-cohort biological replication</li>
-                <li>Future-only participant-held-out laterality testing</li>
-                <li>Outcome-blind patient histories that retain disagreement and uncertainty</li>
+                <li>Held-out longitudinal laterality testing across participants, sites and calendar eras</li>
+                <li>Outcome-blind patient histories that keep disagreement and uncertainty in view</li>
               </ul>
             </section>
             <section>
-              <h3>Not claimed</h3>
+              <h3>Open directions for future studies</h3>
               <ul>
-                <li>Global Parkinson disease progression prediction</li>
+                <li>Predicting global Parkinson disease progression</li>
                 <li>A causal or calibrated mechanism probability</li>
-                <li>Treatment response or treatment recommendation</li>
+                <li>Treatment response and treatment recommendation</li>
                 <li>Deployment-ready clinical utility</li>
               </ul>
             </section>
@@ -699,7 +835,7 @@
       </section>
       <section class="section section--soft" aria-labelledby="program-links-title">
         <div class="shell">
-          <p class="eyebrow">Connected research / Different questions, different claims</p>
+          <p class="eyebrow">Connected research · Different questions, different answers</p>
           <h2 id="program-links-title">From patient phenotypes toward mechanism-aware evidence</h2>
           <ol class="research-chain">
             <li><small>01 / Pathway context</small>
@@ -725,13 +861,14 @@
             <a href="/projects/integrated-pd-precision-stratification/">integrated
             genetic, molecular and wearable-biomarker study</a>
             (<a href="https://www.medrxiv.org/content/10.64898/2025.12.02.25340302v1">medRxiv preprint</a>)
-            provides complementary multimodal stratification context. It is distinct from CVC's
+            gives complementary multimodal stratification context, and it stands apart from CVC's
             pathway-anchored imaging study.</p>
-          <p class="evidence-footnote">This is a research progression, not a single jointly validated
-            diagnostic pipeline. Patient-specific intervention simulation and treatment selection
-            remain future work. The <a href="/projects/ai4pd/">AI4PD program</a>
-            provides the broader systems context; these pages replay fixed research examples,
-            not live clinical predictions.</p>
+          <p class="evidence-footnote">Together these studies form a research progression and fall
+            short of a single jointly validated diagnostic pipeline. Patient-specific intervention
+            simulation and treatment selection are the work ahead. The
+            <a href="/projects/ai4pd/">AI4PD program</a>
+            provides the broader systems context, and these pages replay fixed research examples
+            instead of live clinical predictions.</p>
           <p class="evidence-footnote">Data: <a href="https://www.ppmi-info.org/">PPMI</a>;
             access to underlying participant data follows the source study's application process.
             Code is available from the authors on request; the paper-specific repository is
@@ -743,24 +880,42 @@
             rendered here as neutral two-dimensional views. They are not patient scans.</p>
         </div>
       </section>
-      <section class="section" aria-labelledby="citation-title">
+      <section class="section" id="cite-p2" aria-labelledby="cite-p2-title">
         <div class="shell">
-          <h2 id="citation-title">Citation</h2>
-          <p>Tirhekar, H. M., Yadav, P., and Bajaj, C. (2026).
-            <em>Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality in Parkinson’s Disease.</em> bioRxiv.
-            <a href="https://doi.org/10.64898/2026.09.23.753983">doi:10.64898/2026.09.23.753983</a>.</p>
-          <p>The interactive examples on this page accompany the research; cite the posted
-            preprint for the manuscript and its publication history.</p>
+          <p class="eyebrow">Cite This Study &amp; Related Literature</p>
+          <h2 id="cite-p2-title">Reference and BibTeX for Paper 2</h2>
+          <p class="section-intro">
+            Our signed coordinate builds directly on Scherfler et al. (2012), Isaias et al. (2012),
+            Honhar et al. (2024), Fiorenzato et al. (2021), Cotogni et al. (2021), L&oslash;vdal et
+            al. (2024), Dzialas et al. (2025), Ozawa et al. (2026), Schnalke et al. (2026) and
+            Papke &amp; Wooldridge (1996), uniting cross-cohort PPMI + S4 replication with bounded
+            longitudinal forecasting and scan-exam stability analysis.
+          </p>
+          <div class="citation-box">
+            <div class="citation-box-head">
+              <h3>Paper 2 BibTeX</h3>
+              <button type="button" class="citation-copy-btn" data-copy-bibtex="bib-p2-page">Copy BibTeX</button>
+            </div>
+            <pre class="citation-pre" id="bib-p2-page">@article{tirhekar2026laterality,
+  author  = {Tirhekar, Harsh Milind and Yadav, Priyanshi and Bajaj, Chandrajit},
+  title   = {Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality in Parkinson's Disease},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.09.23.753983},
+  url     = {https://github.com/CVC-Lab/pd-signed-laterality}
+}</pre>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="shell">
-        <p><strong>Research companion content: 11 September 2026. Publication links updated 15 November 2026.</strong></p>
+        <p><strong>Computational Visualization Center (CVC Lab) · UT Austin · Updated 25 December 2026.</strong></p>
         <p>
-          Aggregate results and de-identified outcome-blind histories are shown. Participant
-          identifiers, calendar dates, source records, and participant scans are not included.
+          We share aggregate results and de-identified, outcome-blind histories. Participant
+          identifiers, calendar dates, source records and participant scans stay out of these
+          pages.
         </p>
       </div>
     </footer>

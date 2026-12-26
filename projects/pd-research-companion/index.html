@@ -3,139 +3,258 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Preserve the research companion's existing indexing policy; publication links below point to the posted preprints. -->
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta
       name="description"
-      content="A research companion connecting longitudinal validity gates with patient-specific signed dopaminergic states in Parkinson disease."
+      content="Interactive 3D Allen Human Reference Atlas explorer and research companion from CVC Lab at UT Austin uniting longitudinal validity gates with signed striatal asymmetry in Parkinson's disease."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Computational Visualization Center" />
-    <meta property="og:title" content="Mechanism-Aware Parkinson Disease Research" />
-    <meta property="og:description" content="A research companion connecting longitudinal validity gates with patient-specific signed dopaminergic states in Parkinson disease." />
+    <meta property="og:title" content="Parkinson's Disease Research Companion · CVC Lab · UT Austin" />
+    <meta property="og:description" content="Interactive 3D Allen Human Reference Atlas explorer and research companion from CVC Lab at UT Austin uniting longitudinal validity gates with signed striatal asymmetry in Parkinson's disease." />
     <meta property="og:url" content="https://cvc-lab.github.io/projects/pd-research-companion/" />
     <meta property="og:image" content="https://cvc-lab.github.io/projects/pd-research-companion/assets/og/companion.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://cvc-lab.github.io/projects/pd-research-companion/assets/og/companion.jpg" />
-    <title>Mechanism-Aware Parkinson Disease Research</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- TODO(security): Enforce HTTP headers X-Frame-Options: SAMEORIGIN, Content-Security-Policy: frame-ancestors 'self', and X-Content-Type-Options: nosniff on the static web host. -->
+    <title>Parkinson's Disease Research Companion · CVC Lab · UT Austin</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
     <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/companion-visuals.css" />
+    <link rel="stylesheet" href="assets/brain-webgl-explorer.css" />
     <script defer src="assets/site.js"></script>
+    <script defer src="assets/allen-brain-3d-data.js"></script>
+    <script defer src="assets/brain-webgl-explorer.js"></script>
+    <script defer src="assets/companion-visuals.js"></script>
+    <script defer src="assets/companion-3d.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to evidence</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="ut-ribbon" role="banner">
+      <div class="ut-ribbon-inner">
+        <div>
+          <a href="https://www.utexas.edu/">The University of Texas at Austin</a>
+          <span class="ut-ribbon-sep" aria-hidden="true">|</span>
+          <a href="https://www.oden.utexas.edu/">Oden Institute</a>
+          <span class="ut-ribbon-sep" aria-hidden="true">|</span>
+          <a href="/">Computational Visualization Center (CVC Lab)</a>
+        </div>
+        <div>
+          <a href="/projects/ai4pd/">AI4PD Program</a>
+        </div>
+      </div>
+    </div>
+
     <header class="site-header">
       <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="./">Parkinson Disease Research</a>
+        <a class="brand" href="./">CVC Lab · Parkinson's Disease Research</a>
         <div class="nav-links">
           <a href="./" aria-current="page">Program</a>
-          <a href="pd-validity-gates/">Validity gates</a>
-          <a href="pd-signed-laterality/">Signed laterality</a>
-          <a href="/projects/ai4pd/">AI4PD program</a>
+          <a href="pd-validity-gates/">Paper 1: Validity Gates</a>
+          <a href="pd-signed-laterality/">Paper 2: Signed Laterality</a>
+          <a href="#glossary">Plain-English Guide</a>
+          <a href="#citations">Cite &amp; Literature</a>
+          <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animations</button>
         </div>
       </nav>
     </header>
 
     <main id="main-content">
-      <header class="hero hero--program">
+      <header class="hero hero--program-modern">
         <div class="shell">
-          <p class="eyebrow">A connected precision-neurology research program</p>
-          <h1>Making hidden structure in Parkinson disease records visible</h1>
+          <p class="eyebrow">Computational Visualization Center · Precision Neurology Companion</p>
+          <h1>Making hidden anatomy and validation limits visible in Parkinson's disease</h1>
           <p class="lead">
-            The same motor score can conceal different anatomy, source timing, missing evidence,
-            and uncertainty. This program asks two linked questions: what patient-specific state is
-            supported by the record, and what must that evidence survive before a scientific claim
-            is allowed to advance?
+            Two patients walking into a clinic with the exact same motor score can carry opposite
+            brain-scan asymmetry, different missing biomarkers and very different one-year risk. Our
+            two companion studies pair real 3D neuroanatomy with strict validation gates so readers
+            can see what multi-center Parkinson's cohorts truly support and where current claims
+            must pause.
           </p>
-          <div class="hero-mobile-image">
-            <!-- Hidden above 1240px, where the hero background reuses the full-size file; sizes selects that file there. -->
-            <img
-              src="assets/images/concept_multimodal_patient.webp"
-              srcset="assets/images/concept_multimodal_patient_1100.webp 1100w, assets/images/concept_multimodal_patient.webp 1672w"
-              sizes="(max-width: 640px) calc(133vw - 40px), (max-width: 1240px) calc(77vw - 30px), 1672px"
-              alt="Conceptual adult participant surrounded by clinical examination, DaT-SPECT, wearable gait, biomarker, brain, and longitudinal evidence"
-              width="1672"
-              height="941"
-              fetchpriority="high"
-            />
-          </div>
-          <p class="authors">Harsh Milind Tirhekar, Priyanshi Yadav, Chandrajit Bajaj</p>
+          <p class="authors">
+            Harsh Milind Tirhekar<sup>&dagger;</sup>, Priyanshi Yadav<sup>&dagger;</sup>, Chandrajit Bajaj<sup>*</sup>
+            · UT Austin &amp; NIT Raipur
+          </p>
           <div class="hero-actions" role="group" aria-label="Primary research routes">
-            <a class="button" href="pd-signed-laterality/#patient-evidence">Inspect patient states</a>
-            <a class="button button--quiet" href="pd-validity-gates/#patient-evidence">Follow the validity gates</a>
+            <a class="button" href="#brain-3d-stage">Launch 3D Brain Explorer</a>
+            <a class="button button--quiet" href="pd-validity-gates/">Paper 1: Validity Gates</a>
+            <a class="button button--quiet" href="pd-signed-laterality/">Paper 2: Signed Laterality</a>
+            <a class="button button--quiet" href="#citations">BibTeX &amp; Preprints</a>
           </div>
-          <div class="status-line" role="group" aria-label="Research status">
-            <span>Two complementary research preprints</span>
-            <span>Data-derived, outcome-blind patient histories</span>
-            <span>Research evidence, not a clinical decision tool</span>
-          </div>
-        </div>
-        <div class="hero-source-band">
-          <div class="shell">
-            <div class="hero-source-key" role="group" aria-label="Illustrated multimodal sources">
-              <span>Clinical examination</span>
-              <span>DaT-SPECT</span>
-              <span>Wearable gait</span>
-              <span>CSF biomarkers</span>
-              <span>Longitudinal context</span>
-            </div>
-            <p class="concept-note">Conceptual medical illustration; no participant image or record is shown.</p>
+          <div class="status-line" role="group" aria-label="Research highlights">
+            <span>Real 3D Allen Human Reference Atlas meshes (WebGL)</span>
+            <span>PPMI (1,367 &amp; 1,058) + S4 (56 OFF) + PDBP (233)</span>
+            <span>8,000 simulated gate cohorts · Open code &amp; manifests</span>
           </div>
         </div>
       </header>
 
-      <section class="section" aria-labelledby="logic-title">
+      <section class="section" id="brain-3d-stage" aria-labelledby="brain-3d-title">
         <div class="shell">
-          <p class="eyebrow">How to read the program</p>
-          <h2 id="logic-title">From a dated record to a warranted claim</h2>
+          <p class="eyebrow">3D Human Reference Neuroanatomy · Striatal &amp; Contralateral Pathways</p>
+          <h2 id="brain-3d-title">How striatal dopamine loss crosses the midline to shape limb symptoms</h2>
           <p class="section-intro">
-            Multimodal integration is useful only when it preserves where information came from,
-            when it was observed, what it resolves, and what remains uncertain. The work therefore
-            follows one explicit sequence.
+            Parkinson's disease usually begins asymmetrically in the posterior putamen of one
+            cerebral hemisphere before motor pathways cross the brainstem midline to the opposite
+            arm and leg. On this 3D Allen Human Reference Atlas model, preserving left-right sign
+            distinguishes mirror-image hemispheres and follows gradual three-year bilateral spread,
+            whereas unsigned summaries fold opposite hemispheres into one indistinguishable average.
           </p>
-          <div class="route" role="list" aria-label="Research sequence">
-            <div class="route-step" role="listitem">
-              <strong>1. Observe</strong>
-              <span>Keep clinical, imaging, molecular, cognitive, and treatment sources dated and separate.</span>
-            </div>
-            <div class="route-step" role="listitem">
-              <strong>2. Resolve</strong>
-              <span>Retain anatomical direction and cross-source disagreement instead of averaging them away.</span>
-            </div>
-            <div class="route-step" role="listitem">
-              <strong>3. Test</strong>
-              <span>Use future-only outcomes with participant, site, calendar, and uncertainty challenges.</span>
-            </div>
-            <div class="route-step" role="listitem">
-              <strong>4. Promote or stop</strong>
-              <span>Advance only the claim supported by its own biological, predictive, and transport evidence.</span>
-            </div>
+          <div data-brain-webgl data-brain-mode="hub"></div>
+        </div>
+      </section>
+
+      <section class="section section--soft" aria-labelledby="papers-title">
+        <div class="shell">
+          <p class="eyebrow">Two Companion Studies · One Shared Discipline</p>
+          <h2 id="papers-title">What each study contributes to Parkinson's disease science</h2>
+          <p class="section-intro">
+            A decade of multi-center biomarker consortia (PPMI, S4, PDBP) and biological staging
+            proposals (NSD-ISS, SynNeurGe) opened new doors for studying Parkinson's disease. Our
+            two studies build directly on that foundation by answering two complementary questions:
+            what a signed anatomical coordinate preserves, and what a multimodal progression claim
+            must survive before moving forward.
+          </p>
+          <div class="paper-grid">
+            <article class="paper-card paper-card--validity">
+              <p class="eyebrow">Paper 1 · Longitudinal Validation Benchmark</p>
+              <h3>Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction</h3>
+              <dl class="paper-facts">
+                <div>
+                  <dt>Core question</dt>
+                  <dd>When dated scans, cognitive tests and fluid assays lower internal error on 12-month motor change, do those gains survive post-2020 schedule shifts, uncertainty triage and external PDBP transfer?</dd>
+                </div>
+                <div>
+                  <dt>Key discovery</dt>
+                  <dd>Across 5,404 rolling cutoffs from 1,058 PPMI participants, dated DaT-SPECT and MoCA records add a reproducible internal signal (&Delta;R&sup2; = 0.015 pooled; 0.022 to 0.037 at one cutoff per person), yet trim error by under 0.20 points/year, lose statistical precision after 2020, and reach 90.6% trajectory coverage without reliable error ranking (ABSTAIN).</dd>
+                </div>
+                <div>
+                  <dt>External &amp; simulation check</dt>
+                  <dd>Across 8,000 simulated cohorts, sequential gates block 100% of participant-ID leakage and 92.6% of shifted models. In PDBP (233 clinical; 139 DaTSCAN), recalibration fixes slope without beating the cohort mean, and zero archived DaTSCAN rows belong to confirmed idiopathic PD.</dd>
+                </div>
+              </dl>
+              <a class="text-link" href="pd-validity-gates/">Explore Paper 1 interactive benchmark &rarr;</a>
+              <div class="preprint-links">
+                <a class="preprint-badge" href="https://doi.org/10.64898/2026.09.23.26363849">medRxiv Preprint (DOI)</a>
+                <a class="preprint-badge" href="https://github.com/CVC-Lab/pd-validity-gates">GitHub Code &amp; Protocol</a>
+              </div>
+            </article>
+            <article class="paper-card paper-card--laterality">
+              <p class="eyebrow">Paper 2 · Contralateral Biological Coordinate</p>
+              <h3>Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality in Parkinson's Disease</h3>
+              <dl class="paper-facts">
+                <div>
+                  <dt>Core question</dt>
+                  <dd>What biological and longitudinal signal disappears when imaging pipelines average left and right putamen binding or drop the sign?</dd>
+                </div>
+                <div>
+                  <dt>Key discovery</dt>
+                  <dd>Under one fixed contralateral rule, signed putamen DaT-SPECT asymmetry tracks opposite-side 11-pair motor burden in 1,367 PPMI (r = 0.676) and 56 OFF-state S4 participants (r = 0.551). Dropping the sign cuts correlation to 0.206 and 0.058.</dd>
+                </div>
+                <div>
+                  <dt>Longitudinal &amp; conflict check</dt>
+                  <dd>Over 12 months in 1,204 PPMI participants, signed asymmetry adds modest held-out lift (&Delta;R&sup2; = 0.0176; 0.0135 to 0.0163 via Papke-Wooldridge fractional logit; 0.0063 in state-matched visits). Baseline scan-exam disagreement (13.5%) halves 12-month side stability (odds ratio 0.491) with zero biofluid differences after false-discovery control (q &ge; 0.322).</dd>
+                </div>
+              </dl>
+              <a class="text-link" href="pd-signed-laterality/">Explore Paper 2 interactive laterality lab &rarr;</a>
+              <div class="preprint-links">
+                <a class="preprint-badge" href="https://doi.org/10.64898/2026.09.23.753983">bioRxiv Preprint (DOI)</a>
+                <a class="preprint-badge" href="https://github.com/CVC-Lab/pd-signed-laterality">GitHub Code &amp; Protocol</a>
+              </div>
+            </article>
+          </div>
+          <div class="convergence">
+            <h3>Why these two studies belong together</h3>
+            <p>
+              Paper 2 demonstrates what a faithful, direction-aware biological coordinate reveals
+              when left-right anatomy is preserved rather than compressed. Paper 1 supplies the
+              validation discipline needed to test whether any patient-state representation survives
+              new clinical sites, changing visit schedules, uncertainty triage and outside cohorts.
+            </p>
           </div>
         </div>
       </section>
 
-      <section class="section section--soft" aria-labelledby="program-map-title">
+      <section class="section section--theater" aria-labelledby="theater-title">
         <div class="shell">
-          <p class="eyebrow">Research map</p>
-          <h2 id="program-map-title">Two scientific rails joined by an evidence-quality spine</h2>
+          <p class="eyebrow">Multi-Scale Biology · Five Connected Views</p>
+          <h2 id="theater-title">From a bedside limb exam to basal-ganglia circuits and validation gates</h2>
           <p class="section-intro">
-            Earlier multimodal stratification and posterior-aware phenotyping establish broad
-            patient-state representations. The current studies separate two questions that should
-            not be collapsed: whether a claim is valid over time, and whether one biological
-            coordinate preserves interpretable anatomy.
+            A single Parkinson's clinic visit unites measurements across five physical and
+            statistical scales: matched limb movements at the bedside, dopamine nerve terminals in
+            the striatum, cortico-basal-ganglia loops, systemic fluid and medication records, and
+            the sequential gates that bound what our forecasts can claim.
           </p>
+          <div class="vis-shell" data-multiscale-theater data-asset-prefix="assets/images"></div>
+        </div>
+      </section>
+
+      <section class="section section--soft" aria-labelledby="logic-title">
+        <div class="shell">
+          <p class="eyebrow">Scientific Architecture</p>
+          <h2 id="logic-title">Four questions that guide every analysis in our program</h2>
+          <p class="section-intro">
+            Combining multi-center cohorts advances clinical science when we separate what was
+            directly recorded at each visit, what replicated on unseen patients and hospitals, and
+            what awaits future interventional trials.
+          </p>
+          <div class="route" role="list" aria-label="Research sequence">
+            <div class="route-step" role="listitem">
+              <strong>1. When was each test recorded?</strong>
+              <span>Clinical exams, DaT-SPECT scans, MoCA scores, fluid assays and LEDD logs stay strictly dated before each cutoff.</span>
+            </div>
+            <div class="route-step" role="listitem">
+              <strong>2. Which hemisphere is more depleted?</strong>
+              <span>We keep the algebraic sign of striatal binding so opposite hemispheres and scan-exam conflicts remain visible.</span>
+            </div>
+            <div class="route-step" role="listitem">
+              <strong>3. Does the signal hold up on new patients?</strong>
+              <span>Every model faces participant-disjoint splits, 50-52 held-out sites, strict post-2020 calendar tests and external cohorts.</span>
+            </div>
+            <div class="route-step" role="listitem">
+              <strong>4. Where does evidence stop?</strong>
+              <span>Each validation gate issues an explicit pass, abstain or ineligible verdict rather than averaging over failures.</span>
+            </div>
+          </div>
+          <div class="vis-shell" data-program-architecture></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="scale-title">
+        <div class="shell">
+          <p class="eyebrow">Cohort Scale &amp; Empirical Scope</p>
+          <h2 id="scale-title">Multi-cohort evidence with transparent boundaries</h2>
+          <div class="metric-grid">
+            <div class="metric">
+              <strong data-count-target="5404">5,404</strong>
+              <span>strictly backward-looking prediction cutoffs from 1,058 PPMI participants in Paper 1</span>
+            </div>
+            <div class="metric">
+              <strong data-count-target="8000">8,000</strong>
+              <span>ADEMP-designed simulated cohorts verifying null control, leakage blocking and shift detection</span>
+            </div>
+            <div class="metric">
+              <strong data-count-target="1367" data-count-suffix=" + 56">1,367 + 56</strong>
+              <span>PPMI and independent OFF-state S4 participants replicating signed contralateral alignment</span>
+            </div>
+          </div>
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
-                <strong>Program ladder: phenotype, mechanism coordinate, and validity</strong>
+                <strong>Program architecture: patient states, biological coordinates and validity gates</strong>
                 <button
                   class="figure-action"
                   type="button"
                   data-figure-open="assets/images/pd_research_ladder.png"
-                  data-figure-title="Parkinson disease research program ladder"
+                  data-figure-title="Parkinson's disease research program architecture"
                 >
                   Inspect full figure
                 </button>
@@ -143,109 +262,128 @@
               <div class="figure-viewport">
                 <img
                   src="assets/images/pd_research_ladder.webp"
-                  srcset="assets/images/pd_research_ladder_1200.webp 1200w, assets/images/pd_research_ladder.webp 3082w"
+                  srcset="assets/images/pd_research_ladder_1200.webp 1200w, assets/images/pd_research_ladder.webp 3329w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
-                  alt="Research ladder connecting clinical-state models and biological coordinates through claim-specific validity gates"
-                  width="3082"
-                  height="1603"
+                  alt="Research program architecture connecting patient-state representations and signed biological coordinates through sequential validity gates"
+                  width="3329"
+                  height="1628"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
             </div>
             <figcaption>
-              The clinical-state rail asks how patient heterogeneity should be represented over
-              time. The biological-coordinate rail asks where and in which direction a
-              disease-linked signal is expressed. Their future convergence requires
-              mechanism-weighted uncertainty, not feature accumulation alone.
+              Our clinical-state track evaluates longitudinal heterogeneity over time, while our
+              biological-coordinate track preserves anatomical hemisphere direction. Advancing toward
+              prospective clinical tools will require multi-ancestry cohorts with standardized
+              medication states and synchronized follow-up.
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="papers-title">
+      <section class="section section--soft" id="glossary" aria-labelledby="glossary-title">
         <div class="shell">
-          <p class="eyebrow">Current studies</p>
-          <h2 id="papers-title">Different endpoints, different claims, one scientific discipline</h2>
-          <div class="paper-grid">
-            <article class="paper-card paper-card--validity">
-              <p class="eyebrow">Paper 1 | Evidence-quality spine</p>
-              <h3>Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction</h3>
-              <dl class="paper-facts">
-                <div>
-                  <dt>Question</dt>
-                  <dd>When may an internal multimodal prediction result be promoted?</dd>
-                </div>
-                <div>
-                  <dt>Finding</dt>
-                  <dd>A small internal increment survives participant separation but not calendar and transport gates.</dd>
-                </div>
-                <div>
-                  <dt>Boundary</dt>
-                  <dd>Selective uncertainty returns ABSTAIN; clinical utility is not established.</dd>
-                </div>
-              </dl>
-              <a class="text-link" href="pd-validity-gates/">Read the validity study &rarr;</a>
-              <p><a href="https://doi.org/10.64898/2026.09.23.26363849">medRxiv preprint · 25 September 2026</a></p>
+          <p class="eyebrow">Plain-English Scientific Glossary</p>
+          <h2 id="glossary-title">Every clinical and statistical term explained clearly</h2>
+          <p class="section-intro">
+            Whether you come from clinical neurology, neuroimaging or machine learning, these eight
+            plain-language definitions explain every recurring quantity on this site and in both papers.
+          </p>
+          <div class="glossary-grid">
+            <article class="glossary-card">
+              <h3>DaT-SPECT &amp; Specific Binding Ratio (SBR)</h3>
+              <p>A nuclear-medicine scan measuring dopamine-transporter density in the putamen and caudate relative to an occipital reference region. Lower SBR means greater dopaminergic nerve-terminal loss.</p>
             </article>
-            <article class="paper-card paper-card--laterality">
-              <p class="eyebrow">Paper 2 | Biological bridge</p>
-              <h3>Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality</h3>
-              <dl class="paper-facts">
-                <div>
-                  <dt>Question</dt>
-                  <dd>What is lost when left-right dopaminergic direction is reduced to magnitude?</dd>
-                </div>
-                <div>
-                  <dt>Finding</dt>
-                  <dd>Signed anatomy replicates in PPMI and S4 and adds modest future side-balance information.</dd>
-                </div>
-                <div>
-                  <dt>Boundary</dt>
-                  <dd>The coordinate is biological evidence, not a calibrated mechanism probability.</dd>
-                </div>
-              </dl>
-              <a class="text-link" href="pd-signed-laterality/">Explore the laterality study &rarr;</a>
-              <p><a href="https://doi.org/10.64898/2026.09.23.753983">bioRxiv preprint · 29 September 2026</a></p>
+            <article class="glossary-card">
+              <h3>MDS-UPDRS Part III &amp; 11-Pair Laterality (L)</h3>
+              <p>The standard clinician-rated Parkinson's motor exam. Comparing right-limb and left-limb sums across its 11 paired rigidity, bradykinesia and tremor items defines signed laterality L = (Right - Left) / (Right + Left) from -1 to +1.</p>
             </article>
-          </div>
-          <div class="convergence">
-            <h3>What joins the papers?</h3>
-            <p>
-              Paper 1 decides whether a longitudinal claim is stable enough to advance. Paper 2
-              shows what a source-aware state can reveal when anatomical sign is preserved. A
-              future mechanism-aware model needs both: patient-state specificity and evidence that
-              remains trustworthy outside the analysis that created it.
-            </p>
+            <article class="glossary-card">
+              <h3>Signed Putamen Asymmetry (A)</h3>
+              <p>Defined as (Right SBR - Left SBR) / (Right SBR + Left SBR). Positive A marks lower dopamine binding in the left putamen; negative A marks lower binding in the right putamen, aligning with opposite-side limb symptoms.</p>
+            </article>
+            <article class="glossary-card">
+              <h3>Rolling Cutoffs (Dynamic Landmarking)</h3>
+              <p>At each eligible clinic visit, we freeze the timeline: only past exams, scans and assays enter the model, while the motor exam 9 to 15 months later stays locked away as the test target.</p>
+            </article>
+            <article class="glossary-card">
+              <h3>Explained Variance (&Delta;R&sup2;) &amp; MAE</h3>
+              <p>R&sup2; measures what fraction of variance a model explains on unseen patients; &Delta;R&sup2; is the lift over a clinical baseline. MAE is average prediction error in motor points/year (clinical significance is ~4.6-5.0 points).</p>
+            </article>
+            <article class="glossary-card">
+              <h3>Cluster Split-Conformal Coverage vs. AURC</h3>
+              <p>Conformal intervals guarantee that 90% of unseen patients have every visit covered, even when bands must span roughly 48 points per year. AURC tests the separate question of whether narrower bands truly isolate lower-error forecasts.</p>
+            </article>
+            <article class="glossary-card">
+              <h3>Papke-Wooldridge Fractional Logit</h3>
+              <p>Because purely unilateral patients sit directly at L = &plusmn;1, stretching values onto a clipped log-odds scale distorts squared error. Fractional logit models the bounded [0, 1] mean directly without boundary distortion.</p>
+            </article>
+            <article class="glossary-card">
+              <h3>Scan-Exam Discrepancy (d) &amp; Adjusted q-value</h3>
+              <p>Continuous standardized distance between a patient's scan asymmetry and baseline motor laterality. Benjamini-Hochberg q-values adjust across all 11 baseline biomarker comparisons to guard against false discoveries.</p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section section--soft" aria-labelledby="scale-title">
+      <section class="section" id="citations" aria-labelledby="citations-title">
         <div class="shell">
-          <p class="eyebrow">Evidence at scale</p>
-          <h2 id="scale-title">Large analyses, deliberately bounded conclusions</h2>
-          <div class="metric-grid">
-            <div class="metric">
-              <strong>5,404</strong>
-              <span>future-only prediction cutoffs from 1,058 PPMI participants in Paper 1</span>
+          <p class="eyebrow">Open Science · Citations &amp; Foundational Literature</p>
+          <h2 id="citations-title">How our work builds on the field, and how to cite both papers</h2>
+          <p class="section-intro">
+            Science moves forward when researchers honor prior discoveries honestly and test where
+            next steps hold up. Below are the foundational studies our two papers build upon,
+            followed by ready-to-copy BibTeX entries for both manuscripts.
+          </p>
+          <ul class="lineage-list">
+            <li>
+              <strong>Biological Staging &amp; Core Consortia</strong>
+              Marek et al. (2018) established 45% mean striatal and 68% contralateral putamen loss in early PPMI; Siderowf et al. (2023) validated CSF &alpha;-synuclein seed amplification (87.7% sensitivity and 96.3% specificity); Simuni et al. (2024) and H&ouml;glinger et al. (2024) proposed NSD-ISS and SynNeurGe biological staging; Chahine et al. (2018) and Rosenthal et al. (2016) built the S4 and NINDS PDBP cohorts.
+            </li>
+            <li>
+              <strong>Contralateral Neurobiology &amp; Hemispheric Subtypes</strong>
+              Scherfler et al. (2012) showed left-predominant posterior putamen loss alongside an ipsilateral-decline subgroup; Isaias et al. (2012) and Honhar et al. (2024) linked striatal PET/SPECT asymmetry to limb and arm-swing asymmetry; Fiorenzato et al. (2021), Cotogni et al. (2021), L&oslash;vdal et al. (2024), Dzialas et al. (2025), Ozawa et al. (2026) and Schnalke et al. (2026) shaped longitudinal laterality and treatment biology.
+            </li>
+            <li>
+              <strong>Longitudinal Progression Modeling &amp; Biofluids</strong>
+              Latourelle et al. (2017), H&auml;hnel et al. (2024), Su et al. (2024), Lian et al. (2024), Hani et al. (2026), Waldthaler et al. (2026), Ho et al. (2026) and Minster &amp; Jafri (2026) advanced multi-cohort subtyping, graph forecasting, MEG, wearables and proteomics, alongside serum NfL (Mollenhauer et al., 2020), plasma GFAP (Che et al., 2024) and GCase (Alcalay et al., 2015).
+            </li>
+            <li>
+              <strong>Statistical Rigor, Conformal Intervals &amp; Bounded Links</strong>
+              Dynamic landmarking (van Houwelingen, 2007), leakage taxonomy (Kapoor &amp; Narayanan, 2023), medical uncertainty deferral (Kompa et al., 2021), hierarchical and non-exchangeable conformal theory (Angelopoulos &amp; Bates, 2023; Lee et al., 2026; Barber et al., 2023), ADEMP simulations (Morris et al., 2019), PROBAST+AI (Moons et al., 2025) and fractional logit (Papke &amp; Wooldridge, 1996).
+            </li>
+          </ul>
+
+          <div class="citation-grid">
+            <div class="citation-box">
+              <div class="citation-box-head">
+                <h3>Cite Paper 1 (Validity Gates)</h3>
+                <button type="button" class="citation-copy-btn" data-copy-bibtex="bib-paper1">Copy BibTeX</button>
+              </div>
+              <pre class="citation-pre" id="bib-paper1">@article{tirhekar2026validity,
+  author  = {Tirhekar, Harsh Milind and Yadav, Priyanshi and Bajaj, Chandrajit},
+  title   = {Validity Gates Expose Limits of Longitudinal Multimodal Parkinson Disease Prediction},
+  journal = {medRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.09.23.26363849},
+  url     = {https://github.com/CVC-Lab/pd-validity-gates}
+}</pre>
             </div>
-            <div class="metric">
-              <strong>8,000</strong>
-              <span>semisynthetic experiments stress-testing the complete validity protocol</span>
+            <div class="citation-box">
+              <div class="citation-box-head">
+                <h3>Cite Paper 2 (Signed Laterality)</h3>
+                <button type="button" class="citation-copy-btn" data-copy-bibtex="bib-paper2">Copy BibTeX</button>
+              </div>
+              <pre class="citation-pre" id="bib-paper2">@article{tirhekar2026laterality,
+  author  = {Tirhekar, Harsh Milind and Yadav, Priyanshi and Bajaj, Chandrajit},
+  title   = {Signed Dopaminergic Asymmetry Tracks Contralateral Motor Laterality in Parkinson's Disease},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.09.23.753983},
+  url     = {https://github.com/CVC-Lab/pd-signed-laterality}
+}</pre>
             </div>
-            <div class="metric">
-              <strong>1,367 + 56</strong>
-              <span>PPMI and independent S4 participants in the signed biological replication</span>
-            </div>
-          </div>
-          <div class="callout">
-            <p>
-              These studies do not claim clinical deployment, treatment selection, calibrated
-              mechanism probability, or global progression prediction. Their contribution is to
-              expose biological direction, uncertainty, and the conditions under which a claim
-              should stop.
-            </p>
           </div>
         </div>
       </section>
@@ -253,10 +391,13 @@
 
     <footer class="site-footer">
       <div class="shell">
-        <p><strong>Research companion updated 30 August 2026.</strong></p>
+        <p><strong>Computational Visualization Center (CVC Lab) · Oden Institute · The University of Texas at Austin · Updated 25 December 2026.</strong></p>
         <p>
-          Aggregate results and privacy-controlled, outcome-blind illustrative histories are shown.
-          This site is not medical advice and is not intended for clinical decision making.
+          We share aggregate findings, open validation protocols and outcome-blind illustrative
+          patient records. Reference 3D brain meshes derive from the NIH 3D Human Reference Atlas
+          (3DPX-020960 v1 · Allen Human Reference Atlas 3D 2020, CC BY 4.0) and represent reference
+          anatomy rather than participant scans. This site shares scientific research and provides
+          no medical advice or clinical decision support.
         </p>
       </div>
     </footer>
