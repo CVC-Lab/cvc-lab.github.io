@@ -373,7 +373,7 @@
         gates: [
           { short: 'Chronology', status: 'PASS', cls: 'pass', q: 'Are individual visit timelines ordered properly in both eras?', metric: 'Every predictor precedes its 12-month endpoint in both waves', rule: 'Pre-cutoff timestamps', verdict: 'Pass.' },
           { short: 'Participant', status: 'PASS', cls: 'pass', q: 'Are participants isolated cleanly into separate folds?', metric: 'Zero shared IDs; naive internal rule promotes 71.1% based on wave 1', rule: 'Participant-disjoint folds', verdict: 'Internal cross-validation alone misses calendar-era drift.' },
-          { short: 'Site', status: 'PASS', cls: 'pass', q: 'Does internal performance look strong before the regime changes?', metric: 'Pre-cutoff internalfolds show convincing error reduction', rule: 'Internal site check', verdict: 'Internal folds reflect the older protocol regime.' },
+          { short: 'Site', status: 'PASS', cls: 'pass', q: 'Does internal performance look strong before the regime changes?', metric: 'Pre-cutoff internal folds show convincing error reduction', rule: 'Internal site check', verdict: 'Internal folds reflect the older protocol regime.' },
           { short: 'Effect Size', status: 'PASS', cls: 'pass', q: 'Does the early-era effect clear internal thresholds?', metric: 'Strong pre-shift slope makes internal intervals look persuasive', rule: 'Internal magnitude check', verdict: 'Clears internal bar prior to temporal holdout.' },
           { short: 'Calendar', status: '95% CUT', cls: 'stop', q: 'Does the frozen model hold up on the post-shift enrollment wave?', metric: 'Blocks 94.75% of shifted runs; 5.25% slip through finite-sample noise', rule: 'Must preserve direction after cutoff date', verdict: 'Catches nearly nineteen out of twenty temporal reversals.' },
           { short: 'Uncertainty', status: '5.25%', cls: 'stop', q: 'How far does false promotion drop under regime shift?', metric: 'Cut from 71.1% (internal-only) down to 5.25% (complete gate)', rule: 'Temporal stability requirement', verdict: 'Dramatically reduces false confidence when cohort protocols evolve.' },
@@ -502,7 +502,7 @@
         svg.append(gEl)
       })
 
-      svg.append(svgEl('text', { x: 18, y: 168, class: 'svg-hint-text' }, 'Click any numbered checkpoint above to inspect the exact question, empirical measurement and decision rule.'))
+      svg.append(svgEl('text', { x: 18, y: 168, class: 'svg-hint-text' }, 'Seven sequential checkpoints from visit chronology through external NINDS PDBP transfer.'))
 
       if (sc.naiveRate !== null) {
         const barW = 520

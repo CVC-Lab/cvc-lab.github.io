@@ -134,8 +134,8 @@
   const HORIZONS = [
     { months: 0, label: 'Baseline (0m)', slope: null, dr2: null, retain: 1.0, note: 'At the baseline visit, signed putamen asymmetry tracks opposite-side limb burden across PPMI (r = 0.676) and OFF-state S4 (r = 0.551).' },
     { months: 12, label: '+12 Months', slope: '+0.0507', dr2: '+0.0176', retain: 0.80, note: 'One year later across 1,204 PPMI participants, each +0.10 baseline putamen asymmetry predicts +0.0507 motor laterality (ΔR² = +0.0176; fractional logit +0.0135).' },
-    { months: 24, label: '+24 Months', slope: '+0.0370', dr2: '+0.0108', retain: 0.62, note: 'At two years (n = 832), baseline striatal direction still informs limb balance (+0.0370 per 0.10 A; ΔR² = +0.0108) as the less-affected hemisphere begins losing reserve.' },
-    { months: 36, label: '+36 Months', slope: '+0.0242', dr2: '+0.0080', retain: 0.46, note: 'By three years (n = 678), the baseline directional slope eases to +0.0242 per 0.10 A (ΔR² = +0.0080) as motor symptoms gradually become more bilateral.' }
+    { months: 24, label: '+24 Months', slope: '+0.0370', dr2: '+0.0080', retain: 0.62, note: 'At two years (n = 901), baseline striatal direction still tracks limb balance (+0.0370 per 0.10 A; held-out ΔR² = +0.0080) as the less-affected hemisphere begins losing reserve.' },
+    { months: 36, label: '+36 Months', slope: '+0.0242', dr2: '+0.0044', retain: 0.46, note: 'By three years (n = 682), the baseline directional slope eases to +0.0242 per 0.10 A (held-out ΔR² = +0.0044) as motor symptoms gradually become more bilateral.' }
   ]
 
   /* ---- Real Outcome-Blind Patient & Study Presets ---- */
@@ -154,7 +154,7 @@
       motorR: 11,
       total: 31,
       missingDat: false,
-      summary: 'Lower LEFT putamen binding (0.62 vs 1.07, A = +0.266) pairs naturally with heavier RIGHT-limb symptoms (11 vs 9, L₀ = +0.100). One year later, this person balanced out to L₁₂ = 0.000.'
+      summary: 'Lower left putamen binding (0.62 vs 1.07, A = +0.266) pairs naturally with heavier right-limb symptoms (11 vs 9, baseline laterality +0.100). One year later, both body sides balanced out (0.000).'
     },
     B: {
       id: 'B',
@@ -170,7 +170,7 @@
       motorR: 2,
       total: 12,
       missingDat: false,
-      summary: 'The mirror twin of Case A: lower RIGHT putamen binding (0.56 vs 1.26, A = -0.385) pairs with heavier LEFT-limb signs (6 vs 2, L₀ = -0.500). At 12 months, signed imaging predicted -0.472 against an actual -0.500.'
+      summary: 'The mirror twin of Case A: lower right putamen binding (0.56 vs 1.26, A = -0.385) pairs with heavier left-limb signs (6 vs 2, baseline laterality -0.500). At 12 months, signed imaging predicted -0.472 beside the actual -0.500 exam.'
     },
     C: {
       id: 'C',
@@ -186,7 +186,7 @@
       motorR: 11,
       total: 17,
       missingDat: false,
-      summary: 'Left and right putamen binding are nearly identical (0.58 vs 0.57, A = -0.009), even though the bedside exam leans strongly right (11 vs 1, L₀ = +0.833). By 12 months, both body sides had evened out (0.000).'
+      summary: 'Left and right putamen binding are nearly identical (0.58 vs 0.57, A = -0.009), even though the bedside exam leans strongly right (11 vs 1, baseline laterality +0.833). By 12 months, both body sides had evened out (0.000).'
     },
     D: {
       id: 'D',
@@ -202,7 +202,7 @@
       motorR: 9,
       total: 27,
       missingDat: false,
-      summary: 'Marked LEFT putamen loss (0.15 vs 0.76, A = +0.670) points toward the right limbs, yet the baseline exam leans slightly left (12 vs 9, L₀ = -0.143). Across PPMI, such conflict halves 12-month side stability (OR = 0.491); by +12m this patient shifted to +0.143.'
+      summary: 'Marked left putamen loss (0.15 vs 0.76, A = +0.670) points toward the right limbs, yet the baseline exam leans slightly left (12 vs 9, baseline laterality -0.143). Across PPMI, such conflict halves 12-month side stability (odds ratio 0.491); by +12 months this patient shifted to +0.143.'
     },
     P1A: {
       id: 'P1A',
@@ -758,7 +758,7 @@
 
     const attrib = h('p', {
       className: 'brain3d-attrib',
-      textContent: '3D meshes adapted from the NIH 3D Human Reference Atlas (3DPX-020960 v1 · Allen Human Reference Atlas 3D 2020, CC BY 4.0). Drag to rotate, slice through depth, or click directly on any 3D nucleus or pinned label.'
+      textContent: 'Reference 3D neuroanatomy adapted from the NIH 3D Human Reference Atlas (3DPX-020960 v1 · Allen Human Reference Atlas 3D 2020, CC BY 4.0); illustrates atlas nuclei rather than individual participant scans.'
     })
 
     const rightCol = h(
@@ -768,7 +768,7 @@
       readoutHeadline,
       readoutSummary,
       kpiGrid,
-      h('p', { className: 'brain3d-subhead', textContent: 'Click any 3D nucleus or button below to read its biology' }),
+      h('p', { className: 'brain3d-subhead', textContent: 'Regional neuroanatomy and how each structure is measured' }),
       structTabs,
       structCard,
       attrib
@@ -972,7 +972,7 @@
         readoutSummary.textContent = p ? p.summary : 'No pre-cutoff DaT-SPECT scan is on record.'
         kpiGrid.replaceChildren(
           makeKpi('Putamen SBR', 'Unmeasured', 'amber'),
-          makeKpi('Bedside Side (L₀)', '+0.875 (Right)', 'teal'),
+          makeKpi('Baseline Limb Side', '+0.875 (Right)', 'teal'),
           makeKpi('Fluids & Meds', 'NfL + GCase · 1,300 mg', 'neutral')
         )
         return
@@ -1004,7 +1004,7 @@
         kpiGrid.replaceChildren(
           makeKpi('Baseline Putamen A', (A >= 0 ? '+' : '') + A.toFixed(3), 'teal'),
           makeKpi(hz.label + ' Slope', hz.slope + ' per 0.10 A', 'teal'),
-          makeKpi(p && state.horizonIdx === 1 ? 'Actual +12m L₁₂' : 'Held-Out Lift ΔR²', p && state.horizonIdx === 1 ? ((curL >= 0 ? '+' : '') + curL.toFixed(3)) : hz.dr2, 'neutral')
+          makeKpi(p && state.horizonIdx === 1 ? 'Actual +12m Exam' : 'Held-Out Lift ΔR²', p && state.horizonIdx === 1 ? ((curL >= 0 ? '+' : '') + curL.toFixed(3)) : hz.dr2, 'neutral')
         )
         return
       }
@@ -1016,7 +1016,7 @@
         readoutSummary.textContent = p.summary
         kpiGrid.replaceChildren(
           makeKpi('Signed Putamen A', (A >= 0 ? '+' : '') + A.toFixed(3), p.tone),
-          makeKpi('Bedside Side (L₀)', (p.lVal >= 0 ? '+' : '') + p.lVal.toFixed(3), p.tone),
+          makeKpi('Baseline Limb Side', (p.lVal >= 0 ? '+' : '') + p.lVal.toFixed(3), p.tone),
           makeKpi('Putamen SBR (L / R)', p.leftSbr.toFixed(2) + ' / ' + p.rightSbr.toFixed(2), 'neutral')
         )
       } else {
@@ -1365,26 +1365,26 @@
           {
             key: 'putamen_L',
             pt: meshes.putamen_L.centroid,
-            title: 'L Putamen',
+            title: 'Left Putamen',
             sub: state.missingDat
               ? 'No scan on record'
               : !signed
                 ? '|A| ' + Math.abs(A).toFixed(2) + ' (no side)'
                 : p && state.horizonIdx === 0 && p.leftSbr !== null
                   ? 'SBR ' + p.leftSbr.toFixed(2) + (A > 0.03 ? ' · lower' : '')
-                  : (A > 0.03 ? 'Lower binding' : 'Controls R limbs')
+                  : (A > 0.03 ? 'Lower binding' : 'Drives right limbs')
           },
           {
             key: 'putamen_R',
             pt: meshes.putamen_R.centroid,
-            title: 'R Putamen',
+            title: 'Right Putamen',
             sub: state.missingDat
               ? 'No scan on record'
               : !signed
                 ? '|A| ' + Math.abs(A).toFixed(2) + ' (no side)'
                 : p && state.horizonIdx === 0 && p.rightSbr !== null
                   ? 'SBR ' + p.rightSbr.toFixed(2) + (A < -0.03 ? ' · lower' : '')
-                  : (A < -0.03 ? 'Lower binding' : 'Controls L limbs')
+                  : (A < -0.03 ? 'Lower binding' : 'Drives left limbs')
           }
         ]
 

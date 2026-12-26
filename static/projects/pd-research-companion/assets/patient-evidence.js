@@ -98,6 +98,19 @@
     )
   }
 
+  function humanSourceName(name) {
+    if (name === 'CSF alpha-synuclein / NfL') return 'Fluid assays (CSF α-syn / blood NfL)'
+    return name
+  }
+
+  function humanForecastName(name) {
+    if (name === '+ Observation process') return '+ Visit timing flags'
+    if (name === 'Full source-time history') return 'Full dated history'
+    if (name === 'Hard evidence state') return 'Single worst-domain label'
+    if (name === 'Continuous evidence state') return 'Continuous domain profiles'
+    return name
+  }
+
   function sourceTable(record) {
     return h(
       'table',
@@ -110,7 +123,7 @@
           h(
             'tr',
             null,
-            h('th', { scope: 'row', textContent: s.name }),
+            h('th', { scope: 'row', textContent: humanSourceName(s.name) }),
             h(
               'td',
               null,
@@ -224,7 +237,7 @@
       h(
         'tr',
         { className: i === 3 ? 'evidence-highlight' : undefined },
-        h('th', { scope: 'row', textContent: m.name + (m.separate ? '*' : '') }),
+        h('th', { scope: 'row', textContent: humanForecastName(m.name) + (m.separate ? '*' : '') }),
         h('td', null, makeTrackSvg(pct(m.value), refFrac, i === 3)),
         h('td', { textContent: signed(m.value, digits) })
       )
@@ -292,7 +305,7 @@
         'div',
         { className: 'evidence-signs' },
         h('div', null, 'Signed putamen A', h('strong', { textContent: signed(record.imaging, 3) })),
-        h('div', null, 'Signed limb laterality L₀', h('strong', { textContent: signed(record.baseline, 3) }))
+        h('div', null, 'Baseline limb laterality', h('strong', { textContent: signed(record.baseline, 3) }))
       ),
       h('img', {
         className: 'evidence-anatomy',
@@ -412,7 +425,7 @@
       stage === 2
         ? futureNotes[record.id]
         : stage === 1
-          ? 'Every forecast shown here was generated out-of-fold before revealing this participant\'s follow-up visit. Compare the dashed signed-imaging projection on the chart against the clinical-only and unsigned models in the table.'
+          ? 'Every forecast shown here was generated out-of-fold before revealing this participant\'s follow-up visit. The dashed projection shows the signed-imaging forecast alongside the clinical-only and non-directional models in the table.'
           : 'Preserving both the imaging sign and the physical-exam sign lets clinicians and researchers distinguish mirror-image phenotypes (Cases A and B), symmetric scans (Case C) and genuine scan-exam disagreement (Case D) at a glance.'
 
     return h(

@@ -94,14 +94,15 @@
 
       <section class="section" id="p1-brain-3d" aria-labelledby="p1-brain-3d-title">
         <div class="shell">
-          <p class="eyebrow">Interactive 3D Reference Anatomy · Observed Versus Unmeasured Imaging</p>
-          <h2 id="p1-brain-3d-title">Compare localized striatal imaging (P1-A) against an unmeasured scan (P1-B) in 3D</h2>
+          <p class="eyebrow">3D Reference Neuroanatomy · Measured Versus Unacquired Brain Scans</p>
+          <h2 id="p1-brain-3d-title">Localized striatal imaging (P1-A) versus an unacquired scan (P1-B) in 3D</h2>
           <p class="section-intro">
-            Switch between <strong>P1-A</strong> (same-month DaT-SPECT localizing lower right
-            putamen binding alongside left-limb symptoms) and <strong>P1-B</strong> (nearly
-            identical total motor score with NfL and GCase blood markers, yet zero pre-cutoff
-            DaT-SPECT scan). Drag to orbit, slice through depth, or click directly on any 3D brain
-            nucleus or pinned label to explore its role in basal-ganglia biology.
+            Two patients can arrive with almost identical motor exam totals (10 and 11) while
+            resting on very different biological evidence. Case <strong>P1-A</strong> has a
+            same-month DaT-SPECT scan localizing lower right-putamen binding opposite left-limb
+            symptoms, whereas Case <strong>P1-B</strong> brings blood NfL, GCase and cognitive
+            scores without any pre-cutoff brain scan, keeping striatal hemisphere unlocalized rather
+            than assumed normal.
           </p>
           <div data-brain-webgl data-brain-mode="paper1"></div>
         </div>
@@ -136,11 +137,11 @@
                 <div class="figure-viewport">
                   <img
                     src="../assets/images/paper1_patient_anatomy.webp"
-                    srcset="../assets/images/paper1_patient_anatomy_800.webp 800w, ../assets/images/paper1_patient_anatomy.webp 1170w"
+                    srcset="../assets/images/paper1_patient_anatomy_1200.webp 1200w, ../assets/images/paper1_patient_anatomy.webp 2517w"
                     sizes="(max-width: 860px) calc(100vw - 46px), 565px"
                     alt="Patients P1-A and P1-B on a neutral human model, with body tint on the side of greater motor burden, putamen binding for P1-A, and no DaT-SPECT value for P1-B"
-                    width="1170"
-                    height="1062"
+                    width="2517"
+                    height="2069"
                     loading="lazy"
                     decoding="async"
                   />
@@ -166,11 +167,11 @@
                 <div class="figure-viewport">
                   <img
                     src="../assets/images/paper1_region_pathway_evidence.webp"
-                    srcset="../assets/images/paper1_region_pathway_evidence_1200.webp 1200w, ../assets/images/paper1_region_pathway_evidence.webp 2925w"
+                    srcset="../assets/images/paper1_region_pathway_evidence_1200.webp 1200w, ../assets/images/paper1_region_pathway_evidence.webp 2584w"
                     sizes="(max-width: 860px) calc(100vw - 46px), 565px"
                     alt="Reference brain circuits on named atlas structures above a timeline of which sources each patient has and how old they are"
-                    width="2925"
-                    height="2925"
+                    width="2584"
+                    height="2527"
                     loading="lazy"
                     decoding="async"
                   />
@@ -235,8 +236,9 @@
             <div class="gate-item gate-stop" role="listitem"><strong>PDBP transport</strong><span>Fail</span></div>
           </div>
           <p class="section-intro">
-            The explorer below walks through all seven checks, first for the real cohort and then
-            for four simulation studies. Selecting a step shows what we tested and what we found.
+            Below, we compare all seven checkpoint verdicts in the 1,058-person PPMI cohort against
+            8,000 simulated cohorts with known ground truth, showing how sequential gates pass
+            stable biological signals while catching participant leakage and post-2020 drift.
           </p>
           <div class="vis-shell" data-gate-simulator></div>
           <div class="callout">
@@ -262,22 +264,22 @@
           <figure class="figure">
             <div class="figure-shell">
               <div class="figure-toolbar">
-                <strong>Future-only longitudinal design and independent validity gates</strong>
+                <strong>Backward-looking longitudinal design and independent validity gates</strong>
                 <button
                   class="figure-action"
                   type="button"
                   data-figure-open="../assets/images/time_valid_design.png"
-                  data-figure-title="Future-only longitudinal design and independent validity gates"
+                  data-figure-title="Backward-looking longitudinal design and independent validity gates"
                 >Inspect full figure</button>
               </div>
               <div class="figure-viewport">
                 <img
                   src="../assets/images/time_valid_design.webp"
-                  srcset="../assets/images/time_valid_design_1200.webp 1200w, ../assets/images/time_valid_design.webp 2341w"
+                  srcset="../assets/images/time_valid_design_1200.webp 1200w, ../assets/images/time_valid_design.webp 2308w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
-                  alt="A future-only patient timeline followed by separate participant, site, calendar, uncertainty, and transport gates"
-                  width="2341"
-                  height="1381"
+                  alt="A backward-looking patient timeline followed by separate participant, site, calendar, uncertainty, and transport gates"
+                  width="2308"
+                  height="1314"
                   loading="lazy"
                   decoding="async"
                 />
@@ -306,11 +308,11 @@
               <div class="figure-viewport">
                 <img
                   src="../assets/images/paper1_validity_gates_visual.webp"
-                  srcset="../assets/images/paper1_validity_gates_visual_1200.webp 1200w, ../assets/images/paper1_validity_gates_visual.webp 1512w"
+                  srcset="../assets/images/paper1_validity_gates_visual_1200.webp 1200w, ../assets/images/paper1_validity_gates_visual.webp 2340w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
-                  alt="Panels showing the future-only timeline, the internal gain, participant coverage, error ranking and external transport results"
-                  width="1512"
-                  height="1093"
+                  alt="Panels showing the backward-looking timeline, the internal gain, participant coverage, error ranking and external transport results"
+                  width="2340"
+                  height="2295"
                   loading="lazy"
                   decoding="async"
                 />
@@ -331,10 +333,10 @@
           <p class="eyebrow">Algorithms and techniques</p>
           <h2 id="p1-algo-title">The methods behind the benchmark, one step at a time</h2>
           <p class="section-intro">
-            We combine rank-based evidence coordinates, participant-disjoint ridge regression,
-            learned sequence controls, split conformal prediction with boosted residual scales, and
-            an external cohort check. Each tab opens one method, and the first one lets you slide a
-            measurement through time to watch its weight fade.
+            We combine recency-weighted domain ranks, participant-disjoint ridge regression, deep
+            sequence encoders, four-way split-conformal calibration with boosted residual scales,
+            and external NINDS PDBP recalibration so each modeling choice and freshness decay curve
+            stays transparent.
           </p>
           <div class="vis-shell" data-p1-algorithms></div>
         </div>
@@ -423,11 +425,11 @@
                   loading="lazy"
                   decoding="async"
                   src="../assets/images/longitudinal_comparisons.webp"
-                  srcset="../assets/images/longitudinal_comparisons_1200.webp 1200w, ../assets/images/longitudinal_comparisons.webp 4627w"
+                  srcset="../assets/images/longitudinal_comparisons_1200.webp 1200w, ../assets/images/longitudinal_comparisons.webp 2741w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Held-out performance across participant, site, enrollment-era, and strict-calendar evaluations"
-                  width="4627"
-                  height="2753"
+                  width="2741"
+                  height="2120"
                 />
               </div>
             </div>
@@ -481,11 +483,11 @@
                   loading="lazy"
                   decoding="async"
                   src="../assets/images/uncertainty_and_gate_stress.webp"
-                  srcset="../assets/images/uncertainty_and_gate_stress_1200.webp 1200w, ../assets/images/uncertainty_and_gate_stress.webp 2341w"
+                  srcset="../assets/images/uncertainty_and_gate_stress_1200.webp 1200w, ../assets/images/uncertainty_and_gate_stress.webp 2669w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Selective-risk curves, participant-level interval coverage, and controlled gate behavior"
-                  width="2341"
-                  height="2021"
+                  width="2669"
+                  height="2291"
                 />
               </div>
             </div>
@@ -525,11 +527,11 @@
                   loading="lazy"
                   decoding="async"
                   src="../assets/images/transport_stress_tests.webp"
-                  srcset="../assets/images/transport_stress_tests_1200.webp 1200w, ../assets/images/transport_stress_tests.webp 4576w"
+                  srcset="../assets/images/transport_stress_tests_1200.webp 1200w, ../assets/images/transport_stress_tests.webp 2936w"
                   sizes="(max-width: 640px) calc(100vw - 46px), (max-width: 1220px) calc(100vw - 70px), 1150px"
                   alt="Model-capacity and external-transport stress tests from PPMI to PDBP"
-                  width="4576"
-                  height="2815"
+                  width="2936"
+                  height="2159"
                 />
               </div>
             </div>
@@ -559,7 +561,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Future-only chronology</td><td class="verdict-pass">Pass</td><td>Every predictor comes before its endpoint</td></tr>
+                <tr><td>Strict time ordering</td><td class="verdict-pass">Pass</td><td>Every predictor comes before its endpoint</td></tr>
                 <tr><td>Participant separation</td><td class="verdict-pass">Pass</td><td>Repeated-person leakage cannot explain the internal signal</td></tr>
                 <tr><td>Site separation</td><td class="verdict-pass">Pass</td><td>A similarly small gain survives when whole centers are held out</td></tr>
                 <tr><td>Effect magnitude</td><td class="verdict-caution">Small gain</td><td>Dated sources add an internal gain below our promotion size</td></tr>
@@ -573,7 +575,7 @@
             <section>
               <h3>What our study establishes</h3>
               <ul>
-                <li>A future-only rolling-origin patient representation</li>
+                <li>A strictly backward-looking rolling visit representation</li>
                 <li>Separate people for model fitting, calibration and testing</li>
                 <li>Independent check verdicts in place of one favorable score</li>
                 <li>Executable stopping decisions under null effects, leakage and shift</li>

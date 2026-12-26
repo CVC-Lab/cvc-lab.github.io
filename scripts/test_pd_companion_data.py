@@ -267,6 +267,15 @@ class CompanionTests(unittest.TestCase):
             "DECUSATTING",
             "Select. UQ",
             "t <= t0",
+            "Drag to orbit",
+            "Drag to rotate",
+            "click directly on",
+            "Click the interactive",
+            "Step through five",
+            "Selecting a step",
+            "Try changing left",
+            "Toggle Drop Sign",
+            "scrub the",
         )
         sources = {
             path: path.read_text(encoding="utf-8")
@@ -274,6 +283,8 @@ class CompanionTests(unittest.TestCase):
                 SITE / "index.html",
                 SITE / "pd-validity-gates" / "index.html",
                 SITE / "pd-signed-laterality" / "index.html",
+                SITE / "assets" / "brain-webgl-explorer.js",
+                SITE / "assets" / "companion-3d.js",
                 SITE / "assets" / "companion-visuals.js",
                 SITE / "assets" / "patient-evidence.js",
             ]

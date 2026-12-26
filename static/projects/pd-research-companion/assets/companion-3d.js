@@ -459,7 +459,7 @@
       mapText: ['Lower left putamen binding aligns across', 'the midline with heavier right-limb signs'],
       phenotype: 'Right-sided stiffness and tremor predominate on exam (right arm rigidity 2 vs 1; right resting and postural hand tremor 1 vs 0).',
       ridgeSigned: '+0.249', ridgeClin: '+0.106', cqrMed: '+0.170 [-1.000, +0.549]', observed: '0.000',
-      summary: 'Left putamen binding is lower than right (0.62 vs 1.07, A = +0.266), matching heavier right-body symptoms through the crossed motor tract (11 vs 9, L₀ = +0.100). One year later, both body sides scored equally (0.000), showing why even textbook baseline anatomy cannot guarantee an individual trajectory.'
+      summary: 'Left putamen binding is lower than right (0.62 vs 1.07, A = +0.266), matching heavier right-body symptoms through the crossed motor tract (11 vs 9, baseline laterality +0.100). One year later, both body sides scored equally (0.000), showing why even textbook baseline anatomy cannot guarantee an individual trajectory.'
     },
     B: {
       label: 'Case B · Left-Body Mirror',
@@ -475,7 +475,7 @@
       mapText: ['Lower right putamen binding aligns across', 'the midline with heavier left-limb signs'],
       phenotype: 'Left-sided slowness and stiffness predominate (left finger taps, hand movements, wrist rotation and arm rigidity each 1 vs 0 on the right).',
       ridgeSigned: '-0.472', ridgeClin: '-0.322', cqrMed: '-0.443 [-1.000, -0.089]', observed: '-0.500',
-      summary: 'The mirror twin of Case A: right putamen binding is much lower than left (0.56 vs 1.26, A = -0.385), matching heavier left-limb burden (6 vs 2, L₀ = -0.500). Keeping the imaging sign pulled the held-out 12-month forecast to -0.472, right beside the actual -0.500 follow-up exam.'
+      summary: 'The mirror twin of Case A: right putamen binding is much lower than left (0.56 vs 1.26, A = -0.385), matching heavier left-limb burden (6 vs 2, baseline laterality -0.500). Keeping the imaging sign pulled the held-out 12-month forecast to -0.472, right beside the actual -0.500 follow-up exam.'
     },
     C: {
       label: 'Case C · Balanced Scan',
@@ -507,7 +507,7 @@
       mapText: ['Severe left putamen loss points right,', 'while the baseline exam leans slightly left'],
       phenotype: 'Heavier left-limb bradykinesia (left toe taps and leg agility 3 vs 2; hand movements 2 vs 1), alongside right arm stiffness (2 vs 0).',
       ridgeSigned: '+0.333', ridgeClin: '-0.073', cqrMed: '-0.031 [-1.000, +0.333]', observed: '+0.143',
-      summary: 'Left putamen binding is deeply reduced (0.15 vs 0.76, A = +0.670), which normally drives right-limb symptoms, yet the baseline exam scores higher on the left (12 vs 9, L₀ = -0.143). Twelve months later, clinical dominance flipped to +0.143 toward the scan-indicated side.'
+      summary: 'Left putamen binding is deeply reduced (0.15 vs 0.76, A = +0.670), which normally drives right-limb symptoms, yet the baseline exam scores higher on the left (12 vs 9, baseline laterality -0.143). Twelve months later, clinical dominance flipped to +0.143 toward the scan-indicated side.'
     }
   }
 
@@ -615,7 +615,7 @@
         svg.append(pinnedCallout(oh, 'Exam heavier on left (12 vs 9)', -76, 44, 'brick'))
       }
 
-      ;[['R', pR, c.rPut, c.rCau, 'right', -34], ['L', pL, c.lPut, c.lCau, 'left', 34]].forEach(([letter, p, put, cau, side, xShift]) => {
+      ;[['Right', pR, c.rPut, c.rCau, 'right', -48], ['Left', pL, c.lPut, c.lCau, 'left', 48]].forEach(([sideName, p, put, cau, side, xShift]) => {
         const lower = c.lowerBrain === side
         const tone = lower ? 'brick' : 'teal'
         const pillX = p.x + xShift
@@ -624,13 +624,13 @@
           svgEl('line', { x1: p.x.toFixed(1), y1: p.y.toFixed(1), x2: pillX.toFixed(1), y2: (pillY + 12).toFixed(1), class: 'svg-callout-leader is-' + tone }),
           svgEl('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: '8', class: 'svg-anchor-halo' }),
           svgEl('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: '5.2', class: 'svg-lm-dot is-' + tone }),
-          svgEl('rect', { x: (pillX - 42).toFixed(1), y: (pillY - 11).toFixed(1), width: '84', height: '22', rx: '5', class: 'svg-ratio-pill is-' + tone }),
-          svgEl('text', { x: pillX.toFixed(1), y: (pillY + 4).toFixed(1), 'text-anchor': 'middle', class: 'svg-badge-text' }, letter + ' Put ' + put.toFixed(2))
+          svgEl('rect', { x: (pillX - 61).toFixed(1), y: (pillY - 11).toFixed(1), width: '122', height: '22', rx: '5', class: 'svg-ratio-pill is-' + tone }),
+          svgEl('text', { x: pillX.toFixed(1), y: (pillY + 4).toFixed(1), 'text-anchor': 'middle', class: 'svg-badge-text' }, sideName + ' putamen ' + put.toFixed(2))
         )
         if (showCaudate) {
           svg.append(
-            svgEl('rect', { x: (pillX - 40).toFixed(1), y: (pillY - 33).toFixed(1), width: '80', height: '19', rx: '4', class: 'svg-callout-pill' }),
-            svgEl('text', { x: pillX.toFixed(1), y: (pillY - 20).toFixed(1), 'text-anchor': 'middle', class: 'svg-callout-text' }, 'caud ' + cau.toFixed(2))
+            svgEl('rect', { x: (pillX - 52).toFixed(1), y: (pillY - 33).toFixed(1), width: '104', height: '19', rx: '4', class: 'svg-callout-pill' }),
+            svgEl('text', { x: pillX.toFixed(1), y: (pillY - 20).toFixed(1), 'text-anchor': 'middle', class: 'svg-callout-text' }, 'Caudate ' + cau.toFixed(2))
           )
         }
       })
@@ -640,7 +640,7 @@
         svgEl('text', { x: 232, y: 440, 'text-anchor': 'end', class: 'svg-lm-label' }, 'PATIENT LEFT')
       )
       textLines(262, 368, c.mapText, 'svg-node-title', 17).forEach(t => svg.append(t))
-      textLines(262, 410, ['Putamen SBR: right ' + c.rPut.toFixed(2) + ', left ' + c.lPut.toFixed(2) + ' (signed A = ' + c.putSigned + ')', 'Paired limb sums: right ' + c.rMot + ', left ' + c.lMot + ' (signed L₀ = ' + c.motSigned + ')'], 'svg-node-sub', 15).forEach(t => svg.append(t))
+      textLines(262, 410, ['Putamen SBR: right ' + c.rPut.toFixed(2) + ', left ' + c.lPut.toFixed(2) + ' (signed A = ' + c.putSigned + ')', 'Paired limb sums: right ' + c.rMot + ', left ' + c.lMot + ' (baseline laterality ' + c.motSigned + ')'], 'svg-node-sub', 15).forEach(t => svg.append(t))
 
       stageFrame.replaceChildren(svg)
 
@@ -732,15 +732,15 @@
 
         // Pin three live callout pills directly to the three moving dots, resolving vertical collisions cleanly!
         const cx = xOf(age)
-        const goLeft = age > 28
-        const pillW = 114
+        const goLeft = age > 26
+        const pillW = 138
         const pillX = goLeft ? cx - pillW - 14 : cx + 14
         const anchorEdgeX = goLeft ? pillX + pillW : pillX
 
         const movingItems = [
-          { val: wCoord(age), cy: yOf(wCoord(age)), dotCls: 'svg-dot-src', tone: 'brick', label: 'Coord ' + (wCoord(age) * 100).toFixed(0) + '%' },
-          { val: wDat(age), cy: yOf(wDat(age)), dotCls: 'svg-dot-clin', tone: '', label: 'DaT UQ ' + (wDat(age) * 100).toFixed(0) + '%' },
-          { val: wMoca(age), cy: yOf(wMoca(age)), dotCls: 'svg-dot-moca', tone: 'teal', label: 'MoCA UQ ' + (wMoca(age) * 100).toFixed(0) + '%' }
+          { val: wCoord(age), cy: yOf(wCoord(age)), dotCls: 'svg-dot-src', tone: 'brick', label: 'Domain rank: ' + (wCoord(age) * 100).toFixed(0) + '%' },
+          { val: wDat(age), cy: yOf(wDat(age)), dotCls: 'svg-dot-clin', tone: '', label: 'Scan freshness: ' + (wDat(age) * 100).toFixed(0) + '%' },
+          { val: wMoca(age), cy: yOf(wMoca(age)), dotCls: 'svg-dot-moca', tone: 'teal', label: 'MoCA freshness: ' + (wMoca(age) * 100).toFixed(0) + '%' }
         ]
         movingItems.sort((a, b) => a.cy - b.cy)
         movingItems[0].slotY = Math.max(y0 + 10, movingItems[0].cy)
@@ -792,7 +792,7 @@
         h('div', null, h('dt', { textContent: 'MoCA weight in uncertainty model' }), weightNodes.moca)
       )
       refresh()
-      const note = h('p', { className: 'vis-panel-text', textContent: 'Drag the slider above to watch each pinned badge follow its decay curve. At 14 months (the age of Case P1-B\'s GCase enzyme test), a measurement retains 67% of its full coordinate weight rather than being treated as brand-new or thrown away.' })
+      const note = h('p', { className: 'vis-panel-text', textContent: 'Each curve shows how strongly an older measurement informs the current visit as months pass. At 14 months (the age of Case P1-B\'s GCase enzyme test), an assay retains 67% of its full domain weight rather than being treated as brand-new or discarded.' })
       const axisChips = h('div', { className: 'vis-chip-row' }, [chip('Dopaminergic: lower putamen SBR', 'observed'), chip('Injury & glial: NfL, GFAP', 'observed'), chip('Cognitive: MoCA, CSF Aβ42, p-tau', 'observed'), chip('Lysosomal: blood GCase activity', 'observed')])
       return h('div', { 'data-algo-view': 'coords' }, h('div', { className: 'vis-slider-grid' }, sl.row), frame, readout, note, axisChips)
     }
@@ -1015,7 +1015,7 @@
           ['Signed putamen A = (R-L)/(R+L)', imgS, -1, 1, 'svg-bar-gate', fmt(imgS, 3)],
           ['Unsigned size |R-L|/(R+L)', imgU, 0, 1, 'svg-bar-warn', imgU.toFixed(3)],
           ['Bilateral mean (R+L)/2', imgM, 0, 2.5, 'svg-bar-era-old', imgM.toFixed(3)],
-          ['Signed limb laterality L₀', motS, -1, 1, 'svg-bar-naive', fmt(motS, 3)]
+          ['Baseline limb laterality', motS, -1, 1, 'svg-bar-naive', fmt(motS, 3)]
         ]
         rows.forEach((r, i) => {
           const y = 26 + i * 54
@@ -1043,10 +1043,10 @@
           h('div', null, h('dt', { textContent: 'Signed putamen asymmetry A' }), h('dd', { 'data-readout': 'imaging-signed', textContent: fmt(imgS, 3) })),
           h('div', null, h('dt', { textContent: 'Unsigned asymmetry |A|' }), h('dd', { 'data-readout': 'imaging-unsigned', textContent: imgU.toFixed(3) })),
           h('div', null, h('dt', { textContent: 'Mean putamen binding' }), h('dd', { 'data-readout': 'imaging-mean', textContent: imgM.toFixed(3) })),
-          h('div', null, h('dt', { textContent: 'Signed limb laterality L₀' }), h('dd', { 'data-readout': 'motor-signed', textContent: fmt(motS, 3) }))
+          h('div', null, h('dt', { textContent: 'Baseline limb laterality' }), h('dd', { 'data-readout': 'motor-signed', textContent: fmt(motS, 3) }))
         )
         const agree = Math.abs(imgS) < 0.03 ? 'nearly balanced putamen scan' : motS === 0 ? 'balanced limb exam' : imgS * motS > 0 ? 'crossed brain-body match' : 'scan-exam directional conflict'
-        verdict.textContent = (imgS > 0 ? 'Positive A means lower left putamen binding (expecting heavier right limbs). ' : imgS < 0 ? 'Negative A means lower right putamen binding (expecting heavier left limbs). ' : 'Left and right putamen binding are equal. ') + 'Current state: ' + agree + '. Click "Swap Left & Right" to watch both signed bars flip across zero while unsigned |A| and mean binding stay completely blind to the swap.'
+        verdict.textContent = (imgS > 0 ? 'Positive A means lower left putamen binding (expecting heavier right limbs). ' : imgS < 0 ? 'Negative A means lower right putamen binding (expecting heavier left limbs). ' : 'Left and right putamen binding are equal. ') + 'Current state: ' + agree + '. Swapping left and right hemispheres flips both signed coordinates cleanly across zero, whereas unsigned |A| and bilateral mean binding stay unchanged.'
       }
 
       function setState(next) {
@@ -1116,13 +1116,13 @@
         svgEl('line', { x1: xOf(0.0135), x2: xOf(0.0163), y1: 196, y2: 196, class: 'svg-ci-accent' }),
         svgEl('circle', { cx: xOf(0.0135), cy: 196, r: 5.4, class: 'svg-scatter-anchor' }),
         svgEl('circle', { cx: xOf(0.0163), cy: 196, r: 5.0, class: 'svg-dot-clin' }),
-        svgEl('text', { x: xOf(0.0163) + 10, y: 200, class: 'svg-node-sub' }, '+0.0135 offset (+0.0163 free-slope on [-1, +1])'),
+        svgEl('text', { x: xOf(0.0163) + 10, y: 200, class: 'svg-node-sub' }, '+0.0135 unpenalized (+0.0163 with L2 penalty on [-1, +1])'),
 
         svgEl('text', { x: 200, y: 224, 'text-anchor': 'end', class: 'svg-node-sub' }, 'State-matched ON/ON & OFF/OFF'),
         svgEl('circle', { cx: xOf(0.0063), cy: 220, r: 4.5, class: 'svg-dot-clin' }),
-        svgEl('text', { x: xOf(0.0063) + 10, y: 224, class: 'svg-node-sub' }, '+0.0063 (n = 813 concordant medication visits)'),
+        svgEl('text', { x: xOf(0.0063) + 10, y: 224, class: 'svg-node-sub' }, '+0.0063 (n = 688 matched explicit-state visits)'),
 
-        svgEl('text', { x: 14, y: 274, class: 'svg-node-sub' }, 'Because 24.8% of follow-up visits are purely unilateral (±1), Papke-Wooldridge fractional logit models [-1, +1] directly without clipped-logit boundary distortion.')
+        svgEl('text', { x: 14, y: 274, class: 'svg-node-sub' }, 'Because 194 of 1,204 12-month visits are purely unilateral (±1), Papke-Wooldridge fractional logit models [-1, +1] directly without clipped-logit boundary distortion.')
       )
       const chips = h('div', { className: 'vis-chip-row' }, [
         chip('12m slope: +0.0507 per 0.10 A (CI +0.0387 to +0.0626)', 'inferred'),

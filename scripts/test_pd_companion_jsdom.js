@@ -294,7 +294,7 @@ function testPaper2() {
   const cauBtn = pathMount.querySelector('.vis-btn')
   cauBtn.click()
   assert.equal(cauBtn.getAttribute('aria-pressed'), 'true')
-  assert.ok(pathMount.querySelector('svg').textContent.includes('caud '))
+  assert.ok(pathMount.querySelector('svg').textContent.includes('Caudate '))
   const expectedRenders = { A: ['body_R.png', 'brain_L.png'], B: ['body_L.png', 'brain_R.png'], C: ['body_R.png', 'brain_neutral.png'], D: ['body_L.png', 'brain_L.png'] }
   pTabs.forEach(tab => {
     tab.click()
