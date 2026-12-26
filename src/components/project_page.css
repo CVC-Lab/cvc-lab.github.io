@@ -164,6 +164,51 @@
   margin: var(--space-lg) auto;
 }
 
+/* Section tabs: <nav class="page-tabs"> in the markdown, one row stuck under the site header. The
+   template marks the tab of the section in view. */
+html:has(.page-tabs) {
+  --page-subnav-height: 3.25rem;
+}
+
+.post-body .page-tabs {
+  position: sticky;
+  top: var(--site-header-height);
+  z-index: var(--z-subnav);
+  display: flex;
+  gap: var(--space-lg);
+  height: 3.25rem;
+  margin-block: var(--space-lg);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-gray-300);
+}
+
+.post-body .page-tabs a {
+  display: flex;
+  align-items: center;
+  scroll-margin-top: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.post-body .page-tabs a:hover {
+  color: var(--color-text-primary);
+}
+
+.post-body .page-tabs a:focus-visible {
+  outline-offset: -3px;
+}
+
+.post-body .page-tabs a[aria-current] {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--ut-burnt-orange);
+}
+
 /* A paragraph of images only (marked by the template) is centred like a lone image. */
 .post-body > p.md-image-row {
   text-align: center;

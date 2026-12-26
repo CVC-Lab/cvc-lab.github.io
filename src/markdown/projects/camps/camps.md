@@ -15,208 +15,89 @@ date: '2026-11-26'
 
 ---
 
-![Solver trees of the five CAMPS instances: Direct, Krylov, Cascade, Apex, and Ladder](../../../images/projects/camps/solver_trees.png)
+<nav class="page-tabs" aria-label="Sections of this page">
+<a href="#how-it-works">How It Works</a>
+<a href="#each-correction-shrinks-the-residual">Corrections</a>
+<a href="#stacked-adapters-multiply-their-gains">Stacking</a>
+<a href="#when-low-precision-fails-the-adapter-notices">When It Fails</a>
+<a href="#side-by-side-at-measured-speed">Simulations</a>
+<a href="#all-results">Results</a>
+<a href="#bibtex">Cite</a>
+</nav>
 
-**The five solver trees we test.** Shaded bands mark the precision of each node. An adapter (blue outline) sits on the boundary between two precisions and checks the residual on every correction. A cast (dashed) crosses a boundary without a check.
+### How It Works
 
----
+**Do the hard work in low precision, and check every step in high precision.**
 
-### Summary
+Simulations spend much of their time solving large linear systems $Ax=b$. Low precision (FP32 or FP16) can be fast, but it rounds more. High precision (FP64) is accurate, but it can be slow. CAMPS connects solvers in different precisions through one reusable part, the **adapter**. We call the result a solver tree.
 
-CAMPS connects linear solvers that run in different floating-point precisions through one reusable component, the adapter. Adapters can be placed at any compatible set of precision boundaries in a solver tree, and each one checks its own progress. On an NVIDIA laptop GPU, CAMPS trees are up to $9.6\times$ faster than an FP64 direct solve on dense systems and $1.15$ to $1.59\times$ faster than FP64 GMRES on 3D convection-diffusion. A CAMPS tree matches our implementation of the nested solver F3R in time and uses about $3.4\times$ less peak memory. On 3D Poisson, plain FP64 conjugate gradient is faster than every CAMPS tree.
+<iframe src="/projects/camps-3d/index.html?view=trees" title="Interactive 3D view of the five CAMPS solver trees" width="100%" height="600"></iframe>
 
----
-
-### Abstract
-
-Mixed-precision solvers usually assign a fixed precision to each component. This makes it hard to reuse a lower-precision solver at different depths inside a higher-precision solver. We introduce CAMPS (Composable Adapters for Mixed-Precision Solvers), a framework that uses iterative refinement to connect solvers across precisions. An adapter computes residuals and updates in the precision of its parent and passes each correction solve to a lower-precision child solver. The child can be a direct solver, an iterative solver, or another adapter. The adapter checks every correction and keeps it if the residual does not increase.
-
-We prove three results. Adapters can be placed at any compatible set of precision boundaries in a solver tree. Every output the root solver reports as successful satisfies a backward-error bound set by the stopping tolerance and the root precision. Convergence follows from one sufficient condition per boundary, computed from the leaves to the root.
-
-We test five configurations on dense and sparse systems in 64-bit, 32-bit, and 16-bit arithmetic (FP64, FP32, and FP16). On dense well-conditioned systems, CAMPS is up to $9.6\times$ faster than an FP64 direct solver, including the factorization. On sparse nonsymmetric systems, a three-precision hierarchy is the fastest method we tested. Compared with our implementation of the nested solver F3R, CAMPS is as fast and uses about $3.4\times$ less peak memory. Plain conjugate gradient is faster on sparse symmetric positive definite systems. On very ill-conditioned systems, FP32 corrections fail, and the adapter detects this and switches to an FP64 fallback.
-
----
-
-### How an Adapter Works
-
-An adapter joins a parent that works in a higher precision to a child that works in a lower one. For a system $Ax=b$, each correction has four steps:
-
-1. Compute the residual $r=b-Ax$ in the precision of the parent.
-2. Scale $r$ by a power of two and cast it to the precision of the child.
-3. Let the child solve $Ad=r$ approximately in its own precision.
-4. Cast $d$ back and form $x+d$. Keep the update if the parent residual did not increase.
-
-The child can be an LU factorization, an approximate inverse, CG, FGMRES, a stationary sweep, or another adapter. The same adapter code serves all of them. A solver tree is a nest of such nodes, and the figure above shows the five trees we evaluate.
+_Each floor is a precision, and each box is a solver or an adapter. The residual $b-Ax$ measures how far we are from the solution. It travels down to a low-precision solver, and a correction travels back up. The adapter keeps the correction if the residual did not grow. Turn on "Poor correction" to see one rejected._
 
 ---
 
-### Results at a Glance
+### Each Correction Shrinks the Residual
 
-![Speedup of the fastest CAMPS tree over the fastest uniform FP64 method on ten test problems](../../../images/projects/camps/summary_speedup.png)
-_Ratio of the fastest uniform FP64 time to the fastest CAMPS time on each problem. Dense rows count setup and solve. Sparse rows count the solve. A bar to the right of the line means CAMPS is faster._
+A low-precision solver cannot reach an accurate answer in one try. It can still remove most of the residual that is left. We repeat this and compute each new residual in FP64, so the answer becomes accurate after a few corrections.
 
-All timings come from an NVIDIA GeForce RTX 5070 Ti Laptop GPU with PyTorch 2.11 and CUDA 12.8. On this GPU, FP64 arithmetic runs at $1/64$ of the FP32 rate, which favors lower precision. On a datacenter GPU with full-rate FP64, the dense speedups should be smaller. Every method stops when $\|b-Ax\|_2\le10^{-10}\|b\|_2$, checked in FP64. Times are medians of 15 timed solves for dense problems and 10 for sparse problems, after 3 warmup solves.
+<iframe src="/projects/camps-3d/index.html?view=residual" title="Interactive 3D view of the residual inside a cube after each correction" width="100%" height="560"></iframe>
 
----
-
-### Experiment 1: Dense, Well-Conditioned Systems
-
-![Entries of a dense test matrix and the singular values of the dense test matrices](../../../images/projects/camps/dense_problem.png)
-_The dense test matrices are $A=U\Sigma V^{\mathsf T}$ with random orthogonal $U$ and $V$ and singular values spaced evenly on a log scale. Left: entries of a small example. Right: the singular values for every condition number we use. This experiment uses $\kappa=10^2$._
-
-![Setup and solve time and memory of six methods on dense well-conditioned systems of three sizes](../../../images/projects/camps/dense_wc_time_memory.png)
-_Top: setup and solve time. Bottom: memory owned by each solver (operator copies, factors, inverses, and Krylov bases)._
-
-Both FP64 methods spend almost all of their time in the FP64 factorization. CAMPS-Direct replaces it with an FP32 factorization and refines the result in FP64. It is $1.9\times$ faster than the FP64 direct solve at $n=2048$, $4.6\times$ faster at $n=4096$, and $9.6\times$ faster at $n=8192$. CAMPS-Cascade also converges, and its long setup comes from building the inverse that its half-precision child applies. Memory does not drop on this class, because the FP32 child keeps its own copy of the matrix.
-
-| Method ($n=4096$)                    | Setup (ms) | Solve (ms) | Total (ms) | Outer | Relative residual     | Memory (MiB) |
-| ------------------------------------ | ---------- | ---------- | ---------- | ----- | --------------------- | ------------ |
-| LU$_{64}$ (direct)                   | 121.8      | 2.0        | 123.9      | 1     | $1.0\times10^{-13}$   | 256          |
-| FGMRES$_{64}$(LU$_{64}$)             | 121.8      | 4.3        | 126.0      | 1     | $1.1\times10^{-13}$   | 257          |
-| CAMPS-Direct [LU$_{32}$]             | 15.3       | 11.4       | **26.7**   | 3     | $8.6\times10^{-13}$   | 256          |
-| CAMPS-Krylov [LU$_{32}$]             | 14.5       | 18.4       | 33.0       | 2     | $3.7\times10^{-16}$   | 257          |
-| CAMPS-Cascade [INV$_{16}$]           | 458.1      | 23.5       | 481.5      | 1     | $2.6\times10^{-11}$   | 258          |
-| CAMPS-Cascade [INV$_{\mathrm{b}16}$] | 458.1      | 39.5       | 497.6      | 1     | $9.2\times10^{-13}$   | 258          |
-
-![Relative residual per iteration of four methods at n = 4096](../../../images/projects/camps/dense_wc_convergence.png)
-_Convergence at $n=4096$. Each FP32 correction of CAMPS-Direct cuts the residual by a factor of about $8\times10^{-5}$, so three corrections reach the tolerance._
-
-![Total time against the number of right-hand sides for three methods](../../../images/projects/camps/dense_wc_multirhs.png)
-_Several right-hand sides at $n=4096$. CAMPS-Direct stays the fastest method at every block size we tested, up to $k=16$._
+_A heat source inside a cube, solved with an FP32 solver. Bright colors mark a large residual. Each correction makes it about 10,000 times smaller._
 
 ---
 
-### Experiment 2: Dense, Ill-Conditioned Systems
+### Stacked Adapters Multiply Their Gains
 
-We keep $n=2048$ and raise the condition number from $10^4$ to $10^{12}$. Classical analysis says that refinement with an FP32 LU child converges while $\kappa u_{32}\lesssim1$, which is up to about $\kappa\approx1.7\times10^7$.
+An adapter can be the child of another adapter, so one tree can pass from FP64 to FP32 to FP16. We prove how much the whole tree gains from the gains at each boundary. This chart compares our proven limit with measurements.
 
-![Outcome of nine methods at six condition numbers](../../../images/projects/camps/dense_ic_outcomes.png)
-_How each method ends at each condition number. Trees whose single child is an FP32 LU factorization fail beyond $\kappa=10^7$. The two trees that can switch to an FP64 child converge everywhere._
+<iframe src="/projects/camps-3d/index.html?view=theory" title="Interactive chart of the measured residual against the number of inner corrections, with the proven limit" width="100%" height="500"></iframe>
 
-![Measured residual ratio per correction against the condition number](../../../images/projects/camps/dense_ic_eta.png)
-_The adapter measures the residual ratio $\hat\eta$ of every correction. The measured values follow the classical prediction and cross $1$ between $\kappa=10^7$ and $10^8$. Beyond that point the adapter rejects the FP32 correction._
-
-![Time to finish at two condition numbers and memory of six methods](../../../images/projects/camps/dense_ic_time_memory.png)
-_Time to finish on a log scale, and memory owned by each solver. At $\kappa=10^{10}$, CAMPS-Direct stops after 9 ms and reports that a correction was rejected. The FGMRES-wrapped tree runs for 2.5 s to its iteration limit. The fallback tree converges in 34 ms and pays for its second factorization in memory._
-
-Failure is fast and has a stated cause. For $\kappa\ge10^8$, the acceptance test stops CAMPS-Direct at the first correction that raises the residual. With an FP64 LU factorization as a second child, the adapter uses the FP32 child while its corrections pass and switches after the first rejection. It converges at every condition number. For $\kappa\ge10^8$ it needs three corrections and a solve time of 6 to 7 ms.
-
-![Relative residual per iteration of four CAMPS trees at four condition numbers](../../../images/projects/camps/dense_ic_convergence.png)
-_Convergence at four condition numbers. A cross marks a solver that stopped without converging._
+_Two adapters, one inside the other. We weaken the lowest solver on purpose, so each of its corrections halves the residual._
 
 ---
 
-### Experiment 3: Sparse Symmetric Positive Definite Systems
+### When Low Precision Fails, the Adapter Notices
 
-![The Poisson equation on the unit cube and its seven-point stencil](../../../images/projects/camps/poisson_problem.png)
-_The 3D Poisson equation and its seven-point stencil. We use grids of $32^3$, $48^3$, and $64^3$ points, up to $n=262{,}144$ unknowns._
+The condition number $\kappa$ says how strongly a problem amplifies rounding errors. When it is too large for the low precision, a correction can make the residual larger. The adapter measures this ratio at every step, so it can reject the correction and switch to an FP64 child.
 
-![Mid-plane slices of a heat source and the temperature it produces](../../../images/projects/camps/poisson_solution.png)
-_A visual example on the $64^3$ test matrix: a heat source and the steady temperature it produces, on the mid-plane of the cube. This picture uses a smooth source so that the solution can be shown. The timed runs use a random manufactured solution on the same matrix._
+<iframe src="/projects/camps-3d/index.html?view=limit" title="Interactive 3D chart of the measured residual ratio over condition number and precision" width="100%" height="580"></iframe>
 
-![Residual on the mid-plane at the start and after each of three corrections](../../../images/projects/camps/poisson_refinement.png)
-_The residual of the same problem after each correction of CAMPS-Direct with an FP32 CG child. Each correction lowers the residual by a factor of about $10^{-4}$ everywhere in the domain._
-
-![Solve time and peak memory of six methods on three Poisson grids](../../../images/projects/camps/sparse_spd_time_memory.png)
-_Top: solve time. Bottom: peak memory measured by the CUDA allocator during one solve._
-
-CG$_{64}$ is the fastest method on this class, and no CAMPS tree beats it. Every CAMPS tree converges with every correction accepted, and ends at a smaller residual and forward error than CG$_{64}$. CAMPS-Direct peaks at 20.0 MiB on the $64^3$ grid against 14.7 MiB for CG$_{64}$. The trees with FGMRES levels store Krylov bases and need 147 to 211 MiB.
-
-| Method ($64^3$)                 | Solve (ms) | Outer | Matvecs (FP64 / FP32 / FP16) | Peak (MiB) | Forward error        |
-| ------------------------------- | ---------- | ----- | ---------------------------- | ---------- | -------------------- |
-| CG$_{64}$                       | **97.5**   | 236   | 237 / 0 / 0                  | 14.7       | $4.3\times10^{-9}$   |
-| CG$_{64}$(Jacobi$_{64}$)        | 154.2      | 236   | 473 / 0 / 0                  | 18.7       | $4.3\times10^{-9}$   |
-| FGMRES$_{64}$(Jacobi$_{64}$)    | 1439.7     | 383   | 781 / 0 / 0                  | 194.7      | $8.1\times10^{-8}$   |
-| CAMPS-Direct [CG$_{32}$]        | 217.9      | 3     | 5 / 693 / 0                  | 20.0       | $5.0\times10^{-11}$  |
-| CAMPS-Krylov [CG$_{32}$]        | 319.0      | 2     | 13 / 1012 / 0                | 147.0      | $2.6\times10^{-15}$  |
-| CAMPS-Cascade [Jacobi$_{16}$]   | 1584.4     | 2     | 13 / 102 / 1518              | 210.5      | $8.8\times10^{-16}$  |
-
-![Residual against cumulative CG iterations for FP64 CG and for CAMPS-Direct](../../../images/projects/camps/sparse_spd_history.png)
-_Where CAMPS-Direct loses time at $64^3$. Its three corrections take 345 inner CG iterations against 236 for one CG$_{64}$ solve, and an FP32 iteration is not cheaper on this problem. CAMPS pays off when the FP64 work it replaces is expensive, and a CG iteration here is cheap._
-
-#### Time-Dependent Example: A Moving Heat Source
-
-<video autoplay muted loop playsinline controls width="800" poster="../../../images/projects/camps/heat_transient.jpg" src="../../../images/projects/camps/heat_transient.mp4" aria-label="Temperature on the mid-plane of the cube as a heat source moves on a circle, beside the relative residual of each time step"></video>
-
-_The heat equation $u_t=\Delta u+f$ on the $64^3$ grid, with a source that moves on a circle. Backward Euler turns each time step into one linear system $(I+\lambda A)\,u^{k+1}=u^{k}+\lambda f^{k+1}$, where $A$ is the Poisson matrix of this experiment and $\lambda=\Delta t/h^2=2$. CAMPS-Direct with an FP32 CG child solves every step. Left: the temperature on the mid-plane. Right: the relative residual of each step, recomputed in FP64._
-
-This example is not in the paper. Each frame is one time step, and all 120 steps converge in three corrections with a relative residual between $3.5\times10^{-13}$ and $7.7\times10^{-13}$. The timing agrees with the steady case above. The median step takes 57.9 ms with CAMPS-Direct and 21.4 ms with CG$_{64}$, and the peak memory is 20.0 MiB against 14.0 MiB.
+_Harder problems lie to the right, and red dots are solves that failed. With an FP64 fallback child, the problems that stop FP32 converge._
 
 ---
 
-### Experiment 4: Sparse Nonsymmetric Systems
+### Side by Side at Measured Speed
 
-![The convection-diffusion equation on the unit cube and its upwind seven-point stencil](../../../images/projects/camps/convdiff_problem.png)
-_The 3D convection-diffusion equation and its seven-point stencil. The wind strength $w$ sets how strongly the flow dominates, and a larger $w$ makes the matrix more nonsymmetric._
+Each step of these simulations needs a new linear solve. The left side uses FP64 alone, and the right side uses CAMPS. Each side moves ahead when its solver finishes a step. We chose problems that suit CAMPS. It is not always faster, and [All Results](#all-results) shows where FP64 wins.
 
-![Mid-plane slices of a heat source and of the temperature for three wind strengths](../../../images/projects/camps/convdiff_solution.png)
-_A visual example on the $32^3$ test matrices: the same heat source carried by the flow at the three wind strengths we test, solved with CAMPS-Cascade. As in Experiment 3, the picture uses a smooth source and the timed runs use a random manufactured solution._
+<iframe src="/projects/camps-3d/index.html?view=race" title="Eight physical simulations with FP64 and CAMPS side by side at measured speed" width="100%" height="680"></iframe>
 
-![Solve time and peak memory of four methods on four convection-diffusion problems](../../../images/projects/camps/sparse_nsy_time_memory.png)
-_Top: solve time. Bottom: peak memory measured during one solve._
-
-CAMPS-Cascade stores the matrix in three precisions, places an adapter at both precision boundaries, and does its innermost products in FP16. It is the fastest of these four methods in all four cases. Against the best FP64 baseline it is $1.48\times$ faster at $w=2$, $1.59\times$ faster at $w=20$, $1.15\times$ faster at $w=100$, and $1.41\times$ faster on the $48^3$ grid. Its peak memory is higher than that of both baselines, because it keeps three copies of the matrix and a Krylov basis at each level.
-
-| Method ($48^3$, $w=20$)           | Solve (ms), median [IQR] | Outer | Matvecs (FP64 / FP32 / FP16) | Peak (MiB) |
-| --------------------------------- | ------------------------ | ----- | ---------------------------- | ---------- |
-| GMRES$_{64}$(Jacobi$_{64}$)       | 757.0 [749, 783]         | 175   | 364 / 0 / 0                  | 55.7       |
-| FGMRES$_{64}$(Jacobi$_{64}$)      | 792.3 [782, 905]         | 175   | 358 / 0 / 0                  | 82.5       |
-| CAMPS-Krylov [FGMRES$_{32}$]      | 1224.9 [1157, 1390]      | 2     | 13 / 538 / 0                 | 100.8      |
-| CAMPS-Cascade [Jacobi$_{16}$]     | **535.9** [518, 595]     | 1     | 8 / 31 / 403                 | 90.1       |
-
-![Matrix-vector products per precision for four methods](../../../images/projects/camps/sparse_nsy_products.png)
-_Where the work goes at $48^3$. The cascade performs most of its matrix-vector products on 16-bit values._
-
-![Relative residual per outer iteration of three methods](../../../images/projects/camps/sparse_nsy_convergence.png)
-_Convergence at $48^3$, $w=20$. The cascade reaches the tolerance in one outer iteration._
-
-#### Time-Dependent Example: A Swinging Plume
-
-<video autoplay muted loop playsinline controls width="800" poster="../../../images/projects/camps/plume_transient.jpg" src="../../../images/projects/camps/plume_transient.mp4" aria-label="Temperature on the mid-plane of the cube as a heat source swings across the flow, beside the relative residual of each time step"></video>
-
-_Time-dependent convection-diffusion on the $48^3$ grid at $w=20$, with a source that swings across the flow. Each backward Euler step solves $(I+\lambda A_w)\,u^{k+1}=u^{k}+\lambda f^{k+1}$, where $A_w$ is the matrix of this experiment and $\lambda=0.05$, so the flow carries the heat one grid cell per step. CAMPS-Cascade solves every step with its innermost products in FP16._
-
-This example is not in the paper. All 48 steps converge in one outer iteration with a relative residual near $4\times10^{-12}$. The median step takes 107.9 ms with CAMPS-Cascade and 133.1 ms with GMRES$_{64}$(Jacobi$_{64}$), which makes the cascade $1.23\times$ faster. Its peak memory is 89.4 MiB against 55.7 MiB.
+_Both sides solve the same equations to the same tolerance on a laptop GPU. These simulations are not in the paper._
 
 ---
 
-### Experiment 5: Comparison with F3R
+### All Results
 
-F3R nests three FGMRES solvers in FP64, FP32, and FP16 and ends in Richardson sweeps. Its precision boundaries are plain casts. We rebuilt the F3R algorithm in our own code with the same kernels, matrices, stopping rule, and Jacobi preconditioner as the CAMPS trees, and tuned all nested solvers with the same procedure. CAMPS-Apex keeps the FP32 and FP16 levels of F3R and replaces its outer FP64 FGMRES with an adapter.
+CAMPS helps most when the FP64 work it replaces is expensive. A large dense FP64 factorization is slow on a laptop GPU, so CAMPS wins there by up to $9.6\times$. FP64 conjugate gradient on Poisson is already cheap, so it stays faster. Datacenter GPUs run FP64 much faster, and most of the gain disappears.
 
-![Solve time and peak memory of six methods on two Poisson and two convection-diffusion problems](../../../images/projects/camps/f3r_time_memory.png)
-_Top: solve time. Bottom: peak memory measured during one solve._
+<iframe src="/projects/camps-3d/index.html?view=results" title="Interactive chart of time and memory for every problem and GPU" width="100%" height="850"></iframe>
 
-CAMPS-Apex is as fast as our F3R implementation and uses about $3.4\times$ less peak memory in every case, because it stores no FP64 Krylov basis. It also checks every correction at its top edge.
+_Fastest FP64 method against fastest CAMPS tree. GMRES uses its best restart length. Pick a GPU or a problem to see every method._
 
-| Method                              | Adapter edges | Poisson $32^3$ (ms) | Poisson $48^3$ (ms) | Conv.-diff. $32^3$ (ms) | Conv.-diff. $48^3$ (ms) | Peak, Poisson $48^3$ (MiB) | Peak, conv.-diff. $48^3$ (MiB) |
-| ----------------------------------- | ------------- | ------------------- | ------------------- | ----------------------- | ----------------------- | -------------------------- | ------------------------------ |
-| FGMRES$_{64}$(Jacobi$_{64}$)        | 0             | 590.5               | 1050.2              | 449.1                   | 601.2                   | 82.5                       | 82.5                           |
-| F3R (our implementation)            | 0             | 216.4               | **351.2**           | 233.7                   | 249.9                   | 72.9                       | 72.9                           |
-| CAMPS-Apex                          | 1             | **215.8**           | 353.0               | **218.7**               | **233.7**               | **21.7**                   | **21.4**                       |
-| Hybrid (adapter top, cast inside)   | 1             | 370.5               | 628.5               | 336.8                   | 542.3                   | 75.9                       | 80.1                           |
-| CAMPS-Cascade                       | 2             | 419.5               | 720.1               | 259.2                   | 448.6                   | 76.5                       | 89.2                           |
+<details>
+<summary>How we measured</summary>
 
-![Relative residual per outer iteration on Poisson and convection-diffusion at 48 cubed](../../../images/projects/camps/f3r_convergence.png)
-_Convergence at $48^3$. On Poisson, the F3R curve lies on the CAMPS-Apex curve._
+- Every method stops when $\|b-Ax\|_2\le10^{-10}\|b\|_2$, checked in FP64.
+- Times are medians of repeated solves after warmup. Dense times include the factorization, and sparse times cover the solve.
+- The laptop GPU is an NVIDIA GeForce RTX 5070 Ti, where FP64 runs at $1/64$ of the FP32 rate. This favors low precision.
+- The transport bars are medians of three problems. F3R is our implementation of a published nested solver.
+- The bird, the fish, the molecules, the heart, and the wires are dense problems with 8,192 to 12,288 unknowns. Their times leave out the assembly of the matrix, which is the same for both sides. FP64 and CAMPS each use the fastest solver we tried.
+- The other simulations run on a $128^3$ grid, and GMRES uses the fastest of eight restart lengths.
+- The flow around the bird and the fish has no wake or lift, and the molecules, the chest, and the wire layout are made up. All are models for testing solvers.
+- The [code repository](https://github.com/CVC-Lab/CAMPS) has the raw results, the seeds, and the command behind every number.
 
----
-
-### Experiment 6: Adapter Placement and the Recursive Bound
-
-![Setup and solve time and memory of six adapter placements at two condition numbers](../../../images/projects/camps/placement_time_memory.png)
-_One approximate-inverse child moved across six sets of precision boundaries on dense problems with $n=2048$. Every placement converges for $\kappa\le10^4$, including a single edge from FP64 to FP16 and two nested adapters with no Krylov solver between them._
-
-At $\kappa=10^6$ every FP16 and BF16 child fails and the FP32 child converges. Whether a child works depends on $\kappa$ times its own unit roundoff, which is what the bound for each edge predicts.
-
-![Measured top-edge residual ratio against the number of inner corrections](../../../images/projects/camps/verify_recursion.png)
-_A check of the recursive convergence theorem on a chain of FP64, FP32, and FP16 adapters. Each extra inner correction multiplies the top-edge factor by the factor of the lower edge, until it levels off at a floor set by $u_{32}$. The measured factors never exceed the bounds wherever the bounds give a usable number. In all 57 configurations, the final backward error of the root is between $0.43\,u_{64}$ and $0.88\,u_{64}$._
-
----
-
-### Reproducibility
-
-The code, raw results, operation counts per precision, environment records, and seeds are in the [CAMPS repository](https://github.com/CVC-Lab/CAMPS). Its file `REPRODUCIBILITY.md` links every result file to the command that produced it. Reruns on the same GPU reproduce iteration counts, acceptance decisions, and residuals bit for bit. The full verification suite also passed on an NVIDIA A100 node of the Lonestar6 system at the Texas Advanced Computing Center.
+</details>
 
 ---
 

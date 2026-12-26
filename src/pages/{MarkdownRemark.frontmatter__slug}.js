@@ -412,6 +412,49 @@ function loadFramesInView(root) {
   return () => observer.disconnect()
 }
 
+// A page may carry a row of section tabs, <nav class="page-tabs"> with links to its headings
+// (project_page.css keeps it under the site header). This marks the tab of the section in view.
+function markSectionTab(root) {
+  const nav = root.querySelector('.page-tabs')
+  if (!nav) return () => {}
+  const sections = Array.from(nav.querySelectorAll('a[href^="#"]'))
+    .map(tab => ({ tab, heading: document.getElementById(tab.getAttribute('href').slice(1)) }))
+    .filter(({ heading }) => heading)
+  if (!sections.length) return () => {}
+  let current = null
+  const update = () => {
+    const line = nav.getBoundingClientRect().bottom + 120
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+    const passed = sections.filter(({ heading }) => heading.getBoundingClientRect().top <= line)
+    const next = (atEnd ? sections : passed.length ? passed : sections.slice(0, 1)).at(-1).tab
+    if (next === current) return
+    if (current) current.removeAttribute('aria-current')
+    next.setAttribute('aria-current', 'true')
+    current = next
+    // keeps the marked tab in view when the row itself scrolls sideways
+    nav.scrollTo({
+      left: next.offsetLeft - (nav.clientWidth - next.offsetWidth) / 2,
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    })
+  }
+  let queued = 0
+  const onScroll = () => {
+    if (queued) return
+    queued = window.requestAnimationFrame(() => {
+      queued = 0
+      update()
+    })
+  }
+  update()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
+  return () => {
+    window.cancelAnimationFrame(queued)
+    window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('resize', onScroll)
+  }
+}
+
 const MISSING_AFTER_MS = 10000
 
 const urlOf = value => {
@@ -638,6 +681,7 @@ const MarkdownBody = ({ html, className }) => {
       playClipsInView(root),
       loadFramesInView(root),
       flagMissingImages(root),
+      markSectionTab(root),
     ]
     const onClick = event => routeInternalLink(event, root)
     root.addEventListener('click', onClick)

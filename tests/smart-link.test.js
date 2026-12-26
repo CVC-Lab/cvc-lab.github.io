@@ -4,6 +4,8 @@ import SmartLink, { isStaticPath, withTrailingSlash } from '../src/components/ui
 
 describe('link helpers (contract D10)', () => {
   test('static microsites and files are not Gatsby routes', () => {
+    expect(isStaticPath('/projects/camps-3d/')).toBe(true)
+    expect(isStaticPath('/projects/camps/')).toBe(false)
     expect(isStaticPath('/projects/cphast/')).toBe(true)
     expect(isStaticPath('/projects/pd-research-companion/')).toBe(true)
     expect(isStaticPath('/projects/posterior-aware-pd-phenotyping-miccai/')).toBe(true)
