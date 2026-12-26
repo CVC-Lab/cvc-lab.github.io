@@ -14,13 +14,13 @@ def blob(g, c, w):
 
 def transport(g, vel, D):
     """-div(D grad u) + div(v u) on the unit cube: finite volumes, first-order upwind.
-    vel = face velocities (vx[g+1,g,g], vy[g,g+1,g], vz[g,g,g+1]). Clean fluid enters, walls have
+    D is a number or one value per cell (harmonic mean on the faces). vel = face velocities (vx[g+1,g,g], vy[g,g+1,g], vz[g,g,g+1]). Clean fluid enters, walls have
     no diffusive flux, and fluid that leaves carries u with it."""
-    h = 1.0 / g; idx = np.arange(g ** 3).reshape(g, g, g); R, C, V = [], [], []
+    h = 1.0 / g; idx = np.arange(g ** 3).reshape(g, g, g); R, C, V = [], [], []; cell = np.broadcast_to(D, (g, g, g))
     diag = np.zeros((g, g, g))
     for ax, v in enumerate(vel):
         lo = [slice(None)] * 3; hi = [slice(None)] * 3; lo[ax] = slice(0, g - 1); hi[ax] = slice(1, g)
-        lo, hi = tuple(lo), tuple(hi); m = [slice(None)] * 3; m[ax] = slice(1, g); f = v[tuple(m)] / h; d = D / h ** 2
+        lo, hi = tuple(lo), tuple(hi); m = [slice(None)] * 3; m[ax] = slice(1, g); f = v[tuple(m)] / h; d = 2 * cell[lo] * cell[hi] / (cell[lo] + cell[hi]) / h ** 2
         p, q = np.maximum(f, 0), np.minimum(f, 0)          # flux from lo to hi: p*u_lo + q*u_hi
         diag[lo] += p + d; R.append(idx[lo].ravel()); C.append(idx[hi].ravel()); V.append((q - d).ravel())
         diag[hi] += -q + d; R.append(idx[hi].ravel()); C.append(idx[lo].ravel()); V.append((-p - d).ravel())
@@ -72,6 +72,39 @@ def darcy(K, solve):
 
 def divergence(vel):
     return sum(np.diff(v, axis=a) for a, v in enumerate(vel)) * vel[0].shape[1]
+
+
+def heat_sink(g):
+    """Metal cells of a base plate with eight fins along y, and the air speed between and above them.
+    The air is fully developed laminar flow in the channels, so it depends on x and z alone."""
+    t = (np.arange(g) + .5) / g; fin = np.abs((t * 8) % 1 - .5) < .19
+    metal = np.zeros((g, g), bool); metal[:, t < .14] = True; metal[np.ix_(fin, t < .9)] = True          # [x, z]
+    free = np.flatnonzero(~metal.ravel()); e = np.ones(g); L = sp.diags([-e[1:], 2 * e, -e[1:]], [-1, 0, 1]).tolil(); L[0, 0] = L[-1, -1] = 3
+    A = (sp.kron(L, sp.eye(g)) + sp.kron(sp.eye(g), L)).tocsr()[free][:, free]; w = np.zeros(g * g)
+    w[free] = sla.spsolve(A.tocsc(), np.ones(len(free))); w = w.reshape(g, g); w /= w[~metal].mean()
+    return metal, w
+
+
+def vessels(seed=4, depth=3):
+    """Centre lines (from, to, radius) of a vessel that enters at y = 0, splits three times and leaves at y = 1."""
+    r = np.random.default_rng(seed); out = []; ends = [(np.array([.5, 0., .5]), .052)]; levels = np.array([.2, .42, .64, 1.0])
+    for k, y in enumerate(levels):
+        new = []
+        for p, rad in ends:
+            kids = 1 if k == 0 else 2
+            for c in range(kids):
+                axis = (k % 2) * 2; q = np.array([p[0], y, p[2]]); side = (2 * c - 1) if kids == 2 else 0
+                q[axis] += side * (.0, .25, .235, .115)[k]; q[2 - axis] += (r.uniform(-.05, .05) if k else 0); q[[0, 2]] = q[[0, 2]].clip(.07, .93)
+                rc = rad if kids == 1 else rad * .5 ** (1 / 3); out.append((p, q, rc)); new.append((q, rc))
+        ends = new
+    return out
+
+
+def inside(g, tubes):
+    X = np.stack(centers(g), -1); m = np.zeros((g, g, g), bool)
+    for a, b, r in tubes:
+        d = b - a; t = np.clip(((X - a) @ d) / (d @ d), 0, 1); m |= ((X - a - t[..., None] * d) ** 2).sum(-1) < r * r
+    return m
 
 
 # ---- closed body in a stream: source panels ---------------------------------------------------

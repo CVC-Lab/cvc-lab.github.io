@@ -287,20 +287,25 @@
     [25.13112622, -12.24266895, -23.070325],
   ]
   const inferno = t => [0, 1, 2].map(i => clamp(INFERNO.reduceRight((acc, c) => acc * t + c[i], 0), 0, 1))
-  const rampUrl = () => {
+  // electric charge: red is negative and blue is positive, as in chemistry
+  const charge = t => {
+    const v = 2 * t - 1, end = v < 0 ? [0.93, 0.24, 0.22] : [0.22, 0.45, 0.98], k = Math.min(1, Math.abs(v)) ** 0.8
+    return end.map(x => 0.93 + (x - 0.93) * k)
+  }
+  const rampUrl = signed => {
     const c = el('canvas')
     c.width = 128
     c.height = 1
     const x = c.getContext('2d')
     for (let i = 0; i < 128; i += 1) {
-      x.fillStyle = `rgb(${inferno(0.12 + (0.88 * i) / 127).map(v => Math.round(v * 255)).join(',')})`
+      x.fillStyle = `rgb(${(signed ? charge(i / 127) : inferno(0.12 + (0.88 * i) / 127)).map(v => Math.round(v * 255)).join(',')})`
       x.fillRect(i, 0, 1, 1)
     }
     return c.toDataURL()
   }
-  function rampLegend(box, title, left, right) {
+  function rampLegend(box, title, left, right, signed) {
     const img = el('img', 'ramp')
-    img.src = rampUrl()
+    img.src = rampUrl(signed)
     img.alt = ''
     const ends = el('div', 'ends')
     ends.append(el('span', '', left), el('span', '', right))
@@ -938,32 +943,35 @@ void main(){
   }
 
   // ---- view: side by side --------------------------------------------------------------------
+  // body: moving surfaces with a dense matrix. The others are grids with a sparse matrix.
   const SIMS = {
-    swim: { name: 'Swimming fish', left: 'FP64 LU', right: 'CAMPS-Direct', unit: 'frame', arrow: 'water' },
-    plume: { name: 'Swinging plume', left: 'FP64 GMRES', right: 'CAMPS-Apex', unit: 'step', arrow: 'wind', file: 'race_plume.bin' },
-    smoke: { name: 'Smoke in a room', left: 'FP64 GMRES', right: 'CAMPS-Apex', unit: 'step', arrow: 'fresh air', file: 'race_smoke.bin' },
-    ground: { name: 'Spill in groundwater', left: 'FP64 GMRES', right: 'CAMPS-Apex', unit: 'step', arrow: 'groundwater', file: 'race_ground.bin' },
+    bird: { name: 'Flapping bird', unit: 'frame', arrow: 'wind', body: true, ramp: ['Speed of the air along the skin', '0', '2.5\u00d7 the wind'] },
+    dock: { name: 'Molecules docking', unit: 'frame', body: true, signed: true, ramp: ['Electric potential', 'negative', 'positive'] },
+    swim: { name: 'Swimming fish', unit: 'frame', arrow: 'water', body: true, ramp: ['Speed of the water along the skin', '0', '2\u00d7 the stream'] },
+    plume: { name: 'Swinging plume', unit: 'step', arrow: 'wind', ramp: ['Temperature (square-root scale)', '0', 'peak'] },
+    smoke: { name: 'Smoke in a room', unit: 'step', arrow: 'fresh air', ramp: ['Concentration (square-root scale)', '0', 'peak'] },
+    ground: { name: 'Spill in groundwater', unit: 'step', arrow: 'groundwater', ramp: ['Concentration (square-root scale)', '0', 'peak'] },
   }
 
   function race(root) {
     const s = shell(root, {
       title: 'The same simulation, side by side at measured speed',
-      label: 'Two copies of one simulation. The left one uses FP64 alone, and the right one uses CAMPS and runs ahead.',
+      label: 'Two copies of one simulation. The left one uses FP64 alone, and the right one uses CAMPS.',
       cam: { yaw: 0.5, pitch: 0.34, dist: 6.7, ty: -0.22, fitW: 0.74 }, gl: true,
     })
     s.view.classList.add('race')
     const vol = volume(s)
     const cache = {}
-    const st = { sim: 'swim', base: 'gmres64', play: !still, clock: 0, hold: 0 }
+    const st = { sim: 'bird', base: 'gmres64', play: !still, clock: 0, hold: 0 }
     return fetch('./data/race.json').then(r => r.json()).then(all => {
-      const sides = () => (st.sim === 'swim' ? ['lu64', 'camps'] : [st.base, 'camps'])
+      const sides = () => (SIMS[st.sim].body ? ['fp64', 'camps'] : [all[st.sim].ms[st.base] ? st.base : 'gmres64', 'camps'])
       const sums = {}
       const sum = key => (sums[`${st.sim} ${key}`] ||= all[st.sim].ms[key].reduce((a, v) => [...a, a[a.length - 1] + v], [0]))
       const total = key => sum(key)[all[st.sim].steps]
-      // how many steps this solver has finished at time t (the fish keeps swimming)
+      // how many steps this solver has finished at time t (moving bodies start over)
       const done = (key, t) => {
         const c = sum(key), n = all[st.sim].steps
-        const laps = st.sim === 'swim' ? Math.floor(t / c[n]) : 0
+        const laps = SIMS[st.sim].body ? Math.floor(t / c[n]) : 0
         const rest = t - laps * c[n]
         let k = 0
         while (k < n && c[k + 1] <= rest) k += 1
@@ -974,7 +982,7 @@ void main(){
         const id = st.sim
         if (cache[id]) return
         cache[id] = { shown: [-1, -1] }
-        const files = id === 'swim' ? ['race_swim_mesh.bin', 'race_swim_speed.bin'] : [SIMS[id].file]
+        const files = SIMS[id].body ? [`race_${id}_mesh.bin`, `race_${id}_color.bin`] : [`race_${id}.bin`]
         Promise.all(files.map(packed)).then(b => {
           cache[id].data = b
           s.redraw()
@@ -982,22 +990,21 @@ void main(){
       }
       const say = () => {
         const m = all[st.sim], [a, b] = sides(), times = total(a) / total(b)
-        const each = k => `${Math.round(total(k) / m.steps)} ms`
-        const other = st.sim === 'swim' ? 'FP64 LU' : a === 'tree64' ? 'the same solver tree in FP64' : 'FP64 GMRES'
-        s.note.textContent = `${m.text} Each ${SIMS[st.sim].unit} takes ${each(b)} with CAMPS and ${each(a)} with ${other}, which makes CAMPS ${times.toFixed(1)}\u00d7 faster. ` +
-          (rate() === 1 ? 'The view plays in real time.' : `The view plays ${rate()}\u00d7 faster than the measured runs.`)
+        const each = k => (total(k) / m.steps < 2000 ? `${Math.round(total(k) / m.steps)} ms` : `${(total(k) / m.steps / 1000).toFixed(1)} s`)
+        const other = SIMS[st.sim].body ? all[st.sim].left : a === 'tree64' ? 'the same solver tree in FP64' : 'FP64 GMRES'
+        s.note.textContent = `${m.text} Each ${SIMS[st.sim].unit} takes ${each(b)} with CAMPS and ${each(a)} with ${other}, which makes ${times >= 1 ? 'CAMPS' : other} ${(times >= 1 ? times : 1 / times).toFixed(1)}\u00d7 faster${times >= 1 ? '' : ' here'}. ` +
+          (rate() === 1 ? 'The view plays in real time.' : rate() < 1 ? `The view plays ${Math.round(1 / rate())}\u00d7 slower than the measured runs.` : `The view plays ${rate()}\u00d7 faster than the measured runs.`)
       }
       const apply = () => {
-        baseBox.hidden = st.sim === 'swim'
+        baseBox.hidden = !all[st.sim].ms.tree64
         st.clock = still ? total('camps') : 0
         st.hold = 0
-        if (st.sim === 'swim') rampLegend(s.legend, 'Speed of the water along the skin', '0.5\u00d7', '1.9\u00d7 the stream')
-        else rampLegend(s.legend, `${st.sim === 'plume' ? 'Temperature' : 'Concentration'} (square-root scale)`, '0', 'peak')
+        rampLegend(s.legend, ...SIMS[st.sim].ramp, SIMS[st.sim].signed)
         say()
         load()
         s.redraw()
       }
-      choice(s.bar, 'Simulation', Object.entries(SIMS).map(([k, v]) => [k, v.name]), st.sim, v => {
+      choice(s.bar, 'Simulation', Object.entries(SIMS).filter(([k]) => all[k]).map(([k, v]) => [k, v.name]), st.sim, v => {
         st.sim = v
         apply()
       })
@@ -1020,8 +1027,9 @@ void main(){
         const m = all[st.sim]
         if (!st.play || !cache[st.sim].data) return false
         st.clock += dt * 1000 * rate()
-        if (st.sim !== 'swim' && st.clock > total(sides()[0])) {
-          st.clock = total(sides()[0])
+        const end = Math.max(...sides().map(total))
+        if (!SIMS[st.sim].body && st.clock > end) {
+          st.clock = end
           st.hold += dt
           if (st.hold > 3) {
             st.clock = 0
@@ -1039,31 +1047,36 @@ void main(){
         if (label) text(ctx, label, (a.x + b.x) / 2, (a.y + b.y) / 2 + (below ? 14 : -12), '#ffd9b8', 12)
       }
 
-      const fish = (ctx, k) => {
-        const [mesh, speed] = cache.swim.data, { nu, nv, steps, scale } = all.swim
-        const at = k % steps, w = nv + 1, pos = (cache.swim.pos ||= new Int16Array(mesh.buffer, mesh.byteOffset, mesh.byteLength / 2))
-        const base = at * (nu + 1) * w * 3, pts = []
-        for (let i = 0; i < (nu + 1) * w; i += 1) {
-          const j = base + 3 * i
-          pts.push(s.project([pos[j] * scale, pos[j + 1] * scale, pos[j + 2] * scale]))
-        }
-        const quads = []
-        for (let i = 0; i < nu; i += 1) {
-          for (let j = 0; j < nv; j += 1) {
-            const q = [pts[i * w + j], pts[(i + 1) * w + j], pts[(i + 1) * w + j + 1], pts[i * w + j + 1]]
-            const area = (q[2].x - q[0].x) * (q[3].y - q[1].y) - (q[2].y - q[0].y) * (q[3].x - q[1].x)
-            if (area * all.swim.front <= 0) continue
-            // light from the viewer: how much of the panel faces the screen
-            const k = q[0].k, dz1 = (q[2].z - q[0].z) * k, dz2 = (q[3].z - q[1].z) * k
-            const ax = q[2].x - q[0].x, ay = q[2].y - q[0].y, bx = q[3].x - q[1].x, by = q[3].y - q[1].y
-            const light = 0.55 + (0.45 * Math.abs(area)) / (Math.hypot(ay * dz2 - dz1 * by, dz1 * bx - ax * dz2, area) || 1)
-            quads.push([q[0].z + q[1].z + q[2].z + q[3].z, q, speed[at * nu * nv + i * nv + j], light])
+      const bodies = (ctx, k) => {
+        const own = cache[st.sim], m = all[st.sim], [mesh, color] = own.data, at = k % m.steps, quads = []
+        const pos = (own.pos ||= new Int16Array(mesh.buffer, mesh.byteOffset, mesh.byteLength / 2))
+        const size = m.parts.map(([nu, nv]) => [(nu + 1) * (nv + 1) * 3, nu * nv])
+        let p0 = at * size.reduce((a, b) => a + b[0], 0), c0 = at * size.reduce((a, b) => a + b[1], 0)
+        m.parts.forEach(([nu, nv, front], part) => {
+          const w = nv + 1, pts = []
+          for (let i = 0; i < (nu + 1) * w; i += 1) {
+            const j = p0 + 3 * i
+            pts.push(s.project([pos[j] * m.scale, pos[j + 1] * m.scale, pos[j + 2] * m.scale]))
           }
-        }
+          for (let i = 0; i < nu; i += 1) {
+            for (let j = 0; j < nv; j += 1) {
+              const q = [pts[i * w + j], pts[(i + 1) * w + j], pts[(i + 1) * w + j + 1], pts[i * w + j + 1]]
+              const area = (q[2].x - q[0].x) * (q[3].y - q[1].y) - (q[2].y - q[0].y) * (q[3].x - q[1].x)
+              if (area * front <= 0) continue
+              // light from the viewer: how much of the panel faces the screen
+              const z = q[0].k, dz1 = (q[2].z - q[0].z) * z, dz2 = (q[3].z - q[1].z) * z
+              const ax = q[2].x - q[0].x, ay = q[2].y - q[0].y, bx = q[3].x - q[1].x, by = q[3].y - q[1].y
+              const light = 0.5 + (0.5 * Math.abs(area)) / (Math.hypot(ay * dz2 - dz1 * by, dz1 * bx - ax * dz2, area) || 1)
+              quads.push([q[0].z + q[1].z + q[2].z + q[3].z, q, color[c0 + i * nv + j] / 255, light])
+            }
+          }
+          p0 += size[part][0]
+          c0 += size[part][1]
+        })
         quads.sort((a, b) => a[0] - b[0])
+        const paint = SIMS[st.sim].signed ? charge : t => inferno(0.12 + 0.88 * t)
         for (const [, q, v, light] of quads) {
-          const t = clamp(((v / 255) * all.swim.top - 0.5) / 1.4, 0, 1)
-          const c = `rgb(${inferno(0.12 + 0.88 * t).map(x => Math.round(x * light * 255)).join(',')})`
+          const c = `rgb(${paint(v).map(x => Math.round(x * light * 255)).join(',')})`
           poly(ctx, q, c, c, 0.8)
         }
       }
@@ -1072,15 +1085,15 @@ void main(){
         const m = all[st.sim], sim = SIMS[st.sim], own = cache[st.sim], keys = sides(), half = s.w / 2
         if (vol) vol.clear()
         keys.forEach((key, i) => {
-          const k = done(key, st.clock), end = st.sim !== 'swim' && k === m.steps
+          const k = done(key, st.clock), end = !sim.body && k === m.steps
           s.cx = half * (i + 0.5)
           ctx.save()
           ctx.beginPath()
           ctx.rect(half * i, 0, half, s.h)
           ctx.clip()
-          if (own.data && st.sim === 'swim') {
-            fish(ctx, k)
-            arrow(ctx, [-1.0, -0.8, 0.5], [-0.1, -0.8, 0.5], 'water')
+          if (own.data && sim.body) {
+            bodies(ctx, k)
+            if (sim.arrow) arrow(ctx, [-1.0, -1.3, 0.5], [-0.1, -1.3, 0.5], sim.arrow)
           } else if (own.data && vol) {
             const n = m.g ** 3
             if (own.shown[i] !== k || vol.owner[i] !== st.sim) {
@@ -1094,18 +1107,18 @@ void main(){
               arrow(ctx, [-1.5, -0.68, 0], [-1.02, -0.68, 0], '')
               arrow(ctx, [1.02, 0.62, 0], [1.5, 0.62, 0], '')
             } else arrow(ctx, [-0.55, -1.12, 1], [0.55, -1.12, 1], sim.arrow)
-          } else text(ctx, vol || st.sim === 'swim' ? 'Loading' : 'This one needs WebGL 2', s.cx, s.h / 2, '#aab6c8')
+          } else text(ctx, vol || sim.body ? 'Loading' : 'This one needs WebGL 2', s.cx, s.h / 2, '#aab6c8')
           ctx.restore()
 
-          const small = half < 260, name = key === 'tree64' ? 'Same tree in FP64' : i ? sim.right : sim.left
-          const sec = Math.min(st.clock, st.sim === 'swim' ? Infinity : total(key)) / 1000
+          const small = half < 260, name = key === 'tree64' ? 'Same tree in FP64' : i ? m.right : m.left
+          const sec = Math.min(st.clock, sim.body ? Infinity : total(key)) / 1000
           text(ctx, name, s.cx, 20, '#ffffff', small ? 14 : 17, 'center', 600)
-          text(ctx, st.sim === 'swim' ? `${k} frames in ${sec.toFixed(1)} s` : `${end ? 'done in' : `step ${k} of ${m.steps},`} ${sec.toFixed(1)} s`, s.cx, 42, end ? '#7fe3cb' : '#aab6c8', small ? 12 : 13.5)
+          text(ctx, sim.body ? `${k} frames in ${sec.toFixed(1)} s` : `${end ? 'done in' : `step ${k} of ${m.steps},`} ${sec.toFixed(1)} s`, s.cx, 42, end ? '#7fe3cb' : '#aab6c8', small ? 12 : 13.5)
           const bw = Math.min(half - 28, 260), x = s.cx - bw / 2
           ctx.fillStyle = 'rgba(148,163,184,0.25)'
           ctx.fillRect(x, 57, bw, 5)
           ctx.fillStyle = i ? '#37c2a4' : '#8fb8ee'
-          ctx.fillRect(x, 57, (bw * (st.sim === 'swim' ? k % m.steps : k)) / m.steps, 5)
+          ctx.fillRect(x, 57, (bw * (sim.body ? k % m.steps : k)) / m.steps, 5)
         })
         s.cx = null
         line(ctx, { x: half, y: 12 }, { x: half, y: s.h - 50 }, 'rgba(148,163,184,0.3)')

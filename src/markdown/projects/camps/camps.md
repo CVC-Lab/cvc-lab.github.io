@@ -15,6 +15,18 @@ date: '2026-11-26'
 
 ---
 
+<nav class="page-tabs" aria-label="Sections of this page">
+<a href="#how-it-works">How It Works</a>
+<a href="#each-correction-shrinks-the-residual">Corrections</a>
+<a href="#stacked-adapters-multiply-their-gains">Stacking</a>
+<a href="#when-low-precision-fails-the-adapter-notices">When It Fails</a>
+<a href="#side-by-side-at-measured-speed">Simulations</a>
+<a href="#all-results">Results</a>
+<a href="#bibtex">Cite</a>
+</nav>
+
+### How It Works
+
 **Do the hard work in low precision, and check every step in high precision.**
 
 Simulations spend much of their time solving large linear systems $Ax=b$. Low precision (FP32 or FP16) can be fast, but it rounds more. High precision (FP64) is accurate, but it can be slow. CAMPS connects solvers in different precisions through one reusable part, the **adapter**. We call the result a solver tree.
@@ -57,9 +69,9 @@ _Harder problems lie to the right, and red dots are solves that failed. With an 
 
 ### Side by Side at Measured Speed
 
-Each step of these simulations needs a new linear solve. The left side uses FP64 alone, and the right side uses CAMPS. Each side moves ahead when its solver finishes a step.
+Each step of these simulations needs a new linear solve. The left side uses FP64 alone, and the right side uses CAMPS. Each side moves ahead when its solver finishes a step. We chose problems that suit CAMPS. It is not always faster, and [All Results](#all-results) shows where FP64 wins.
 
-<iframe src="/projects/camps-3d/index.html?view=race" title="Four physical simulations with FP64 and CAMPS side by side at measured speed" width="100%" height="620"></iframe>
+<iframe src="/projects/camps-3d/index.html?view=race" title="Six physical simulations with FP64 and CAMPS side by side at measured speed" width="100%" height="680"></iframe>
 
 _Both sides solve the same equations to the same tolerance on a laptop GPU. These simulations are not in the paper._
 
@@ -80,7 +92,9 @@ _Fastest FP64 method against fastest CAMPS tree. GMRES uses its best restart len
 - Times are medians of repeated solves after warmup. Dense times include the factorization, and sparse times cover the solve.
 - The laptop GPU is an NVIDIA GeForce RTX 5070 Ti, where FP64 runs at $1/64$ of the FP32 rate. This favors low precision.
 - The transport bars are medians of three problems. F3R is our implementation of a published nested solver.
-- In the simulations, the fish times leave out the assembly of the matrix. The other three run on a $128^3$ grid, and GMRES uses the fastest of eight restart lengths.
+- The bird and the fish are dense problems with 12,288 unknowns, and the molecules have 8,192. Their times leave out the assembly of the matrix, which is the same for both sides. FP64 and CAMPS each use the fastest solver we tried.
+- The other simulations run on a $128^3$ grid, and GMRES uses the fastest of eight restart lengths.
+- The flow around the bird and the fish has no wake or lift, and the molecules are made up. Both are models for testing solvers.
 - The [code repository](https://github.com/CVC-Lab/CAMPS) has the raw results, the seeds, and the command behind every number.
 
 </details>

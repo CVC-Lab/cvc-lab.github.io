@@ -3,9 +3,17 @@ import numpy as np, torch, physics as P
 DEV = torch.device("cuda")
 def corners(X):
     return [torch.tensor(q.reshape(-1, 3), device=DEV) for q in (X[:-1, :-1], X[1:, :-1], X[1:, 1:], X[:-1, 1:])]
+def panel_data(X):
+    """Corners, normals and areas of the panels of one closed surface."""
+    c, n, a = [torch.tensor(q, device=DEV) for q in P.panels(X)]; return corners(X), n, a
 def influence(X, m=4):
-    """K[i, j], S[i, j] = normal velocity and potential at the middle of panel i from a unit source on panel j."""
-    c, n, a = [torch.tensor(q, device=DEV) for q in P.panels(X)]; q = corners(X); N = len(a)
+    q, n, a = panel_data(X); K, S, c, n, A = influence_of([q], [n], [a], m)
+    i = torch.arange(len(A), device=DEV); K[i, i] = .5                 # flat panel: jump term, no own normal velocity
+    return K, S, c, n, A
+def influence_of(q, n, a, m=4):
+    """K[i, j], S[i, j] = normal velocity and potential at the middle of panel i from a unit source on panel j.
+    q, n, a = corners, normals and areas, one entry for each closed surface. The diagonal of K is left to the caller."""
+    q = [torch.cat([p[i] for p in q]) for i in range(4)]; n = torch.cat(n); N = len(n)
     # target at the area centroid
     g = (torch.arange(m, dtype=torch.float64) + .5) / m; W = []; Y = []
     for u in g:
@@ -17,7 +25,6 @@ def influence(X, m=4):
     for w, y in zip(W, Y):
         r = torch.cdist(c, y, compute_mode="donot_use_mm_for_euclid_dist").clamp_min(1e-14); k = w[None]/(4*np.pi*r); S -= k
         K += k/r**2*((c*n).sum(1, keepdim=True) - n @ y.T)          # n_i . (c_i - y_j)
-    i = torch.arange(N, device=DEV); K[i, i] = .5                      # flat panel: jump term, no own normal velocity
     return K, S, c, n, A
 def system(shape, t, nu, nv, freq=0., dt=1e-4, **kw):
     K, S, c, n, a = influence(shape(t, nu, nv, **kw)); mid = lambda s: sum(corners(shape(s, nu, nv, **kw)))/4
