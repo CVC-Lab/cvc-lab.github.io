@@ -5,9 +5,9 @@ import Navigation from './navigation'
 import { StaticImage } from 'gatsby-plugin-image'
 import './header.css'
 
-// Without JavaScript the menu button cannot open the drawer, so below 1024px (the drawer
+// Without JavaScript the menu button cannot open the drawer, so below 64em (the drawer
 // range in navigation.css) the links sit on a second row of a bar that scrolls with the page.
-const NO_SCRIPT_CSS = `@media (max-width: 1023.98px) {
+const NO_SCRIPT_CSS = `@media (width < 64em) {
   :root { --site-header-height: 0px; }
   .site-header, .site-header-shadow { position: relative; }
   .site-header__inner { flex-wrap: wrap; row-gap: 0; }

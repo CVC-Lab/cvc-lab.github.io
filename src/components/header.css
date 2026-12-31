@@ -1,3 +1,10 @@
+/* Let the bar grow with its links on wide screens with enlarged text. Keep the
+   title aligned with the logo without widening the page content. */
+.site-header,
+.site-masthead {
+  --page-max-width: max(1200px, 75rem);
+}
+
 /* A constant-height sticky bar (logo + primary nav). The site title sits in
    .site-masthead, a normal-flow band that scrolls away under the bar. */
 .site-header {

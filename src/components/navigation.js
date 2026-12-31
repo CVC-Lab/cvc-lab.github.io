@@ -5,8 +5,8 @@ import { FaBars, FaTimes } from 'react-icons/fa'
 import { useScrollLock } from '../hooks/useScrollLock'
 import './navigation.css'
 
-// Keep in step with the media queries in navigation.css (max-width: 1023.98px / min-width: 1024px).
-const DESKTOP_QUERY = '(min-width: 1024px)'
+// Match navigation.css so larger default fonts keep the drawer active for longer.
+const DESKTOP_QUERY = '(min-width: 64em)'
 const MENU_ID = 'primary-navigation'
 // Everything outside the drawer that must not take focus while it is open.
 const BACKGROUND_SELECTOR = '.skip-link, .header-logo-link, .site-masthead, #main-content, .footer'
