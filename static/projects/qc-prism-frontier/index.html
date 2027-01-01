@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <!-- TODO(security): Static read-only academic companion page hosted on GitHub Pages; no authentication, session, database, or upload endpoints exist. Strict CSP disallows inline scripts, inline styles, and remote code loading. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <title>QC PRISM Frontier | Tracing Connected Transition Boundaries | UT Austin CVC-Lab</title>
-  <meta name="description" content="Interactive visual companion for QC PRISM Frontier: quantum-classical discovery and continuation of transition manifolds across dynamical systems, high-dimensional parameter spaces, and quantum matter.">
+  <meta name="description" content="Interactive visual companion for QC PRISM Frontier: quantum-classical discovery and continuation of transition manifolds across dynamical systems, high-dimensional parameter spaces, and quantum systems.">
   <link rel="stylesheet" href="./katex/katex.min.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -33,6 +34,7 @@
         <a class="rail-link" href="#quantum">Quantum Phase Changes</a>
         <a class="rail-link" href="#topology">Counting Loops &amp; Islands</a>
         <a class="rail-link" href="#theory">3D Theory</a>
+        <a class="rail-link" href="#four-part-atlas">Four-Part Series</a>
         <a class="rail-link" href="#gallery">Paper Figures</a>
         <a class="rail-link" href="#citation">Code &amp; Cite</a>
       </div>
@@ -215,7 +217,7 @@
 
           <div class="viewport-card">
             <div class="viewport-head">
-              <span class="viewport-title" id="lab1-right-title">b. Live behavior of the system</span>
+              <span class="viewport-title" id="lab1-right-title">b. Behavior of the system</span>
               <span class="viewport-tag orange" id="lab1-regime-badge">1:1 phase-locked spiking</span>
             </div>
             <canvas id="lab1-state-canvas" class="lab-canvas tall canvas-dish" width="580" height="400" aria-label="State space of the selected system"></canvas>
@@ -944,6 +946,68 @@
       </figure>
     </section>
 
+    <!-- FOUR-PART COMPANION SERIES & VISUAL TOUR -->
+    <section id="four-part-atlas" class="essay-chapter">
+      <div class="essay-prose">
+        <span class="chapter-eyebrow">Four-Part Standalone Series</span>
+        <h2>Four focused papers, one shared discovery and continuation pipeline</h2>
+        <p>
+          Alongside the unified manuscript, the full program is organized into four self-contained standalone papers spanning 32 exclusive vector plates, 13 architectural schematics, 19,737 parallel simulation configurations across 19 suites, 360 standalone narrow-gap filtration clouds, and 150 physical IBM Quantum Heron circuits. Geometric analysts, dynamical-systems researchers, quantum physicists, and hardware engineers can read their core theory, worked counterexamples, and benchmarks independently. Select any volume below to probe its governing trade-off directly, or watch the narrated overview tour.
+        </p>
+      </div>
+
+      <figure class="essay-figure fp-atlas-shell">
+        <div class="figure-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Select volume:</span>
+            <div class="pill-group" role="tablist" aria-label="Four-part companion series">
+              <button type="button" class="pill-btn accent active" role="tab" aria-selected="true" data-fp-part="part1">Part I: Geometry</button>
+              <button type="button" class="pill-btn accent" role="tab" aria-selected="false" data-fp-part="part2">Part II: Dynamics</button>
+              <button type="button" class="pill-btn accent" role="tab" aria-selected="false" data-fp-part="part3">Part III: Quantum</button>
+              <button type="button" class="pill-btn accent" role="tab" aria-selected="false" data-fp-part="part4">Part IV: Hardware</button>
+            </div>
+          </div>
+          <div class="toolbar-group fp-sliders">
+            <label class="slider-control">
+              <span id="fp-s1-label">Normal lift weight &lambda;</span>
+              <input type="range" id="fp-s1" min="0" max="160" value="80">
+            </label>
+            <label class="slider-control">
+              <span id="fp-s2-label">Samples per wall N</span>
+              <input type="range" id="fp-s2" min="0" max="2" value="1">
+            </label>
+          </div>
+        </div>
+
+        <div class="fp-split-grid">
+          <div class="viewport-card">
+            <div class="viewport-head">
+              <span class="viewport-title" id="fp-eyebrow">Part I &middot; Geometry &amp; Topology</span>
+              <span class="viewport-tag">Interactive Explorer</span>
+            </div>
+            <canvas id="fp-atlas-canvas" class="lab-canvas fp-canvas" width="700" height="360" aria-label="Interactive visualization of the selected QC PRISM Frontier series volume"></canvas>
+            <div class="fp-metrics-grid" id="fp-metrics"></div>
+          </div>
+
+          <aside class="viewport-card fp-aside-card" aria-label="Selected volume overview">
+            <h3 class="fp-aside-question" id="fp-question">Can locally accurate points still have the wrong global topology?</h3>
+            <p class="fp-aside-summary" id="fp-summary"></p>
+            <p class="fp-aside-venue" id="fp-venue"></p>
+
+            <div class="fp-tour-box">
+              <span class="fp-tour-label">Guided Visual Tour</span>
+              <video class="fp-tour-video" controls preload="metadata" src="./images/frontier_tour.mp4">
+                Your browser does not support embedded HTML5 video playback.
+              </video>
+              <p class="fp-tour-caption">
+                Narrated visual tour walking through narrow-corridor geometry, finite-horizon dynamical regimes, quantum spectral certification, and superconducting hardware audits.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </figure>
+    </section>
+
     <!-- PAPER FIGURES & CONCEPT PLATES -->
     <section id="gallery" class="essay-chapter">
       <div class="essay-prose">
@@ -1038,5 +1102,6 @@
   <script src="./stage3d.js"></script>
   <script src="./theory3d.js"></script>
   <script src="./visual_guide.js"></script>
+  <script src="./four_part_atlas.js"></script>
 </body>
 </html>
