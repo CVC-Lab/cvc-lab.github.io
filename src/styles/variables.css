@@ -144,7 +144,7 @@
 
   /* Height of the bar pinned to the top of the viewport: 4rem at every width. The Header
      component refines it inline on <html> with the measured height. Without JavaScript the
-     bar is not pinned below 1024px, and the header's noscript style sets 0px there. */
+     bar is not pinned below 64em, and the header's noscript style sets 0px there. */
   --site-header-height: 4rem;
   /* Height of a page-level sticky bar stuck under the header (sub-nav, year filter).
      A page that has one sets this on html, e.g. html:has(.ai4pd-nav) { ... }, only in the

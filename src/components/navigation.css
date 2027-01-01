@@ -1,4 +1,4 @@
-/* The two media queries below must match DESKTOP_QUERY in navigation.js. */
+/* Keep the drawer range in sync with navigation.js and the noscript styles in header.js. */
 .nav-wrapper {
   display: flex;
   align-items: center;
@@ -59,7 +59,7 @@
   transform: scaleX(1);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   /* With enlarged text the logo shrinks first; once it is down to 150px the links wrap
      onto a second row instead of overflowing the bar (--spacing-4 is the gap in header.css). */
   .nav-wrapper {
@@ -73,7 +73,7 @@
   }
 }
 
-@media (max-width: 1023.98px) {
+@media (width < 64em) {
   .nav-hamburger {
     position: relative;
     z-index: calc(var(--z-drawer) + 1);
@@ -120,6 +120,8 @@
     padding: 0.875rem var(--spacing-4);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 0.9375rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .nav-link::after {
@@ -149,7 +151,7 @@
   }
 }
 
-@media (forced-colors: active) and (max-width: 1023.98px) {
+@media (forced-colors: active) and (width < 64em) {
   .nav-menu {
     border-inline-start: 1px solid CanvasText;
   }
